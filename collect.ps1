@@ -13,6 +13,8 @@ $dataPath = Join-Path $PSScriptRoot 'data.js'
 $apiRoot = 'https://dev.azure.com/dnceng-public/public/_apis'
 $definitionId = 278
 $branch = 'refs/heads/main'
+# Jobs absent from this many consecutive fully succeeded builds are pruned with their history.
+$retiredJobWindow = 7
 
 function Get-Median([double[]]$Values) {
     if ($Values.Count -eq 0) {
@@ -414,6 +416,29 @@ function Get-VarianceSignals($Builds) {
     return @($signals | Sort-Object { $_.finishTime }, { $_.jobName })
 }
 
+# A job counts as removed from the pipeline when none of the most recent fully
+# succeeded builds ran it. Partial and failed builds are ignored because they can omit jobs.
+function Get-RetiredJobNames($Builds) {
+    $recentSucceeded = @($Builds |
+        Where-Object { $_.result -eq 'succeeded' } |
+        Sort-Object { $_.finishTime } -Descending |
+        Select-Object -First $retiredJobWindow)
+    if ($recentSucceeded.Count -lt $retiredJobWindow) {
+        return @()
+    }
+    $activeJobs = @{}
+    foreach ($build in $recentSucceeded) {
+        foreach ($job in @($build.jobs)) {
+            $activeJobs[[string]$job.jobName] = $true
+        }
+    }
+    return @($Builds |
+        ForEach-Object { @($_.jobs) } |
+        ForEach-Object { [string]$_.jobName } |
+        Where-Object { -not $activeJobs.ContainsKey($_) } |
+        Sort-Object -Unique)
+}
+
 function Get-StatusCode($ErrorRecord) {
     $response = $ErrorRecord.Exception.Response
     if ($null -eq $response) {
@@ -656,6 +681,17 @@ foreach ($mergedBuild in $mergedBuilds) {
     }
 }
 
+$retiredJobs = @(Get-RetiredJobNames $mergedBuilds)
+$investigations = @($data.investigations)
+if ($retiredJobs.Count -gt 0) {
+    $retiredSet = [Collections.Generic.HashSet[string]]::new([string[]]$retiredJobs)
+    Write-Host "Removing retired jobs and their history: $($retiredJobs -join ', ')"
+    foreach ($mergedBuild in $mergedBuilds) {
+        $mergedBuild.jobs = @($mergedBuild.jobs | Where-Object { -not $retiredSet.Contains([string]$_.jobName) })
+    }
+    $investigations = @($investigations | Where-Object { -not $retiredSet.Contains([string]$_.jobName) })
+}
+
 Add-AgentNames $mergedBuilds
 
 if (-not $SkipRepoTimelines) {
@@ -683,7 +719,7 @@ $output = [ordered]@{
     }
     builds = $mergedBuilds
     signals = Get-VarianceSignals $mergedBuilds
-    investigations = @($data.investigations)
+    investigations = $investigations
 }
 
 $json = $output | ConvertTo-Json -Depth 100

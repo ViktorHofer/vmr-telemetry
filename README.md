@@ -47,6 +47,8 @@ Each passing job also records `agentName` and, while the BuildLogs artifact is r
 
 Do not regenerate, truncate, or replace the existing dataset before collecting new builds.
 
+The only history the collector removes is for jobs deleted from the pipeline. A job missing from all of the 7 most recent fully succeeded builds is treated as removed. Its records are dropped from every build, along with its signals and investigations. Failed and partially succeeded builds are ignored for this check because they can omit jobs.
+
 ## Triaging variance signals
 
 Each signal records these triage fields:
