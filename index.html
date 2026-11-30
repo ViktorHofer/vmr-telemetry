@@ -57,6 +57,47 @@
     <section class="panel">
       <div class="panel-header">
         <div>
+          <p class="eyebrow">Rolling 7 days</p>
+          <h2>Optimization opportunities</h2>
+        </div>
+        <span id="opportunity-window" class="pill"></span>
+      </div>
+      <div id="opportunity-summary" class="job-stats"></div>
+      <div class="table-grid">
+        <div>
+          <h3>Longest jobs</h3>
+          <p class="muted small">Median whole-job time, split into the main Build task and everything else.</p>
+          <div id="longest-jobs" class="table-wrap"></div>
+        </div>
+        <div>
+          <h3>Critical-path repositories</h3>
+          <p class="muted small">Repositories that controlled when the root orchestration build finished, from RepoBuild intervals and RepositoryReference edges.</p>
+          <div id="critical-repos" class="table-wrap"></div>
+        </div>
+      </div>
+      <h3>Serialized repository chains</h3>
+      <p class="muted small">Parallelism is total repository build minutes divided by orchestration wall time. A low value with a long wall time means one dependency chain dominates.</p>
+      <div id="parallelism" class="table-wrap"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
+          <p class="eyebrow">Automatic triage</p>
+          <h2>Recent variance signals</h2>
+        </div>
+        <span id="signal-count" class="pill"></span>
+      </div>
+      <p class="muted small">Persistence compares the next passing runs with the frozen baseline. Repository pattern compares the critical-path repository against unrelated repositories in the same job: uniform slowdowns point at the agent or shared resources rather than one repository.</p>
+      <div id="signals" class="table-wrap"></div>
+      <h3>Agents with repeated signals</h3>
+      <p class="muted small">Agent names are pool slot labels; the VM behind a label may be reimaged between runs, so treat clusters as a lead, not proof.</p>
+      <div id="agents" class="table-wrap"></div>
+    </section>
+
+    <section class="panel">
+      <div class="panel-header">
+        <div>
           <p class="eyebrow">Variance-aware findings</p>
           <h2>Investigated regressions</h2>
         </div>

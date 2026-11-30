@@ -1,6 +1,10 @@
 [CmdletBinding()]
 param(
-    [switch]$RefreshAll
+    [switch]$RefreshAll,
+    # Skip downloading root orchestration binlogs for repository timelines.
+    [switch]$SkipRepoTimelines,
+    # Attempt repository timelines for every retained build that lacks them, not just recent builds.
+    [switch]$BackfillRepoTimelines
 )
 
 $ErrorActionPreference = 'Stop'
@@ -165,6 +169,7 @@ function Get-BuildRecord($Build) {
 
         [ordered]@{
             jobName = [string]$job.name
+            agentName = if ($job.workerName) { [string]$job.workerName } else { $null }
             result = [string]$job.result
             startTime = ([DateTimeOffset]$job.startTime).ToUniversalTime().ToString('o')
             finishTime = ([DateTimeOffset]$job.finishTime).ToUniversalTime().ToString('o')
@@ -189,77 +194,402 @@ function Get-BuildRecord($Build) {
     }
 }
 
-function Get-VarianceSignals($Builds) {
-    $historyByJob = @{}
-    $signals = [Collections.Generic.List[object]]::new()
+function Test-PassingJob($Job) {
+    return $Job.result -in @('succeeded', 'succeededWithIssues')
+}
 
+function Get-SignalPersistence([object[]]$FollowUps, [double]$BaselineMedian, [double]$Threshold) {
+    # A spike that the next run does not repeat is transient. A step change shows up either as the
+    # next run also exceeding the threshold or as the median of the next three runs exceeding it.
+    if ($FollowUps.Count -eq 0) {
+        return 'pending'
+    }
+
+    $impacts = [double[]]@($FollowUps | ForEach-Object { [double]$_.durationMinutes - $BaselineMedian })
+    if ($impacts[0] -gt $Threshold -or (Get-Median $impacts) -gt $Threshold) {
+        return 'sustained'
+    }
+
+    return 'transient'
+}
+
+function Get-RepoComparison($Job, [object[]]$BaselineJobs, $BuildImpact) {
+    $timeline = $Job.repoTimeline
+    if ($null -eq $timeline) {
+        return [ordered]@{ pattern = 'no-timeline' }
+    }
+
+    $baselineTimelines = @($BaselineJobs | Where-Object { $null -ne $_.repoTimeline } | ForEach-Object { $_.repoTimeline })
+    if ($baselineTimelines.Count -lt 3) {
+        return [ordered]@{ pattern = 'insufficient-baseline'; baselineTimelineCount = $baselineTimelines.Count }
+    }
+
+    $baselineDurations = @{}
+    foreach ($baselineTimeline in $baselineTimelines) {
+        foreach ($repo in @($baselineTimeline.repos)) {
+            if (-not $baselineDurations.ContainsKey($repo.repository)) {
+                $baselineDurations[$repo.repository] = [Collections.Generic.List[double]]::new()
+            }
+            $baselineDurations[$repo.repository].Add([double]$repo.durationMinutes)
+        }
+    }
+    $baselineMedians = @{}
+    foreach ($repository in $baselineDurations.Keys) {
+        $baselineMedians[$repository] = Get-Median ([double[]]$baselineDurations[$repository].ToArray())
+    }
+
+    $selectedDurations = @{}
+    foreach ($repo in @($timeline.repos)) {
+        $selectedDurations[$repo.repository] = [double]$repo.durationMinutes
+    }
+
+    $criticalPath = @(foreach ($repository in @($timeline.criticalPath)) {
+        $selected = $selectedDurations[$repository]
+        $baselineMinutes = $baselineMedians[$repository]
+        [ordered]@{
+            repository = [string]$repository
+            selectedMinutes = [Math]::Round($selected, 3)
+            baselineMinutes = if ($null -eq $baselineMinutes) { $null } else { [Math]::Round($baselineMinutes, 3) }
+            impactMinutes = if ($null -eq $baselineMinutes) { $null } else { [Math]::Round($selected - $baselineMinutes, 3) }
+        }
+    })
+    $comparable = @($criticalPath | Where-Object { $null -ne $_.impactMinutes })
+    $pathImpact = [Math]::Round((@($comparable | ForEach-Object { [double]$_.impactMinutes }) | Measure-Object -Sum).Sum, 3)
+    $dominant = $comparable | Sort-Object { [double]$_.impactMinutes } -Descending | Select-Object -First 1
+
+    $result = [ordered]@{
+        pattern = $null
+        baselineTimelineCount = $baselineTimelines.Count
+        criticalPath = $criticalPath
+        criticalPathImpactMinutes = $pathImpact
+        dominantRepository = if ($dominant) { $dominant.repository } else { $null }
+        dominantRatio = $null
+        otherRepoCount = 0
+        otherMedianRatio = $null
+    }
+
+    if ($null -eq $dominant -or ($null -ne $BuildImpact -and $BuildImpact -gt 0 -and $pathImpact -lt 0.5 * $BuildImpact)) {
+        $result.pattern = 'outside-repo-builds'
+        return $result
+    }
+
+    $dominantBaseline = [double]$baselineMedians[$dominant.repository]
+    $dominantRatio = if ($dominantBaseline -gt 0) { [double]$dominant.selectedMinutes / $dominantBaseline } else { $null }
+    $otherRatios = [double[]]@(foreach ($repository in $selectedDurations.Keys) {
+        if ($repository -eq $dominant.repository -or -not $baselineMedians.ContainsKey($repository)) {
+            continue
+        }
+        # Very short repositories are dominated by fixed overhead and are too noisy to compare.
+        if ($baselineMedians[$repository] -lt 0.5) {
+            continue
+        }
+        $selectedDurations[$repository] / $baselineMedians[$repository]
+    })
+
+    $result.dominantRatio = if ($null -eq $dominantRatio) { $null } else { [Math]::Round($dominantRatio, 3) }
+    $result.otherRepoCount = $otherRatios.Count
+    if ($otherRatios.Count -lt 2 -or $null -eq $dominantRatio) {
+        $result.pattern = 'insufficient-parallel-evidence'
+        return $result
+    }
+
+    $otherMedianRatio = Get-Median $otherRatios
+    $result.otherMedianRatio = [Math]::Round($otherMedianRatio, 3)
+    $result.pattern = if ($otherMedianRatio -ge 1.2 -and ($otherMedianRatio - 1) -ge 0.5 * ($dominantRatio - 1)) {
+        # Unrelated repositories slowed by a comparable factor: points at the agent, not one repo.
+        'uniform'
+    } elseif ($otherMedianRatio -le 1.1) {
+        'localized'
+    } else {
+        'mixed'
+    }
+
+    return $result
+}
+
+function Get-AnalysisRecommendation([double]$Impact, $BuildImpact, [string]$Persistence, [string]$Pattern) {
+    if ($null -eq $BuildImpact -or $BuildImpact -lt 0.5 * $Impact) {
+        return 'pipeline-tasks'
+    }
+    if ($Persistence -eq 'pending') {
+        return 'await-next-run'
+    }
+    if ($Persistence -eq 'transient') {
+        return 'transient-skip'
+    }
+    if ($Pattern -eq 'uniform') {
+        return 'machine-wide'
+    }
+    if ($Pattern -in @('localized', 'mixed', 'insufficient-parallel-evidence')) {
+        # Without a clean uniform slowdown, only the dominant repository's inner binlog can show
+        # whether its intrinsic work changed.
+        return 'inner-binlog'
+    }
+
+    return 'root-binlog-review'
+}
+
+function Get-VarianceSignals($Builds) {
+    $runsByJob = @{}
     foreach ($build in @($Builds | Sort-Object { $_.finishTime })) {
-        foreach ($job in @($build.jobs | Sort-Object { $_.jobName })) {
-            if ($job.result -notin @('succeeded', 'succeededWithIssues')) {
+        foreach ($job in @($build.jobs)) {
+            if (-not (Test-PassingJob $job)) {
                 continue
             }
 
             $jobName = [string]$job.jobName
-            if (-not $historyByJob.ContainsKey($jobName)) {
-                $historyByJob[$jobName] = [Collections.Generic.List[object]]::new()
+            if (-not $runsByJob.ContainsKey($jobName)) {
+                $runsByJob[$jobName] = [Collections.Generic.List[object]]::new()
+            }
+            $runsByJob[$jobName].Add([pscustomobject]@{ build = $build; job = $job })
+        }
+    }
+
+    $signals = [Collections.Generic.List[object]]::new()
+    foreach ($jobName in $runsByJob.Keys) {
+        $runs = $runsByJob[$jobName]
+        for ($index = 12; $index -lt $runs.Count; $index++) {
+            $build = $runs[$index].build
+            $job = $runs[$index].job
+            $baseline = @($runs.GetRange([Math]::Max(0, $index - 28), [Math]::Min(28, $index)) | ForEach-Object { $_.job })
+            $durations = [double[]]@($baseline | ForEach-Object { [double]$_.durationMinutes })
+            $median = Get-Median $durations
+            $absoluteDeviations = [double[]]@($durations | ForEach-Object { [Math]::Abs($_ - $median) })
+            $robustSigma = 1.4826 * (Get-Median $absoluteDeviations)
+            $isIosSimulator = $jobName -match 'iOSSimulator'
+            $absoluteFloor = if ($isIosSimulator) { 12.0 } else { 5.0 }
+            $relativeFloor = $median * $(if ($isIosSimulator) { 0.20 } else { 0.10 })
+            $sigmaMultiplier = if ($isIosSimulator) { 3.5 } else { 3.0 }
+            $threshold = [Math]::Max(
+                $absoluteFloor,
+                [Math]::Max($relativeFloor, $sigmaMultiplier * $robustSigma))
+            $impact = [double]$job.durationMinutes - $median
+            if ($impact -le $threshold) {
+                continue
             }
 
-            $history = $historyByJob[$jobName]
-            $baseline = @($history | Select-Object -Last 28)
-            if ($baseline.Count -ge 12) {
-                $durations = [double[]]@($baseline | ForEach-Object { [double]$_.durationMinutes })
-                $median = Get-Median $durations
-                $absoluteDeviations = [double[]]@($durations | ForEach-Object { [Math]::Abs($_ - $median) })
-                $robustSigma = 1.4826 * (Get-Median $absoluteDeviations)
-                $isIosSimulator = $jobName -match 'iOSSimulator'
-                $absoluteFloor = if ($isIosSimulator) { 12.0 } else { 5.0 }
-                $relativeFloor = $median * $(if ($isIosSimulator) { 0.20 } else { 0.10 })
-                $sigmaMultiplier = if ($isIosSimulator) { 3.5 } else { 3.0 }
-                $threshold = [Math]::Max(
-                    $absoluteFloor,
-                    [Math]::Max($relativeFloor, $sigmaMultiplier * $robustSigma))
-                $impact = [double]$job.durationMinutes - $median
-
-                if ($impact -gt $threshold) {
-                    $baselineBuildDurations = [double[]]@(
-                        $baseline |
-                            Where-Object { $null -ne $_.buildMinutes } |
-                            ForEach-Object { [double]$_.buildMinutes })
-                    $baselineBuildMedian = if ($baselineBuildDurations.Count -eq 0) {
-                        $null
-                    } else {
-                        Get-Median $baselineBuildDurations
-                    }
-                    $buildImpact = if ($null -eq $job.buildMinutes -or $null -eq $baselineBuildMedian) {
-                        $null
-                    } else {
-                        [double]$job.buildMinutes - $baselineBuildMedian
-                    }
-
-                    $signals.Add([ordered]@{
-                        buildId = [int]$build.buildId
-                        buildNumber = [string]$build.buildNumber
-                        finishTime = [string]$build.finishTime
-                        jobName = $jobName
-                        selectedMinutes = [Math]::Round([double]$job.durationMinutes, 3)
-                        baselineMinutes = [Math]::Round($median, 3)
-                        impactMinutes = [Math]::Round($impact, 3)
-                        thresholdMinutes = [Math]::Round($threshold, 3)
-                        robustSigmaMinutes = [Math]::Round($robustSigma, 3)
-                        baselineRunCount = $baseline.Count
-                        buildSelectedMinutes = if ($null -eq $job.buildMinutes) { $null } else { [Math]::Round([double]$job.buildMinutes, 3) }
-                        buildBaselineMinutes = if ($null -eq $baselineBuildMedian) { $null } else { [Math]::Round($baselineBuildMedian, 3) }
-                        buildImpactMinutes = if ($null -eq $buildImpact) { $null } else { [Math]::Round($buildImpact, 3) }
-                        iosSimulatorNoiseAdjusted = $isIosSimulator
-                    })
-                }
+            $baselineBuildDurations = [double[]]@(
+                $baseline |
+                    Where-Object { $null -ne $_.buildMinutes } |
+                    ForEach-Object { [double]$_.buildMinutes })
+            $baselineBuildMedian = if ($baselineBuildDurations.Count -eq 0) {
+                $null
+            } else {
+                Get-Median $baselineBuildDurations
+            }
+            $buildImpact = if ($null -eq $job.buildMinutes -or $null -eq $baselineBuildMedian) {
+                $null
+            } else {
+                [double]$job.buildMinutes - $baselineBuildMedian
             }
 
-            $history.Add($job)
+            $followUps = @($runs.GetRange($index + 1, [Math]::Min(3, $runs.Count - $index - 1)) | ForEach-Object { $_.job })
+            $persistence = Get-SignalPersistence $followUps $median $threshold
+            $repoComparison = Get-RepoComparison $job $baseline $buildImpact
+
+            $signals.Add([ordered]@{
+                buildId = [int]$build.buildId
+                buildNumber = [string]$build.buildNumber
+                finishTime = [string]$build.finishTime
+                jobName = $jobName
+                agentName = $job.agentName
+                selectedMinutes = [Math]::Round([double]$job.durationMinutes, 3)
+                baselineMinutes = [Math]::Round($median, 3)
+                impactMinutes = [Math]::Round($impact, 3)
+                thresholdMinutes = [Math]::Round($threshold, 3)
+                robustSigmaMinutes = [Math]::Round($robustSigma, 3)
+                baselineRunCount = $baseline.Count
+                buildSelectedMinutes = if ($null -eq $job.buildMinutes) { $null } else { [Math]::Round([double]$job.buildMinutes, 3) }
+                buildBaselineMinutes = if ($null -eq $baselineBuildMedian) { $null } else { [Math]::Round($baselineBuildMedian, 3) }
+                buildImpactMinutes = if ($null -eq $buildImpact) { $null } else { [Math]::Round($buildImpact, 3) }
+                iosSimulatorNoiseAdjusted = $isIosSimulator
+                persistence = $persistence
+                followUpImpactMinutes = @($followUps | ForEach-Object { [Math]::Round([double]$_.durationMinutes - $median, 3) })
+                repoComparison = $repoComparison
+                analysisRecommendation = Get-AnalysisRecommendation $impact $buildImpact $persistence $repoComparison.pattern
+            })
         }
     }
 
     return @($signals | Sort-Object { $_.finishTime }, { $_.jobName })
+}
+
+function Get-StatusCode($ErrorRecord) {
+    $response = $ErrorRecord.Exception.Response
+    if ($null -eq $response) {
+        return $null
+    }
+
+    return [int]$response.StatusCode
+}
+
+function Add-AgentNames($Builds) {
+    foreach ($build in $Builds) {
+        $missing = @($build.jobs | Where-Object { -not $_.Contains('agentName') })
+        if ($missing.Count -eq 0) {
+            continue
+        }
+
+        $workers = @{}
+        try {
+            $timeline = Invoke-RestMethod -Uri "$apiRoot/build/builds/$($build.buildId)/timeline?api-version=7.1"
+            foreach ($record in @($timeline.records | Where-Object { $_.type -eq 'Job' -and $_.workerName })) {
+                $workers[[string]$record.name] = [string]$record.workerName
+            }
+        } catch {
+            if ((Get-StatusCode $_) -ne 404) {
+                Write-Warning "Unable to read agent names for build $($build.buildId): $($_.Exception.Message)"
+                continue
+            }
+        }
+
+        foreach ($job in $missing) {
+            $job.agentName = $workers[[string]$job.jobName]
+        }
+    }
+}
+
+function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
+    # Downloads only the root orchestration binlog from each job's BuildLogs pipeline artifact and
+    # extracts RepoBuild intervals plus the RepositoryReference critical path. A job's repoTimeline
+    # is set to $null when the data is permanently unavailable; it stays absent after transient
+    # failures so that a later run retries.
+    $work = [Collections.Generic.List[object]]::new()
+    $tempRoot = Join-Path ([IO.Path]::GetTempPath()) "vmr-telemetry-$([Guid]::NewGuid().ToString('N'))"
+    foreach ($build in $Builds) {
+        if (-not $TargetBuildIds.ContainsKey([string]$build.buildId)) {
+            continue
+        }
+
+        $pending = @($build.jobs | Where-Object {
+            -not $_.Contains('repoTimeline') -and (Test-PassingJob $_) -and $null -ne $_.buildMinutes
+        })
+        if ($pending.Count -eq 0) {
+            continue
+        }
+
+        try {
+            $artifacts = @((Invoke-RestMethod -Uri "$apiRoot/build/builds/$($build.buildId)/artifacts?api-version=7.1").value)
+        } catch {
+            if ((Get-StatusCode $_) -eq 404) {
+                foreach ($job in $pending) {
+                    $job.repoTimeline = $null
+                }
+            } else {
+                Write-Warning "Unable to list artifacts for build $($build.buildId): $($_.Exception.Message)"
+            }
+            continue
+        }
+
+        foreach ($job in $pending) {
+            $pattern = "^$([regex]::Escape([string]$job.jobName))_BuildLogs_Attempt(\d+)$"
+            $artifact = $artifacts |
+                Where-Object { $_.name -match $pattern } |
+                Sort-Object { [int]([regex]::Match($_.name, $pattern).Groups[1].Value) } -Descending |
+                Select-Object -First 1
+            if (-not $artifact) {
+                $job.repoTimeline = $null
+                continue
+            }
+
+            $work.Add([pscustomobject]@{
+                key = "$($build.buildId)|$($job.jobName)"
+                downloadUrl = [string]$artifact.resource.downloadUrl
+                path = Join-Path $tempRoot "$($build.buildId)-$($work.Count).binlog"
+                job = $job
+            })
+        }
+    }
+
+    if ($work.Count -eq 0) {
+        return
+    }
+
+    New-Item -ItemType Directory -Force -Path $tempRoot | Out-Null
+    # Chunk the work so a backfill does not hold every binlog on disk at once.
+    $chunkSize = 150
+    try {
+        for ($offset = 0; $offset -lt $work.Count; $offset += $chunkSize) {
+            $chunk = $work.GetRange($offset, [Math]::Min($chunkSize, $work.Count - $offset))
+            Write-Host "Downloading root orchestration binlogs $($offset + 1)-$($offset + $chunk.Count) of $($work.Count)"
+            $downloads = $chunk | ForEach-Object -ThrottleLimit 8 -Parallel {
+                $item = $_
+                $status = 'missing'
+                foreach ($configuration in @('Release', 'Debug')) {
+                    $subPath = [Uri]::EscapeDataString("/artifacts/log/$configuration/Build.binlog")
+                    $url = $item.downloadUrl -replace 'format=zip', "format=file&subPath=$subPath"
+                    for ($attempt = 1; $attempt -le 3; $attempt++) {
+                        try {
+                            Invoke-WebRequest -Uri $url -OutFile $item.path -ErrorAction Stop
+                            $status = 'downloaded'
+                            break
+                        } catch {
+                            $response = $_.Exception.Response
+                            if ($null -ne $response -and [int]$response.StatusCode -eq 404) {
+                                break
+                            }
+                            $status = 'failed'
+                            Start-Sleep -Seconds (2 * $attempt)
+                        }
+                    }
+                    if ($status -ne 'missing') {
+                        break
+                    }
+                }
+                [pscustomobject]@{ key = $item.key; status = $status }
+            }
+
+            $statusByKey = @{}
+            foreach ($download in $downloads) {
+                $statusByKey[$download.key] = $download.status
+            }
+
+            $downloaded = @($chunk | Where-Object { $statusByKey[$_.key] -eq 'downloaded' })
+            foreach ($item in @($chunk | Where-Object { $statusByKey[$_.key] -eq 'missing' })) {
+                $item.job.repoTimeline = $null
+            }
+            $failedCount = @($chunk | Where-Object { $statusByKey[$_.key] -eq 'failed' }).Count
+            if ($failedCount -gt 0) {
+                Write-Warning "$failedCount binlog downloads failed transiently; they will be retried next run."
+            }
+            if ($downloaded.Count -eq 0) {
+                continue
+            }
+
+            $manifestPath = Join-Path $tempRoot 'manifest.json'
+            $outputPath = Join-Path $tempRoot 'timelines.json'
+            ConvertTo-Json -InputObject @($downloaded | ForEach-Object { @{ key = $_.key; path = $_.path } }) |
+                Set-Content -Path $manifestPath -Encoding utf8
+            Write-Host "Extracting repository timelines from $($downloaded.Count) binlogs"
+            & dotnet run (Join-Path $PSScriptRoot 'tools/RepoTimeline.cs') -- $manifestPath $outputPath | Out-Host
+            if ($LASTEXITCODE -ne 0) {
+                throw "RepoTimeline extraction failed with exit code $LASTEXITCODE."
+            }
+
+            $timelines = Get-Content -Raw $outputPath | ConvertFrom-Json -AsHashtable
+            foreach ($item in $downloaded) {
+                $timeline = $timelines[$item.key]
+                if ($null -eq $timeline -or $timeline.ContainsKey('error')) {
+                    $item.job.repoTimeline = $null
+                    continue
+                }
+                $item.job.repoTimeline = [ordered]@{
+                    wallMinutes = $timeline.wallMinutes
+                    repos = @($timeline.repos | ForEach-Object {
+                        [ordered]@{
+                            repository = $_.repository
+                            startMinute = $_.startMinute
+                            durationMinutes = $_.durationMinutes
+                        }
+                    })
+                    criticalPath = @($timeline.criticalPath)
+                }
+            }
+            Get-ChildItem -Path $tempRoot -File | Remove-Item -Force -ErrorAction SilentlyContinue
+        }
+    } finally {
+        Remove-Item -Recurse -Force -Path $tempRoot -ErrorAction SilentlyContinue
+    }
 }
 
 $data = Read-ExistingData
@@ -281,11 +611,32 @@ $queriedBuilds = @($response.value | Where-Object {
     $_.status -eq 'completed'
 })
 
+$collectedBuildIds = @{}
 foreach ($build in $queriedBuilds) {
     Write-Host "Collecting build $($build.id) ($($build.buildNumber))"
     $record = Get-BuildRecord $build
     if ($null -ne $record) {
+        $previous = $existingById[[string]$record.buildId]
+        if ($null -ne $previous) {
+            $previousJobs = @{}
+            foreach ($previousJob in @($previous.jobs)) {
+                $previousJobs[[string]$previousJob.jobName] = $previousJob
+            }
+            foreach ($job in @($record.jobs)) {
+                $previousJob = $previousJobs[[string]$job.jobName]
+                if ($null -eq $previousJob) {
+                    continue
+                }
+                if ($previousJob.Contains('repoTimeline') -and $previousJob.finishTime -eq $job.finishTime) {
+                    $job.repoTimeline = $previousJob.repoTimeline
+                }
+                if ($null -eq $job.agentName -and $previousJob.Contains('agentName')) {
+                    $job.agentName = $previousJob.agentName
+                }
+            }
+        }
         $existingById[[string]$record.buildId] = $record
+        $collectedBuildIds[[string]$record.buildId] = $true
     } elseif ($existingById.ContainsKey([string]$build.id)) {
         $existingById.Remove([string]$build.id)
     }
@@ -304,6 +655,22 @@ foreach ($mergedBuild in $mergedBuilds) {
         }
     }
 }
+
+Add-AgentNames $mergedBuilds
+
+if (-not $SkipRepoTimelines) {
+    $recentCutoff = [DateTimeOffset]::UtcNow.AddDays(-7)
+    $timelineBuildIds = @{}
+    foreach ($mergedBuild in $mergedBuilds) {
+        $id = [string]$mergedBuild.buildId
+        if ($BackfillRepoTimelines -or $collectedBuildIds.ContainsKey($id) -or
+            ([DateTimeOffset]$mergedBuild.finishTime) -ge $recentCutoff) {
+            $timelineBuildIds[$id] = $true
+        }
+    }
+    Add-RepoTimelines $mergedBuilds $timelineBuildIds
+}
+
 $output = [ordered]@{
     generatedAt = [DateTimeOffset]::UtcNow.ToString('o')
     pipeline = [ordered]@{

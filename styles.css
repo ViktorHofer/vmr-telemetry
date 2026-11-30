@@ -318,6 +318,7 @@ select {
   flex: none;
   color: var(--signal);
   font-weight: 800;
+  white-space: nowrap;
 }
 
 .investigation p {
@@ -338,9 +339,117 @@ select {
   line-height: 1.6;
 }
 
+h3 {
+  margin: 24px 0 6px;
+  font-size: 1rem;
+}
+
+.small {
+  margin-bottom: 10px;
+  font-size: 0.82rem;
+  line-height: 1.5;
+}
+
+.table-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 24px;
+}
+
+.table-wrap {
+  width: 100%;
+  overflow-x: auto;
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.82rem;
+}
+
+th,
+td {
+  border-bottom: 1px solid var(--border);
+  padding: 8px 10px;
+  text-align: left;
+  vertical-align: top;
+}
+
+th {
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  white-space: nowrap;
+}
+
+td .muted {
+  font-size: 0.76rem;
+}
+
+.link-button {
+  border: 0;
+  padding: 0;
+  background: none;
+  color: var(--text);
+  font: inherit;
+  font-weight: 700;
+  text-align: left;
+  cursor: pointer;
+}
+
+.link-button:hover {
+  color: var(--accent);
+}
+
+.chain {
+  color: var(--accent);
+}
+
+.badge {
+  display: inline-block;
+  border-radius: 999px;
+  padding: 3px 9px;
+  background: rgba(152, 166, 186, 0.14);
+  color: var(--muted);
+  font-size: 0.74rem;
+  font-weight: 800;
+  white-space: nowrap;
+}
+
+.badge-sustained,
+.badge-inner-binlog,
+.badge-root-binlog-review {
+  background: rgba(255, 107, 120, 0.15);
+  color: var(--signal);
+}
+
+.badge-pending,
+.badge-await-next-run,
+.badge-machine-wide,
+.badge-pipeline-tasks {
+  background: rgba(243, 201, 105, 0.14);
+  color: var(--warning);
+}
+
+.badge-transient,
+.badge-transient-skip {
+  background: rgba(93, 211, 158, 0.13);
+  color: var(--success);
+}
+
+.chart-tooltip .tooltip-signal {
+  color: var(--signal);
+}
+
 @media (max-width: 900px) {
   .summary-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .table-grid {
+    grid-template-columns: 1fr;
   }
 
   .hero,

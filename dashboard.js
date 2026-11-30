@@ -9,6 +9,14 @@
   const signalByKey = new Map(
     data.signals.map((signal) => [`${signal.buildId}|${signal.jobName}`, signal]),
   );
+  const recommendationLabels = {
+    "pipeline-tasks": "Check non-Build tasks",
+    "transient-skip": "Transient, skip",
+    "await-next-run": "Await next run",
+    "machine-wide": "Machine-wide, no repo blame",
+    "inner-binlog": "Inner binlog analysis",
+    "root-binlog-review": "Root binlog review",
+  };
 
   const jobs = [...new Set(
     data.builds.flatMap((build) => build.jobs.map((job) => job.jobName)),
@@ -65,6 +73,7 @@
           buildNumber: build.buildNumber,
           finishTime: build.finishTime,
           value,
+          agentName: job.agentName,
           signal: signalByKey.get(`${build.buildId}|${jobName}`),
         };
       })
@@ -133,6 +142,8 @@
         data-build-number="${escapeHtml(point.buildNumber)}"
         data-finish-time="${escapeHtml(point.finishTime)}"
         data-value="${point.value.toFixed(3)}"
+        data-agent="${escapeHtml(point.agentName ?? "")}"
+        data-signal="${point.signal ? escapeHtml(`Signal ${signed1(point.signal.impactMinutes)}, ${point.signal.persistence ?? "n/a"}, ${recommendationLabels[point.signal.analysisRecommendation] ?? "n/a"}`) : ""}"
         data-metric="${escapeHtml(metricLabel)}">
         <title>${point.buildNumber}: ${point.value.toFixed(1)} min${signalText}</title>
       </circle>`;
@@ -190,7 +201,212 @@
       })
       .join("");
 
-    investigations.querySelectorAll("button[data-job]").forEach((button) => {
+    wireJobButtons(investigations);
+  }
+
+  function renderOpportunities() {
+    const windowEnd = new Date(data.builds.at(-1).finishTime).getTime();
+    const windowStart = windowEnd - 7 * 24 * 60 * 60 * 1000;
+    const recent = data.builds.filter((build) => new Date(build.finishTime).getTime() >= windowStart);
+    document.querySelector("#opportunity-window").textContent =
+      `${recent.length} builds, ${formatDate(new Date(windowStart).toISOString())} - ${formatDate(data.builds.at(-1).finishTime)}`;
+
+    const gatingCounts = new Map();
+    const runsByJob = new Map();
+    for (const build of recent) {
+      const gating = build.jobs.reduce((latest, job) =>
+        !latest || job.finishTime > latest.finishTime ? job : latest, null);
+      if (gating) {
+        gatingCounts.set(gating.jobName, (gatingCounts.get(gating.jobName) ?? 0) + 1);
+      }
+      for (const job of build.jobs) {
+        if (!isPassing(job)) continue;
+        if (!runsByJob.has(job.jobName)) runsByJob.set(job.jobName, []);
+        runsByJob.get(job.jobName).push(job);
+      }
+    }
+
+    const pipelineWall = median(recent.map((build) => minutesBetween(build.startTime, build.finishTime)));
+    const [topGating, topGatingCount] = [...gatingCounts.entries()].sort((left, right) => right[1] - left[1])[0] ?? ["n/a", 0];
+    document.querySelector("#opportunity-summary").innerHTML = [
+      stat("Median pipeline wall", `${pipelineWall.toFixed(1)} min`),
+      stat("Most frequent last job", `${escapeHtml(topGating)} (${topGatingCount}/${recent.length})`),
+      stat("Jobs with repo timelines", [...runsByJob.values()].filter((runs) => runs.some((job) => job.repoTimeline)).length),
+    ].join("");
+
+    const jobRows = [...runsByJob.entries()].map(([jobName, runs]) => {
+      const overheadByTask = new Map();
+      for (const job of runs) {
+        const perRun = new Map();
+        for (const task of job.tasks ?? []) {
+          if (task.name === "Build") continue;
+          perRun.set(task.name, (perRun.get(task.name) ?? 0) + task.durationMinutes);
+        }
+        for (const [name, minutes] of perRun) {
+          if (!overheadByTask.has(name)) overheadByTask.set(name, []);
+          overheadByTask.get(name).push(minutes);
+        }
+      }
+      const [topTask, topTaskMinutes] = [...overheadByTask.entries()]
+        .map(([name, values]) => [name, median(values)])
+        .sort((left, right) => right[1] - left[1])[0] ?? ["", 0];
+      const buildValues = runs.map((job) => job.buildMinutes).filter((value) => value != null);
+      const wholeMedian = median(runs.map((job) => job.durationMinutes));
+      const buildMedian = buildValues.length ? median(buildValues) : null;
+      return {
+        jobName,
+        runs: runs.length,
+        wholeMedian,
+        buildMedian,
+        overheadMedian: median(runs.map((job) => job.durationMinutes - (job.buildMinutes ?? 0))),
+        topTask,
+        topTaskMinutes,
+        gating: gatingCounts.get(jobName) ?? 0,
+      };
+    }).sort((left, right) => right.wholeMedian - left.wholeMedian);
+
+    document.querySelector("#longest-jobs").innerHTML = table(
+      ["Job", "Runs", "Whole", "Build", "Other", "Largest other task", "Last job"],
+      jobRows.slice(0, 12).map((row) => [
+        jobButton(row.jobName),
+        row.runs,
+        minutes(row.wholeMedian),
+        row.buildMedian == null ? "n/a" : minutes(row.buildMedian),
+        minutes(row.overheadMedian),
+        row.topTask ? `${escapeHtml(row.topTask)} (${minutes(row.topTaskMinutes)})` : "",
+        row.gating,
+      ]),
+    );
+
+    const repoStats = new Map();
+    const parallelRows = [];
+    for (const [jobName, runs] of runsByJob) {
+      const timelines = runs.map((job) => job.repoTimeline).filter(Boolean);
+      if (timelines.length === 0) continue;
+      const pathMinutesByRepo = new Map();
+      for (const timeline of timelines) {
+        const durations = new Map(timeline.repos.map((repo) => [repo.repository, repo.durationMinutes]));
+        for (const repository of timeline.criticalPath) {
+          if (!pathMinutesByRepo.has(repository)) pathMinutesByRepo.set(repository, []);
+          pathMinutesByRepo.get(repository).push(durations.get(repository) ?? 0);
+        }
+      }
+      for (const [repository, values] of pathMinutesByRepo) {
+        if (!repoStats.has(repository)) repoStats.set(repository, { jobs: 0, total: 0, max: 0 });
+        const statsForRepo = repoStats.get(repository);
+        const jobMedian = median(values);
+        statsForRepo.jobs += 1;
+        statsForRepo.total += jobMedian;
+        statsForRepo.max = Math.max(statsForRepo.max, jobMedian);
+      }
+
+      const latest = timelines.at(-1);
+      const latestDurations = new Map(latest.repos.map((repo) => [repo.repository, repo.durationMinutes]));
+      parallelRows.push({
+        jobName,
+        wall: median(timelines.map((timeline) => timeline.wallMinutes)),
+        repoTotal: median(timelines.map((timeline) =>
+          timeline.repos.reduce((sum, repo) => sum + repo.durationMinutes, 0))),
+        repoCount: latest.repos.length,
+        chain: latest.criticalPath
+          .map((repository) => `${repository} ${(latestDurations.get(repository) ?? 0).toFixed(0)}`)
+          .join(" > "),
+      });
+    }
+
+    document.querySelector("#critical-repos").innerHTML = table(
+      ["Repository", "Jobs on path", "Path minutes (sum of job medians)", "Longest job median"],
+      [...repoStats.entries()]
+        .sort((left, right) => right[1].total - left[1].total)
+        .slice(0, 12)
+        .map(([repository, value]) => [
+          escapeHtml(repository),
+          value.jobs,
+          minutes(value.total),
+          minutes(value.max),
+        ]),
+    );
+
+    document.querySelector("#parallelism").innerHTML = table(
+      ["Job", "Repo wall", "Repo minutes", "Parallelism", "Latest critical path (minutes)"],
+      parallelRows
+        .sort((left, right) => right.wall - left.wall)
+        .slice(0, 12)
+        .map((row) => [
+          jobButton(row.jobName),
+          minutes(row.wall),
+          `${minutes(row.repoTotal)} / ${row.repoCount} repos`,
+          `${(row.repoTotal / row.wall).toFixed(2)}x`,
+          `<span class="chain">${escapeHtml(row.chain)}</span>`,
+        ]),
+    );
+  }
+
+  function renderSignalTriage() {
+    const recentSignals = [...data.signals]
+      .sort((left, right) => right.finishTime.localeCompare(left.finishTime))
+      .slice(0, 25);
+    const investigated = new Set(data.investigations.map((item) => `${item.buildId}|${item.jobName}`));
+    document.querySelector("#signal-count").textContent =
+      `${data.signals.filter((signal) => signal.persistence === "sustained").length} sustained of ${data.signals.length}`;
+
+    document.querySelector("#signals").innerHTML = table(
+      ["Finished", "Job", "Impact", "Build task", "Persistence", "Repo pattern", "Next step", "Agent"],
+      recentSignals.map((signal) => {
+        const comparison = signal.repoComparison ?? {};
+        const pattern = comparison.pattern
+          ? `${escapeHtml(comparison.pattern)}${comparison.dominantRepository ? ` <span class="muted">(${escapeHtml(comparison.dominantRepository)} ${ratio(comparison.dominantRatio)}, others ${ratio(comparison.otherMedianRatio)})</span>` : ""}`
+          : "n/a";
+        return [
+          formatDate(signal.finishTime),
+          `${jobButton(signal.jobName)} <span class="muted">${signal.buildId}${investigated.has(`${signal.buildId}|${signal.jobName}`) ? " / investigated" : ""}</span>`,
+          `<span class="impact">${signed1(signal.impactMinutes)}</span>`,
+          signal.buildImpactMinutes == null ? "n/a" : signed1(signal.buildImpactMinutes),
+          badge(signal.persistence ?? "n/a"),
+          pattern,
+          badge(signal.analysisRecommendation ?? "n/a", recommendationLabels[signal.analysisRecommendation]),
+          escapeHtml(signal.agentName ?? "n/a"),
+        ];
+      }),
+    );
+
+    const runsByAgent = new Map();
+    for (const build of data.builds) {
+      for (const job of build.jobs) {
+        if (!isPassing(job) || !job.agentName) continue;
+        runsByAgent.set(job.agentName, (runsByAgent.get(job.agentName) ?? 0) + 1);
+      }
+    }
+    const signalsByAgent = new Map();
+    for (const signal of data.signals) {
+      if (!signal.agentName) continue;
+      if (!signalsByAgent.has(signal.agentName)) signalsByAgent.set(signal.agentName, []);
+      signalsByAgent.get(signal.agentName).push(signal);
+    }
+    const agentRows = [...signalsByAgent.entries()]
+      .filter(([, signals]) => signals.length >= 2)
+      .map(([agentName, signals]) => ({
+        agentName,
+        signals,
+        runs: runsByAgent.get(agentName) ?? 0,
+      }))
+      .sort((left, right) => right.signals.length / Math.max(1, right.runs) - left.signals.length / Math.max(1, left.runs));
+    document.querySelector("#agents").innerHTML = agentRows.length === 0
+      ? '<p class="muted small">No agent has two or more signals yet.</p>'
+      : table(
+        ["Agent", "Signals", "Passing runs", "Signal rate", "Jobs"],
+        agentRows.map((row) => [
+          escapeHtml(row.agentName),
+          row.signals.length,
+          row.runs,
+          `${(100 * row.signals.length / Math.max(1, row.runs)).toFixed(1)}%`,
+          escapeHtml([...new Set(row.signals.map((signal) => signal.jobName))].join(", ")),
+        ]),
+      );
+  }
+
+  function wireJobButtons(root) {
+    root.querySelectorAll("button[data-job]").forEach((button) => {
       button.addEventListener("click", () => {
         jobSelect.value = button.dataset.job;
         renderChart();
@@ -213,6 +429,8 @@
       `<strong>${escapeHtml(point.dataset.buildNumber)} - ${escapeHtml(point.dataset.metric)}</strong>`,
       `<span>${Number(point.dataset.value).toFixed(3)} minutes</span>`,
       `<span>${formatFullDate(point.dataset.finishTime)} / build ${escapeHtml(point.dataset.buildId)}</span>`,
+      point.dataset.agent ? `<span>Agent ${escapeHtml(point.dataset.agent)}</span>` : "",
+      point.dataset.signal ? `<span class="tooltip-signal">${escapeHtml(point.dataset.signal)}</span>` : "",
     ].join("");
     chartTooltip.hidden = false;
     movePointTooltip(event);
@@ -229,6 +447,42 @@
 
   function summaryCard(value, label) {
     return `<div class="summary-card"><strong>${value}</strong><span>${label}</span></div>`;
+  }
+
+  function table(headers, rows) {
+    if (rows.length === 0) {
+      return '<p class="muted small">No data in this window yet.</p>';
+    }
+    return `<table><thead><tr>${headers.map((header) => `<th>${header}</th>`).join("")}</tr></thead>
+      <tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
+  }
+
+  function jobButton(jobName) {
+    return `<button type="button" class="link-button" data-job="${escapeHtml(jobName)}">${escapeHtml(jobName)}</button>`;
+  }
+
+  function badge(value, label) {
+    return `<span class="badge badge-${escapeHtml(value)}">${escapeHtml(label ?? value)}</span>`;
+  }
+
+  function isPassing(job) {
+    return ["succeeded", "succeededWithIssues"].includes(job.result);
+  }
+
+  function minutesBetween(start, finish) {
+    return (new Date(finish).getTime() - new Date(start).getTime()) / 60000;
+  }
+
+  function minutes(value) {
+    return `${value.toFixed(1)} min`;
+  }
+
+  function ratio(value) {
+    return value == null ? "n/a" : `${value.toFixed(2)}x`;
+  }
+
+  function signed1(value) {
+    return `${value >= 0 ? "+" : ""}${value.toFixed(1)} min`;
   }
 
   function stat(label, value) {
@@ -276,5 +530,10 @@
   jobSelect.addEventListener("change", renderChart);
   metricSelect.addEventListener("change", renderChart);
   renderChart();
+  renderOpportunities();
+  renderSignalTriage();
   renderInvestigations();
+  wireJobButtons(document.querySelector("#longest-jobs"));
+  wireJobButtons(document.querySelector("#parallelism"));
+  wireJobButtons(document.querySelector("#signals"));
 })();

@@ -25,20 +25,45 @@ For local use, serve this repository with a static web server and open `index.ht
 ## What it shows
 
 - Job and Build-task duration trends
-- Variance signals against the rolling baseline
+- Variance signals against the rolling baseline, with automatic triage (persistence, repository pattern, recommended next step)
+- Rolling 7-day optimization opportunities: longest jobs, Build versus other-task time, critical-path repositories, and serialized repository chains
+- Agents with repeated variance signals
 - Retained investigations for explained regressions
-- Per-point build details on hover
+- Per-point build and agent details on hover
 - URL-selectable jobs and metrics for shareable views
 
 ## Data source
 
 The dashboard reads the canonical accumulated dataset from [`data.js`](data.js). Its data comes from scheduled `refs/heads/main` builds in the public Azure DevOps [`dotnet-unified-build` pipeline (definition 278)](https://dev.azure.com/dnceng-public/public/_build?definitionId=278&_a=summary).
 
+Each passing job also records `agentName` and, while the BuildLogs artifact is retained (about four weeks), a `repoTimeline`. The timeline comes from the root orchestration binlog (`artifacts/log/Release/Build.binlog`). It holds the wall-clock `RepoBuild` interval for each repository and the critical path, which follows `RepositoryReference` edges back from the repository that finished last. [`tools/RepoTimeline.cs`](tools/RepoTimeline.cs) extracts it. The collector downloads only that file from the artifact.
+
 ## Updating the data
 
 1. Start from the latest repository worktree so the existing `data.js` is present.
-2. Run `.\collect.ps1` incrementally, without `-RefreshAll`.
+2. Run `.\collect.ps1` incrementally, without `-RefreshAll`. Timelines are attached for new builds and builds from the last 7 days. Use `-BackfillRepoTimelines` once to fill every retained build. Use `-SkipRepoTimelines` to skip binlog downloads.
 3. Confirm that prior retained build history and investigations remain in `data.js`.
 4. Review the dashboard, then commit and push the data update to this repository.
 
 Do not regenerate, truncate, or replace the existing dataset before collecting new builds.
+
+## Triaging variance signals
+
+Each signal records these triage fields:
+
+- `persistence`: `pending` until a later passing run exists. Otherwise `sustained` when the next run, or the median of the next three runs, still exceeds the frozen threshold, and `transient` when they do not.
+- `repoComparison`: compares the critical path with the baseline timelines and copies the critical path in the investigation shape (`repository`, `selectedMinutes`, `baselineMinutes`, `impactMinutes`). Its `pattern` is one of:
+  - `uniform`: unrelated repositories slowed by a comparable factor.
+  - `localized`: the dominant critical-path repository slowed and the others did not.
+  - `mixed`: neither of the above clearly applies.
+  - `outside-repo-builds`: the critical path does not explain the Build-task increase.
+  - Or a reason the comparison could not be made.
+- `analysisRecommendation`: the next step:
+  - `pipeline-tasks`: the movement is outside the Build task.
+  - `transient-skip`: a one-off spike.
+  - `await-next-run`: wait for a follow-up run.
+  - `machine-wide`: a uniform slowdown. Report it as agent or shared-resource contention, not a repository regression.
+  - `inner-binlog`: the slowdown is `localized`, `mixed`, or has too few parallel repositories to compare. Compare the dominant repository's inner binlog work with a baseline. Only this step can establish repository-owned causality.
+  - `root-binlog-review`: review the root binlog manually.
+
+Reserve deep inner-binlog analysis for `inner-binlog` signals.
