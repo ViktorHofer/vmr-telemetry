@@ -14,9 +14,22 @@
         <h1>VMR build-time dashboard</h1>
         <p id="generated" class="muted"></p>
       </div>
-      <a class="pipeline-link" href="https://dev.azure.com/dnceng-public/public/_build?definitionId=278&_a=summary">
-        Open Azure DevOps
-      </a>
+      <div class="controls hero-actions">
+        <label>
+          Time range
+          <select id="range-select">
+            <option value="7">Last 7 days</option>
+            <option value="14">Last 14 days</option>
+            <option value="30" selected>Last 30 days</option>
+            <option value="60">Last 60 days</option>
+            <option value="90">Last 90 days</option>
+            <option value="all">All data</option>
+          </select>
+        </label>
+        <a class="pipeline-link" href="https://dev.azure.com/dnceng-public/public/_build?definitionId=278&_a=summary">
+          Open Azure DevOps
+        </a>
+      </div>
     </header>
 
     <section id="summary" class="summary-grid" aria-label="Dataset summary"></section>
@@ -57,7 +70,7 @@
     <section class="panel">
       <div class="panel-header">
         <div>
-          <p class="eyebrow">Rolling 7 days</p>
+          <p id="opportunity-eyebrow" class="eyebrow">Selected range</p>
           <h2>Optimization opportunities</h2>
         </div>
         <span id="opportunity-window" class="pill"></span>
@@ -84,7 +97,7 @@
       <div class="panel-header">
         <div>
           <p class="eyebrow">Automatic triage</p>
-          <h2>Recent variance signals</h2>
+          <h2>Variance signals</h2>
         </div>
         <span id="signal-count" class="pill"></span>
       </div>

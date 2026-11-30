@@ -26,7 +26,8 @@ For local use, serve this repository with a static web server and open `index.ht
 
 - Job and Build-task duration trends
 - Variance signals against the rolling baseline, with automatic triage (persistence, repository pattern, recommended next step)
-- Rolling 7-day optimization opportunities: longest jobs, Build versus other-task time, critical-path repositories, and serialized repository chains
+- Optimization opportunities: longest jobs, Build versus other-task time, critical-path repositories, and serialized repository chains
+- A time-range selector (last 7, 14, 30, 60 or 90 days, or all data; default 30 days) that filters every section. The selection is stored in the URL as `?days=7` (or `?days=all`). The range ends at the newest build. Signal baselines and the chart's 28-run median always use the full history.
 - Agents with repeated variance signals
 - Retained investigations for explained regressions
 - Per-point build and agent details on hover

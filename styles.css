@@ -130,6 +130,11 @@ h2 {
   gap: 12px;
 }
 
+.hero-actions {
+  flex: none;
+  align-items: flex-end;
+}
+
 label {
   display: grid;
   gap: 6px;

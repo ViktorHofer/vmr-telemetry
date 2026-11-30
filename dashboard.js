@@ -2,6 +2,7 @@
   const data = globalThis.vmrBuildTimeData;
   const jobSelect = document.querySelector("#job-select");
   const metricSelect = document.querySelector("#metric-select");
+  const rangeSelect = document.querySelector("#range-select");
   const chart = document.querySelector("#trend-chart");
   const chartTooltip = document.querySelector("#chart-tooltip");
   const stats = document.querySelector("#job-stats");
@@ -25,6 +26,7 @@
   const parameters = new URLSearchParams(globalThis.location.search);
   const requestedJob = parameters.get("job");
   const requestedMetric = parameters.get("metric");
+  const requestedDays = parameters.get("days");
   const defaultJob = requestedJob && jobs.includes(requestedJob)
     ? requestedJob
     : jobs.includes("Windows_x64")
@@ -33,21 +35,40 @@
   if (["durationMinutes", "buildMinutes"].includes(requestedMetric)) {
     metricSelect.value = requestedMetric;
   }
+  if ([...rangeSelect.options].some((option) => option.value === requestedDays)) {
+    rangeSelect.value = requestedDays;
+  }
 
   document.querySelector("#generated").textContent =
     `Generated ${new Date(data.generatedAt).toLocaleString()} from pipeline definition ${data.pipeline.definitionId}.`;
-  document.querySelector("#investigation-count").textContent =
-    `${data.investigations.length} explained signals`;
 
-  const failedIncluded = data.builds.filter((build) => build.result === "failed").length;
-  const uniqueJobs = jobs.length;
-  const dateRange = `${formatDate(data.builds[0].finishTime)} - ${formatDate(data.builds.at(-1).finishTime)}`;
-  document.querySelector("#summary").innerHTML = [
-    summaryCard(data.builds.length, "retained builds"),
-    summaryCard(uniqueJobs, "job series"),
-    summaryCard(data.signals.length, "variance signals"),
-    summaryCard(failedIncluded, "near-green failed builds"),
-  ].join("");
+  // The range is anchored to the newest build so it stays meaningful when the data is stale.
+  const view = { builds: [], signals: [], investigations: [], start: null, end: null, label: "" };
+  function applyRange() {
+    const end = new Date(data.builds.at(-1).finishTime).getTime();
+    const days = rangeSelect.value === "all" ? null : Number(rangeSelect.value);
+    const start = days == null ? null : end - days * 24 * 60 * 60 * 1000;
+    view.builds = data.builds.filter((build) => start == null || new Date(build.finishTime).getTime() >= start);
+    const buildIds = new Set(view.builds.map((build) => String(build.buildId)));
+    view.signals = data.signals.filter((signal) => buildIds.has(String(signal.buildId)));
+    view.investigations = data.investigations.filter((item) => buildIds.has(String(item.buildId)));
+    view.start = start;
+    view.end = end;
+    view.label = days == null ? "All data" : `Last ${days} days`;
+    view.dateRange = `${formatDate(view.builds[0].finishTime)} - ${formatDate(view.builds.at(-1).finishTime)}`;
+    view.inRange = (finishTime) => start == null || new Date(finishTime).getTime() >= start;
+  }
+
+  function renderSummary() {
+    const failedIncluded = view.builds.filter((build) => build.result === "failed").length;
+    const jobsInRange = new Set(view.builds.flatMap((build) => build.jobs.map((job) => job.jobName))).size;
+    document.querySelector("#summary").innerHTML = [
+      summaryCard(view.builds.length, "builds in range"),
+      summaryCard(jobsInRange, "job series"),
+      summaryCard(view.signals.length, "variance signals"),
+      summaryCard(failedIncluded, "near-green failed builds"),
+    ].join("");
+  }
 
   for (const job of jobs) {
     const option = document.createElement("option");
@@ -84,17 +105,19 @@
     const jobName = jobSelect.value;
     const metric = metricSelect.value;
     const metricLabel = metric === "buildMinutes" ? "Build task" : "Whole job";
-    const series = getSeries(jobName, metric);
+    const allSeries = getSeries(jobName, metric);
+    const series = allSeries.filter((point) => view.inRange(point.finishTime));
     document.querySelector("#chart-title").textContent = `${jobName} - ${metricLabel}`;
 
     if (series.length === 0) {
-      chart.innerHTML = '<text x="550" y="215" text-anchor="middle" class="axis-label">No passing data for this metric.</text>';
+      chart.innerHTML = '<text x="550" y="215" text-anchor="middle" class="axis-label">No passing data for this metric in the selected range.</text>';
       stats.innerHTML = "";
       return;
     }
 
     const values = series.map((point) => point.value);
-    const medianValue = median(values.slice(-28));
+    // The median always uses the latest 28 passing runs, even when the visible range is shorter.
+    const medianValue = median(allSeries.slice(-28).map((point) => point.value));
     const min = Math.min(...values, medianValue);
     const max = Math.max(...values, medianValue);
     const padding = Math.max(2, (max - min) * 0.14);
@@ -157,7 +180,7 @@
       points,
       ...xTicks,
       `<text class="axis-label" transform="translate(20 210) rotate(-90)" text-anchor="middle">Minutes</text>`,
-      `<text class="axis-label" x="575" y="424" text-anchor="middle">${dateRange}</text>`,
+      `<text class="axis-label" x="575" y="424" text-anchor="middle">${view.label}: ${view.dateRange}</text>`,
     ].join("");
 
     const latest = series.at(-1);
@@ -169,8 +192,8 @@
       stat("Dataset through", formatDate(data.builds.at(-1).finishTime)),
       stat("28-run median", `${medianValue.toFixed(1)} min`),
       stat("Latest vs median", `${delta >= 0 ? "+" : ""}${delta.toFixed(1)} min`),
-      stat("Signals", signalCount),
-      stat("Passing samples", series.length),
+      stat("Signals in range", signalCount),
+      stat("Passing samples in range", series.length),
     ].join("");
     enablePointTooltips();
   }
@@ -179,7 +202,11 @@
     const signalLookup = new Map(
       data.signals.map((signal) => [`${signal.buildId}|${signal.jobName}`, signal]),
     );
-    investigations.innerHTML = [...data.investigations]
+    document.querySelector("#investigation-count").textContent =
+      `${view.investigations.length} explained signals`;
+    investigations.innerHTML = view.investigations.length === 0
+      ? '<p class="muted small">No investigations in the selected range.</p>'
+      : [...view.investigations]
       .sort((left, right) => right.buildId - left.buildId)
       .map((investigation) => {
         const signal = signalLookup.get(`${investigation.buildId}|${investigation.jobName}`);
@@ -205,11 +232,12 @@
   }
 
   function renderOpportunities() {
-    const windowEnd = new Date(data.builds.at(-1).finishTime).getTime();
-    const windowStart = windowEnd - 7 * 24 * 60 * 60 * 1000;
-    const recent = data.builds.filter((build) => new Date(build.finishTime).getTime() >= windowStart);
+    const windowEnd = view.end;
+    const windowStart = view.start ?? new Date(view.builds[0].finishTime).getTime();
+    const recent = view.builds;
+    document.querySelector("#opportunity-eyebrow").textContent = view.label;
     document.querySelector("#opportunity-window").textContent =
-      `${recent.length} builds, ${formatDate(new Date(windowStart).toISOString())} - ${formatDate(data.builds.at(-1).finishTime)}`;
+      `${recent.length} builds, ${formatDate(new Date(windowStart).toISOString())} - ${formatDate(new Date(windowEnd).toISOString())}`;
 
     const gatingCounts = new Map();
     const runsByJob = new Map();
@@ -343,12 +371,12 @@
   }
 
   function renderSignalTriage() {
-    const recentSignals = [...data.signals]
+    const recentSignals = [...view.signals]
       .sort((left, right) => right.finishTime.localeCompare(left.finishTime))
       .slice(0, 25);
     const investigated = new Set(data.investigations.map((item) => `${item.buildId}|${item.jobName}`));
     document.querySelector("#signal-count").textContent =
-      `${data.signals.filter((signal) => signal.persistence === "sustained").length} sustained of ${data.signals.length}`;
+      `${view.signals.filter((signal) => signal.persistence === "sustained").length} sustained of ${view.signals.length}`;
 
     document.querySelector("#signals").innerHTML = table(
       ["Finished", "Job", "Impact", "Build task", "Persistence", "Repo pattern", "Next step", "Agent"],
@@ -371,14 +399,14 @@
     );
 
     const runsByAgent = new Map();
-    for (const build of data.builds) {
+    for (const build of view.builds) {
       for (const job of build.jobs) {
         if (!isPassing(job) || !job.agentName) continue;
         runsByAgent.set(job.agentName, (runsByAgent.get(job.agentName) ?? 0) + 1);
       }
     }
     const signalsByAgent = new Map();
-    for (const signal of data.signals) {
+    for (const signal of view.signals) {
       if (!signal.agentName) continue;
       if (!signalsByAgent.has(signal.agentName)) signalsByAgent.set(signal.agentName, []);
       signalsByAgent.get(signal.agentName).push(signal);
@@ -527,13 +555,25 @@
       .replaceAll("'", "&#039;");
   }
 
+  function renderAll() {
+    applyRange();
+    renderSummary();
+    renderChart();
+    renderOpportunities();
+    renderSignalTriage();
+    renderInvestigations();
+    wireJobButtons(document.querySelector("#longest-jobs"));
+    wireJobButtons(document.querySelector("#parallelism"));
+    wireJobButtons(document.querySelector("#signals"));
+  }
+
   jobSelect.addEventListener("change", renderChart);
   metricSelect.addEventListener("change", renderChart);
-  renderChart();
-  renderOpportunities();
-  renderSignalTriage();
-  renderInvestigations();
-  wireJobButtons(document.querySelector("#longest-jobs"));
-  wireJobButtons(document.querySelector("#parallelism"));
-  wireJobButtons(document.querySelector("#signals"));
+  rangeSelect.addEventListener("change", () => {
+    const url = new URL(globalThis.location.href);
+    url.searchParams.set("days", rangeSelect.value);
+    globalThis.history.replaceState(null, "", url);
+    renderAll();
+  });
+  renderAll();
 })();
