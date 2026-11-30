@@ -306,68 +306,117 @@
       ]),
     );
 
-    const repoStats = new Map();
-    const parallelRows = [];
+    const pathRows = [];
     for (const [jobName, runs] of runsByJob) {
       const timelines = runs.map((job) => job.repoTimeline).filter(Boolean);
       if (timelines.length === 0) continue;
-      const pathMinutesByRepo = new Map();
-      for (const timeline of timelines) {
-        const durations = new Map(timeline.repos.map((repo) => [repo.repository, repo.durationMinutes]));
-        for (const repository of timeline.criticalPath) {
-          if (!pathMinutesByRepo.has(repository)) pathMinutesByRepo.set(repository, []);
-          pathMinutesByRepo.get(repository).push(durations.get(repository) ?? 0);
-        }
-      }
-      for (const [repository, values] of pathMinutesByRepo) {
-        if (!repoStats.has(repository)) repoStats.set(repository, { jobs: 0, total: 0, max: 0 });
-        const statsForRepo = repoStats.get(repository);
-        const jobMedian = median(values);
-        statsForRepo.jobs += 1;
-        statsForRepo.total += jobMedian;
-        statsForRepo.max = Math.max(statsForRepo.max, jobMedian);
-      }
 
-      const latest = timelines.at(-1);
-      const latestDurations = new Map(latest.repos.map((repo) => [repo.repository, repo.durationMinutes]));
-      parallelRows.push({
+      const pathCounts = new Map();
+      for (const timeline of timelines) {
+        const key = timeline.criticalPath.join(">");
+        pathCounts.set(key, (pathCounts.get(key) ?? 0) + 1);
+      }
+      const [pathKey, pathRuns] = [...pathCounts.entries()].sort((left, right) => right[1] - left[1])[0];
+      const path = pathKey ? pathKey.split(">") : [];
+      const matching = timelines.filter((timeline) => timeline.criticalPath.join(">") === pathKey);
+      const wall = median(timelines.map((timeline) => timeline.wallMinutes));
+      const segments = path.map((repository) => {
+        const entries = matching
+          .map((timeline) => timeline.repos.find((repo) => repo.repository === repository))
+          .filter(Boolean);
+        return {
+          repository,
+          start: median(entries.map((repo) => repo.startMinute ?? 0)),
+          duration: median(entries.map((repo) => repo.durationMinutes)),
+        };
+      });
+      const repoTotal = median(timelines.map((timeline) =>
+        timeline.repos.reduce((sum, repo) => sum + repo.durationMinutes, 0)));
+      pathRows.push({
         jobName,
-        wall: median(timelines.map((timeline) => timeline.wallMinutes)),
-        repoTotal: median(timelines.map((timeline) =>
-          timeline.repos.reduce((sum, repo) => sum + repo.durationMinutes, 0))),
-        repoCount: latest.repos.length,
-        chain: latest.criticalPath
-          .map((repository) => `${repository} ${(latestDurations.get(repository) ?? 0).toFixed(0)}`)
-          .join(" > "),
+        wall,
+        repoTotal,
+        repoCount: timelines.at(-1).repos.length,
+        runs: timelines.length,
+        pathRuns,
+        segments,
+        dominant: segments.reduce((best, segment) =>
+          !best || segment.duration > best.duration ? segment : best, null),
       });
     }
 
-    document.querySelector("#critical-repos").innerHTML = table(
-      ["Repository", "Jobs on path", "Path minutes (sum of job medians)", "Longest job median"],
-      [...repoStats.entries()]
-        .sort((left, right) => right[1].total - left[1].total)
-        .slice(0, 12)
-        .map(([repository, value]) => [
-          escapeHtml(repository),
-          value.jobs,
-          minutes(value.total),
-          minutes(value.max),
-        ]),
-    );
+    const dominantStats = new Map();
+    for (const row of pathRows) {
+      if (!row.dominant || row.wall <= 0) continue;
+      const { repository, duration } = row.dominant;
+      if (!dominantStats.has(repository)) dominantStats.set(repository, { jobs: 0, shares: [], minutes: [] });
+      const entry = dominantStats.get(repository);
+      entry.jobs += 1;
+      entry.shares.push(duration / row.wall);
+      entry.minutes.push(duration);
+    }
+    document.querySelector("#critical-repos").innerHTML = dominantStats.size === 0
+      ? '<p class="muted small">No repository timelines in the selected range.</p>'
+      : `<span class="bottlenecks-label">Largest critical-path segment</span>` +
+        [...dominantStats.entries()]
+          .sort((left, right) => right[1].jobs - left[1].jobs || median(right[1].minutes) - median(left[1].minutes))
+          .map(([repository, entry]) => `<span class="bottleneck" style="--repo-color: ${repoColor(repository)}"
+              title="${escapeHtml(repository)} is the longest repository on the critical path in ${entry.jobs} of ${pathRows.length} jobs; median ${minutes(median(entry.minutes))}, ${Math.round(median(entry.shares) * 100)}% of repo wall">
+              <strong>${escapeHtml(repository)}</strong>
+              ${entry.jobs} ${entry.jobs === 1 ? "job" : "jobs"}
+              <span class="muted">· ${Math.round(median(entry.shares) * 100)}% of wall</span>
+            </span>`)
+          .join("");
 
-    document.querySelector("#parallelism").innerHTML = table(
-      ["Job", "Repo wall", "Repo minutes", "Parallelism", "Latest critical path (minutes)"],
-      parallelRows
-        .sort((left, right) => right.wall - left.wall)
-        .slice(0, 12)
-        .map((row) => [
-          jobButton(row.jobName),
-          minutes(row.wall),
-          `${minutes(row.repoTotal)} / ${row.repoCount} repos`,
-          `${(row.repoTotal / row.wall).toFixed(2)}x`,
-          `<span class="chain">${escapeHtml(row.chain)}</span>`,
-        ]),
-    );
+    const rows = pathRows
+      .sort((left, right) => right.wall - left.wall)
+      .slice(0, 15);
+    document.querySelector("#parallelism").innerHTML = rows.length === 0 ? "" : rows
+      .map((row) => `<div class="path-row">
+          <div class="path-job">
+            ${jobButton(row.jobName)}
+            <span class="muted small">${minutes(row.wall)} repo wall · ${(row.repoTotal / row.wall).toFixed(2)}x parallelism · ${row.repoCount} repos</span>
+          </div>
+          <div>${criticalPathCell(row)}</div>
+        </div>`)
+      .join("");
+  }
+
+  function criticalPathCell(row) {
+    const scale = Math.max(row.wall, ...row.segments.map((segment) => segment.start + segment.duration));
+    const bars = row.segments.map((segment) => {
+      const left = (segment.start / scale) * 100;
+      const width = Math.max((segment.duration / scale) * 100, 0.4);
+      const label = width >= 9 ? escapeHtml(segment.repository) : "";
+      return `<span class="path-segment" style="left: ${left.toFixed(2)}%; width: ${width.toFixed(2)}%; --repo-color: ${repoColor(segment.repository)}"
+        title="${escapeHtml(segment.repository)}: starts ${segment.start.toFixed(1)} min, runs ${segment.duration.toFixed(1)} min">${label}</span>`;
+    }).join("");
+    const text = row.segments
+      .map((segment) => `${escapeHtml(segment.repository)} ${segment.duration.toFixed(1)}`)
+      .join(" › ");
+    const frequency = row.pathRuns === row.runs ? "" : ` <span class="muted">(path in ${row.pathRuns}/${row.runs} runs)</span>`;
+    return `<div class="path-bar">${bars}</div><div class="chain small">${text}${frequency}</div>`;
+  }
+
+  const repoColors = {
+    runtime: "#67b7ff",
+    aspnetcore: "#ff6b9a",
+    sdk: "#f3c969",
+    roslyn: "#c792ea",
+    "source-build-assets": "#ff9e64",
+    efcore: "#5dd39e",
+    msbuild: "#7dcfff",
+    "windowsdesktop": "#b4e06b",
+    winforms: "#e0a3ff",
+    wpf: "#9ccfd8",
+    fsharp: "#f7768e",
+    razor: "#e6c384",
+    templating: "#73daca",
+    "nuget-client": "#bb9af7",
+  };
+
+  function repoColor(repository) {
+    return repoColors[repository] ?? "#5c6b82";
   }
 
   function renderSignalTriage() {

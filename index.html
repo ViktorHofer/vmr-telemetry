@@ -76,20 +76,12 @@
         <span id="opportunity-window" class="pill"></span>
       </div>
       <div id="opportunity-summary" class="job-stats"></div>
-      <div class="table-grid">
-        <div>
-          <h3>Longest jobs</h3>
-          <p class="muted small">Median whole-job time, split into the main Build task and everything else.</p>
-          <div id="longest-jobs" class="table-wrap"></div>
-        </div>
-        <div>
-          <h3>Critical-path repositories</h3>
-          <p class="muted small">Repositories that controlled when the root orchestration build finished, from RepoBuild intervals and RepositoryReference edges.</p>
-          <div id="critical-repos" class="table-wrap"></div>
-        </div>
-      </div>
-      <h3>Serialized repository chains</h3>
-      <p class="muted small">Parallelism is total repository build minutes divided by orchestration wall time. A low value with a long wall time means one dependency chain dominates.</p>
+      <h3>Longest jobs</h3>
+      <p class="muted small">Median whole-job time, split into the main Build task and everything else.</p>
+      <div id="longest-jobs" class="table-wrap"></div>
+      <h3>Repository critical paths</h3>
+      <p class="muted small">The dependency chain that controlled when each job's root orchestration build finished, from RepoBuild intervals and RepositoryReference edges. Bars show the most common path in the range at median start and duration, scaled to the repo wall time. Parallelism is total repository build minutes divided by repo wall time; a low value means one chain dominates.</p>
+      <div id="critical-repos" class="bottlenecks"></div>
       <div id="parallelism" class="table-wrap"></div>
     </section>
 
