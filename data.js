@@ -1,5 +1,5 @@
 globalThis.vmrBuildTimeData = {
-  "generatedAt": "2026-12-02T08:06:53.7006903+00:00",
+  "generatedAt": "2026-12-03T08:02:35.5629180+00:00",
   "pipeline": {
     "organization": "dnceng-public",
     "project": "public",
