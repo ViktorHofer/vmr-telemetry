@@ -1,5 +1,5 @@
 globalThis.vmrBuildTimeData = {
-  "generatedAt": "2026-12-03T08:02:35.5629180+00:00",
+  "generatedAt": "2026-12-03T10:00:54.1357276+00:00",
   "pipeline": {
     "organization": "dnceng-public",
     "project": "public",
@@ -710476,6 +710476,10858 @@ globalThis.vmrBuildTimeData = {
           }
         }
       ]
+    },
+    {
+      "buildId": 1705738,
+      "buildNumber": "20261202.57",
+      "result": "failed",
+      "sourceVersion": "8219d6cb93b4bc33f27cdb956ee87e2ec0c4cdbe",
+      "queueTime": "2026-12-03T05:00:09.2975836+00:00",
+      "startTime": "2026-12-03T05:00:43.8145116+00:00",
+      "finishTime": "2026-12-03T08:14:57.9406002+00:00",
+      "passedJobs": 45,
+      "totalJobs": 46,
+      "jobPassRate": 0.9783,
+      "jobs": [
+        {
+          "jobName": "Android_Shortstack_arm",
+          "agentName": "NetCore-Public 13",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:02.8766667+00:00",
+          "finishTime": "2026-12-03T05:37:08.1100000+00:00",
+          "durationMinutes": 33.087,
+          "buildMinutes": 26.918,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:03.6600000+00:00",
+              "finishTime": "2026-12-03T05:04:12.1600000+00:00",
+              "durationMinutes": 0.142
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:12.1666667+00:00",
+              "finishTime": "2026-12-03T05:07:31.6900000+00:00",
+              "durationMinutes": 3.325
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:31.6900000+00:00",
+              "finishTime": "2026-12-03T05:08:09.4166667+00:00",
+              "durationMinutes": 0.629
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:09.4166667+00:00",
+              "finishTime": "2026-12-03T05:08:56.5400000+00:00",
+              "durationMinutes": 0.785
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:56.5400000+00:00",
+              "finishTime": "2026-12-03T05:08:59.0966667+00:00",
+              "durationMinutes": 0.043
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:59.0966667+00:00",
+              "finishTime": "2026-12-03T05:35:54.1600000+00:00",
+              "durationMinutes": 26.918
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:35:54.1633333+00:00",
+              "finishTime": "2026-12-03T05:36:02.8166667+00:00",
+              "durationMinutes": 0.144
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:36:02.8166667+00:00",
+              "finishTime": "2026-12-03T05:36:05.5566667+00:00",
+              "durationMinutes": 0.046
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:36:05.5566667+00:00",
+              "finishTime": "2026-12-03T05:36:08.7466667+00:00",
+              "durationMinutes": 0.053
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:36:08.7466667+00:00",
+              "finishTime": "2026-12-03T05:36:08.7533333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:36:08.7533333+00:00",
+              "finishTime": "2026-12-03T05:36:17.9466667+00:00",
+              "durationMinutes": 0.153
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:36:17.9466667+00:00",
+              "finishTime": "2026-12-03T05:36:26.8733333+00:00",
+              "durationMinutes": 0.149
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:36:26.8766667+00:00",
+              "finishTime": "2026-12-03T05:36:26.8800000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:36:26.8800000+00:00",
+              "finishTime": "2026-12-03T05:36:41.5500000+00:00",
+              "durationMinutes": 0.244
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:36:41.5500000+00:00",
+              "finishTime": "2026-12-03T05:36:41.5566667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:36:41.5566667+00:00",
+              "finishTime": "2026-12-03T05:36:46.4733333+00:00",
+              "durationMinutes": 0.082
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:36:46.4733333+00:00",
+              "finishTime": "2026-12-03T05:36:48.6000000+00:00",
+              "durationMinutes": 0.035
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:36:48.6000000+00:00",
+              "finishTime": "2026-12-03T05:37:05.7300000+00:00",
+              "durationMinutes": 0.286
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:05.7300000+00:00",
+              "finishTime": "2026-12-03T05:37:06.0000000+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:06.0000000+00:00",
+              "finishTime": "2026-12-03T05:37:07.0766667+00:00",
+              "durationMinutes": 0.018
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:07.0800000+00:00",
+              "finishTime": "2026-12-03T05:37:07.1166667+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 26.284,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 1.018
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 1.031,
+                "durationMinutes": 0.318
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 1.031,
+                "durationMinutes": 0.326
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.36,
+                "durationMinutes": 24.923
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime"
+            ]
+          }
+        },
+        {
+          "jobName": "Android_Shortstack_arm64",
+          "agentName": "NetCore-Public 11",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:09.5666667+00:00",
+          "finishTime": "2026-12-03T05:39:26.5866667+00:00",
+          "durationMinutes": 35.284,
+          "buildMinutes": 29.018,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:10.5466667+00:00",
+              "finishTime": "2026-12-03T05:04:22.2266667+00:00",
+              "durationMinutes": 0.195
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:22.2333333+00:00",
+              "finishTime": "2026-12-03T05:07:48.8400000+00:00",
+              "durationMinutes": 3.443
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:48.8400000+00:00",
+              "finishTime": "2026-12-03T05:08:25.7433333+00:00",
+              "durationMinutes": 0.615
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:25.7433333+00:00",
+              "finishTime": "2026-12-03T05:09:12.8733333+00:00",
+              "durationMinutes": 0.786
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:12.8733333+00:00",
+              "finishTime": "2026-12-03T05:09:15.5900000+00:00",
+              "durationMinutes": 0.045
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:15.5900000+00:00",
+              "finishTime": "2026-12-03T05:38:16.6533333+00:00",
+              "durationMinutes": 29.018
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:16.6533333+00:00",
+              "finishTime": "2026-12-03T05:38:24.9500000+00:00",
+              "durationMinutes": 0.138
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:24.9500000+00:00",
+              "finishTime": "2026-12-03T05:38:28.2733333+00:00",
+              "durationMinutes": 0.055
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:28.2733333+00:00",
+              "finishTime": "2026-12-03T05:38:31.6566667+00:00",
+              "durationMinutes": 0.056
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:38:31.6600000+00:00",
+              "finishTime": "2026-12-03T05:38:31.6666667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:31.6666667+00:00",
+              "finishTime": "2026-12-03T05:38:41.0333333+00:00",
+              "durationMinutes": 0.156
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:41.0333333+00:00",
+              "finishTime": "2026-12-03T05:38:50.1266667+00:00",
+              "durationMinutes": 0.152
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:38:50.1266667+00:00",
+              "finishTime": "2026-12-03T05:38:50.1300000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:50.1300000+00:00",
+              "finishTime": "2026-12-03T05:39:00.6366667+00:00",
+              "durationMinutes": 0.175
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:39:00.6366667+00:00",
+              "finishTime": "2026-12-03T05:39:00.6400000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:00.6400000+00:00",
+              "finishTime": "2026-12-03T05:39:04.9933333+00:00",
+              "durationMinutes": 0.073
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:04.9933333+00:00",
+              "finishTime": "2026-12-03T05:39:07.5966667+00:00",
+              "durationMinutes": 0.043
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:07.5966667+00:00",
+              "finishTime": "2026-12-03T05:39:24.1866667+00:00",
+              "durationMinutes": 0.276
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:24.1866667+00:00",
+              "finishTime": "2026-12-03T05:39:24.4633333+00:00",
+              "durationMinutes": 0.005
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:24.4633333+00:00",
+              "finishTime": "2026-12-03T05:39:25.4800000+00:00",
+              "durationMinutes": 0.017
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:25.4833333+00:00",
+              "finishTime": "2026-12-03T05:39:25.5233333+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 28.419,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 1.021
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 1.033,
+                "durationMinutes": 0.343
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 1.034,
+                "durationMinutes": 0.346
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.388,
+                "durationMinutes": 27.031
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "cecil",
+              "runtime"
+            ]
+          }
+        },
+        {
+          "jobName": "Android_Shortstack_x64",
+          "agentName": "NetCore-Public 20",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:13.0266667+00:00",
+          "finishTime": "2026-12-03T05:38:46.8600000+00:00",
+          "durationMinutes": 34.564,
+          "buildMinutes": 28.463,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:14.2933333+00:00",
+              "finishTime": "2026-12-03T05:04:28.6366667+00:00",
+              "durationMinutes": 0.239
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:28.6433333+00:00",
+              "finishTime": "2026-12-03T05:07:40.5933333+00:00",
+              "durationMinutes": 3.199
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:40.5966667+00:00",
+              "finishTime": "2026-12-03T05:08:18.5433333+00:00",
+              "durationMinutes": 0.632
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:18.5433333+00:00",
+              "finishTime": "2026-12-03T05:09:05.6400000+00:00",
+              "durationMinutes": 0.785
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:05.6400000+00:00",
+              "finishTime": "2026-12-03T05:09:08.4700000+00:00",
+              "durationMinutes": 0.047
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:08.4700000+00:00",
+              "finishTime": "2026-12-03T05:37:36.2600000+00:00",
+              "durationMinutes": 28.463
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:36.2633333+00:00",
+              "finishTime": "2026-12-03T05:37:44.2966667+00:00",
+              "durationMinutes": 0.134
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:44.2966667+00:00",
+              "finishTime": "2026-12-03T05:37:47.3033333+00:00",
+              "durationMinutes": 0.05
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:47.3033333+00:00",
+              "finishTime": "2026-12-03T05:37:50.4100000+00:00",
+              "durationMinutes": 0.052
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:37:50.4100000+00:00",
+              "finishTime": "2026-12-03T05:37:50.4166667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:50.4166667+00:00",
+              "finishTime": "2026-12-03T05:37:59.6200000+00:00",
+              "durationMinutes": 0.153
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:59.6200000+00:00",
+              "finishTime": "2026-12-03T05:38:09.4800000+00:00",
+              "durationMinutes": 0.164
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:38:09.4800000+00:00",
+              "finishTime": "2026-12-03T05:38:09.4866667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:09.4866667+00:00",
+              "finishTime": "2026-12-03T05:38:20.8000000+00:00",
+              "durationMinutes": 0.189
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:38:20.8000000+00:00",
+              "finishTime": "2026-12-03T05:38:20.8033333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:20.8033333+00:00",
+              "finishTime": "2026-12-03T05:38:25.7366667+00:00",
+              "durationMinutes": 0.082
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:25.7366667+00:00",
+              "finishTime": "2026-12-03T05:38:27.6100000+00:00",
+              "durationMinutes": 0.031
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:27.6100000+00:00",
+              "finishTime": "2026-12-03T05:38:44.4666667+00:00",
+              "durationMinutes": 0.281
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:44.4700000+00:00",
+              "finishTime": "2026-12-03T05:38:44.7066667+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:44.7066667+00:00",
+              "finishTime": "2026-12-03T05:38:45.9333333+00:00",
+              "durationMinutes": 0.02
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:45.9366667+00:00",
+              "finishTime": "2026-12-03T05:38:45.9733333+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 27.773,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 1.008
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 1.02,
+                "durationMinutes": 0.337
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 1.02,
+                "durationMinutes": 0.346
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.37,
+                "durationMinutes": 26.403
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "cecil",
+              "runtime"
+            ]
+          }
+        },
+        {
+          "jobName": "Browser_Shortstack_wasm",
+          "agentName": "NetCore-Public 23",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:25.3766667+00:00",
+          "finishTime": "2026-12-03T05:38:09.4800000+00:00",
+          "durationMinutes": 33.735,
+          "buildMinutes": 27.246,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:26.0700000+00:00",
+              "finishTime": "2026-12-03T05:04:32.4900000+00:00",
+              "durationMinutes": 0.107
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:32.5400000+00:00",
+              "finishTime": "2026-12-03T05:07:21.1566667+00:00",
+              "durationMinutes": 2.81
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:21.1566667+00:00",
+              "finishTime": "2026-12-03T05:08:49.7233333+00:00",
+              "durationMinutes": 1.476
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:49.7233333+00:00",
+              "finishTime": "2026-12-03T05:09:37.1533333+00:00",
+              "durationMinutes": 0.79
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:37.1533333+00:00",
+              "finishTime": "2026-12-03T05:09:39.9633333+00:00",
+              "durationMinutes": 0.047
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:39.9633333+00:00",
+              "finishTime": "2026-12-03T05:36:54.7366667+00:00",
+              "durationMinutes": 27.246
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:36:54.7400000+00:00",
+              "finishTime": "2026-12-03T05:37:03.2566667+00:00",
+              "durationMinutes": 0.142
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:03.2566667+00:00",
+              "finishTime": "2026-12-03T05:37:06.2933333+00:00",
+              "durationMinutes": 0.051
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:06.2933333+00:00",
+              "finishTime": "2026-12-03T05:37:08.8966667+00:00",
+              "durationMinutes": 0.043
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:37:08.8966667+00:00",
+              "finishTime": "2026-12-03T05:37:08.9033333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:08.9033333+00:00",
+              "finishTime": "2026-12-03T05:37:17.4300000+00:00",
+              "durationMinutes": 0.142
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:17.4300000+00:00",
+              "finishTime": "2026-12-03T05:37:25.6433333+00:00",
+              "durationMinutes": 0.137
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:37:25.6466667+00:00",
+              "finishTime": "2026-12-03T05:37:25.6533333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:25.6533333+00:00",
+              "finishTime": "2026-12-03T05:37:43.5666667+00:00",
+              "durationMinutes": 0.299
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:37:43.5666667+00:00",
+              "finishTime": "2026-12-03T05:37:43.5733333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:43.5733333+00:00",
+              "finishTime": "2026-12-03T05:37:47.7700000+00:00",
+              "durationMinutes": 0.07
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:47.7700000+00:00",
+              "finishTime": "2026-12-03T05:37:50.0166667+00:00",
+              "durationMinutes": 0.037
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:50.0166667+00:00",
+              "finishTime": "2026-12-03T05:38:06.7933333+00:00",
+              "durationMinutes": 0.28
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:06.7933333+00:00",
+              "finishTime": "2026-12-03T05:38:07.0433333+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:07.0433333+00:00",
+              "finishTime": "2026-12-03T05:38:08.5800000+00:00",
+              "durationMinutes": 0.026
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:08.5800000+00:00",
+              "finishTime": "2026-12-03T05:38:08.6200000+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 26.618,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.983
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.994,
+                "durationMinutes": 0.33
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.994,
+                "durationMinutes": 0.336
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.336,
+                "durationMinutes": 25.282
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime"
+            ]
+          }
+        },
+        {
+          "jobName": "iOS_Shortstack_arm64",
+          "agentName": "Azure Pipelines 8",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:00:46.2600000+00:00",
+          "finishTime": "2026-12-03T06:26:26.8200000+00:00",
+          "durationMinutes": 85.676,
+          "buildMinutes": 77.75,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:00:46.4433333+00:00",
+              "finishTime": "2026-12-03T05:00:53.2866667+00:00",
+              "durationMinutes": 0.114
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:00:53.3200000+00:00",
+              "finishTime": "2026-12-03T05:04:35.0800000+00:00",
+              "durationMinutes": 3.696
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:35.0833333+00:00",
+              "finishTime": "2026-12-03T05:05:23.3766667+00:00",
+              "durationMinutes": 0.805
+            },
+            {
+              "name": "Select Xcode 26",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:23.3800000+00:00",
+              "finishTime": "2026-12-03T05:05:35.5133333+00:00",
+              "durationMinutes": 0.202
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:35.5166667+00:00",
+              "finishTime": "2026-12-03T05:05:36.1433333+00:00",
+              "durationMinutes": 0.01
+            },
+            {
+              "name": "Reclaim disk space from unused simulator runtimes",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:36.1433333+00:00",
+              "finishTime": "2026-12-03T05:06:15.6633333+00:00",
+              "durationMinutes": 0.659
+            },
+            {
+              "name": "Install dependencies",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:15.6666667+00:00",
+              "finishTime": "2026-12-03T05:06:51.9133333+00:00",
+              "durationMinutes": 0.604
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:51.9133333+00:00",
+              "finishTime": "2026-12-03T06:24:36.8866667+00:00",
+              "durationMinutes": 77.75
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:24:36.8933333+00:00",
+              "finishTime": "2026-12-03T06:25:22.5266667+00:00",
+              "durationMinutes": 0.761
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:22.5266667+00:00",
+              "finishTime": "2026-12-03T06:25:25.4900000+00:00",
+              "durationMinutes": 0.049
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:25.4933333+00:00",
+              "finishTime": "2026-12-03T06:25:25.9566667+00:00",
+              "durationMinutes": 0.008
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:25:25.9600000+00:00",
+              "finishTime": "2026-12-03T06:25:25.9800000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:25.9800000+00:00",
+              "finishTime": "2026-12-03T06:25:38.6533333+00:00",
+              "durationMinutes": 0.211
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:38.6533333+00:00",
+              "finishTime": "2026-12-03T06:25:43.2833333+00:00",
+              "durationMinutes": 0.077
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:25:43.2866667+00:00",
+              "finishTime": "2026-12-03T06:25:43.3466667+00:00",
+              "durationMinutes": 0.001
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:43.3500000+00:00",
+              "finishTime": "2026-12-03T06:26:01.0633333+00:00",
+              "durationMinutes": 0.295
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:26:01.0633333+00:00",
+              "finishTime": "2026-12-03T06:26:01.0933333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:26:01.0933333+00:00",
+              "finishTime": "2026-12-03T06:26:02.6500000+00:00",
+              "durationMinutes": 0.026
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:26:02.6500000+00:00",
+              "finishTime": "2026-12-03T06:26:06.1000000+00:00",
+              "durationMinutes": 0.058
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:26:06.1033333+00:00",
+              "finishTime": "2026-12-03T06:26:23.6200000+00:00",
+              "durationMinutes": 0.292
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:26:23.6233333+00:00",
+              "finishTime": "2026-12-03T06:26:24.5966667+00:00",
+              "durationMinutes": 0.016
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:26:24.6033333+00:00",
+              "finishTime": "2026-12-03T06:26:26.7800000+00:00",
+              "durationMinutes": 0.036
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 73.829,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 2.389
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 2.419,
+                "durationMinutes": 0.708
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 2.419,
+                "durationMinutes": 0.65
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 3.135,
+                "durationMinutes": 70.694
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime"
+            ]
+          }
+        },
+        {
+          "jobName": "iOSSimulator_Shortstack_arm64",
+          "agentName": "Azure Pipelines 7",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:00:45.9433333+00:00",
+          "finishTime": "2026-12-03T06:31:14.0833333+00:00",
+          "durationMinutes": 90.469,
+          "buildMinutes": 85.44,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:00:47.1266667+00:00",
+              "finishTime": "2026-12-03T05:00:52.9333333+00:00",
+              "durationMinutes": 0.097
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:00:52.9466667+00:00",
+              "finishTime": "2026-12-03T05:03:34.1066667+00:00",
+              "durationMinutes": 2.686
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:03:34.1066667+00:00",
+              "finishTime": "2026-12-03T05:04:20.8666667+00:00",
+              "durationMinutes": 0.779
+            },
+            {
+              "name": "Select Xcode 26",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:20.8700000+00:00",
+              "finishTime": "2026-12-03T05:04:25.5033333+00:00",
+              "durationMinutes": 0.077
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:25.5066667+00:00",
+              "finishTime": "2026-12-03T05:04:25.8033333+00:00",
+              "durationMinutes": 0.005
+            },
+            {
+              "name": "Reclaim disk space from unused simulator runtimes",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:25.8033333+00:00",
+              "finishTime": "2026-12-03T05:04:34.7266667+00:00",
+              "durationMinutes": 0.149
+            },
+            {
+              "name": "Install dependencies",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:34.7266667+00:00",
+              "finishTime": "2026-12-03T05:04:43.2766667+00:00",
+              "durationMinutes": 0.142
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:43.2766667+00:00",
+              "finishTime": "2026-12-03T06:30:09.7066667+00:00",
+              "durationMinutes": 85.44
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:30:09.7166667+00:00",
+              "finishTime": "2026-12-03T06:30:30.1233333+00:00",
+              "durationMinutes": 0.34
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:30:30.1266667+00:00",
+              "finishTime": "2026-12-03T06:30:30.8533333+00:00",
+              "durationMinutes": 0.012
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:30:30.8533333+00:00",
+              "finishTime": "2026-12-03T06:30:31.1700000+00:00",
+              "durationMinutes": 0.005
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:30:31.1733333+00:00",
+              "finishTime": "2026-12-03T06:30:31.1833333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:30:31.1866667+00:00",
+              "finishTime": "2026-12-03T06:30:39.1266667+00:00",
+              "durationMinutes": 0.132
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:30:39.1266667+00:00",
+              "finishTime": "2026-12-03T06:30:41.9566667+00:00",
+              "durationMinutes": 0.047
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:30:41.9566667+00:00",
+              "finishTime": "2026-12-03T06:30:41.9700000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:30:41.9700000+00:00",
+              "finishTime": "2026-12-03T06:30:54.5200000+00:00",
+              "durationMinutes": 0.209
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:30:54.5233333+00:00",
+              "finishTime": "2026-12-03T06:30:54.5333333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:30:54.5333333+00:00",
+              "finishTime": "2026-12-03T06:30:55.1300000+00:00",
+              "durationMinutes": 0.01
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:30:55.1300000+00:00",
+              "finishTime": "2026-12-03T06:30:56.6733333+00:00",
+              "durationMinutes": 0.026
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:30:56.6733333+00:00",
+              "finishTime": "2026-12-03T06:31:12.8766667+00:00",
+              "durationMinutes": 0.27
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:31:12.8766667+00:00",
+              "finishTime": "2026-12-03T06:31:13.2800000+00:00",
+              "durationMinutes": 0.007
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:31:13.2833333+00:00",
+              "finishTime": "2026-12-03T06:31:14.0600000+00:00",
+              "durationMinutes": 0.013
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 82.9,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 2.887
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 2.924,
+                "durationMinutes": 0.982
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 2.924,
+                "durationMinutes": 0.949
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 3.914,
+                "durationMinutes": 78.986
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime"
+            ]
+          }
+        },
+        {
+          "jobName": "Linux_Alpine_arm",
+          "agentName": "NetCore-Public-XL 17",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:14.5933333+00:00",
+          "finishTime": "2026-12-03T05:50:33.9300000+00:00",
+          "durationMinutes": 46.322,
+          "buildMinutes": 40.446,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:15.4566667+00:00",
+              "finishTime": "2026-12-03T05:04:23.0500000+00:00",
+              "durationMinutes": 0.127
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:23.0566667+00:00",
+              "finishTime": "2026-12-03T05:06:44.3133333+00:00",
+              "durationMinutes": 2.354
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:44.3166667+00:00",
+              "finishTime": "2026-12-03T05:08:03.5333333+00:00",
+              "durationMinutes": 1.32
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:03.5333333+00:00",
+              "finishTime": "2026-12-03T05:08:50.3066667+00:00",
+              "durationMinutes": 0.78
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:50.3066667+00:00",
+              "finishTime": "2026-12-03T05:08:53.0766667+00:00",
+              "durationMinutes": 0.046
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:53.0766667+00:00",
+              "finishTime": "2026-12-03T05:49:19.8400000+00:00",
+              "durationMinutes": 40.446
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:49:19.8400000+00:00",
+              "finishTime": "2026-12-03T05:49:26.6366667+00:00",
+              "durationMinutes": 0.113
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:49:26.6366667+00:00",
+              "finishTime": "2026-12-03T05:49:29.6766667+00:00",
+              "durationMinutes": 0.051
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:49:29.6766667+00:00",
+              "finishTime": "2026-12-03T05:49:32.7266667+00:00",
+              "durationMinutes": 0.051
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:49:32.7266667+00:00",
+              "finishTime": "2026-12-03T05:49:32.7333333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:49:32.7333333+00:00",
+              "finishTime": "2026-12-03T05:49:41.5000000+00:00",
+              "durationMinutes": 0.146
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:49:41.5000000+00:00",
+              "finishTime": "2026-12-03T05:49:51.1400000+00:00",
+              "durationMinutes": 0.161
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:49:51.1433333+00:00",
+              "finishTime": "2026-12-03T05:49:51.1466667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:49:51.1466667+00:00",
+              "finishTime": "2026-12-03T05:50:07.3300000+00:00",
+              "durationMinutes": 0.27
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:50:07.3300000+00:00",
+              "finishTime": "2026-12-03T05:50:07.3366667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:50:07.3366667+00:00",
+              "finishTime": "2026-12-03T05:50:12.0233333+00:00",
+              "durationMinutes": 0.078
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:50:12.0233333+00:00",
+              "finishTime": "2026-12-03T05:50:14.3066667+00:00",
+              "durationMinutes": 0.038
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:50:14.3066667+00:00",
+              "finishTime": "2026-12-03T05:50:30.8633333+00:00",
+              "durationMinutes": 0.276
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:50:30.8633333+00:00",
+              "finishTime": "2026-12-03T05:50:31.1000000+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:50:31.1000000+00:00",
+              "finishTime": "2026-12-03T05:50:33.2266667+00:00",
+              "durationMinutes": 0.035
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:50:33.2266667+00:00",
+              "finishTime": "2026-12-03T05:50:33.2733333+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 39.944,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.582
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.587,
+                "durationMinutes": 0.205
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 0.59,
+                "durationMinutes": 0.141
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.59,
+                "durationMinutes": 0.195
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 0.796,
+                "durationMinutes": 28.568
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 29.37,
+                "durationMinutes": 0.973
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 30.347,
+                "durationMinutes": 9.597
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "efcore",
+              "aspnetcore"
+            ]
+          }
+        },
+        {
+          "jobName": "Linux_Alpine_arm64",
+          "agentName": "NetCore-Public-XL 15",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:07.1000000+00:00",
+          "finishTime": "2026-12-03T06:16:19.1000000+00:00",
+          "durationMinutes": 72.2,
+          "buildMinutes": 66.024,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:07.9600000+00:00",
+              "finishTime": "2026-12-03T05:04:15.0233333+00:00",
+              "durationMinutes": 0.118
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:15.0300000+00:00",
+              "finishTime": "2026-12-03T05:06:34.4266667+00:00",
+              "durationMinutes": 2.323
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:34.4266667+00:00",
+              "finishTime": "2026-12-03T05:08:03.0066667+00:00",
+              "durationMinutes": 1.476
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:03.0100000+00:00",
+              "finishTime": "2026-12-03T05:08:49.7200000+00:00",
+              "durationMinutes": 0.778
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:49.7200000+00:00",
+              "finishTime": "2026-12-03T05:08:52.8100000+00:00",
+              "durationMinutes": 0.052
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:52.8100000+00:00",
+              "finishTime": "2026-12-03T06:14:54.2300000+00:00",
+              "durationMinutes": 66.024
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:14:54.2300000+00:00",
+              "finishTime": "2026-12-03T06:15:03.1366667+00:00",
+              "durationMinutes": 0.148
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:15:03.1366667+00:00",
+              "finishTime": "2026-12-03T06:15:06.5633333+00:00",
+              "durationMinutes": 0.057
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:15:06.5633333+00:00",
+              "finishTime": "2026-12-03T06:15:09.6266667+00:00",
+              "durationMinutes": 0.051
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:15:09.6266667+00:00",
+              "finishTime": "2026-12-03T06:15:09.6300000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:15:09.6300000+00:00",
+              "finishTime": "2026-12-03T06:15:21.1000000+00:00",
+              "durationMinutes": 0.191
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:15:21.1366667+00:00",
+              "finishTime": "2026-12-03T06:15:30.8500000+00:00",
+              "durationMinutes": 0.162
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:15:30.8500000+00:00",
+              "finishTime": "2026-12-03T06:15:30.8533333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:15:30.8533333+00:00",
+              "finishTime": "2026-12-03T06:15:50.7866667+00:00",
+              "durationMinutes": 0.332
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:15:50.7866667+00:00",
+              "finishTime": "2026-12-03T06:15:50.7933333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:15:50.7933333+00:00",
+              "finishTime": "2026-12-03T06:15:55.7233333+00:00",
+              "durationMinutes": 0.082
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:15:55.7233333+00:00",
+              "finishTime": "2026-12-03T06:15:57.6700000+00:00",
+              "durationMinutes": 0.032
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:15:57.6700000+00:00",
+              "finishTime": "2026-12-03T06:16:14.1533333+00:00",
+              "durationMinutes": 0.275
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:16:14.1533333+00:00",
+              "finishTime": "2026-12-03T06:16:14.3966667+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:16:14.3966667+00:00",
+              "finishTime": "2026-12-03T06:16:18.1100000+00:00",
+              "durationMinutes": 0.062
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:16:18.1133333+00:00",
+              "finishTime": "2026-12-03T06:16:18.1566667+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 65.491,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.597
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 0.602,
+                "durationMinutes": 5.208
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 0.605,
+                "durationMinutes": 0.46
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 0.605,
+                "durationMinutes": 0.418
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 0.607,
+                "durationMinutes": 0.414
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.607,
+                "durationMinutes": 0.572
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.607,
+                "durationMinutes": 0.521
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 0.608,
+                "durationMinutes": 0.498
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 0.608,
+                "durationMinutes": 16.575
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 0.608,
+                "durationMinutes": 0.28
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 0.613,
+                "durationMinutes": 4.109
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 1.087,
+                "durationMinutes": 0.742
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 1.128,
+                "durationMinutes": 3.067
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.19,
+                "durationMinutes": 42.783
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 1.191,
+                "durationMinutes": 11.715
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 1.849,
+                "durationMinutes": 0.679
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 43.976,
+                "durationMinutes": 1.107
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 43.979,
+                "durationMinutes": 0.405
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 45.085,
+                "durationMinutes": 9.407
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 54.5,
+                "durationMinutes": 10.99
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "efcore",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "Linux_Alpine_x64",
+          "agentName": "NetCore-Public-XL 16",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:05:15.2900000+00:00",
+          "finishTime": "2026-12-03T06:26:36.3266667+00:00",
+          "durationMinutes": 81.351,
+          "buildMinutes": 75.931,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:16.4100000+00:00",
+              "finishTime": "2026-12-03T05:05:22.2566667+00:00",
+              "durationMinutes": 0.097
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:22.2633333+00:00",
+              "finishTime": "2026-12-03T05:07:51.5233333+00:00",
+              "durationMinutes": 2.488
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:51.5233333+00:00",
+              "finishTime": "2026-12-03T05:08:29.8133333+00:00",
+              "durationMinutes": 0.638
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:29.8133333+00:00",
+              "finishTime": "2026-12-03T05:09:16.6966667+00:00",
+              "durationMinutes": 0.781
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:16.6966667+00:00",
+              "finishTime": "2026-12-03T05:09:19.3600000+00:00",
+              "durationMinutes": 0.044
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:19.3600000+00:00",
+              "finishTime": "2026-12-03T06:25:15.2100000+00:00",
+              "durationMinutes": 75.931
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:15.2100000+00:00",
+              "finishTime": "2026-12-03T06:25:23.4266667+00:00",
+              "durationMinutes": 0.137
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:23.4300000+00:00",
+              "finishTime": "2026-12-03T06:25:27.1200000+00:00",
+              "durationMinutes": 0.062
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:27.1233333+00:00",
+              "finishTime": "2026-12-03T06:25:29.2233333+00:00",
+              "durationMinutes": 0.035
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:25:29.2233333+00:00",
+              "finishTime": "2026-12-03T06:25:29.2266667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:29.2266667+00:00",
+              "finishTime": "2026-12-03T06:25:41.1433333+00:00",
+              "durationMinutes": 0.199
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:41.1433333+00:00",
+              "finishTime": "2026-12-03T06:25:49.4433333+00:00",
+              "durationMinutes": 0.138
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:25:49.4433333+00:00",
+              "finishTime": "2026-12-03T06:25:49.4466667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:49.4466667+00:00",
+              "finishTime": "2026-12-03T06:26:07.6666667+00:00",
+              "durationMinutes": 0.304
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:26:07.6666667+00:00",
+              "finishTime": "2026-12-03T06:26:07.6733333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:26:07.6733333+00:00",
+              "finishTime": "2026-12-03T06:26:12.4366667+00:00",
+              "durationMinutes": 0.079
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:26:12.4366667+00:00",
+              "finishTime": "2026-12-03T06:26:14.4266667+00:00",
+              "durationMinutes": 0.033
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:26:14.4266667+00:00",
+              "finishTime": "2026-12-03T06:26:31.6766667+00:00",
+              "durationMinutes": 0.288
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:26:31.6766667+00:00",
+              "finishTime": "2026-12-03T06:26:31.9466667+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:26:31.9500000+00:00",
+              "finishTime": "2026-12-03T06:26:35.5166667+00:00",
+              "durationMinutes": 0.059
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:26:35.5166667+00:00",
+              "finishTime": "2026-12-03T06:26:35.5833333+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 75.275,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.711
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 0.719,
+                "durationMinutes": 0.351
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 0.72,
+                "durationMinutes": 0.557
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 0.722,
+                "durationMinutes": 0.463
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 0.723,
+                "durationMinutes": 18.664
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.727,
+                "durationMinutes": 0.663
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.727,
+                "durationMinutes": 0.682
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 0.727,
+                "durationMinutes": 0.595
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 0.728,
+                "durationMinutes": 5.101
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 0.729,
+                "durationMinutes": 0.498
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 0.729,
+                "durationMinutes": 5.208
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 1.2,
+                "durationMinutes": 3.417
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 1.241,
+                "durationMinutes": 0.914
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.416,
+                "durationMinutes": 48.489
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 1.42,
+                "durationMinutes": 13.365
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 2.177,
+                "durationMinutes": 0.703
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 49.908,
+                "durationMinutes": 1.229
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 49.912,
+                "durationMinutes": 0.382
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 51.141,
+                "durationMinutes": 11.4
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 62.55,
+                "durationMinutes": 12.725
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "efcore",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "Linux_arm",
+          "agentName": "NetCore-Public-XL 11",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:05.2200000+00:00",
+          "finishTime": "2026-12-03T05:52:40.4200000+00:00",
+          "durationMinutes": 48.587,
+          "buildMinutes": 42.326,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:06.2033333+00:00",
+              "finishTime": "2026-12-03T05:04:17.7100000+00:00",
+              "durationMinutes": 0.192
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:17.7166667+00:00",
+              "finishTime": "2026-12-03T05:06:47.4466667+00:00",
+              "durationMinutes": 2.496
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:47.4466667+00:00",
+              "finishTime": "2026-12-03T05:08:03.2066667+00:00",
+              "durationMinutes": 1.263
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:03.2066667+00:00",
+              "finishTime": "2026-12-03T05:08:50.1533333+00:00",
+              "durationMinutes": 0.782
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:50.1533333+00:00",
+              "finishTime": "2026-12-03T05:08:52.9366667+00:00",
+              "durationMinutes": 0.046
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:52.9400000+00:00",
+              "finishTime": "2026-12-03T05:51:12.4900000+00:00",
+              "durationMinutes": 42.326
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:51:12.4900000+00:00",
+              "finishTime": "2026-12-03T05:51:19.9366667+00:00",
+              "durationMinutes": 0.124
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:51:19.9366667+00:00",
+              "finishTime": "2026-12-03T05:51:23.1000000+00:00",
+              "durationMinutes": 0.053
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:51:23.1000000+00:00",
+              "finishTime": "2026-12-03T05:51:25.7233333+00:00",
+              "durationMinutes": 0.044
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:51:25.7233333+00:00",
+              "finishTime": "2026-12-03T05:51:25.7300000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:51:25.7300000+00:00",
+              "finishTime": "2026-12-03T05:51:47.7766667+00:00",
+              "durationMinutes": 0.367
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:51:47.7766667+00:00",
+              "finishTime": "2026-12-03T05:51:57.0033333+00:00",
+              "durationMinutes": 0.154
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:51:57.0033333+00:00",
+              "finishTime": "2026-12-03T05:51:57.0100000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:51:57.0100000+00:00",
+              "finishTime": "2026-12-03T05:52:13.7100000+00:00",
+              "durationMinutes": 0.278
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:52:13.7100000+00:00",
+              "finishTime": "2026-12-03T05:52:13.7166667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:52:13.7166667+00:00",
+              "finishTime": "2026-12-03T05:52:18.1666667+00:00",
+              "durationMinutes": 0.074
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:52:18.1666667+00:00",
+              "finishTime": "2026-12-03T05:52:20.3866667+00:00",
+              "durationMinutes": 0.037
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:52:20.3866667+00:00",
+              "finishTime": "2026-12-03T05:52:37.0733333+00:00",
+              "durationMinutes": 0.278
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:52:37.0733333+00:00",
+              "finishTime": "2026-12-03T05:52:37.3233333+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:52:37.3233333+00:00",
+              "finishTime": "2026-12-03T05:52:39.2400000+00:00",
+              "durationMinutes": 0.032
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:52:39.2433333+00:00",
+              "finishTime": "2026-12-03T05:52:39.3500000+00:00",
+              "durationMinutes": 0.002
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 41.821,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.604
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.609,
+                "durationMinutes": 0.199
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 0.611,
+                "durationMinutes": 0.126
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.612,
+                "durationMinutes": 0.199
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 0.815,
+                "durationMinutes": 29.987
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 30.808,
+                "durationMinutes": 1.084
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 31.897,
+                "durationMinutes": 9.924
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "cecil",
+              "runtime",
+              "efcore",
+              "aspnetcore"
+            ]
+          }
+        },
+        {
+          "jobName": "Linux_arm64",
+          "agentName": "NetCore-Public-XL 12",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:58.8200000+00:00",
+          "finishTime": "2026-12-03T06:33:37.9500000+00:00",
+          "durationMinutes": 88.652,
+          "buildMinutes": 82.377,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:59.7800000+00:00",
+              "finishTime": "2026-12-03T05:05:07.1033333+00:00",
+              "durationMinutes": 0.122
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:07.2133333+00:00",
+              "finishTime": "2026-12-03T05:07:48.0700000+00:00",
+              "durationMinutes": 2.681
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:48.0700000+00:00",
+              "finishTime": "2026-12-03T05:08:56.9633333+00:00",
+              "durationMinutes": 1.148
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:56.9633333+00:00",
+              "finishTime": "2026-12-03T05:09:44.1000000+00:00",
+              "durationMinutes": 0.786
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:44.1000000+00:00",
+              "finishTime": "2026-12-03T05:09:47.0366667+00:00",
+              "durationMinutes": 0.049
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:47.0366667+00:00",
+              "finishTime": "2026-12-03T06:32:09.6666667+00:00",
+              "durationMinutes": 82.377
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:32:09.6666667+00:00",
+              "finishTime": "2026-12-03T06:32:17.7333333+00:00",
+              "durationMinutes": 0.134
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:32:17.7333333+00:00",
+              "finishTime": "2026-12-03T06:32:22.0700000+00:00",
+              "durationMinutes": 0.072
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:32:22.0700000+00:00",
+              "finishTime": "2026-12-03T06:32:24.7466667+00:00",
+              "durationMinutes": 0.045
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:32:24.7466667+00:00",
+              "finishTime": "2026-12-03T06:32:24.7500000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:32:24.7500000+00:00",
+              "finishTime": "2026-12-03T06:32:35.3166667+00:00",
+              "durationMinutes": 0.176
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:32:35.3200000+00:00",
+              "finishTime": "2026-12-03T06:32:43.0033333+00:00",
+              "durationMinutes": 0.128
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:32:43.0066667+00:00",
+              "finishTime": "2026-12-03T06:32:43.0200000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:32:43.0200000+00:00",
+              "finishTime": "2026-12-03T06:33:08.8966667+00:00",
+              "durationMinutes": 0.431
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:33:08.8966667+00:00",
+              "finishTime": "2026-12-03T06:33:08.9033333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:33:08.9033333+00:00",
+              "finishTime": "2026-12-03T06:33:14.0366667+00:00",
+              "durationMinutes": 0.086
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:33:14.0366667+00:00",
+              "finishTime": "2026-12-03T06:33:16.1633333+00:00",
+              "durationMinutes": 0.035
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:33:16.1633333+00:00",
+              "finishTime": "2026-12-03T06:33:33.1333333+00:00",
+              "durationMinutes": 0.283
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:33:33.1333333+00:00",
+              "finishTime": "2026-12-03T06:33:33.4033333+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:33:33.4033333+00:00",
+              "finishTime": "2026-12-03T06:33:37.0700000+00:00",
+              "durationMinutes": 0.061
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:33:37.0733333+00:00",
+              "finishTime": "2026-12-03T06:33:37.1166667+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 81.676,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.682
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 0.691,
+                "durationMinutes": 18.602
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 0.691,
+                "durationMinutes": 0.449
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.694,
+                "durationMinutes": 0.636
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 0.694,
+                "durationMinutes": 0.51
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 0.694,
+                "durationMinutes": 5.973
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.696,
+                "durationMinutes": 0.594
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 0.696,
+                "durationMinutes": 0.407
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 0.697,
+                "durationMinutes": 0.484
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 0.698,
+                "durationMinutes": 0.483
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 0.703,
+                "durationMinutes": 5.04
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 1.211,
+                "durationMinutes": 0.917
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 1.221,
+                "durationMinutes": 3.538
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.338,
+                "durationMinutes": 50.349
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 1.351,
+                "durationMinutes": 13.071
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 2.151,
+                "durationMinutes": 0.685
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 51.691,
+                "durationMinutes": 1.263
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 51.691,
+                "durationMinutes": 0.378
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 52.957,
+                "durationMinutes": 11.466
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 64.432,
+                "durationMinutes": 17.244
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "efcore",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "Linux_Pgo_arm64",
+          "agentName": "NetCore-Public-XL 14",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:05:12.3400000+00:00",
+          "finishTime": "2026-12-03T06:26:25.0266667+00:00",
+          "durationMinutes": 81.211,
+          "buildMinutes": 75.952,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:13.1233333+00:00",
+              "finishTime": "2026-12-03T05:05:18.5933333+00:00",
+              "durationMinutes": 0.091
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:18.6033333+00:00",
+              "finishTime": "2026-12-03T05:07:49.8466667+00:00",
+              "durationMinutes": 2.521
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:49.8466667+00:00",
+              "finishTime": "2026-12-03T05:08:27.7800000+00:00",
+              "durationMinutes": 0.632
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:27.7833333+00:00",
+              "finishTime": "2026-12-03T05:09:14.5333333+00:00",
+              "durationMinutes": 0.779
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:14.5333333+00:00",
+              "finishTime": "2026-12-03T05:09:17.2066667+00:00",
+              "durationMinutes": 0.045
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:17.2066667+00:00",
+              "finishTime": "2026-12-03T06:25:14.3266667+00:00",
+              "durationMinutes": 75.952
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:14.3266667+00:00",
+              "finishTime": "2026-12-03T06:25:22.4233333+00:00",
+              "durationMinutes": 0.135
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:22.4233333+00:00",
+              "finishTime": "2026-12-03T06:25:26.1400000+00:00",
+              "durationMinutes": 0.062
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:26.1400000+00:00",
+              "finishTime": "2026-12-03T06:25:28.3866667+00:00",
+              "durationMinutes": 0.037
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:25:28.3866667+00:00",
+              "finishTime": "2026-12-03T06:25:28.3933333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:28.3933333+00:00",
+              "finishTime": "2026-12-03T06:25:39.5366667+00:00",
+              "durationMinutes": 0.186
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:39.5366667+00:00",
+              "finishTime": "2026-12-03T06:25:47.4333333+00:00",
+              "durationMinutes": 0.132
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:25:47.4333333+00:00",
+              "finishTime": "2026-12-03T06:25:47.4400000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:47.4400000+00:00",
+              "finishTime": "2026-12-03T06:25:57.0100000+00:00",
+              "durationMinutes": 0.16
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:25:57.0100000+00:00",
+              "finishTime": "2026-12-03T06:25:57.0133333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:25:57.0133333+00:00",
+              "finishTime": "2026-12-03T06:26:01.5000000+00:00",
+              "durationMinutes": 0.075
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:26:01.5000000+00:00",
+              "finishTime": "2026-12-03T06:26:03.6300000+00:00",
+              "durationMinutes": 0.036
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:26:03.6300000+00:00",
+              "finishTime": "2026-12-03T06:26:20.5433333+00:00",
+              "durationMinutes": 0.282
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:26:20.5433333+00:00",
+              "finishTime": "2026-12-03T06:26:20.7933333+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:26:20.7933333+00:00",
+              "finishTime": "2026-12-03T06:26:24.1766667+00:00",
+              "durationMinutes": 0.056
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:26:24.1800000+00:00",
+              "finishTime": "2026-12-03T06:26:24.2366667+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 75.367,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.685
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 0.694,
+                "durationMinutes": 5.174
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 0.695,
+                "durationMinutes": 18.134
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.695,
+                "durationMinutes": 0.628
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 0.696,
+                "durationMinutes": 0.549
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 0.696,
+                "durationMinutes": 4.886
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 0.697,
+                "durationMinutes": 0.546
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 0.697,
+                "durationMinutes": 0.326
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 0.697,
+                "durationMinutes": 0.523
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 0.698,
+                "durationMinutes": 0.571
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.701,
+                "durationMinutes": 0.591
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 1.241,
+                "durationMinutes": 0.935
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 1.276,
+                "durationMinutes": 3.753
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 1.338,
+                "durationMinutes": 12.757
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.342,
+                "durationMinutes": 48.078
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 2.202,
+                "durationMinutes": 0.775
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 49.423,
+                "durationMinutes": 1.205
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 49.426,
+                "durationMinutes": 0.385
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 50.632,
+                "durationMinutes": 10.355
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 60.995,
+                "durationMinutes": 14.372
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "efcore",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "Linux_Pgo_x64",
+          "agentName": "NetCore-Public-XL 13",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:05.1933333+00:00",
+          "finishTime": "2026-12-03T06:17:29.5000000+00:00",
+          "durationMinutes": 73.405,
+          "buildMinutes": 67.375,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:06.2700000+00:00",
+              "finishTime": "2026-12-03T05:04:16.0300000+00:00",
+              "durationMinutes": 0.163
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:16.0366667+00:00",
+              "finishTime": "2026-12-03T05:06:48.2333333+00:00",
+              "durationMinutes": 2.537
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:48.2333333+00:00",
+              "finishTime": "2026-12-03T05:08:03.8133333+00:00",
+              "durationMinutes": 1.26
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:03.8133333+00:00",
+              "finishTime": "2026-12-03T05:08:50.6500000+00:00",
+              "durationMinutes": 0.781
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:50.6500000+00:00",
+              "finishTime": "2026-12-03T05:08:53.3533333+00:00",
+              "durationMinutes": 0.045
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:53.3533333+00:00",
+              "finishTime": "2026-12-03T06:16:15.8600000+00:00",
+              "durationMinutes": 67.375
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:16:15.8700000+00:00",
+              "finishTime": "2026-12-03T06:16:23.8900000+00:00",
+              "durationMinutes": 0.134
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:16:23.8900000+00:00",
+              "finishTime": "2026-12-03T06:16:28.3900000+00:00",
+              "durationMinutes": 0.075
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:16:28.3900000+00:00",
+              "finishTime": "2026-12-03T06:16:31.1500000+00:00",
+              "durationMinutes": 0.046
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:16:31.1500000+00:00",
+              "finishTime": "2026-12-03T06:16:31.1533333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:16:31.1566667+00:00",
+              "finishTime": "2026-12-03T06:16:41.6800000+00:00",
+              "durationMinutes": 0.175
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:16:41.6800000+00:00",
+              "finishTime": "2026-12-03T06:16:51.6333333+00:00",
+              "durationMinutes": 0.166
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:16:51.6366667+00:00",
+              "finishTime": "2026-12-03T06:16:51.6400000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:16:51.6400000+00:00",
+              "finishTime": "2026-12-03T06:17:01.5700000+00:00",
+              "durationMinutes": 0.166
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:17:01.5733333+00:00",
+              "finishTime": "2026-12-03T06:17:01.5766667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:17:01.5766667+00:00",
+              "finishTime": "2026-12-03T06:17:06.2233333+00:00",
+              "durationMinutes": 0.077
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:17:06.2233333+00:00",
+              "finishTime": "2026-12-03T06:17:08.6366667+00:00",
+              "durationMinutes": 0.04
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:17:08.6366667+00:00",
+              "finishTime": "2026-12-03T06:17:25.6333333+00:00",
+              "durationMinutes": 0.283
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:17:25.6333333+00:00",
+              "finishTime": "2026-12-03T06:17:25.8833333+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:17:25.8833333+00:00",
+              "finishTime": "2026-12-03T06:17:28.7933333+00:00",
+              "durationMinutes": 0.048
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:17:28.7966667+00:00",
+              "finishTime": "2026-12-03T06:17:28.8400000+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 66.831,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.628
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 0.633,
+                "durationMinutes": 4.701
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 0.637,
+                "durationMinutes": 5.167
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 0.638,
+                "durationMinutes": 0.478
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 0.638,
+                "durationMinutes": 0.512
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.638,
+                "durationMinutes": 0.579
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.639,
+                "durationMinutes": 0.553
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 0.639,
+                "durationMinutes": 0.454
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 0.639,
+                "durationMinutes": 0.268
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 0.64,
+                "durationMinutes": 0.492
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 0.64,
+                "durationMinutes": 18.022
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 1.14,
+                "durationMinutes": 3.35
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 1.142,
+                "durationMinutes": 0.867
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.23,
+                "durationMinutes": 45.605
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 1.233,
+                "durationMinutes": 12.426
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 2.041,
+                "durationMinutes": 0.677
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 46.838,
+                "durationMinutes": 0.328
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 46.838,
+                "durationMinutes": 1.145
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 47.986,
+                "durationMinutes": 7.091
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 55.084,
+                "durationMinutes": 11.747
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "efcore",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "Linux_x64",
+          "agentName": "NetCore-Public-XL 10",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:57.3833333+00:00",
+          "finishTime": "2026-12-03T06:21:06.5600000+00:00",
+          "durationMinutes": 76.153,
+          "buildMinutes": 63.786,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:58.0033333+00:00",
+              "finishTime": "2026-12-03T05:05:03.7533333+00:00",
+              "durationMinutes": 0.096
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:03.7600000+00:00",
+              "finishTime": "2026-12-03T05:07:27.1033333+00:00",
+              "durationMinutes": 2.389
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:27.1066667+00:00",
+              "finishTime": "2026-12-03T05:08:55.1900000+00:00",
+              "durationMinutes": 1.468
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:55.1900000+00:00",
+              "finishTime": "2026-12-03T05:09:42.0800000+00:00",
+              "durationMinutes": 0.782
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:42.0800000+00:00",
+              "finishTime": "2026-12-03T05:09:45.0233333+00:00",
+              "durationMinutes": 0.049
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:45.0266667+00:00",
+              "finishTime": "2026-12-03T06:13:32.1933333+00:00",
+              "durationMinutes": 63.786
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:13:32.1933333+00:00",
+              "finishTime": "2026-12-03T06:19:33.6333333+00:00",
+              "durationMinutes": 6.024
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:19:33.6333333+00:00",
+              "finishTime": "2026-12-03T06:19:37.7533333+00:00",
+              "durationMinutes": 0.069
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:19:37.7533333+00:00",
+              "finishTime": "2026-12-03T06:19:40.1100000+00:00",
+              "durationMinutes": 0.039
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:19:40.1100000+00:00",
+              "finishTime": "2026-12-03T06:19:40.1166667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:19:40.1166667+00:00",
+              "finishTime": "2026-12-03T06:19:55.2733333+00:00",
+              "durationMinutes": 0.253
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:19:55.2733333+00:00",
+              "finishTime": "2026-12-03T06:20:03.3200000+00:00",
+              "durationMinutes": 0.134
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:20:03.3200000+00:00",
+              "finishTime": "2026-12-03T06:20:11.1900000+00:00",
+              "durationMinutes": 0.131
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:20:11.1900000+00:00",
+              "finishTime": "2026-12-03T06:20:38.4733333+00:00",
+              "durationMinutes": 0.455
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:20:38.4733333+00:00",
+              "finishTime": "2026-12-03T06:20:38.4766667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:20:38.4766667+00:00",
+              "finishTime": "2026-12-03T06:20:42.7000000+00:00",
+              "durationMinutes": 0.07
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:20:42.7000000+00:00",
+              "finishTime": "2026-12-03T06:20:44.7933333+00:00",
+              "durationMinutes": 0.035
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:20:44.7933333+00:00",
+              "finishTime": "2026-12-03T06:21:01.7666667+00:00",
+              "durationMinutes": 0.283
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:21:01.7666667+00:00",
+              "finishTime": "2026-12-03T06:21:02.0066667+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:21:02.0066667+00:00",
+              "finishTime": "2026-12-03T06:21:05.8766667+00:00",
+              "durationMinutes": 0.064
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:21:05.8800000+00:00",
+              "finishTime": "2026-12-03T06:21:05.9233333+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 63.152,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.621
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 0.627,
+                "durationMinutes": 4.557
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 0.627,
+                "durationMinutes": 0.342
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.63,
+                "durationMinutes": 0.617
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.63,
+                "durationMinutes": 0.546
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 0.63,
+                "durationMinutes": 17.311
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 0.632,
+                "durationMinutes": 0.415
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 0.633,
+                "durationMinutes": 0.404
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 0.633,
+                "durationMinutes": 0.407
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 0.634,
+                "durationMinutes": 0.529
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 0.638,
+                "durationMinutes": 4.741
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 1.051,
+                "durationMinutes": 0.916
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 1.071,
+                "durationMinutes": 3.346
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.256,
+                "durationMinutes": 46.225
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 1.257,
+                "durationMinutes": 12.311
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 1.983,
+                "durationMinutes": 0.702
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 47.484,
+                "durationMinutes": 0.373
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 47.485,
+                "durationMinutes": 1.154
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 48.642,
+                "durationMinutes": 5.915
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 54.564,
+                "durationMinutes": 8.588
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "efcore",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "LinuxBionic_Shortstack_arm",
+          "agentName": "NetCore-Public 24",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:14.5300000+00:00",
+          "finishTime": "2026-12-03T05:28:17.8333333+00:00",
+          "durationMinutes": 24.055,
+          "buildMinutes": 17.886,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:15.4933333+00:00",
+              "finishTime": "2026-12-03T05:04:27.3800000+00:00",
+              "durationMinutes": 0.198
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:27.3866667+00:00",
+              "finishTime": "2026-12-03T05:07:46.3833333+00:00",
+              "durationMinutes": 3.317
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:46.3866667+00:00",
+              "finishTime": "2026-12-03T05:08:25.4400000+00:00",
+              "durationMinutes": 0.651
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:25.4400000+00:00",
+              "finishTime": "2026-12-03T05:09:12.5866667+00:00",
+              "durationMinutes": 0.786
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:12.5866667+00:00",
+              "finishTime": "2026-12-03T05:09:15.4833333+00:00",
+              "durationMinutes": 0.048
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:15.4833333+00:00",
+              "finishTime": "2026-12-03T05:27:08.6633333+00:00",
+              "durationMinutes": 17.886
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:27:08.6633333+00:00",
+              "finishTime": "2026-12-03T05:27:16.7866667+00:00",
+              "durationMinutes": 0.135
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:27:16.7866667+00:00",
+              "finishTime": "2026-12-03T05:27:20.4066667+00:00",
+              "durationMinutes": 0.06
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:27:20.4066667+00:00",
+              "finishTime": "2026-12-03T05:27:23.8766667+00:00",
+              "durationMinutes": 0.058
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:27:23.8766667+00:00",
+              "finishTime": "2026-12-03T05:27:23.8800000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:27:23.8833333+00:00",
+              "finishTime": "2026-12-03T05:27:33.1600000+00:00",
+              "durationMinutes": 0.155
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:27:33.1600000+00:00",
+              "finishTime": "2026-12-03T05:27:43.3833333+00:00",
+              "durationMinutes": 0.17
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:27:43.3833333+00:00",
+              "finishTime": "2026-12-03T05:27:43.3900000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:27:43.3900000+00:00",
+              "finishTime": "2026-12-03T05:27:51.5733333+00:00",
+              "durationMinutes": 0.136
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:27:51.5766667+00:00",
+              "finishTime": "2026-12-03T05:27:51.5800000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:27:51.5800000+00:00",
+              "finishTime": "2026-12-03T05:27:56.3433333+00:00",
+              "durationMinutes": 0.079
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:27:56.3433333+00:00",
+              "finishTime": "2026-12-03T05:27:58.6966667+00:00",
+              "durationMinutes": 0.039
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:27:58.6966667+00:00",
+              "finishTime": "2026-12-03T05:28:15.5700000+00:00",
+              "durationMinutes": 0.281
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:28:15.5700000+00:00",
+              "finishTime": "2026-12-03T05:28:15.8266667+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:28:15.8266667+00:00",
+              "finishTime": "2026-12-03T05:28:16.9266667+00:00",
+              "durationMinutes": 0.018
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:28:16.9266667+00:00",
+              "finishTime": "2026-12-03T05:28:16.9666667+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 17.25,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 1.003
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 1.013,
+                "durationMinutes": 0.342
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 1.014,
+                "durationMinutes": 0.334
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.36,
+                "durationMinutes": 15.89
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime"
+            ]
+          }
+        },
+        {
+          "jobName": "LinuxBionic_Shortstack_arm64",
+          "agentName": "NetCore-Public 25",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:18.6000000+00:00",
+          "finishTime": "2026-12-03T05:38:49.3566667+00:00",
+          "durationMinutes": 34.513,
+          "buildMinutes": 28.186,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:19.2633333+00:00",
+              "finishTime": "2026-12-03T05:04:26.8333333+00:00",
+              "durationMinutes": 0.126
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:26.8400000+00:00",
+              "finishTime": "2026-12-03T05:07:55.5066667+00:00",
+              "durationMinutes": 3.478
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:55.5066667+00:00",
+              "finishTime": "2026-12-03T05:08:37.7400000+00:00",
+              "durationMinutes": 0.704
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:37.7433333+00:00",
+              "finishTime": "2026-12-03T05:09:24.5600000+00:00",
+              "durationMinutes": 0.78
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:24.5600000+00:00",
+              "finishTime": "2026-12-03T05:09:27.4700000+00:00",
+              "durationMinutes": 0.048
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:27.4700000+00:00",
+              "finishTime": "2026-12-03T05:37:38.6366667+00:00",
+              "durationMinutes": 28.186
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:38.6366667+00:00",
+              "finishTime": "2026-12-03T05:37:46.3933333+00:00",
+              "durationMinutes": 0.129
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:46.3933333+00:00",
+              "finishTime": "2026-12-03T05:37:49.8633333+00:00",
+              "durationMinutes": 0.058
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:49.8633333+00:00",
+              "finishTime": "2026-12-03T05:37:52.8700000+00:00",
+              "durationMinutes": 0.05
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:37:52.8700000+00:00",
+              "finishTime": "2026-12-03T05:37:52.8766667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:52.8766667+00:00",
+              "finishTime": "2026-12-03T05:38:03.0066667+00:00",
+              "durationMinutes": 0.169
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:03.0066667+00:00",
+              "finishTime": "2026-12-03T05:38:12.1900000+00:00",
+              "durationMinutes": 0.153
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:38:12.1900000+00:00",
+              "finishTime": "2026-12-03T05:38:12.1966667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:12.1966667+00:00",
+              "finishTime": "2026-12-03T05:38:24.0833333+00:00",
+              "durationMinutes": 0.198
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:38:24.0833333+00:00",
+              "finishTime": "2026-12-03T05:38:24.0866667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:24.0866667+00:00",
+              "finishTime": "2026-12-03T05:38:28.8600000+00:00",
+              "durationMinutes": 0.08
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:28.8600000+00:00",
+              "finishTime": "2026-12-03T05:38:30.6800000+00:00",
+              "durationMinutes": 0.03
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:30.6800000+00:00",
+              "finishTime": "2026-12-03T05:38:47.1566667+00:00",
+              "durationMinutes": 0.275
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:47.1600000+00:00",
+              "finishTime": "2026-12-03T05:38:47.4000000+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:47.4000000+00:00",
+              "finishTime": "2026-12-03T05:38:48.4166667+00:00",
+              "durationMinutes": 0.017
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:48.4200000+00:00",
+              "finishTime": "2026-12-03T05:38:48.4566667+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 27.515,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.963
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.973,
+                "durationMinutes": 0.295
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.973,
+                "durationMinutes": 0.319
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.296,
+                "durationMinutes": 26.219
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime"
+            ]
+          }
+        },
+        {
+          "jobName": "LinuxBionic_Shortstack_x64",
+          "agentName": "NetCore-Public 27",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:19.1700000+00:00",
+          "finishTime": "2026-12-03T05:39:07.2200000+00:00",
+          "durationMinutes": 34.801,
+          "buildMinutes": 28.208,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:20.3000000+00:00",
+              "finishTime": "2026-12-03T05:04:26.7933333+00:00",
+              "durationMinutes": 0.108
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:26.8000000+00:00",
+              "finishTime": "2026-12-03T05:07:49.2400000+00:00",
+              "durationMinutes": 3.374
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:49.2433333+00:00",
+              "finishTime": "2026-12-03T05:08:56.0800000+00:00",
+              "durationMinutes": 1.114
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:56.0800000+00:00",
+              "finishTime": "2026-12-03T05:09:43.2800000+00:00",
+              "durationMinutes": 0.787
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:43.2800000+00:00",
+              "finishTime": "2026-12-03T05:09:45.9966667+00:00",
+              "durationMinutes": 0.045
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:45.9966667+00:00",
+              "finishTime": "2026-12-03T05:37:58.4466667+00:00",
+              "durationMinutes": 28.208
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:37:58.4466667+00:00",
+              "finishTime": "2026-12-03T05:38:06.1533333+00:00",
+              "durationMinutes": 0.128
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:06.1533333+00:00",
+              "finishTime": "2026-12-03T05:38:09.6100000+00:00",
+              "durationMinutes": 0.058
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:09.6100000+00:00",
+              "finishTime": "2026-12-03T05:38:11.9966667+00:00",
+              "durationMinutes": 0.04
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:38:11.9966667+00:00",
+              "finishTime": "2026-12-03T05:38:12.0000000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:12.0000000+00:00",
+              "finishTime": "2026-12-03T05:38:20.9200000+00:00",
+              "durationMinutes": 0.149
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:20.9200000+00:00",
+              "finishTime": "2026-12-03T05:38:30.1166667+00:00",
+              "durationMinutes": 0.153
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:38:30.1200000+00:00",
+              "finishTime": "2026-12-03T05:38:30.1300000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:30.1300000+00:00",
+              "finishTime": "2026-12-03T05:38:41.0866667+00:00",
+              "durationMinutes": 0.183
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:38:41.0866667+00:00",
+              "finishTime": "2026-12-03T05:38:41.0933333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:41.0933333+00:00",
+              "finishTime": "2026-12-03T05:38:45.5200000+00:00",
+              "durationMinutes": 0.074
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:45.5200000+00:00",
+              "finishTime": "2026-12-03T05:38:47.8233333+00:00",
+              "durationMinutes": 0.038
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:47.8233333+00:00",
+              "finishTime": "2026-12-03T05:39:04.7766667+00:00",
+              "durationMinutes": 0.283
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:04.7800000+00:00",
+              "finishTime": "2026-12-03T05:39:05.0166667+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:05.0166667+00:00",
+              "finishTime": "2026-12-03T05:39:06.1866667+00:00",
+              "durationMinutes": 0.02
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:06.1900000+00:00",
+              "finishTime": "2026-12-03T05:39:06.2266667+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 27.633,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.988
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.999,
+                "durationMinutes": 0.345
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.999,
+                "durationMinutes": 0.341
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.348,
+                "durationMinutes": 26.284
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime"
+            ]
+          }
+        },
+        {
+          "jobName": "MacCatalyst_Shortstack_arm64",
+          "agentName": "Azure Pipelines 9",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:00:46.6666667+00:00",
+          "finishTime": "2026-12-03T06:09:48.8733333+00:00",
+          "durationMinutes": 69.037,
+          "buildMinutes": 62.261,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:00:46.8633333+00:00",
+              "finishTime": "2026-12-03T05:00:55.8333333+00:00",
+              "durationMinutes": 0.15
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:00:55.8766667+00:00",
+              "finishTime": "2026-12-03T05:04:05.1733333+00:00",
+              "durationMinutes": 3.155
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:05.1766667+00:00",
+              "finishTime": "2026-12-03T05:04:52.7633333+00:00",
+              "durationMinutes": 0.793
+            },
+            {
+              "name": "Select Xcode 26",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:52.7666667+00:00",
+              "finishTime": "2026-12-03T05:05:00.0900000+00:00",
+              "durationMinutes": 0.122
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:00.0933333+00:00",
+              "finishTime": "2026-12-03T05:05:00.7833333+00:00",
+              "durationMinutes": 0.012
+            },
+            {
+              "name": "Reclaim disk space from unused simulator runtimes",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:00.7866667+00:00",
+              "finishTime": "2026-12-03T05:06:18.5366667+00:00",
+              "durationMinutes": 1.296
+            },
+            {
+              "name": "Install dependencies",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:18.5400000+00:00",
+              "finishTime": "2026-12-03T05:06:33.7566667+00:00",
+              "durationMinutes": 0.254
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:33.7600000+00:00",
+              "finishTime": "2026-12-03T06:08:49.4133333+00:00",
+              "durationMinutes": 62.261
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:08:49.4200000+00:00",
+              "finishTime": "2026-12-03T06:09:09.1766667+00:00",
+              "durationMinutes": 0.329
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:09:09.1766667+00:00",
+              "finishTime": "2026-12-03T06:09:09.7533333+00:00",
+              "durationMinutes": 0.01
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:09:09.7533333+00:00",
+              "finishTime": "2026-12-03T06:09:10.0733333+00:00",
+              "durationMinutes": 0.005
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:09:10.0733333+00:00",
+              "finishTime": "2026-12-03T06:09:10.0866667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:09:10.0866667+00:00",
+              "finishTime": "2026-12-03T06:09:17.8966667+00:00",
+              "durationMinutes": 0.13
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:09:17.8966667+00:00",
+              "finishTime": "2026-12-03T06:09:21.6333333+00:00",
+              "durationMinutes": 0.062
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:09:21.6333333+00:00",
+              "finishTime": "2026-12-03T06:09:21.6466667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:09:21.6466667+00:00",
+              "finishTime": "2026-12-03T06:09:29.7533333+00:00",
+              "durationMinutes": 0.135
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:09:29.7533333+00:00",
+              "finishTime": "2026-12-03T06:09:29.7666667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:09:29.7666667+00:00",
+              "finishTime": "2026-12-03T06:09:30.5500000+00:00",
+              "durationMinutes": 0.013
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:09:30.5566667+00:00",
+              "finishTime": "2026-12-03T06:09:31.8866667+00:00",
+              "durationMinutes": 0.022
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:09:31.8866667+00:00",
+              "finishTime": "2026-12-03T06:09:47.9500000+00:00",
+              "durationMinutes": 0.268
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:09:47.9500000+00:00",
+              "finishTime": "2026-12-03T06:09:48.2833333+00:00",
+              "durationMinutes": 0.006
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:09:48.2866667+00:00",
+              "finishTime": "2026-12-03T06:09:48.8600000+00:00",
+              "durationMinutes": 0.01
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 59.774,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 2.136
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 2.158,
+                "durationMinutes": 0.615
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 2.158,
+                "durationMinutes": 0.579
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 2.779,
+                "durationMinutes": 56.995
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime"
+            ]
+          }
+        },
+        {
+          "jobName": "MacCatalyst_Shortstack_x64",
+          "agentName": "Azure Pipelines 16",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:00:47.3766667+00:00",
+          "finishTime": "2026-12-03T06:07:25.8033333+00:00",
+          "durationMinutes": 66.64,
+          "buildMinutes": 57.707,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:00:47.5333333+00:00",
+              "finishTime": "2026-12-03T05:00:53.8666667+00:00",
+              "durationMinutes": 0.106
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:00:53.9033333+00:00",
+              "finishTime": "2026-12-03T05:04:24.9433333+00:00",
+              "durationMinutes": 3.517
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:24.9466667+00:00",
+              "finishTime": "2026-12-03T05:05:15.0033333+00:00",
+              "durationMinutes": 0.834
+            },
+            {
+              "name": "Select Xcode 26",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:15.0066667+00:00",
+              "finishTime": "2026-12-03T05:05:24.1600000+00:00",
+              "durationMinutes": 0.153
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:24.1633333+00:00",
+              "finishTime": "2026-12-03T05:05:24.5166667+00:00",
+              "durationMinutes": 0.006
+            },
+            {
+              "name": "Reclaim disk space from unused simulator runtimes",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:24.5200000+00:00",
+              "finishTime": "2026-12-03T05:06:21.3033333+00:00",
+              "durationMinutes": 0.946
+            },
+            {
+              "name": "Install dependencies",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:21.3033333+00:00",
+              "finishTime": "2026-12-03T05:06:34.5566667+00:00",
+              "durationMinutes": 0.221
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:34.5566667+00:00",
+              "finishTime": "2026-12-03T06:04:16.9766667+00:00",
+              "durationMinutes": 57.707
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:04:16.9833333+00:00",
+              "finishTime": "2026-12-03T06:04:42.9333333+00:00",
+              "durationMinutes": 0.432
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:04:42.9366667+00:00",
+              "finishTime": "2026-12-03T06:04:44.9766667+00:00",
+              "durationMinutes": 0.034
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:04:44.9766667+00:00",
+              "finishTime": "2026-12-03T06:04:45.5566667+00:00",
+              "durationMinutes": 0.01
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:04:45.5566667+00:00",
+              "finishTime": "2026-12-03T06:04:45.5700000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:04:45.5733333+00:00",
+              "finishTime": "2026-12-03T06:06:55.0133333+00:00",
+              "durationMinutes": 2.157
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:06:55.0133333+00:00",
+              "finishTime": "2026-12-03T06:06:58.3566667+00:00",
+              "durationMinutes": 0.056
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:06:58.3566667+00:00",
+              "finishTime": "2026-12-03T06:06:58.3666667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:06:58.3700000+00:00",
+              "finishTime": "2026-12-03T06:07:06.6500000+00:00",
+              "durationMinutes": 0.138
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:07:06.6500000+00:00",
+              "finishTime": "2026-12-03T06:07:06.6633333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:07:06.6633333+00:00",
+              "finishTime": "2026-12-03T06:07:07.2300000+00:00",
+              "durationMinutes": 0.009
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:07:07.2300000+00:00",
+              "finishTime": "2026-12-03T06:07:08.7600000+00:00",
+              "durationMinutes": 0.026
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:07:08.8000000+00:00",
+              "finishTime": "2026-12-03T06:07:25.0366667+00:00",
+              "durationMinutes": 0.271
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:07:25.0366667+00:00",
+              "finishTime": "2026-12-03T06:07:25.3533333+00:00",
+              "durationMinutes": 0.005
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:07:25.3566667+00:00",
+              "finishTime": "2026-12-03T06:07:25.7866667+00:00",
+              "durationMinutes": 0.007
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 55.172,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 2.833
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 2.87,
+                "durationMinutes": 0.757
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 2.871,
+                "durationMinutes": 0.796
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 3.677,
+                "durationMinutes": 51.496
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime"
+            ]
+          }
+        },
+        {
+          "jobName": "OSX_arm64",
+          "agentName": "AcesShared 2",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:01:43.3066667+00:00",
+          "finishTime": "2026-12-03T05:39:39.5600000+00:00",
+          "durationMinutes": 37.938,
+          "buildMinutes": 30.054,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:01:43.4200000+00:00",
+              "finishTime": "2026-12-03T05:01:50.6400000+00:00",
+              "durationMinutes": 0.12
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:01:50.6466667+00:00",
+              "finishTime": "2026-12-03T05:03:09.3166667+00:00",
+              "durationMinutes": 1.311
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:03:09.3166667+00:00",
+              "finishTime": "2026-12-03T05:03:39.2166667+00:00",
+              "durationMinutes": 0.498
+            },
+            {
+              "name": "Select Xcode 26",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:03:39.2166667+00:00",
+              "finishTime": "2026-12-03T05:03:39.8933333+00:00",
+              "durationMinutes": 0.011
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:03:39.8933333+00:00",
+              "finishTime": "2026-12-03T05:03:40.0033333+00:00",
+              "durationMinutes": 0.002
+            },
+            {
+              "name": "Reclaim disk space from unused simulator runtimes",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:03:40.0033333+00:00",
+              "finishTime": "2026-12-03T05:04:33.6866667+00:00",
+              "durationMinutes": 0.895
+            },
+            {
+              "name": "Install dependencies",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:33.6866667+00:00",
+              "finishTime": "2026-12-03T05:05:25.7800000+00:00",
+              "durationMinutes": 0.868
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:25.7800000+00:00",
+              "finishTime": "2026-12-03T05:35:29.0300000+00:00",
+              "durationMinutes": 30.054
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:35:29.0333333+00:00",
+              "finishTime": "2026-12-03T05:38:46.4333333+00:00",
+              "durationMinutes": 3.29
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:46.4333333+00:00",
+              "finishTime": "2026-12-03T05:38:47.4900000+00:00",
+              "durationMinutes": 0.018
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:47.4900000+00:00",
+              "finishTime": "2026-12-03T05:38:47.5866667+00:00",
+              "durationMinutes": 0.002
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:38:47.5866667+00:00",
+              "finishTime": "2026-12-03T05:38:47.5900000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:38:47.5900000+00:00",
+              "finishTime": "2026-12-03T05:39:01.2900000+00:00",
+              "durationMinutes": 0.228
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:01.2900000+00:00",
+              "finishTime": "2026-12-03T05:39:04.6300000+00:00",
+              "durationMinutes": 0.056
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:04.6300000+00:00",
+              "finishTime": "2026-12-03T05:39:06.6866667+00:00",
+              "durationMinutes": 0.034
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:06.6900000+00:00",
+              "finishTime": "2026-12-03T05:39:21.0966667+00:00",
+              "durationMinutes": 0.24
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:39:21.0966667+00:00",
+              "finishTime": "2026-12-03T05:39:21.1000000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:21.1000000+00:00",
+              "finishTime": "2026-12-03T05:39:21.5566667+00:00",
+              "durationMinutes": 0.008
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:21.5566667+00:00",
+              "finishTime": "2026-12-03T05:39:22.5700000+00:00",
+              "durationMinutes": 0.017
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:22.5700000+00:00",
+              "finishTime": "2026-12-03T05:39:38.1433333+00:00",
+              "durationMinutes": 0.26
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:38.1433333+00:00",
+              "finishTime": "2026-12-03T05:39:38.2833333+00:00",
+              "durationMinutes": 0.002
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:39:38.2833333+00:00",
+              "finishTime": "2026-12-03T05:39:39.5533333+00:00",
+              "durationMinutes": 0.021
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 29.233,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.494
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 0.499,
+                "durationMinutes": 2.086
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.499,
+                "durationMinutes": 0.204
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 0.502,
+                "durationMinutes": 9.81
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 0.502,
+                "durationMinutes": 0.269
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.502,
+                "durationMinutes": 0.314
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 0.504,
+                "durationMinutes": 0.175
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 0.504,
+                "durationMinutes": 0.238
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 0.504,
+                "durationMinutes": 1.998
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 0.504,
+                "durationMinutes": 0.25
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 0.505,
+                "durationMinutes": 0.272
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 0.775,
+                "durationMinutes": 0.39
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 0.785,
+                "durationMinutes": 1.5
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 0.822,
+                "durationMinutes": 5.85
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 0.822,
+                "durationMinutes": 20.874
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 1.181,
+                "durationMinutes": 0.308
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 21.703,
+                "durationMinutes": 0.527
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 21.704,
+                "durationMinutes": 0.182
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 22.233,
+                "durationMinutes": 2.797
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 25.038,
+                "durationMinutes": 4.195
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "efcore",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "OSX_x64",
+          "agentName": "AcesShared 1",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:01:05.1533333+00:00",
+          "finishTime": "2026-12-03T05:52:33.9533333+00:00",
+          "durationMinutes": 51.48,
+          "buildMinutes": 45.333,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:01:05.2933333+00:00",
+              "finishTime": "2026-12-03T05:01:11.5300000+00:00",
+              "durationMinutes": 0.104
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:01:11.5400000+00:00",
+              "finishTime": "2026-12-03T05:03:36.2233333+00:00",
+              "durationMinutes": 2.411
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:03:36.2266667+00:00",
+              "finishTime": "2026-12-03T05:04:15.4200000+00:00",
+              "durationMinutes": 0.653
+            },
+            {
+              "name": "Select Xcode 26",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:15.4200000+00:00",
+              "finishTime": "2026-12-03T05:04:16.2833333+00:00",
+              "durationMinutes": 0.014
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:16.2833333+00:00",
+              "finishTime": "2026-12-03T05:04:16.4466667+00:00",
+              "durationMinutes": 0.003
+            },
+            {
+              "name": "Reclaim disk space from unused simulator runtimes",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:16.4466667+00:00",
+              "finishTime": "2026-12-03T05:05:07.7233333+00:00",
+              "durationMinutes": 0.855
+            },
+            {
+              "name": "Install dependencies",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:07.7233333+00:00",
+              "finishTime": "2026-12-03T05:06:11.9266667+00:00",
+              "durationMinutes": 1.07
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:11.9266667+00:00",
+              "finishTime": "2026-12-03T05:51:31.9233333+00:00",
+              "durationMinutes": 45.333
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:51:31.9233333+00:00",
+              "finishTime": "2026-12-03T05:51:39.1366667+00:00",
+              "durationMinutes": 0.12
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:51:39.1400000+00:00",
+              "finishTime": "2026-12-03T05:51:39.8800000+00:00",
+              "durationMinutes": 0.012
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:51:39.8800000+00:00",
+              "finishTime": "2026-12-03T05:51:40.0300000+00:00",
+              "durationMinutes": 0.002
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:51:40.0300000+00:00",
+              "finishTime": "2026-12-03T05:51:40.0333333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:51:40.0333333+00:00",
+              "finishTime": "2026-12-03T05:51:48.8800000+00:00",
+              "durationMinutes": 0.147
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:51:48.8800000+00:00",
+              "finishTime": "2026-12-03T05:51:52.3533333+00:00",
+              "durationMinutes": 0.058
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:51:52.3533333+00:00",
+              "finishTime": "2026-12-03T05:51:52.3600000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:51:52.3600000+00:00",
+              "finishTime": "2026-12-03T05:52:15.2400000+00:00",
+              "durationMinutes": 0.381
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:52:15.2433333+00:00",
+              "finishTime": "2026-12-03T05:52:15.2466667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:52:15.2500000+00:00",
+              "finishTime": "2026-12-03T05:52:15.8133333+00:00",
+              "durationMinutes": 0.009
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:52:15.8166667+00:00",
+              "finishTime": "2026-12-03T05:52:16.8200000+00:00",
+              "durationMinutes": 0.017
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:52:16.8233333+00:00",
+              "finishTime": "2026-12-03T05:52:32.4800000+00:00",
+              "durationMinutes": 0.261
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:52:32.4800000+00:00",
+              "finishTime": "2026-12-03T05:52:32.6300000+00:00",
+              "durationMinutes": 0.002
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:52:32.6333333+00:00",
+              "finishTime": "2026-12-03T05:52:33.9466667+00:00",
+              "durationMinutes": 0.022
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 44.115,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.536
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.544,
+                "durationMinutes": 0.26
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 0.546,
+                "durationMinutes": 0.269
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.547,
+                "durationMinutes": 0.431
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 0.547,
+                "durationMinutes": 2.222
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 0.547,
+                "durationMinutes": 11.096
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 0.548,
+                "durationMinutes": 0.346
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 0.548,
+                "durationMinutes": 2.352
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 0.549,
+                "durationMinutes": 0.306
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 0.549,
+                "durationMinutes": 0.259
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 0.552,
+                "durationMinutes": 0.335
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 0.821,
+                "durationMinutes": 0.479
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 0.899,
+                "durationMinutes": 1.558
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 0.983,
+                "durationMinutes": 6.418
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 0.983,
+                "durationMinutes": 28.034
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 1.317,
+                "durationMinutes": 0.343
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 29.027,
+                "durationMinutes": 0.689
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 29.027,
+                "durationMinutes": 0.273
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 29.718,
+                "durationMinutes": 5.774
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 35.502,
+                "durationMinutes": 8.613
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "efcore",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "SB_AlmaLinux8_Offline_MsftSdk_x64",
+          "agentName": "NetCore-Public-XL 1",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:47.6666667+00:00",
+          "finishTime": "2026-12-03T06:00:14.9766667+00:00",
+          "durationMinutes": 55.455,
+          "buildMinutes": 48.833,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:48.5933333+00:00",
+              "finishTime": "2026-12-03T05:04:53.3066667+00:00",
+              "durationMinutes": 0.079
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:53.3133333+00:00",
+              "finishTime": "2026-12-03T05:06:16.4433333+00:00",
+              "durationMinutes": 1.386
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:16.4466667+00:00",
+              "finishTime": "2026-12-03T05:07:44.5133333+00:00",
+              "durationMinutes": 1.468
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:44.5133333+00:00",
+              "finishTime": "2026-12-03T05:08:31.4900000+00:00",
+              "durationMinutes": 0.783
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:31.4900000+00:00",
+              "finishTime": "2026-12-03T05:08:34.4833333+00:00",
+              "durationMinutes": 0.05
+            },
+            {
+              "name": "Prep the Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:34.4833333+00:00",
+              "finishTime": "2026-12-03T05:10:07.9200000+00:00",
+              "durationMinutes": 1.557
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:10:07.9200000+00:00",
+              "finishTime": "2026-12-03T05:58:57.9066667+00:00",
+              "durationMinutes": 48.833
+            },
+            {
+              "name": "Update owner of artifacts staging directory",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:58:57.9066667+00:00",
+              "finishTime": "2026-12-03T05:59:00.3333333+00:00",
+              "durationMinutes": 0.04
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:59:00.3366667+00:00",
+              "finishTime": "2026-12-03T05:59:03.5533333+00:00",
+              "durationMinutes": 0.054
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:59:03.5533333+00:00",
+              "finishTime": "2026-12-03T05:59:03.5600000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:59:03.5600000+00:00",
+              "finishTime": "2026-12-03T05:59:15.0266667+00:00",
+              "durationMinutes": 0.191
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:59:15.0266667+00:00",
+              "finishTime": "2026-12-03T05:59:54.9433333+00:00",
+              "durationMinutes": 0.665
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:59:54.9433333+00:00",
+              "finishTime": "2026-12-03T05:59:54.9500000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:59:54.9500000+00:00",
+              "finishTime": "2026-12-03T05:59:56.7366667+00:00",
+              "durationMinutes": 0.03
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:59:56.7366667+00:00",
+              "finishTime": "2026-12-03T06:00:13.4900000+00:00",
+              "durationMinutes": 0.279
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:13.4900000+00:00",
+              "finishTime": "2026-12-03T06:00:13.7300000+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:13.7333333+00:00",
+              "finishTime": "2026-12-03T06:00:14.9300000+00:00",
+              "durationMinutes": 0.02
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:14.9333333+00:00",
+              "finishTime": "2026-12-03T06:00:14.9733333+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 46.937,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "startMinute": 0,
+                "durationMinutes": 4.061
+              },
+              {
+                "repository": "arcade",
+                "startMinute": 4.077,
+                "durationMinutes": 0.156
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 4.247,
+                "durationMinutes": 0.269
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 4.247,
+                "durationMinutes": 0.263
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 4.247,
+                "durationMinutes": 0.178
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 4.248,
+                "durationMinutes": 0.263
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 4.248,
+                "durationMinutes": 8.245
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 4.249,
+                "durationMinutes": 0.24
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 4.25,
+                "durationMinutes": 0.241
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 4.251,
+                "durationMinutes": 0.208
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 4.475,
+                "durationMinutes": 0.218
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 4.524,
+                "durationMinutes": 29.345
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 4.705,
+                "durationMinutes": 0.131
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 33.888,
+                "durationMinutes": 1.749
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 33.888,
+                "durationMinutes": 0.263
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 33.889,
+                "durationMinutes": 0.476
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 35.646,
+                "durationMinutes": 0.425
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 36.079,
+                "durationMinutes": 0.533
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 36.62,
+                "durationMinutes": 3.003
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 39.636,
+                "durationMinutes": 7.301
+              }
+            ],
+            "criticalPath": [
+              "source-build-assets",
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "roslyn",
+              "msbuild",
+              "nuget-client",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "SB_Alpine323_Offline_MsftSdk_x64",
+          "agentName": "NetCore-Public-XL 5",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:03:59.1233333+00:00",
+          "finishTime": "2026-12-03T06:01:32.2966667+00:00",
+          "durationMinutes": 57.553,
+          "buildMinutes": 51.42,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:03:59.9966667+00:00",
+              "finishTime": "2026-12-03T05:04:07.2433333+00:00",
+              "durationMinutes": 0.121
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:07.2500000+00:00",
+              "finishTime": "2026-12-03T05:05:38.8000000+00:00",
+              "durationMinutes": 1.526
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:38.8000000+00:00",
+              "finishTime": "2026-12-03T05:06:13.2300000+00:00",
+              "durationMinutes": 0.574
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:13.2300000+00:00",
+              "finishTime": "2026-12-03T05:07:00.6366667+00:00",
+              "durationMinutes": 0.79
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:00.6366667+00:00",
+              "finishTime": "2026-12-03T05:07:03.3500000+00:00",
+              "durationMinutes": 0.045
+            },
+            {
+              "name": "Prep the Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:03.3500000+00:00",
+              "finishTime": "2026-12-03T05:08:39.9500000+00:00",
+              "durationMinutes": 1.61
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:39.9533333+00:00",
+              "finishTime": "2026-12-03T06:00:05.1333333+00:00",
+              "durationMinutes": 51.42
+            },
+            {
+              "name": "Update owner of artifacts staging directory",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:05.1333333+00:00",
+              "finishTime": "2026-12-03T06:00:08.2366667+00:00",
+              "durationMinutes": 0.052
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:08.2366667+00:00",
+              "finishTime": "2026-12-03T06:00:11.8166667+00:00",
+              "durationMinutes": 0.06
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:00:11.8166667+00:00",
+              "finishTime": "2026-12-03T06:00:11.8233333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:11.8233333+00:00",
+              "finishTime": "2026-12-03T06:00:23.9566667+00:00",
+              "durationMinutes": 0.202
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:23.9566667+00:00",
+              "finishTime": "2026-12-03T06:01:11.2466667+00:00",
+              "durationMinutes": 0.788
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:01:11.2466667+00:00",
+              "finishTime": "2026-12-03T06:01:11.2533333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:01:11.2533333+00:00",
+              "finishTime": "2026-12-03T06:01:13.6700000+00:00",
+              "durationMinutes": 0.04
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:01:13.6700000+00:00",
+              "finishTime": "2026-12-03T06:01:30.8766667+00:00",
+              "durationMinutes": 0.287
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:01:30.8766667+00:00",
+              "finishTime": "2026-12-03T06:01:31.1166667+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:01:31.1166667+00:00",
+              "finishTime": "2026-12-03T06:01:32.2500000+00:00",
+              "durationMinutes": 0.019
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:01:32.2533333+00:00",
+              "finishTime": "2026-12-03T06:01:32.2933333+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 49.323,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "startMinute": 0,
+                "durationMinutes": 5.596
+              },
+              {
+                "repository": "arcade",
+                "startMinute": 5.611,
+                "durationMinutes": 0.313
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 5.935,
+                "durationMinutes": 0.323
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 5.936,
+                "durationMinutes": 0.44
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 5.938,
+                "durationMinutes": 0.398
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 5.938,
+                "durationMinutes": 0.331
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 5.938,
+                "durationMinutes": 0.422
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 5.938,
+                "durationMinutes": 8.277
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 5.942,
+                "durationMinutes": 0.431
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 5.943,
+                "durationMinutes": 0.394
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 6.274,
+                "durationMinutes": 0.33
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 6.379,
+                "durationMinutes": 30.506
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 6.62,
+                "durationMinutes": 0.279
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 36.903,
+                "durationMinutes": 1.819
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 36.905,
+                "durationMinutes": 0.655
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 36.905,
+                "durationMinutes": 0.412
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 38.732,
+                "durationMinutes": 0.58
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 39.322,
+                "durationMinutes": 0.674
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 40.002,
+                "durationMinutes": 2.909
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 42.925,
+                "durationMinutes": 6.398
+              }
+            ],
+            "criticalPath": [
+              "source-build-assets",
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "roslyn",
+              "msbuild",
+              "nuget-client",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "SB_CentOSStream10_Offline_CurrentSourceBuiltSdk_x64",
+          "agentName": "NetCore-Public-XL 3",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:58:43.7100000+00:00",
+          "finishTime": "2026-12-03T06:47:43.1266667+00:00",
+          "durationMinutes": 48.99,
+          "buildMinutes": 42.508,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:58:44.7466667+00:00",
+              "finishTime": "2026-12-03T05:58:51.5700000+00:00",
+              "durationMinutes": 0.114
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:58:51.5766667+00:00",
+              "finishTime": "2026-12-03T06:00:28.5000000+00:00",
+              "durationMinutes": 1.615
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:28.5033333+00:00",
+              "finishTime": "2026-12-03T06:02:10.0800000+00:00",
+              "durationMinutes": 1.693
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:02:10.0800000+00:00",
+              "finishTime": "2026-12-03T06:02:57.0000000+00:00",
+              "durationMinutes": 0.782
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:02:57.0000000+00:00",
+              "finishTime": "2026-12-03T06:03:00.1733333+00:00",
+              "durationMinutes": 0.053
+            },
+            {
+              "name": "Download Previous Build (SB_CentOSStream10_Online_MsftSdk_x64 - Source Build artifacts)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:03:00.1733333+00:00",
+              "finishTime": "2026-12-03T06:03:22.8500000+00:00",
+              "durationMinutes": 0.378
+            },
+            {
+              "name": "Copy Previous Build (SB_CentOSStream10_Online_MsftSdk_x64 - Source Build artifacts)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:03:22.8500000+00:00",
+              "finishTime": "2026-12-03T06:03:30.7900000+00:00",
+              "durationMinutes": 0.132
+            },
+            {
+              "name": "Clean up Previous Build (SB_CentOSStream10_Online_MsftSdk_x64 - Source Build artifacts) download",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:03:30.7900000+00:00",
+              "finishTime": "2026-12-03T06:03:33.9766667+00:00",
+              "durationMinutes": 0.053
+            },
+            {
+              "name": "Prep the Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:03:33.9766667+00:00",
+              "finishTime": "2026-12-03T06:04:00.8733333+00:00",
+              "durationMinutes": 0.448
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:04:00.8733333+00:00",
+              "finishTime": "2026-12-03T06:46:31.3233333+00:00",
+              "durationMinutes": 42.508
+            },
+            {
+              "name": "Update owner of artifacts staging directory",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:46:31.3233333+00:00",
+              "finishTime": "2026-12-03T06:46:34.3200000+00:00",
+              "durationMinutes": 0.05
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:46:34.3200000+00:00",
+              "finishTime": "2026-12-03T06:46:39.0433333+00:00",
+              "durationMinutes": 0.079
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:46:39.0433333+00:00",
+              "finishTime": "2026-12-03T06:46:39.0500000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:46:39.0500000+00:00",
+              "finishTime": "2026-12-03T06:46:50.6200000+00:00",
+              "durationMinutes": 0.193
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:46:50.6200000+00:00",
+              "finishTime": "2026-12-03T06:47:23.0333333+00:00",
+              "durationMinutes": 0.54
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:47:23.0366667+00:00",
+              "finishTime": "2026-12-03T06:47:23.0400000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:47:23.0400000+00:00",
+              "finishTime": "2026-12-03T06:47:25.0633333+00:00",
+              "durationMinutes": 0.034
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:47:25.0633333+00:00",
+              "finishTime": "2026-12-03T06:47:41.6533333+00:00",
+              "durationMinutes": 0.276
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:47:41.6533333+00:00",
+              "finishTime": "2026-12-03T06:47:41.8933333+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:47:41.8933333+00:00",
+              "finishTime": "2026-12-03T06:47:43.0833333+00:00",
+              "durationMinutes": 0.02
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:47:43.0833333+00:00",
+              "finishTime": "2026-12-03T06:47:43.1233333+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 41.441,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "startMinute": 0,
+                "durationMinutes": 4.099
+              },
+              {
+                "repository": "arcade",
+                "startMinute": 4.114,
+                "durationMinutes": 0.149
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 4.276,
+                "durationMinutes": 0.189
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 4.279,
+                "durationMinutes": 7.678
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 4.279,
+                "durationMinutes": 0.287
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 4.279,
+                "durationMinutes": 0.254
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 4.279,
+                "durationMinutes": 0.168
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 4.282,
+                "durationMinutes": 0.241
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 4.283,
+                "durationMinutes": 0.261
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 4.292,
+                "durationMinutes": 0.233
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 4.483,
+                "durationMinutes": 0.237
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 4.573,
+                "durationMinutes": 24.499
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 4.735,
+                "durationMinutes": 0.112
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 29.091,
+                "durationMinutes": 1.692
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 29.092,
+                "durationMinutes": 0.495
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 29.092,
+                "durationMinutes": 0.256
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 30.794,
+                "durationMinutes": 0.401
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 31.204,
+                "durationMinutes": 0.503
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 31.714,
+                "durationMinutes": 3.504
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 35.229,
+                "durationMinutes": 6.213
+              }
+            ],
+            "criticalPath": [
+              "source-build-assets",
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "roslyn",
+              "msbuild",
+              "nuget-client",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "SB_CentOSStream10_Offline_MsftSdk_x64",
+          "agentName": "NetCore-Public-XL 7",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:03.6933333+00:00",
+          "finishTime": "2026-12-03T05:56:12.3766667+00:00",
+          "durationMinutes": 52.145,
+          "buildMinutes": 43.007,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:04.5700000+00:00",
+              "finishTime": "2026-12-03T05:04:11.1000000+00:00",
+              "durationMinutes": 0.109
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:11.1066667+00:00",
+              "finishTime": "2026-12-03T05:05:41.8866667+00:00",
+              "durationMinutes": 1.513
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:41.8900000+00:00",
+              "finishTime": "2026-12-03T05:07:57.2833333+00:00",
+              "durationMinutes": 2.257
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:57.2833333+00:00",
+              "finishTime": "2026-12-03T05:08:44.0366667+00:00",
+              "durationMinutes": 0.779
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:44.0366667+00:00",
+              "finishTime": "2026-12-03T05:08:46.4200000+00:00",
+              "durationMinutes": 0.04
+            },
+            {
+              "name": "Prep the Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:46.4200000+00:00",
+              "finishTime": "2026-12-03T05:10:04.6666667+00:00",
+              "durationMinutes": 1.304
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:10:04.6666667+00:00",
+              "finishTime": "2026-12-03T05:53:05.0966667+00:00",
+              "durationMinutes": 43.007
+            },
+            {
+              "name": "Update owner of artifacts staging directory",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:53:05.0966667+00:00",
+              "finishTime": "2026-12-03T05:53:07.8233333+00:00",
+              "durationMinutes": 0.045
+            },
+            {
+              "name": "Sign Source-Built Artifacts",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:53:07.8233333+00:00",
+              "finishTime": "2026-12-03T05:54:49.0166667+00:00",
+              "durationMinutes": 1.687
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:49.0166667+00:00",
+              "finishTime": "2026-12-03T05:54:52.3866667+00:00",
+              "durationMinutes": 0.056
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:54:52.3866667+00:00",
+              "finishTime": "2026-12-03T05:54:52.3900000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:52.3900000+00:00",
+              "finishTime": "2026-12-03T05:55:04.0933333+00:00",
+              "durationMinutes": 0.195
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:55:04.0933333+00:00",
+              "finishTime": "2026-12-03T05:55:51.2533333+00:00",
+              "durationMinutes": 0.786
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:55:51.2533333+00:00",
+              "finishTime": "2026-12-03T05:55:51.2633333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:55:51.2633333+00:00",
+              "finishTime": "2026-12-03T05:55:54.0533333+00:00",
+              "durationMinutes": 0.046
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:55:54.0533333+00:00",
+              "finishTime": "2026-12-03T05:56:10.6766667+00:00",
+              "durationMinutes": 0.277
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:56:10.6766667+00:00",
+              "finishTime": "2026-12-03T05:56:10.9200000+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:56:10.9200000+00:00",
+              "finishTime": "2026-12-03T05:56:12.3300000+00:00",
+              "durationMinutes": 0.024
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:56:12.3300000+00:00",
+              "finishTime": "2026-12-03T05:56:12.3733333+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 40.318,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "startMinute": 0,
+                "durationMinutes": 3.861
+              },
+              {
+                "repository": "arcade",
+                "startMinute": 3.875,
+                "durationMinutes": 0.145
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 4.032,
+                "durationMinutes": 0.248
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 4.033,
+                "durationMinutes": 0.18
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 4.035,
+                "durationMinutes": 0.225
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 4.035,
+                "durationMinutes": 0.251
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 4.035,
+                "durationMinutes": 0.18
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 4.036,
+                "durationMinutes": 0.262
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 4.04,
+                "durationMinutes": 7.319
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 4.041,
+                "durationMinutes": 0.225
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 4.233,
+                "durationMinutes": 0.205
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 4.304,
+                "durationMinutes": 24.006
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 4.453,
+                "durationMinutes": 0.124
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 28.327,
+                "durationMinutes": 1.592
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 28.328,
+                "durationMinutes": 0.277
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 28.328,
+                "durationMinutes": 0.473
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 29.929,
+                "durationMinutes": 0.403
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 30.339,
+                "durationMinutes": 0.481
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 30.825,
+                "durationMinutes": 2.536
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 33.374,
+                "durationMinutes": 6.945
+              }
+            ],
+            "criticalPath": [
+              "source-build-assets",
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "roslyn",
+              "msbuild",
+              "nuget-client",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "SB_CentOSStream10_Offline_PreviousSourceBuiltSdk_x64",
+          "agentName": "NetCore-Public-XL 4",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:00:56.0933333+00:00",
+          "finishTime": "2026-12-03T05:48:13.5166667+00:00",
+          "durationMinutes": 47.29,
+          "buildMinutes": 42.264,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:00:57.4700000+00:00",
+              "finishTime": "2026-12-03T05:01:04.6400000+00:00",
+              "durationMinutes": 0.12
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:01:04.6466667+00:00",
+              "finishTime": "2026-12-03T05:02:27.6533333+00:00",
+              "durationMinutes": 1.383
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:02:27.6533333+00:00",
+              "finishTime": "2026-12-03T05:03:04.4933333+00:00",
+              "durationMinutes": 0.614
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:03:04.4966667+00:00",
+              "finishTime": "2026-12-03T05:03:51.1266667+00:00",
+              "durationMinutes": 0.777
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:03:51.1266667+00:00",
+              "finishTime": "2026-12-03T05:03:53.8666667+00:00",
+              "durationMinutes": 0.046
+            },
+            {
+              "name": "Download Previously Source-Built SDK",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:03:53.8666667+00:00",
+              "finishTime": "2026-12-03T05:04:01.1300000+00:00",
+              "durationMinutes": 0.121
+            },
+            {
+              "name": "Prep the Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:01.1300000+00:00",
+              "finishTime": "2026-12-03T05:04:44.4666667+00:00",
+              "durationMinutes": 0.722
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:44.4666667+00:00",
+              "finishTime": "2026-12-03T05:47:00.3300000+00:00",
+              "durationMinutes": 42.264
+            },
+            {
+              "name": "Update owner of artifacts staging directory",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:47:00.3300000+00:00",
+              "finishTime": "2026-12-03T05:47:02.8433333+00:00",
+              "durationMinutes": 0.042
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:47:02.8433333+00:00",
+              "finishTime": "2026-12-03T05:47:05.9500000+00:00",
+              "durationMinutes": 0.052
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:47:05.9533333+00:00",
+              "finishTime": "2026-12-03T05:47:05.9566667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:47:05.9566667+00:00",
+              "finishTime": "2026-12-03T05:47:17.7166667+00:00",
+              "durationMinutes": 0.196
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:47:17.7166667+00:00",
+              "finishTime": "2026-12-03T05:47:52.9966667+00:00",
+              "durationMinutes": 0.588
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:47:52.9966667+00:00",
+              "finishTime": "2026-12-03T05:47:53.0033333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:47:53.0033333+00:00",
+              "finishTime": "2026-12-03T05:47:55.1000000+00:00",
+              "durationMinutes": 0.035
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:47:55.1000000+00:00",
+              "finishTime": "2026-12-03T05:48:11.7966667+00:00",
+              "durationMinutes": 0.278
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:48:11.7966667+00:00",
+              "finishTime": "2026-12-03T05:48:12.0300000+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:48:12.0300000+00:00",
+              "finishTime": "2026-12-03T05:48:13.4700000+00:00",
+              "durationMinutes": 0.024
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:48:13.4733333+00:00",
+              "finishTime": "2026-12-03T05:48:13.5133333+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 37.205,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "startMinute": 0,
+                "durationMinutes": 3.858
+              },
+              {
+                "repository": "arcade",
+                "startMinute": 3.873,
+                "durationMinutes": 0.144
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 4.029,
+                "durationMinutes": 0.248
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 4.033,
+                "durationMinutes": 0.281
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 4.033,
+                "durationMinutes": 0.193
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 4.033,
+                "durationMinutes": 7.661
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 4.036,
+                "durationMinutes": 0.243
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 4.038,
+                "durationMinutes": 0.269
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 4.038,
+                "durationMinutes": 0.258
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 4.039,
+                "durationMinutes": 0.178
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 4.244,
+                "durationMinutes": 0.24
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 4.32,
+                "durationMinutes": 23.58
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 4.506,
+                "durationMinutes": 0.117
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 27.918,
+                "durationMinutes": 1.669
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 27.919,
+                "durationMinutes": 0.466
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 27.919,
+                "durationMinutes": 0.246
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 29.597,
+                "durationMinutes": 0.406
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 30.011,
+                "durationMinutes": 0.494
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 30.512,
+                "durationMinutes": 2.124
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 32.648,
+                "durationMinutes": 4.557
+              }
+            ],
+            "criticalPath": [
+              "source-build-assets",
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "roslyn",
+              "msbuild",
+              "nuget-client",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "SB_CentOSStream10_Online_MsftSdk_x64",
+          "agentName": "NetCore-Public-XL 3",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:40.4066667+00:00",
+          "finishTime": "2026-12-03T05:55:03.4733333+00:00",
+          "durationMinutes": 50.384,
+          "buildMinutes": 43.99,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:41.2733333+00:00",
+              "finishTime": "2026-12-03T05:04:46.1666667+00:00",
+              "durationMinutes": 0.082
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:46.1733333+00:00",
+              "finishTime": "2026-12-03T05:06:07.3200000+00:00",
+              "durationMinutes": 1.352
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:07.3233333+00:00",
+              "finishTime": "2026-12-03T05:07:35.4500000+00:00",
+              "durationMinutes": 1.469
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:35.4500000+00:00",
+              "finishTime": "2026-12-03T05:08:22.4966667+00:00",
+              "durationMinutes": 0.784
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:22.5000000+00:00",
+              "finishTime": "2026-12-03T05:08:24.9233333+00:00",
+              "durationMinutes": 0.04
+            },
+            {
+              "name": "Prep the Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:24.9233333+00:00",
+              "finishTime": "2026-12-03T05:10:01.2866667+00:00",
+              "durationMinutes": 1.606
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:10:01.2866667+00:00",
+              "finishTime": "2026-12-03T05:54:00.6700000+00:00",
+              "durationMinutes": 43.99
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:00.6733333+00:00",
+              "finishTime": "2026-12-03T05:54:03.7100000+00:00",
+              "durationMinutes": 0.051
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:54:03.7100000+00:00",
+              "finishTime": "2026-12-03T05:54:03.7166667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:03.7166667+00:00",
+              "finishTime": "2026-12-03T05:54:14.0966667+00:00",
+              "durationMinutes": 0.173
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:14.0966667+00:00",
+              "finishTime": "2026-12-03T05:54:42.8800000+00:00",
+              "durationMinutes": 0.48
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:54:42.8800000+00:00",
+              "finishTime": "2026-12-03T05:54:42.8866667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:42.8866667+00:00",
+              "finishTime": "2026-12-03T05:54:44.9100000+00:00",
+              "durationMinutes": 0.034
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:44.9100000+00:00",
+              "finishTime": "2026-12-03T05:55:01.7866667+00:00",
+              "durationMinutes": 0.281
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:55:01.7866667+00:00",
+              "finishTime": "2026-12-03T05:55:02.0333333+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:55:02.0333333+00:00",
+              "finishTime": "2026-12-03T05:55:03.4266667+00:00",
+              "durationMinutes": 0.023
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:55:03.4266667+00:00",
+              "finishTime": "2026-12-03T05:55:03.4700000+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 42.75,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "startMinute": 0,
+                "durationMinutes": 4.156
+              },
+              {
+                "repository": "arcade",
+                "startMinute": 4.174,
+                "durationMinutes": 0.19
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 4.377,
+                "durationMinutes": 0.266
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 4.377,
+                "durationMinutes": 0.211
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 4.378,
+                "durationMinutes": 7.949
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 4.378,
+                "durationMinutes": 0.181
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 4.381,
+                "durationMinutes": 0.253
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 4.381,
+                "durationMinutes": 0.253
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 4.382,
+                "durationMinutes": 0.272
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 4.382,
+                "durationMinutes": 0.283
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 4.609,
+                "durationMinutes": 0.21
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 4.67,
+                "durationMinutes": 25.249
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 4.837,
+                "durationMinutes": 0.143
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 29.936,
+                "durationMinutes": 0.243
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 29.937,
+                "durationMinutes": 0.476
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 29.938,
+                "durationMinutes": 1.792
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 31.74,
+                "durationMinutes": 0.445
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 32.194,
+                "durationMinutes": 0.526
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 32.728,
+                "durationMinutes": 2.808
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 35.549,
+                "durationMinutes": 7.202
+              }
+            ],
+            "criticalPath": [
+              "source-build-assets",
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "roslyn",
+              "msbuild",
+              "nuget-client",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "SB_CentOSStream10_Online_PreviousSourceBuiltSdk_x64",
+          "agentName": "NetCore-Public-XL 8",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:05:08.7466667+00:00",
+          "finishTime": "2026-12-03T05:54:59.8000000+00:00",
+          "durationMinutes": 49.851,
+          "buildMinutes": 43.777,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:09.8433333+00:00",
+              "finishTime": "2026-12-03T05:05:15.2033333+00:00",
+              "durationMinutes": 0.089
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:15.2100000+00:00",
+              "finishTime": "2026-12-03T05:06:42.2566667+00:00",
+              "durationMinutes": 1.451
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:42.2566667+00:00",
+              "finishTime": "2026-12-03T05:07:44.4866667+00:00",
+              "durationMinutes": 1.037
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:44.4866667+00:00",
+              "finishTime": "2026-12-03T05:08:31.5600000+00:00",
+              "durationMinutes": 0.785
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:31.5600000+00:00",
+              "finishTime": "2026-12-03T05:08:34.0433333+00:00",
+              "durationMinutes": 0.041
+            },
+            {
+              "name": "Download Previously Source-Built SDK",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:34.0433333+00:00",
+              "finishTime": "2026-12-03T05:09:27.2466667+00:00",
+              "durationMinutes": 0.887
+            },
+            {
+              "name": "Prep the Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:27.2466667+00:00",
+              "finishTime": "2026-12-03T05:10:11.0466667+00:00",
+              "durationMinutes": 0.73
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:10:11.0466667+00:00",
+              "finishTime": "2026-12-03T05:53:57.6700000+00:00",
+              "durationMinutes": 43.777
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:53:57.6700000+00:00",
+              "finishTime": "2026-12-03T05:54:00.9500000+00:00",
+              "durationMinutes": 0.055
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:54:00.9500000+00:00",
+              "finishTime": "2026-12-03T05:54:00.9533333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:00.9533333+00:00",
+              "finishTime": "2026-12-03T05:54:11.0933333+00:00",
+              "durationMinutes": 0.169
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:11.0933333+00:00",
+              "finishTime": "2026-12-03T05:54:39.7900000+00:00",
+              "durationMinutes": 0.478
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:54:39.7900000+00:00",
+              "finishTime": "2026-12-03T05:54:39.7966667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:39.7966667+00:00",
+              "finishTime": "2026-12-03T05:54:41.7866667+00:00",
+              "durationMinutes": 0.033
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:41.7866667+00:00",
+              "finishTime": "2026-12-03T05:54:58.4600000+00:00",
+              "durationMinutes": 0.278
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:58.4633333+00:00",
+              "finishTime": "2026-12-03T05:54:58.7066667+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:58.7066667+00:00",
+              "finishTime": "2026-12-03T05:54:59.7500000+00:00",
+              "durationMinutes": 0.017
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:59.7533333+00:00",
+              "finishTime": "2026-12-03T05:54:59.7966667+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 42.511,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "startMinute": 0,
+                "durationMinutes": 4.166
+              },
+              {
+                "repository": "arcade",
+                "startMinute": 4.186,
+                "durationMinutes": 0.19
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 4.39,
+                "durationMinutes": 0.245
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 4.39,
+                "durationMinutes": 0.262
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 4.391,
+                "durationMinutes": 0.285
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 4.392,
+                "durationMinutes": 0.31
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 4.392,
+                "durationMinutes": 8.353
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 4.395,
+                "durationMinutes": 0.234
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 4.395,
+                "durationMinutes": 0.273
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 4.396,
+                "durationMinutes": 0.201
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 4.645,
+                "durationMinutes": 0.258
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 4.684,
+                "durationMinutes": 25.96
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 4.925,
+                "durationMinutes": 0.118
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 30.663,
+                "durationMinutes": 0.494
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 30.663,
+                "durationMinutes": 1.81
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 30.666,
+                "durationMinutes": 0.256
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 32.484,
+                "durationMinutes": 0.451
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 32.945,
+                "durationMinutes": 0.544
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 33.497,
+                "durationMinutes": 2.47
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 35.982,
+                "durationMinutes": 6.529
+              }
+            ],
+            "criticalPath": [
+              "source-build-assets",
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "roslyn",
+              "msbuild",
+              "nuget-client",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "SB_Fedora43_Offline_CurrentSourceBuiltSdk_x64",
+          "agentName": "NetCore-Public-XL 2",
+          "result": "succeeded",
+          "startTime": "2026-12-03T06:02:21.0033333+00:00",
+          "finishTime": "2026-12-03T06:50:38.3966667+00:00",
+          "durationMinutes": 48.29,
+          "buildMinutes": 41.726,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:02:22.0100000+00:00",
+              "finishTime": "2026-12-03T06:02:28.8000000+00:00",
+              "durationMinutes": 0.113
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:02:28.8066667+00:00",
+              "finishTime": "2026-12-03T06:04:20.3333333+00:00",
+              "durationMinutes": 1.859
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:04:20.3333333+00:00",
+              "finishTime": "2026-12-03T06:05:54.2833333+00:00",
+              "durationMinutes": 1.566
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:05:54.2833333+00:00",
+              "finishTime": "2026-12-03T06:06:41.0900000+00:00",
+              "durationMinutes": 0.78
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:06:41.0900000+00:00",
+              "finishTime": "2026-12-03T06:06:43.9266667+00:00",
+              "durationMinutes": 0.047
+            },
+            {
+              "name": "Download Previous Build (SB_Fedora43_Offline_MsftSdk_x64 - Source Build artifacts)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:06:43.9266667+00:00",
+              "finishTime": "2026-12-03T06:07:05.2266667+00:00",
+              "durationMinutes": 0.355
+            },
+            {
+              "name": "Copy Previous Build (SB_Fedora43_Offline_MsftSdk_x64 - Source Build artifacts)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:07:05.2266667+00:00",
+              "finishTime": "2026-12-03T06:07:10.8733333+00:00",
+              "durationMinutes": 0.094
+            },
+            {
+              "name": "Clean up Previous Build (SB_Fedora43_Offline_MsftSdk_x64 - Source Build artifacts) download",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:07:10.8733333+00:00",
+              "finishTime": "2026-12-03T06:07:13.6800000+00:00",
+              "durationMinutes": 0.047
+            },
+            {
+              "name": "Prep the Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:07:13.6800000+00:00",
+              "finishTime": "2026-12-03T06:07:38.7433333+00:00",
+              "durationMinutes": 0.418
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:07:38.7433333+00:00",
+              "finishTime": "2026-12-03T06:49:22.3066667+00:00",
+              "durationMinutes": 41.726
+            },
+            {
+              "name": "Update owner of artifacts staging directory",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:49:22.3066667+00:00",
+              "finishTime": "2026-12-03T06:49:25.5433333+00:00",
+              "durationMinutes": 0.054
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:49:25.5433333+00:00",
+              "finishTime": "2026-12-03T06:49:30.2600000+00:00",
+              "durationMinutes": 0.079
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:49:30.2600000+00:00",
+              "finishTime": "2026-12-03T06:49:30.2666667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:49:30.2666667+00:00",
+              "finishTime": "2026-12-03T06:49:41.9466667+00:00",
+              "durationMinutes": 0.195
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:49:41.9466667+00:00",
+              "finishTime": "2026-12-03T06:50:18.0233333+00:00",
+              "durationMinutes": 0.601
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:50:18.0233333+00:00",
+              "finishTime": "2026-12-03T06:50:18.0300000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:50:18.0300000+00:00",
+              "finishTime": "2026-12-03T06:50:20.1000000+00:00",
+              "durationMinutes": 0.034
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:50:20.1000000+00:00",
+              "finishTime": "2026-12-03T06:50:37.0233333+00:00",
+              "durationMinutes": 0.282
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:50:37.0233333+00:00",
+              "finishTime": "2026-12-03T06:50:37.2633333+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:50:37.2633333+00:00",
+              "finishTime": "2026-12-03T06:50:38.3500000+00:00",
+              "durationMinutes": 0.018
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:50:38.3533333+00:00",
+              "finishTime": "2026-12-03T06:50:38.3933333+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 40.691,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "startMinute": 0,
+                "durationMinutes": 3.86
+              },
+              {
+                "repository": "arcade",
+                "startMinute": 3.876,
+                "durationMinutes": 0.145
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 4.031,
+                "durationMinutes": 0.221
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 4.034,
+                "durationMinutes": 0.166
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 4.035,
+                "durationMinutes": 7.73
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 4.035,
+                "durationMinutes": 0.243
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 4.035,
+                "durationMinutes": 0.175
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 4.035,
+                "durationMinutes": 0.269
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 4.039,
+                "durationMinutes": 0.246
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 4.04,
+                "durationMinutes": 0.258
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 4.218,
+                "durationMinutes": 0.223
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 4.314,
+                "durationMinutes": 24.376
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 4.46,
+                "durationMinutes": 0.107
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 28.711,
+                "durationMinutes": 0.245
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 28.712,
+                "durationMinutes": 1.597
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 28.714,
+                "durationMinutes": 0.449
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 30.318,
+                "durationMinutes": 0.382
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 30.709,
+                "durationMinutes": 0.469
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 31.184,
+                "durationMinutes": 3.4
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 34.596,
+                "durationMinutes": 6.095
+              }
+            ],
+            "criticalPath": [
+              "source-build-assets",
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "roslyn",
+              "msbuild",
+              "nuget-client",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "SB_Fedora43_Offline_MsftSdk_x64",
+          "agentName": "NetCore-Public-XL 6",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:49.3700000+00:00",
+          "finishTime": "2026-12-03T05:58:57.0800000+00:00",
+          "durationMinutes": 54.128,
+          "buildMinutes": 47.03,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:50.4100000+00:00",
+              "finishTime": "2026-12-03T05:04:55.6233333+00:00",
+              "durationMinutes": 0.087
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:55.6300000+00:00",
+              "finishTime": "2026-12-03T05:06:49.3533333+00:00",
+              "durationMinutes": 1.895
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:49.3566667+00:00",
+              "finishTime": "2026-12-03T05:07:45.3700000+00:00",
+              "durationMinutes": 0.934
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:45.3700000+00:00",
+              "finishTime": "2026-12-03T05:08:32.2200000+00:00",
+              "durationMinutes": 0.781
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:32.2200000+00:00",
+              "finishTime": "2026-12-03T05:08:34.4500000+00:00",
+              "durationMinutes": 0.037
+            },
+            {
+              "name": "Export VMR sources",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:34.4500000+00:00",
+              "finishTime": "2026-12-03T05:08:51.3933333+00:00",
+              "durationMinutes": 0.282
+            },
+            {
+              "name": "Prep the Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:51.3933333+00:00",
+              "finishTime": "2026-12-03T05:10:34.3366667+00:00",
+              "durationMinutes": 1.716
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:10:34.3366667+00:00",
+              "finishTime": "2026-12-03T05:57:36.1400000+00:00",
+              "durationMinutes": 47.03
+            },
+            {
+              "name": "Update owner of artifacts staging directory",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:57:36.1400000+00:00",
+              "finishTime": "2026-12-03T05:57:39.0566667+00:00",
+              "durationMinutes": 0.049
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:57:39.0566667+00:00",
+              "finishTime": "2026-12-03T05:57:42.3333333+00:00",
+              "durationMinutes": 0.055
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:57:42.3366667+00:00",
+              "finishTime": "2026-12-03T05:57:42.3400000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:57:42.3400000+00:00",
+              "finishTime": "2026-12-03T05:57:53.8700000+00:00",
+              "durationMinutes": 0.192
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:57:53.8700000+00:00",
+              "finishTime": "2026-12-03T05:58:36.2533333+00:00",
+              "durationMinutes": 0.706
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:58:36.2533333+00:00",
+              "finishTime": "2026-12-03T05:58:36.2600000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:58:36.2600000+00:00",
+              "finishTime": "2026-12-03T05:58:38.5200000+00:00",
+              "durationMinutes": 0.038
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:58:38.5200000+00:00",
+              "finishTime": "2026-12-03T05:58:55.3366667+00:00",
+              "durationMinutes": 0.28
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:58:55.3366667+00:00",
+              "finishTime": "2026-12-03T05:58:55.6033333+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:58:55.6033333+00:00",
+              "finishTime": "2026-12-03T05:58:57.0300000+00:00",
+              "durationMinutes": 0.024
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:58:57.0333333+00:00",
+              "finishTime": "2026-12-03T05:58:57.0766667+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 45.136,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "startMinute": 0,
+                "durationMinutes": 4.349
+              },
+              {
+                "repository": "arcade",
+                "startMinute": 4.365,
+                "durationMinutes": 0.179
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 4.557,
+                "durationMinutes": 0.26
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 4.557,
+                "durationMinutes": 0.225
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 4.557,
+                "durationMinutes": 0.255
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 4.558,
+                "durationMinutes": 0.271
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 4.559,
+                "durationMinutes": 8.277
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 4.559,
+                "durationMinutes": 0.17
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 4.564,
+                "durationMinutes": 0.229
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 4.565,
+                "durationMinutes": 0.204
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 4.783,
+                "durationMinutes": 0.223
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 4.84,
+                "durationMinutes": 26.53
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 5.019,
+                "durationMinutes": 0.13
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 31.389,
+                "durationMinutes": 1.818
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 31.39,
+                "durationMinutes": 0.272
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 31.39,
+                "durationMinutes": 0.517
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 33.219,
+                "durationMinutes": 0.454
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 33.684,
+                "durationMinutes": 0.564
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 34.256,
+                "durationMinutes": 3.02
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 37.29,
+                "durationMinutes": 7.846
+              }
+            ],
+            "criticalPath": [
+              "source-build-assets",
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "roslyn",
+              "msbuild",
+              "nuget-client",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "SB_Ubuntu2404_Offline_MsftSdk_x64",
+          "agentName": "NetCore-Public-XL 2",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:03:53.9166667+00:00",
+          "finishTime": "2026-12-03T05:55:11.9866667+00:00",
+          "durationMinutes": 51.301,
+          "buildMinutes": 44.374,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:03:54.8500000+00:00",
+              "finishTime": "2026-12-03T05:04:02.0666667+00:00",
+              "durationMinutes": 0.12
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:02.0733333+00:00",
+              "finishTime": "2026-12-03T05:05:30.2600000+00:00",
+              "durationMinutes": 1.47
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:30.2600000+00:00",
+              "finishTime": "2026-12-03T05:07:22.4366667+00:00",
+              "durationMinutes": 1.87
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:22.4366667+00:00",
+              "finishTime": "2026-12-03T05:08:09.3533333+00:00",
+              "durationMinutes": 0.782
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:09.3533333+00:00",
+              "finishTime": "2026-12-03T05:08:12.2300000+00:00",
+              "durationMinutes": 0.048
+            },
+            {
+              "name": "Prep the Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:12.2300000+00:00",
+              "finishTime": "2026-12-03T05:09:33.5366667+00:00",
+              "durationMinutes": 1.355
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:33.5366667+00:00",
+              "finishTime": "2026-12-03T05:53:55.9500000+00:00",
+              "durationMinutes": 44.374
+            },
+            {
+              "name": "Update owner of artifacts staging directory",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:53:55.9500000+00:00",
+              "finishTime": "2026-12-03T05:53:58.9666667+00:00",
+              "durationMinutes": 0.05
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:53:58.9666667+00:00",
+              "finishTime": "2026-12-03T05:54:02.5300000+00:00",
+              "durationMinutes": 0.059
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:54:02.5300000+00:00",
+              "finishTime": "2026-12-03T05:54:02.5366667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:02.5366667+00:00",
+              "finishTime": "2026-12-03T05:54:14.3800000+00:00",
+              "durationMinutes": 0.197
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:14.3800000+00:00",
+              "finishTime": "2026-12-03T05:54:52.0266667+00:00",
+              "durationMinutes": 0.627
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:54:52.0266667+00:00",
+              "finishTime": "2026-12-03T05:54:52.0300000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:52.0333333+00:00",
+              "finishTime": "2026-12-03T05:54:53.8800000+00:00",
+              "durationMinutes": 0.031
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:54:53.8800000+00:00",
+              "finishTime": "2026-12-03T05:55:10.5333333+00:00",
+              "durationMinutes": 0.278
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:55:10.5333333+00:00",
+              "finishTime": "2026-12-03T05:55:10.7733333+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:55:10.7733333+00:00",
+              "finishTime": "2026-12-03T05:55:11.9433333+00:00",
+              "durationMinutes": 0.02
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:55:11.9433333+00:00",
+              "finishTime": "2026-12-03T05:55:11.9833333+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 42.756,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "startMinute": 0,
+                "durationMinutes": 3.772
+              },
+              {
+                "repository": "arcade",
+                "startMinute": 3.788,
+                "durationMinutes": 0.146
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 3.947,
+                "durationMinutes": 0.274
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 3.947,
+                "durationMinutes": 0.229
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 3.948,
+                "durationMinutes": 0.259
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 3.948,
+                "durationMinutes": 0.182
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 3.949,
+                "durationMinutes": 7.483
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 3.949,
+                "durationMinutes": 0.239
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 3.952,
+                "durationMinutes": 0.176
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 3.953,
+                "durationMinutes": 0.237
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 4.153,
+                "durationMinutes": 0.211
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 4.23,
+                "durationMinutes": 26.773
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 4.378,
+                "durationMinutes": 0.118
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 31.02,
+                "durationMinutes": 1.579
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 31.02,
+                "durationMinutes": 0.25
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 31.021,
+                "durationMinutes": 0.449
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 32.608,
+                "durationMinutes": 0.393
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 33.009,
+                "durationMinutes": 0.484
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 33.5,
+                "durationMinutes": 2.582
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 36.094,
+                "durationMinutes": 6.662
+              }
+            ],
+            "criticalPath": [
+              "source-build-assets",
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "roslyn",
+              "msbuild",
+              "nuget-client",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "SB_Ubuntu2404Arm64_Offline_MsftSdk_arm64",
+          "agentName": "Docker-Linux-Arm-Public 1",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:00:57.4433333+00:00",
+          "finishTime": "2026-12-03T06:59:04.7766667+00:00",
+          "durationMinutes": 118.122,
+          "buildMinutes": 109.573,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:00:58.5933333+00:00",
+              "finishTime": "2026-12-03T05:01:05.0700000+00:00",
+              "durationMinutes": 0.108
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:01:05.0800000+00:00",
+              "finishTime": "2026-12-03T05:02:21.5433333+00:00",
+              "durationMinutes": 1.274
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:02:21.5433333+00:00",
+              "finishTime": "2026-12-03T05:03:48.1466667+00:00",
+              "durationMinutes": 1.443
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:03:48.1466667+00:00",
+              "finishTime": "2026-12-03T05:04:46.4700000+00:00",
+              "durationMinutes": 0.972
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:46.4700000+00:00",
+              "finishTime": "2026-12-03T05:04:49.3966667+00:00",
+              "durationMinutes": 0.049
+            },
+            {
+              "name": "Prep the Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:49.3966667+00:00",
+              "finishTime": "2026-12-03T05:06:27.9866667+00:00",
+              "durationMinutes": 1.643
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:27.9866667+00:00",
+              "finishTime": "2026-12-03T06:56:02.3700000+00:00",
+              "durationMinutes": 109.573
+            },
+            {
+              "name": "Update owner of artifacts staging directory",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:56:02.3700000+00:00",
+              "finishTime": "2026-12-03T06:56:05.7000000+00:00",
+              "durationMinutes": 0.056
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:56:05.7000000+00:00",
+              "finishTime": "2026-12-03T06:56:11.2533333+00:00",
+              "durationMinutes": 0.093
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:56:11.2533333+00:00",
+              "finishTime": "2026-12-03T06:56:11.2633333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:56:11.2633333+00:00",
+              "finishTime": "2026-12-03T06:56:39.4866667+00:00",
+              "durationMinutes": 0.47
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:56:39.4866667+00:00",
+              "finishTime": "2026-12-03T06:58:44.1800000+00:00",
+              "durationMinutes": 2.078
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:58:44.1800000+00:00",
+              "finishTime": "2026-12-03T06:58:44.1866667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:58:44.1866667+00:00",
+              "finishTime": "2026-12-03T06:58:46.4600000+00:00",
+              "durationMinutes": 0.038
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:58:46.4600000+00:00",
+              "finishTime": "2026-12-03T06:59:03.4666667+00:00",
+              "durationMinutes": 0.283
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:59:03.4666667+00:00",
+              "finishTime": "2026-12-03T06:59:03.7433333+00:00",
+              "durationMinutes": 0.005
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:59:03.7433333+00:00",
+              "finishTime": "2026-12-03T06:59:04.7333333+00:00",
+              "durationMinutes": 0.016
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:59:04.7366667+00:00",
+              "finishTime": "2026-12-03T06:59:04.7733333+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 107.184,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "startMinute": 0,
+                "durationMinutes": 10.287
+              },
+              {
+                "repository": "arcade",
+                "startMinute": 10.309,
+                "durationMinutes": 0.466
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 10.805,
+                "durationMinutes": 0.512
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 10.809,
+                "durationMinutes": 0.371
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 10.812,
+                "durationMinutes": 0.445
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 11.187,
+                "durationMinutes": 0.273
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 11.262,
+                "durationMinutes": 18.716
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 11.322,
+                "durationMinutes": 0.249
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 11.465,
+                "durationMinutes": 0.423
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 11.588,
+                "durationMinutes": 0.657
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 11.892,
+                "durationMinutes": 0.3
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 12.204,
+                "durationMinutes": 66.505
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 12.263,
+                "durationMinutes": 0.228
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 78.737,
+                "durationMinutes": 5.299
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 78.738,
+                "durationMinutes": 0.886
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 78.747,
+                "durationMinutes": 1.878
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 84.047,
+                "durationMinutes": 1.334
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 85.39,
+                "durationMinutes": 1.101
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 86.499,
+                "durationMinutes": 6.369
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 92.885,
+                "durationMinutes": 14.299
+              }
+            ],
+            "criticalPath": [
+              "source-build-assets",
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "roslyn",
+              "msbuild",
+              "nuget-client",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "tvOS_Shortstack_arm64",
+          "agentName": "Azure Pipelines 23",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:00:40.8366667+00:00",
+          "finishTime": "2026-12-03T07:59:26.9000000+00:00",
+          "durationMinutes": 178.768,
+          "buildMinutes": 161.207,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:00:41.1800000+00:00",
+              "finishTime": "2026-12-03T05:00:59.5833333+00:00",
+              "durationMinutes": 0.307
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:00:59.6566667+00:00",
+              "finishTime": "2026-12-03T05:08:33.4733333+00:00",
+              "durationMinutes": 7.564
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:33.4766667+00:00",
+              "finishTime": "2026-12-03T05:09:27.6466667+00:00",
+              "durationMinutes": 0.903
+            },
+            {
+              "name": "Select Xcode 26",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:27.6833333+00:00",
+              "finishTime": "2026-12-03T05:09:46.6900000+00:00",
+              "durationMinutes": 0.317
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:46.6933333+00:00",
+              "finishTime": "2026-12-03T05:09:47.8133333+00:00",
+              "durationMinutes": 0.019
+            },
+            {
+              "name": "Reclaim disk space from unused simulator runtimes",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:47.8133333+00:00",
+              "finishTime": "2026-12-03T05:15:21.8533333+00:00",
+              "durationMinutes": 5.567
+            },
+            {
+              "name": "Install dependencies",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:15:21.8566667+00:00",
+              "finishTime": "2026-12-03T05:15:56.6400000+00:00",
+              "durationMinutes": 0.58
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:15:56.6433333+00:00",
+              "finishTime": "2026-12-03T07:57:09.0633333+00:00",
+              "durationMinutes": 161.207
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:57:09.1300000+00:00",
+              "finishTime": "2026-12-03T07:58:21.1766667+00:00",
+              "durationMinutes": 1.201
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:58:21.1766667+00:00",
+              "finishTime": "2026-12-03T07:58:23.0300000+00:00",
+              "durationMinutes": 0.031
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:58:23.0333333+00:00",
+              "finishTime": "2026-12-03T07:58:25.6633333+00:00",
+              "durationMinutes": 0.044
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T07:58:25.6800000+00:00",
+              "finishTime": "2026-12-03T07:58:25.7400000+00:00",
+              "durationMinutes": 0.001
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:58:25.7400000+00:00",
+              "finishTime": "2026-12-03T07:58:41.2400000+00:00",
+              "durationMinutes": 0.258
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:58:41.2400000+00:00",
+              "finishTime": "2026-12-03T07:58:46.2266667+00:00",
+              "durationMinutes": 0.083
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T07:58:46.2266667+00:00",
+              "finishTime": "2026-12-03T07:58:46.2466667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:58:46.2466667+00:00",
+              "finishTime": "2026-12-03T07:59:00.1000000+00:00",
+              "durationMinutes": 0.231
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T07:59:00.1000000+00:00",
+              "finishTime": "2026-12-03T07:59:00.1266667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:59:00.1266667+00:00",
+              "finishTime": "2026-12-03T07:59:01.3500000+00:00",
+              "durationMinutes": 0.02
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:59:01.3500000+00:00",
+              "finishTime": "2026-12-03T07:59:04.0800000+00:00",
+              "durationMinutes": 0.046
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:59:04.0833333+00:00",
+              "finishTime": "2026-12-03T07:59:22.7766667+00:00",
+              "durationMinutes": 0.312
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:59:22.7800000+00:00",
+              "finishTime": "2026-12-03T07:59:23.9600000+00:00",
+              "durationMinutes": 0.02
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:59:23.9700000+00:00",
+              "finishTime": "2026-12-03T07:59:26.8000000+00:00",
+              "durationMinutes": 0.047
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 155.191,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 4.293
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 4.32,
+                "durationMinutes": 0.899
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 4.321,
+                "durationMinutes": 0.838
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 5.235,
+                "durationMinutes": 149.955
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime"
+            ]
+          }
+        },
+        {
+          "jobName": "tvOSSimulator_Shortstack_arm64",
+          "agentName": "Azure Pipelines 25",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:00:48.2266667+00:00",
+          "finishTime": "2026-12-03T06:01:00.5000000+00:00",
+          "durationMinutes": 60.205,
+          "buildMinutes": 52.8,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:00:48.9366667+00:00",
+              "finishTime": "2026-12-03T05:01:10.4533333+00:00",
+              "durationMinutes": 0.359
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:01:10.7000000+00:00",
+              "finishTime": "2026-12-03T05:04:53.0200000+00:00",
+              "durationMinutes": 3.705
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:53.0666667+00:00",
+              "finishTime": "2026-12-03T05:05:42.3433333+00:00",
+              "durationMinutes": 0.821
+            },
+            {
+              "name": "Select Xcode 26",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:42.3466667+00:00",
+              "finishTime": "2026-12-03T05:05:50.7633333+00:00",
+              "durationMinutes": 0.14
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:50.7633333+00:00",
+              "finishTime": "2026-12-03T05:05:51.0066667+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Reclaim disk space from unused simulator runtimes",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:05:51.0100000+00:00",
+              "finishTime": "2026-12-03T05:06:52.5166667+00:00",
+              "durationMinutes": 1.025
+            },
+            {
+              "name": "Install dependencies",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:52.5166667+00:00",
+              "finishTime": "2026-12-03T05:07:12.3133333+00:00",
+              "durationMinutes": 0.33
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:12.3166667+00:00",
+              "finishTime": "2026-12-03T06:00:00.2900000+00:00",
+              "durationMinutes": 52.8
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:00.2933333+00:00",
+              "finishTime": "2026-12-03T06:00:17.9600000+00:00",
+              "durationMinutes": 0.294
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:17.9633333+00:00",
+              "finishTime": "2026-12-03T06:00:18.5200000+00:00",
+              "durationMinutes": 0.009
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:18.5200000+00:00",
+              "finishTime": "2026-12-03T06:00:18.7866667+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:00:18.7866667+00:00",
+              "finishTime": "2026-12-03T06:00:18.8000000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:18.8000000+00:00",
+              "finishTime": "2026-12-03T06:00:28.1333333+00:00",
+              "durationMinutes": 0.156
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:28.1333333+00:00",
+              "finishTime": "2026-12-03T06:00:31.4033333+00:00",
+              "durationMinutes": 0.054
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:00:31.4033333+00:00",
+              "finishTime": "2026-12-03T06:00:31.4133333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:31.4133333+00:00",
+              "finishTime": "2026-12-03T06:00:41.0266667+00:00",
+              "durationMinutes": 0.16
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:00:41.0266667+00:00",
+              "finishTime": "2026-12-03T06:00:41.0400000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:41.0400000+00:00",
+              "finishTime": "2026-12-03T06:00:41.5933333+00:00",
+              "durationMinutes": 0.009
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:41.5933333+00:00",
+              "finishTime": "2026-12-03T06:00:43.1166667+00:00",
+              "durationMinutes": 0.025
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:43.1166667+00:00",
+              "finishTime": "2026-12-03T06:00:59.1200000+00:00",
+              "durationMinutes": 0.267
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:59.1233333+00:00",
+              "finishTime": "2026-12-03T06:00:59.4266667+00:00",
+              "durationMinutes": 0.005
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:00:59.4300000+00:00",
+              "finishTime": "2026-12-03T06:01:00.4800000+00:00",
+              "durationMinutes": 0.018
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 50.351,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 2.273
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 2.29,
+                "durationMinutes": 0.56
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 2.29,
+                "durationMinutes": 0.531
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 2.857,
+                "durationMinutes": 47.494
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime"
+            ]
+          }
+        },
+        {
+          "jobName": "Ubuntu2404_Ubuntu_BuildTests_x64",
+          "agentName": "NetCore-Public-XL 23",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:27.8633333+00:00",
+          "finishTime": "2026-12-03T06:17:56.2233333+00:00",
+          "durationMinutes": 73.473,
+          "buildMinutes": 61.276,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:28.7866667+00:00",
+              "finishTime": "2026-12-03T05:04:36.1300000+00:00",
+              "durationMinutes": 0.122
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:36.1366667+00:00",
+              "finishTime": "2026-12-03T05:06:16.2300000+00:00",
+              "durationMinutes": 1.668
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:06:16.2300000+00:00",
+              "finishTime": "2026-12-03T05:07:54.1200000+00:00",
+              "durationMinutes": 1.632
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:54.1200000+00:00",
+              "finishTime": "2026-12-03T05:08:40.9366667+00:00",
+              "durationMinutes": 0.78
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:40.9400000+00:00",
+              "finishTime": "2026-12-03T05:08:44.2666667+00:00",
+              "durationMinutes": 0.055
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:44.2666667+00:00",
+              "finishTime": "2026-12-03T06:10:00.8166667+00:00",
+              "durationMinutes": 61.276
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:10:00.8166667+00:00",
+              "finishTime": "2026-12-03T06:16:20.0300000+00:00",
+              "durationMinutes": 6.32
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:16:20.0300000+00:00",
+              "finishTime": "2026-12-03T06:16:25.5033333+00:00",
+              "durationMinutes": 0.091
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:16:25.5033333+00:00",
+              "finishTime": "2026-12-03T06:16:28.3466667+00:00",
+              "durationMinutes": 0.047
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:16:28.3466667+00:00",
+              "finishTime": "2026-12-03T06:16:28.3533333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:16:28.3533333+00:00",
+              "finishTime": "2026-12-03T06:16:47.6366667+00:00",
+              "durationMinutes": 0.321
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:16:47.6366667+00:00",
+              "finishTime": "2026-12-03T06:16:56.5333333+00:00",
+              "durationMinutes": 0.148
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:16:56.5333333+00:00",
+              "finishTime": "2026-12-03T06:17:06.0600000+00:00",
+              "durationMinutes": 0.159
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:17:06.0600000+00:00",
+              "finishTime": "2026-12-03T06:17:28.2833333+00:00",
+              "durationMinutes": 0.37
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:17:28.2833333+00:00",
+              "finishTime": "2026-12-03T06:17:28.2900000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:17:28.2900000+00:00",
+              "finishTime": "2026-12-03T06:17:33.6466667+00:00",
+              "durationMinutes": 0.089
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:17:33.6466667+00:00",
+              "finishTime": "2026-12-03T06:17:35.7133333+00:00",
+              "durationMinutes": 0.034
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:17:35.7133333+00:00",
+              "finishTime": "2026-12-03T06:17:52.3500000+00:00",
+              "durationMinutes": 0.277
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:17:52.3500000+00:00",
+              "finishTime": "2026-12-03T06:17:52.5933333+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:17:52.5933333+00:00",
+              "finishTime": "2026-12-03T06:17:55.5433333+00:00",
+              "durationMinutes": 0.049
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:17:55.5433333+00:00",
+              "finishTime": "2026-12-03T06:17:55.5866667+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 60.668,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 1.013
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 1.018,
+                "durationMinutes": 0.368
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 1.018,
+                "durationMinutes": 0.609
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 1.021,
+                "durationMinutes": 4.472
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 1.023,
+                "durationMinutes": 0.676
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 1.023,
+                "durationMinutes": 6.329
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 1.023,
+                "durationMinutes": 18.607
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 1.024,
+                "durationMinutes": 0.62
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 1.024,
+                "durationMinutes": 0.342
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 1.024,
+                "durationMinutes": 0.492
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 1.029,
+                "durationMinutes": 0.462
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 1.39,
+                "durationMinutes": 0.854
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 1.515,
+                "durationMinutes": 3.565
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.716,
+                "durationMinutes": 45.098
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 1.717,
+                "durationMinutes": 14.54
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 2.256,
+                "durationMinutes": 0.546
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 46.816,
+                "durationMinutes": 0.444
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 46.816,
+                "durationMinutes": 1.694
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 48.513,
+                "durationMinutes": 5.617
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 54.137,
+                "durationMinutes": 6.531
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "efcore",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "Wasi_Shortstack_wasm",
+          "agentName": "NetCore-Public 31",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:04:18.6366667+00:00",
+          "finishTime": "2026-12-03T05:34:55.4666667+00:00",
+          "durationMinutes": 30.614,
+          "buildMinutes": 25.107,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:19.7633333+00:00",
+              "finishTime": "2026-12-03T05:04:27.1700000+00:00",
+              "durationMinutes": 0.123
+            },
+            {
+              "name": "Initialize containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:04:27.1766667+00:00",
+              "finishTime": "2026-12-03T05:07:08.3866667+00:00",
+              "durationMinutes": 2.687
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:08.3866667+00:00",
+              "finishTime": "2026-12-03T05:07:46.5266667+00:00",
+              "durationMinutes": 0.636
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:07:46.5266667+00:00",
+              "finishTime": "2026-12-03T05:08:33.5366667+00:00",
+              "durationMinutes": 0.784
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:33.5400000+00:00",
+              "finishTime": "2026-12-03T05:08:36.5500000+00:00",
+              "durationMinutes": 0.05
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:36.5500000+00:00",
+              "finishTime": "2026-12-03T05:33:42.9700000+00:00",
+              "durationMinutes": 25.107
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:33:42.9700000+00:00",
+              "finishTime": "2026-12-03T05:33:51.2366667+00:00",
+              "durationMinutes": 0.138
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:33:51.2366667+00:00",
+              "finishTime": "2026-12-03T05:33:55.2833333+00:00",
+              "durationMinutes": 0.067
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:33:55.2833333+00:00",
+              "finishTime": "2026-12-03T05:33:59.1933333+00:00",
+              "durationMinutes": 0.065
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:33:59.1933333+00:00",
+              "finishTime": "2026-12-03T05:33:59.1966667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:33:59.2000000+00:00",
+              "finishTime": "2026-12-03T05:34:08.7666667+00:00",
+              "durationMinutes": 0.159
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:34:08.7666667+00:00",
+              "finishTime": "2026-12-03T05:34:18.9533333+00:00",
+              "durationMinutes": 0.17
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:34:18.9533333+00:00",
+              "finishTime": "2026-12-03T05:34:18.9600000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:34:18.9600000+00:00",
+              "finishTime": "2026-12-03T05:34:29.0366667+00:00",
+              "durationMinutes": 0.168
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T05:34:29.0366667+00:00",
+              "finishTime": "2026-12-03T05:34:29.0433333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:34:29.0433333+00:00",
+              "finishTime": "2026-12-03T05:34:33.8100000+00:00",
+              "durationMinutes": 0.079
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:34:33.8100000+00:00",
+              "finishTime": "2026-12-03T05:34:36.1433333+00:00",
+              "durationMinutes": 0.039
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:34:36.1433333+00:00",
+              "finishTime": "2026-12-03T05:34:52.8633333+00:00",
+              "durationMinutes": 0.279
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:34:52.8633333+00:00",
+              "finishTime": "2026-12-03T05:34:53.1233333+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Stop Containers",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:34:53.1233333+00:00",
+              "finishTime": "2026-12-03T05:34:54.4133333+00:00",
+              "durationMinutes": 0.022
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:34:54.4133333+00:00",
+              "finishTime": "2026-12-03T05:34:54.4533333+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 24.527,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.982
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.993,
+                "durationMinutes": 0.329
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.993,
+                "durationMinutes": 0.328
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.328,
+                "durationMinutes": 23.199
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "cecil",
+              "runtime"
+            ]
+          }
+        },
+        {
+          "jobName": "Windows_arm64",
+          "agentName": "NetCore-Public-XL 18",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:08:56.1133333+00:00",
+          "finishTime": "2026-12-03T06:54:35.6133333+00:00",
+          "durationMinutes": 105.658,
+          "buildMinutes": 101.612,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:56.2566667+00:00",
+              "finishTime": "2026-12-03T05:09:01.9233333+00:00",
+              "durationMinutes": 0.094
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:01.9300000+00:00",
+              "finishTime": "2026-12-03T05:10:31.6000000+00:00",
+              "durationMinutes": 1.494
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:10:31.6000000+00:00",
+              "finishTime": "2026-12-03T05:11:19.4433333+00:00",
+              "durationMinutes": 0.797
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:19.4433333+00:00",
+              "finishTime": "2026-12-03T05:11:21.7166667+00:00",
+              "durationMinutes": 0.038
+            },
+            {
+              "name": "Install Node 24.14.1",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:21.7166667+00:00",
+              "finishTime": "2026-12-03T05:11:33.4900000+00:00",
+              "durationMinutes": 0.196
+            },
+            {
+              "name": "Enable WER LocalDumps for crossgen2",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:33.4900000+00:00",
+              "finishTime": "2026-12-03T05:11:42.3133333+00:00",
+              "durationMinutes": 0.147
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:42.3133333+00:00",
+              "finishTime": "2026-12-03T06:53:19.0100000+00:00",
+              "durationMinutes": 101.612
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:53:19.0266667+00:00",
+              "finishTime": "2026-12-03T06:53:31.6200000+00:00",
+              "durationMinutes": 0.21
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:53:31.6200000+00:00",
+              "finishTime": "2026-12-03T06:53:32.6300000+00:00",
+              "durationMinutes": 0.017
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:53:32.6300000+00:00",
+              "finishTime": "2026-12-03T06:53:32.8400000+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:53:32.8400000+00:00",
+              "finishTime": "2026-12-03T06:53:32.8633333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:53:32.8633333+00:00",
+              "finishTime": "2026-12-03T06:53:42.6900000+00:00",
+              "durationMinutes": 0.164
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:53:42.6900000+00:00",
+              "finishTime": "2026-12-03T06:53:46.5666667+00:00",
+              "durationMinutes": 0.065
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:53:46.5666667+00:00",
+              "finishTime": "2026-12-03T06:53:46.5833333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:53:46.5866667+00:00",
+              "finishTime": "2026-12-03T06:54:14.9966667+00:00",
+              "durationMinutes": 0.474
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:54:14.9966667+00:00",
+              "finishTime": "2026-12-03T06:54:15.0033333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:54:15.0033333+00:00",
+              "finishTime": "2026-12-03T06:54:17.5800000+00:00",
+              "durationMinutes": 0.043
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:54:17.5800000+00:00",
+              "finishTime": "2026-12-03T06:54:18.6733333+00:00",
+              "durationMinutes": 0.018
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:54:18.6733333+00:00",
+              "finishTime": "2026-12-03T06:54:35.2533333+00:00",
+              "durationMinutes": 0.276
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:54:35.2533333+00:00",
+              "finishTime": "2026-12-03T06:54:35.5733333+00:00",
+              "durationMinutes": 0.005
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:54:35.5766667+00:00",
+              "finishTime": "2026-12-03T06:54:35.6000000+00:00",
+              "durationMinutes": 0.0
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 100.972,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.697
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 0.722,
+                "durationMinutes": 0.486
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.73,
+                "durationMinutes": 0.682
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 0.73,
+                "durationMinutes": 0.626
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 0.73,
+                "durationMinutes": 7.691
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 0.735,
+                "durationMinutes": 0.526
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.736,
+                "durationMinutes": 0.497
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 0.766,
+                "durationMinutes": 17.637
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 0.77,
+                "durationMinutes": 6.988
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 0.803,
+                "durationMinutes": 0.514
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 1.435,
+                "durationMinutes": 7.385
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 1.463,
+                "durationMinutes": 16.975
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.481,
+                "durationMinutes": 66.647
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 68.161,
+                "durationMinutes": 4.151
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 68.161,
+                "durationMinutes": 1.936
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 68.161,
+                "durationMinutes": 3.887
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 72.073,
+                "durationMinutes": 15.518
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 72.335,
+                "durationMinutes": 6.271
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 78.633,
+                "durationMinutes": 3.503
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 87.624,
+                "durationMinutes": 13.348
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "efcore",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "Windows_BuildTests_x64",
+          "agentName": "NetCore-Public-XL 24",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:09:47.7300000+00:00",
+          "finishTime": "2026-12-03T06:54:15.6633333+00:00",
+          "durationMinutes": 104.466,
+          "buildMinutes": 93.436,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:47.9333333+00:00",
+              "finishTime": "2026-12-03T05:09:53.4300000+00:00",
+              "durationMinutes": 0.092
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:53.4400000+00:00",
+              "finishTime": "2026-12-03T05:11:23.1700000+00:00",
+              "durationMinutes": 1.496
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:23.1700000+00:00",
+              "finishTime": "2026-12-03T05:12:10.9333333+00:00",
+              "durationMinutes": 0.796
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:12:10.9366667+00:00",
+              "finishTime": "2026-12-03T05:12:15.1000000+00:00",
+              "durationMinutes": 0.069
+            },
+            {
+              "name": "Install Node 24.14.1",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:12:15.1000000+00:00",
+              "finishTime": "2026-12-03T05:12:26.4733333+00:00",
+              "durationMinutes": 0.19
+            },
+            {
+              "name": "Enable WER LocalDumps for crossgen2",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:12:26.4733333+00:00",
+              "finishTime": "2026-12-03T05:12:42.3066667+00:00",
+              "durationMinutes": 0.264
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:12:42.3066667+00:00",
+              "finishTime": "2026-12-03T06:46:08.4833333+00:00",
+              "durationMinutes": 93.436
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:46:08.5466667+00:00",
+              "finishTime": "2026-12-03T06:53:00.3533333+00:00",
+              "durationMinutes": 6.863
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:53:00.3566667+00:00",
+              "finishTime": "2026-12-03T06:53:01.8100000+00:00",
+              "durationMinutes": 0.024
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:53:01.8100000+00:00",
+              "finishTime": "2026-12-03T06:53:01.9933333+00:00",
+              "durationMinutes": 0.003
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:53:01.9933333+00:00",
+              "finishTime": "2026-12-03T06:53:02.0000000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:53:02.0000000+00:00",
+              "finishTime": "2026-12-03T06:53:18.3666667+00:00",
+              "durationMinutes": 0.273
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:53:18.3666667+00:00",
+              "finishTime": "2026-12-03T06:53:23.5433333+00:00",
+              "durationMinutes": 0.086
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:53:23.5433333+00:00",
+              "finishTime": "2026-12-03T06:53:25.8366667+00:00",
+              "durationMinutes": 0.038
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:53:25.8366667+00:00",
+              "finishTime": "2026-12-03T06:53:57.0766667+00:00",
+              "durationMinutes": 0.521
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:53:57.0766667+00:00",
+              "finishTime": "2026-12-03T06:53:57.0833333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:53:57.0833333+00:00",
+              "finishTime": "2026-12-03T06:53:57.4733333+00:00",
+              "durationMinutes": 0.006
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:53:57.4733333+00:00",
+              "finishTime": "2026-12-03T06:53:58.8466667+00:00",
+              "durationMinutes": 0.023
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:53:58.8466667+00:00",
+              "finishTime": "2026-12-03T06:54:15.3133333+00:00",
+              "durationMinutes": 0.274
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:54:15.3133333+00:00",
+              "finishTime": "2026-12-03T06:54:15.6200000+00:00",
+              "durationMinutes": 0.005
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:54:15.6233333+00:00",
+              "finishTime": "2026-12-03T06:54:15.6466667+00:00",
+              "durationMinutes": 0.0
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 92.875,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 1.155
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 1.184,
+                "durationMinutes": 0.452
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 1.188,
+                "durationMinutes": 0.784
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 1.188,
+                "durationMinutes": 1.003
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 1.188,
+                "durationMinutes": 0.748
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 1.189,
+                "durationMinutes": 0.678
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 1.218,
+                "durationMinutes": 0.651
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 1.219,
+                "durationMinutes": 17.974
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 1.219,
+                "durationMinutes": 8.532
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 1.22,
+                "durationMinutes": 7.301
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 1.781,
+                "durationMinutes": 8.711
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 2.266,
+                "durationMinutes": 18.415
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 2.277,
+                "durationMinutes": 62.938
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 65.247,
+                "durationMinutes": 3.88
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 65.25,
+                "durationMinutes": 1.872
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 65.263,
+                "durationMinutes": 3.146
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 68.444,
+                "durationMinutes": 15.799
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 69.153,
+                "durationMinutes": 6.353
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 75.532,
+                "durationMinutes": 2.153
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 84.273,
+                "durationMinutes": 8.602
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "efcore",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "Windows_Pgo_arm64",
+          "agentName": "NetCore-Public-XL 20",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:08:42.3200000+00:00",
+          "finishTime": "2026-12-03T06:41:21.1366667+00:00",
+          "durationMinutes": 92.647,
+          "buildMinutes": 88.651,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:42.5000000+00:00",
+              "finishTime": "2026-12-03T05:08:50.4933333+00:00",
+              "durationMinutes": 0.133
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:50.5033333+00:00",
+              "finishTime": "2026-12-03T05:10:29.8500000+00:00",
+              "durationMinutes": 1.656
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:10:29.8500000+00:00",
+              "finishTime": "2026-12-03T05:11:17.3733333+00:00",
+              "durationMinutes": 0.792
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:17.3733333+00:00",
+              "finishTime": "2026-12-03T05:11:19.7133333+00:00",
+              "durationMinutes": 0.039
+            },
+            {
+              "name": "Install Node 24.14.1",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:19.7133333+00:00",
+              "finishTime": "2026-12-03T05:11:30.7700000+00:00",
+              "durationMinutes": 0.184
+            },
+            {
+              "name": "Enable WER LocalDumps for crossgen2",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:30.7733333+00:00",
+              "finishTime": "2026-12-03T05:11:39.1366667+00:00",
+              "durationMinutes": 0.139
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:39.1366667+00:00",
+              "finishTime": "2026-12-03T06:40:18.2200000+00:00",
+              "durationMinutes": 88.651
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:40:18.2333333+00:00",
+              "finishTime": "2026-12-03T06:40:30.9166667+00:00",
+              "durationMinutes": 0.211
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:40:30.9166667+00:00",
+              "finishTime": "2026-12-03T06:40:31.6833333+00:00",
+              "durationMinutes": 0.013
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:40:31.6833333+00:00",
+              "finishTime": "2026-12-03T06:40:31.8833333+00:00",
+              "durationMinutes": 0.003
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:40:31.8833333+00:00",
+              "finishTime": "2026-12-03T06:40:31.8900000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:40:31.8900000+00:00",
+              "finishTime": "2026-12-03T06:40:42.2400000+00:00",
+              "durationMinutes": 0.172
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:40:42.2400000+00:00",
+              "finishTime": "2026-12-03T06:40:47.6600000+00:00",
+              "durationMinutes": 0.09
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:40:47.6600000+00:00",
+              "finishTime": "2026-12-03T06:40:47.6666667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:40:47.6666667+00:00",
+              "finishTime": "2026-12-03T06:41:02.9166667+00:00",
+              "durationMinutes": 0.254
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:41:02.9166667+00:00",
+              "finishTime": "2026-12-03T06:41:02.9300000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:41:02.9300000+00:00",
+              "finishTime": "2026-12-03T06:41:03.4500000+00:00",
+              "durationMinutes": 0.009
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:41:03.4500000+00:00",
+              "finishTime": "2026-12-03T06:41:04.4666667+00:00",
+              "durationMinutes": 0.017
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:41:04.4666667+00:00",
+              "finishTime": "2026-12-03T06:41:20.8000000+00:00",
+              "durationMinutes": 0.272
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:41:20.8000000+00:00",
+              "finishTime": "2026-12-03T06:41:21.1033333+00:00",
+              "durationMinutes": 0.005
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:41:21.1066667+00:00",
+              "finishTime": "2026-12-03T06:41:21.1266667+00:00",
+              "durationMinutes": 0.0
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 88.055,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.64
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.67,
+                "durationMinutes": 0.79
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 0.67,
+                "durationMinutes": 6.171
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 0.67,
+                "durationMinutes": 18.316
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 0.676,
+                "durationMinutes": 0.792
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.676,
+                "durationMinutes": 0.752
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 0.678,
+                "durationMinutes": 0.483
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 0.707,
+                "durationMinutes": 0.56
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 0.709,
+                "durationMinutes": 0.615
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 0.711,
+                "durationMinutes": 6.792
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 1.307,
+                "durationMinutes": 7.807
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 1.514,
+                "durationMinutes": 15.447
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.526,
+                "durationMinutes": 61.5
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 63.058,
+                "durationMinutes": 1.366
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 63.058,
+                "durationMinutes": 2.614
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 63.059,
+                "durationMinutes": 2.284
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 65.43,
+                "durationMinutes": 14.396
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 65.695,
+                "durationMinutes": 5.834
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 71.556,
+                "durationMinutes": 2.349
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 79.852,
+                "durationMinutes": 8.204
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "cecil",
+              "runtime",
+              "efcore",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "Windows_Pgo_x64",
+          "agentName": "NetCore-Public-XL 19",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:08:26.0466667+00:00",
+          "finishTime": "2026-12-03T06:29:30.2900000+00:00",
+          "durationMinutes": 81.071,
+          "buildMinutes": 77.339,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:26.2333333+00:00",
+              "finishTime": "2026-12-03T05:08:33.9366667+00:00",
+              "durationMinutes": 0.128
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:33.9433333+00:00",
+              "finishTime": "2026-12-03T05:09:59.6800000+00:00",
+              "durationMinutes": 1.429
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:59.6800000+00:00",
+              "finishTime": "2026-12-03T05:10:47.2300000+00:00",
+              "durationMinutes": 0.792
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:10:47.2300000+00:00",
+              "finishTime": "2026-12-03T05:10:49.3500000+00:00",
+              "durationMinutes": 0.035
+            },
+            {
+              "name": "Install Node 24.14.1",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:10:49.3500000+00:00",
+              "finishTime": "2026-12-03T05:11:01.3366667+00:00",
+              "durationMinutes": 0.2
+            },
+            {
+              "name": "Enable WER LocalDumps for crossgen2",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:01.3366667+00:00",
+              "finishTime": "2026-12-03T05:11:10.6100000+00:00",
+              "durationMinutes": 0.155
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:10.6133333+00:00",
+              "finishTime": "2026-12-03T06:28:30.9433333+00:00",
+              "durationMinutes": 77.339
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:28:30.9533333+00:00",
+              "finishTime": "2026-12-03T06:28:42.8266667+00:00",
+              "durationMinutes": 0.198
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:28:42.8266667+00:00",
+              "finishTime": "2026-12-03T06:28:43.6600000+00:00",
+              "durationMinutes": 0.014
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:28:43.6633333+00:00",
+              "finishTime": "2026-12-03T06:28:43.8633333+00:00",
+              "durationMinutes": 0.003
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:28:43.8633333+00:00",
+              "finishTime": "2026-12-03T06:28:43.8666667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:28:43.8666667+00:00",
+              "finishTime": "2026-12-03T06:28:52.8100000+00:00",
+              "durationMinutes": 0.149
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:28:52.8100000+00:00",
+              "finishTime": "2026-12-03T06:28:58.4766667+00:00",
+              "durationMinutes": 0.094
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:28:58.4766667+00:00",
+              "finishTime": "2026-12-03T06:28:58.4833333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:28:58.4833333+00:00",
+              "finishTime": "2026-12-03T06:29:12.0700000+00:00",
+              "durationMinutes": 0.226
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:29:12.0700000+00:00",
+              "finishTime": "2026-12-03T06:29:12.0766667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:29:12.0766667+00:00",
+              "finishTime": "2026-12-03T06:29:12.5900000+00:00",
+              "durationMinutes": 0.009
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:29:12.5900000+00:00",
+              "finishTime": "2026-12-03T06:29:13.7800000+00:00",
+              "durationMinutes": 0.02
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:29:13.7800000+00:00",
+              "finishTime": "2026-12-03T06:29:29.9600000+00:00",
+              "durationMinutes": 0.27
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:29:29.9600000+00:00",
+              "finishTime": "2026-12-03T06:29:30.2566667+00:00",
+              "durationMinutes": 0.005
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:29:30.2600000+00:00",
+              "finishTime": "2026-12-03T06:29:30.2800000+00:00",
+              "durationMinutes": 0.0
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 76.853,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.65
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 0.679,
+                "durationMinutes": 6.112
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.679,
+                "durationMinutes": 0.563
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 0.679,
+                "durationMinutes": 0.531
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 0.679,
+                "durationMinutes": 0.44
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 0.683,
+                "durationMinutes": 5.685
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 0.685,
+                "durationMinutes": 16.18
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 0.711,
+                "durationMinutes": 0.433
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 0.715,
+                "durationMinutes": 0.398
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.743,
+                "durationMinutes": 0.453
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 1.163,
+                "durationMinutes": 6.863
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 1.286,
+                "durationMinutes": 13.813
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.293,
+                "durationMinutes": 52.589
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 53.91,
+                "durationMinutes": 0.639
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 53.913,
+                "durationMinutes": 2.051
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 53.925,
+                "durationMinutes": 2.347
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 56.058,
+                "durationMinutes": 14.053
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 56.293,
+                "durationMinutes": 5.599
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 61.916,
+                "durationMinutes": 2.199
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 70.138,
+                "durationMinutes": 6.715
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "efcore",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "Windows_Pgo_x86",
+          "agentName": "NetCore-Public-XL 21",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:09:05.4800000+00:00",
+          "finishTime": "2026-12-03T06:12:48.4300000+00:00",
+          "durationMinutes": 63.716,
+          "buildMinutes": 60.307,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:05.6466667+00:00",
+              "finishTime": "2026-12-03T05:09:11.1566667+00:00",
+              "durationMinutes": 0.092
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:11.1666667+00:00",
+              "finishTime": "2026-12-03T05:10:37.4300000+00:00",
+              "durationMinutes": 1.438
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:10:37.4333333+00:00",
+              "finishTime": "2026-12-03T05:11:25.0466667+00:00",
+              "durationMinutes": 0.794
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:25.0500000+00:00",
+              "finishTime": "2026-12-03T05:11:27.1133333+00:00",
+              "durationMinutes": 0.034
+            },
+            {
+              "name": "Install Node 24.14.1",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:27.1133333+00:00",
+              "finishTime": "2026-12-03T05:11:39.2366667+00:00",
+              "durationMinutes": 0.202
+            },
+            {
+              "name": "Enable WER LocalDumps for crossgen2",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:39.2366667+00:00",
+              "finishTime": "2026-12-03T05:11:47.3800000+00:00",
+              "durationMinutes": 0.136
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:47.3800000+00:00",
+              "finishTime": "2026-12-03T06:12:05.7800000+00:00",
+              "durationMinutes": 60.307
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:12:05.7966667+00:00",
+              "finishTime": "2026-12-03T06:12:17.2900000+00:00",
+              "durationMinutes": 0.192
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:12:17.2900000+00:00",
+              "finishTime": "2026-12-03T06:12:17.8833333+00:00",
+              "durationMinutes": 0.01
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:12:17.8833333+00:00",
+              "finishTime": "2026-12-03T06:12:18.1333333+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:12:18.1333333+00:00",
+              "finishTime": "2026-12-03T06:12:18.1400000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:12:18.1400000+00:00",
+              "finishTime": "2026-12-03T06:12:24.7600000+00:00",
+              "durationMinutes": 0.11
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:12:24.7600000+00:00",
+              "finishTime": "2026-12-03T06:12:28.6300000+00:00",
+              "durationMinutes": 0.064
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:12:28.6300000+00:00",
+              "finishTime": "2026-12-03T06:12:28.6366667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:12:28.6366667+00:00",
+              "finishTime": "2026-12-03T06:12:30.0600000+00:00",
+              "durationMinutes": 0.024
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:12:30.0600000+00:00",
+              "finishTime": "2026-12-03T06:12:30.0666667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:12:30.0666667+00:00",
+              "finishTime": "2026-12-03T06:12:30.4900000+00:00",
+              "durationMinutes": 0.007
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:12:30.4933333+00:00",
+              "finishTime": "2026-12-03T06:12:31.5600000+00:00",
+              "durationMinutes": 0.018
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:12:31.5600000+00:00",
+              "finishTime": "2026-12-03T06:12:48.0466667+00:00",
+              "durationMinutes": 0.275
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:12:48.0466667+00:00",
+              "finishTime": "2026-12-03T06:12:48.3633333+00:00",
+              "durationMinutes": 0.005
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:12:48.3666667+00:00",
+              "finishTime": "2026-12-03T06:12:48.4166667+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 59.791,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.665
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 0.69,
+                "durationMinutes": 0.298
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.69,
+                "durationMinutes": 0.332
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.691,
+                "durationMinutes": 0.319
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.041,
+                "durationMinutes": 41.483
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 42.556,
+                "durationMinutes": 2.505
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 42.557,
+                "durationMinutes": 2.123
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 44.815,
+                "durationMinutes": 14.976
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 45.087,
+                "durationMinutes": 6.103
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 51.219,
+                "durationMinutes": 2.342
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "efcore",
+              "aspnetcore"
+            ]
+          }
+        },
+        {
+          "jobName": "Windows_Workloads_x64_BuildPass2",
+          "agentName": "NetCore-Public-XL 4",
+          "result": "failed",
+          "startTime": "2026-12-03T08:07:50.4166667+00:00",
+          "finishTime": "2026-12-03T08:14:53.4633333+00:00",
+          "durationMinutes": 7.051,
+          "buildMinutes": 1.088,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:07:50.5733333+00:00",
+              "finishTime": "2026-12-03T08:07:55.8933333+00:00",
+              "durationMinutes": 0.089
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:07:55.9000000+00:00",
+              "finishTime": "2026-12-03T08:10:12.9033333+00:00",
+              "durationMinutes": 2.283
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:10:12.9066667+00:00",
+              "finishTime": "2026-12-03T08:11:00.7266667+00:00",
+              "durationMinutes": 0.797
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:11:00.7266667+00:00",
+              "finishTime": "2026-12-03T08:11:02.9133333+00:00",
+              "durationMinutes": 0.036
+            },
+            {
+              "name": "Download Previous Build (Windows_x64)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:11:02.9133333+00:00",
+              "finishTime": "2026-12-03T08:11:27.1333333+00:00",
+              "durationMinutes": 0.404
+            },
+            {
+              "name": "Download Previous Build (Windows_x86)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:11:27.1366667+00:00",
+              "finishTime": "2026-12-03T08:11:32.4166667+00:00",
+              "durationMinutes": 0.088
+            },
+            {
+              "name": "Download Previous Build (Windows_arm64)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:11:32.4166667+00:00",
+              "finishTime": "2026-12-03T08:11:48.6866667+00:00",
+              "durationMinutes": 0.271
+            },
+            {
+              "name": "Download Previous Build (Browser_Shortstack_wasm)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:11:48.6866667+00:00",
+              "finishTime": "2026-12-03T08:11:51.1066667+00:00",
+              "durationMinutes": 0.04
+            },
+            {
+              "name": "Download Previous Build (Wasi_Shortstack_wasm)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:11:51.1066667+00:00",
+              "finishTime": "2026-12-03T08:11:53.2566667+00:00",
+              "durationMinutes": 0.036
+            },
+            {
+              "name": "Download Previous Build (Android_Shortstack_arm64)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:11:53.2600000+00:00",
+              "finishTime": "2026-12-03T08:11:55.3900000+00:00",
+              "durationMinutes": 0.036
+            },
+            {
+              "name": "Download Previous Build (Android_Shortstack_arm)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:11:55.3900000+00:00",
+              "finishTime": "2026-12-03T08:11:57.5433333+00:00",
+              "durationMinutes": 0.036
+            },
+            {
+              "name": "Download Previous Build (Android_Shortstack_x64)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:11:57.5433333+00:00",
+              "finishTime": "2026-12-03T08:11:59.7166667+00:00",
+              "durationMinutes": 0.036
+            },
+            {
+              "name": "Download Previous Build (iOS_Shortstack_arm64)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:11:59.7166667+00:00",
+              "finishTime": "2026-12-03T08:12:01.9300000+00:00",
+              "durationMinutes": 0.037
+            },
+            {
+              "name": "Download Previous Build (iOSSimulator_Shortstack_arm64)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:12:01.9300000+00:00",
+              "finishTime": "2026-12-03T08:12:04.1366667+00:00",
+              "durationMinutes": 0.037
+            },
+            {
+              "name": "Download Previous Build (tvOS_Shortstack_arm64)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:12:04.1366667+00:00",
+              "finishTime": "2026-12-03T08:12:06.4066667+00:00",
+              "durationMinutes": 0.038
+            },
+            {
+              "name": "Download Previous Build (tvOSSimulator_Shortstack_arm64)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:12:06.4100000+00:00",
+              "finishTime": "2026-12-03T08:12:09.1133333+00:00",
+              "durationMinutes": 0.045
+            },
+            {
+              "name": "Download Previous Build (MacCatalyst_Shortstack_arm64)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:12:09.1166667+00:00",
+              "finishTime": "2026-12-03T08:12:11.3933333+00:00",
+              "durationMinutes": 0.038
+            },
+            {
+              "name": "Download Previous Build (MacCatalyst_Shortstack_x64)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:12:11.3933333+00:00",
+              "finishTime": "2026-12-03T08:12:13.9000000+00:00",
+              "durationMinutes": 0.042
+            },
+            {
+              "name": "Install Node 24.14.1",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:12:13.9000000+00:00",
+              "finishTime": "2026-12-03T08:12:25.5933333+00:00",
+              "durationMinutes": 0.195
+            },
+            {
+              "name": "Enable WER LocalDumps for crossgen2",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:12:25.5933333+00:00",
+              "finishTime": "2026-12-03T08:12:32.6633333+00:00",
+              "durationMinutes": 0.118
+            },
+            {
+              "name": "Build",
+              "result": "failed",
+              "startTime": "2026-12-03T08:12:32.6633333+00:00",
+              "finishTime": "2026-12-03T08:13:37.9500000+00:00",
+              "durationMinutes": 1.088
+            },
+            {
+              "name": "Run Tests",
+              "result": "skipped",
+              "startTime": "2026-12-03T08:13:37.9500000+00:00",
+              "finishTime": "2026-12-03T08:13:37.9566667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:13:37.9566667+00:00",
+              "finishTime": "2026-12-03T08:13:38.1533333+00:00",
+              "durationMinutes": 0.003
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "skipped",
+              "startTime": "2026-12-03T08:13:38.1533333+00:00",
+              "finishTime": "2026-12-03T08:13:38.1633333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:13:38.1633333+00:00",
+              "finishTime": "2026-12-03T08:14:17.9433333+00:00",
+              "durationMinutes": 0.663
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:14:17.9433333+00:00",
+              "finishTime": "2026-12-03T08:14:19.9800000+00:00",
+              "durationMinutes": 0.034
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T08:14:19.9800000+00:00",
+              "finishTime": "2026-12-03T08:14:19.9833333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T08:14:19.9866667+00:00",
+              "finishTime": "2026-12-03T08:14:19.9933333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "skipped",
+              "startTime": "2026-12-03T08:14:19.9933333+00:00",
+              "finishTime": "2026-12-03T08:14:20.0000000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:14:20.0000000+00:00",
+              "finishTime": "2026-12-03T08:14:36.6333333+00:00",
+              "durationMinutes": 0.277
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "skipped",
+              "startTime": "2026-12-03T08:14:36.6333333+00:00",
+              "finishTime": "2026-12-03T08:14:36.6400000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "skipped",
+              "startTime": "2026-12-03T08:14:36.6400000+00:00",
+              "finishTime": "2026-12-03T08:14:36.6500000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:14:36.6500000+00:00",
+              "finishTime": "2026-12-03T08:14:53.1233333+00:00",
+              "durationMinutes": 0.275
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:14:53.1233333+00:00",
+              "finishTime": "2026-12-03T08:14:53.4333333+00:00",
+              "durationMinutes": 0.005
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T08:14:53.4366667+00:00",
+              "finishTime": "2026-12-03T08:14:53.4500000+00:00",
+              "durationMinutes": 0.0
+            }
+          ]
+        },
+        {
+          "jobName": "Windows_x64",
+          "agentName": "NetCore-Public-XL 9",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:08:20.2466667+00:00",
+          "finishTime": "2026-12-03T06:43:33.4600000+00:00",
+          "durationMinutes": 95.22,
+          "buildMinutes": 84.168,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:20.4633333+00:00",
+              "finishTime": "2026-12-03T05:08:28.9833333+00:00",
+              "durationMinutes": 0.142
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:08:28.9933333+00:00",
+              "finishTime": "2026-12-03T05:10:09.0866667+00:00",
+              "durationMinutes": 1.668
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:10:09.0866667+00:00",
+              "finishTime": "2026-12-03T05:10:56.5633333+00:00",
+              "durationMinutes": 0.791
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:10:56.5633333+00:00",
+              "finishTime": "2026-12-03T05:10:58.9566667+00:00",
+              "durationMinutes": 0.04
+            },
+            {
+              "name": "Install Node 24.14.1",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:10:58.9566667+00:00",
+              "finishTime": "2026-12-03T05:11:10.3233333+00:00",
+              "durationMinutes": 0.189
+            },
+            {
+              "name": "Enable WER LocalDumps for crossgen2",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:10.3233333+00:00",
+              "finishTime": "2026-12-03T05:11:17.5500000+00:00",
+              "durationMinutes": 0.12
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:17.5500000+00:00",
+              "finishTime": "2026-12-03T06:35:27.6133333+00:00",
+              "durationMinutes": 84.168
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:35:27.6233333+00:00",
+              "finishTime": "2026-12-03T06:41:55.9500000+00:00",
+              "durationMinutes": 6.472
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:41:55.9500000+00:00",
+              "finishTime": "2026-12-03T06:41:56.9266667+00:00",
+              "durationMinutes": 0.016
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:41:56.9266667+00:00",
+              "finishTime": "2026-12-03T06:41:57.1000000+00:00",
+              "durationMinutes": 0.003
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:41:57.1033333+00:00",
+              "finishTime": "2026-12-03T06:41:57.1133333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:41:57.1133333+00:00",
+              "finishTime": "2026-12-03T06:42:14.5966667+00:00",
+              "durationMinutes": 0.291
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:42:14.5966667+00:00",
+              "finishTime": "2026-12-03T06:42:19.9566667+00:00",
+              "durationMinutes": 0.089
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:42:19.9566667+00:00",
+              "finishTime": "2026-12-03T06:42:23.7833333+00:00",
+              "durationMinutes": 0.064
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:42:23.7833333+00:00",
+              "finishTime": "2026-12-03T06:43:15.2866667+00:00",
+              "durationMinutes": 0.858
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:43:15.2866667+00:00",
+              "finishTime": "2026-12-03T06:43:15.2900000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:43:15.2933333+00:00",
+              "finishTime": "2026-12-03T06:43:15.8166667+00:00",
+              "durationMinutes": 0.009
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:43:15.8166667+00:00",
+              "finishTime": "2026-12-03T06:43:16.9566667+00:00",
+              "durationMinutes": 0.019
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:43:16.9566667+00:00",
+              "finishTime": "2026-12-03T06:43:33.1233333+00:00",
+              "durationMinutes": 0.269
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:43:33.1233333+00:00",
+              "finishTime": "2026-12-03T06:43:33.4300000+00:00",
+              "durationMinutes": 0.005
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:43:33.4300000+00:00",
+              "finishTime": "2026-12-03T06:43:33.4466667+00:00",
+              "durationMinutes": 0.0
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 83.66,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.61
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.638,
+                "durationMinutes": 0.744
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 0.639,
+                "durationMinutes": 0.613
+              },
+              {
+                "repository": "fsharp",
+                "startMinute": 0.639,
+                "durationMinutes": 17.724
+              },
+              {
+                "repository": "diagnostics",
+                "startMinute": 0.643,
+                "durationMinutes": 0.438
+              },
+              {
+                "repository": "msbuild",
+                "startMinute": 0.643,
+                "durationMinutes": 5.882
+              },
+              {
+                "repository": "nuget-client",
+                "startMinute": 0.643,
+                "durationMinutes": 5.864
+              },
+              {
+                "repository": "symreader",
+                "startMinute": 0.674,
+                "durationMinutes": 0.588
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.674,
+                "durationMinutes": 0.867
+              },
+              {
+                "repository": "deployment-tools",
+                "startMinute": 0.677,
+                "durationMinutes": 0.828
+              },
+              {
+                "repository": "vstest",
+                "startMinute": 1.226,
+                "durationMinutes": 5.753
+              },
+              {
+                "repository": "roslyn",
+                "startMinute": 1.643,
+                "durationMinutes": 15.527
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.655,
+                "durationMinutes": 54.845
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 56.527,
+                "durationMinutes": 2.418
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 56.527,
+                "durationMinutes": 1.965
+              },
+              {
+                "repository": "sourcelink",
+                "startMinute": 56.527,
+                "durationMinutes": 0.93
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 58.62,
+                "durationMinutes": 14.228
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 58.963,
+                "durationMinutes": 5.606
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 64.6,
+                "durationMinutes": 2.806
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 72.872,
+                "durationMinutes": 10.788
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "efcore",
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "Windows_x64_BuildPass2",
+          "agentName": "NetCore-Public-XL 2",
+          "result": "succeeded",
+          "startTime": "2026-12-03T07:02:39.6600000+00:00",
+          "finishTime": "2026-12-03T07:14:58.9766667+00:00",
+          "durationMinutes": 12.322,
+          "buildMinutes": 6.493,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:02:39.8300000+00:00",
+              "finishTime": "2026-12-03T07:02:50.6233333+00:00",
+              "durationMinutes": 0.18
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:02:50.6333333+00:00",
+              "finishTime": "2026-12-03T07:05:12.6200000+00:00",
+              "durationMinutes": 2.366
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:05:12.6233333+00:00",
+              "finishTime": "2026-12-03T07:05:59.9933333+00:00",
+              "durationMinutes": 0.79
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:05:59.9933333+00:00",
+              "finishTime": "2026-12-03T07:06:02.3166667+00:00",
+              "durationMinutes": 0.039
+            },
+            {
+              "name": "Download Previous Build (Windows_x64)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:06:02.3166667+00:00",
+              "finishTime": "2026-12-03T07:06:44.4066667+00:00",
+              "durationMinutes": 0.702
+            },
+            {
+              "name": "Download Previous Build (Windows_x86)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:06:44.4066667+00:00",
+              "finishTime": "2026-12-03T07:06:51.2500000+00:00",
+              "durationMinutes": 0.114
+            },
+            {
+              "name": "Download Previous Build (Windows_arm64)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:06:51.2500000+00:00",
+              "finishTime": "2026-12-03T07:07:23.1400000+00:00",
+              "durationMinutes": 0.532
+            },
+            {
+              "name": "Install Node 24.14.1",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:07:23.1400000+00:00",
+              "finishTime": "2026-12-03T07:07:34.2666667+00:00",
+              "durationMinutes": 0.185
+            },
+            {
+              "name": "Enable WER LocalDumps for crossgen2",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:07:34.2666667+00:00",
+              "finishTime": "2026-12-03T07:07:43.0333333+00:00",
+              "durationMinutes": 0.146
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:07:43.0333333+00:00",
+              "finishTime": "2026-12-03T07:14:12.6266667+00:00",
+              "durationMinutes": 6.493
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:14:12.6266667+00:00",
+              "finishTime": "2026-12-03T07:14:23.3333333+00:00",
+              "durationMinutes": 0.178
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:14:23.3333333+00:00",
+              "finishTime": "2026-12-03T07:14:23.5166667+00:00",
+              "durationMinutes": 0.003
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:14:23.5166667+00:00",
+              "finishTime": "2026-12-03T07:14:23.6866667+00:00",
+              "durationMinutes": 0.003
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T07:14:23.6866667+00:00",
+              "finishTime": "2026-12-03T07:14:23.6900000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:14:23.6900000+00:00",
+              "finishTime": "2026-12-03T07:14:26.8533333+00:00",
+              "durationMinutes": 0.053
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:14:26.8533333+00:00",
+              "finishTime": "2026-12-03T07:14:34.7700000+00:00",
+              "durationMinutes": 0.132
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T07:14:34.7733333+00:00",
+              "finishTime": "2026-12-03T07:14:34.7766667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:14:34.7766667+00:00",
+              "finishTime": "2026-12-03T07:14:40.6433333+00:00",
+              "durationMinutes": 0.098
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T07:14:40.6433333+00:00",
+              "finishTime": "2026-12-03T07:14:40.6500000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:14:40.6500000+00:00",
+              "finishTime": "2026-12-03T07:14:41.1066667+00:00",
+              "durationMinutes": 0.008
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:14:41.1066667+00:00",
+              "finishTime": "2026-12-03T07:14:42.4400000+00:00",
+              "durationMinutes": 0.022
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:14:42.4400000+00:00",
+              "finishTime": "2026-12-03T07:14:58.5833333+00:00",
+              "durationMinutes": 0.269
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:14:58.5833333+00:00",
+              "finishTime": "2026-12-03T07:14:58.8833333+00:00",
+              "durationMinutes": 0.005
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T07:14:58.8866667+00:00",
+              "finishTime": "2026-12-03T07:14:58.9633333+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 6.018,
+            "repos": [
+              {
+                "repository": "aspnetcore",
+                "startMinute": 0,
+                "durationMinutes": 5.597
+              },
+              {
+                "repository": "sdk",
+                "startMinute": 5.635,
+                "durationMinutes": 0.383
+              }
+            ],
+            "criticalPath": [
+              "aspnetcore",
+              "sdk"
+            ]
+          }
+        },
+        {
+          "jobName": "Windows_x86",
+          "agentName": "NetCore-Public-XL 22",
+          "result": "succeeded",
+          "startTime": "2026-12-03T05:09:31.0266667+00:00",
+          "finishTime": "2026-12-03T06:19:21.9733333+00:00",
+          "durationMinutes": 69.849,
+          "buildMinutes": 65.608,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:31.2133333+00:00",
+              "finishTime": "2026-12-03T05:09:37.5000000+00:00",
+              "durationMinutes": 0.105
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:09:37.5100000+00:00",
+              "finishTime": "2026-12-03T05:11:31.0900000+00:00",
+              "durationMinutes": 1.893
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:11:31.0933333+00:00",
+              "finishTime": "2026-12-03T05:12:19.0566667+00:00",
+              "durationMinutes": 0.799
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:12:19.0566667+00:00",
+              "finishTime": "2026-12-03T05:12:21.5533333+00:00",
+              "durationMinutes": 0.042
+            },
+            {
+              "name": "Install Node 24.14.1",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:12:21.5533333+00:00",
+              "finishTime": "2026-12-03T05:12:33.8700000+00:00",
+              "durationMinutes": 0.205
+            },
+            {
+              "name": "Enable WER LocalDumps for crossgen2",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:12:33.8733333+00:00",
+              "finishTime": "2026-12-03T05:12:41.5700000+00:00",
+              "durationMinutes": 0.128
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T05:12:41.5733333+00:00",
+              "finishTime": "2026-12-03T06:18:18.0700000+00:00",
+              "durationMinutes": 65.608
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:18:18.1133333+00:00",
+              "finishTime": "2026-12-03T06:18:31.4366667+00:00",
+              "durationMinutes": 0.222
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:18:31.4366667+00:00",
+              "finishTime": "2026-12-03T06:18:32.2233333+00:00",
+              "durationMinutes": 0.013
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:18:32.2233333+00:00",
+              "finishTime": "2026-12-03T06:18:32.4833333+00:00",
+              "durationMinutes": 0.004
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:18:32.4833333+00:00",
+              "finishTime": "2026-12-03T06:18:32.4933333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:18:32.4933333+00:00",
+              "finishTime": "2026-12-03T06:18:40.6633333+00:00",
+              "durationMinutes": 0.136
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:18:40.6633333+00:00",
+              "finishTime": "2026-12-03T06:18:45.2333333+00:00",
+              "durationMinutes": 0.076
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:18:45.2333333+00:00",
+              "finishTime": "2026-12-03T06:18:45.2400000+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:18:45.2400000+00:00",
+              "finishTime": "2026-12-03T06:19:03.0500000+00:00",
+              "durationMinutes": 0.297
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:19:03.0500000+00:00",
+              "finishTime": "2026-12-03T06:19:03.0666667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:19:03.0666667+00:00",
+              "finishTime": "2026-12-03T06:19:03.6133333+00:00",
+              "durationMinutes": 0.009
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:19:03.6133333+00:00",
+              "finishTime": "2026-12-03T06:19:04.8600000+00:00",
+              "durationMinutes": 0.021
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:19:04.8600000+00:00",
+              "finishTime": "2026-12-03T06:19:21.5633333+00:00",
+              "durationMinutes": 0.278
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:19:21.5633333+00:00",
+              "finishTime": "2026-12-03T06:19:21.9200000+00:00",
+              "durationMinutes": 0.006
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:19:21.9233333+00:00",
+              "finishTime": "2026-12-03T06:19:21.9566667+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 64.993,
+            "repos": [
+              {
+                "repository": "arcade",
+                "startMinute": 0,
+                "durationMinutes": 0.725
+              },
+              {
+                "repository": "cecil",
+                "startMinute": 0.757,
+                "durationMinutes": 0.283
+              },
+              {
+                "repository": "command-line-api",
+                "startMinute": 0.759,
+                "durationMinutes": 0.34
+              },
+              {
+                "repository": "xdt",
+                "startMinute": 0.773,
+                "durationMinutes": 0.259
+              },
+              {
+                "repository": "runtime",
+                "startMinute": 1.128,
+                "durationMinutes": 45.385
+              },
+              {
+                "repository": "winforms",
+                "startMinute": 46.552,
+                "durationMinutes": 2.534
+              },
+              {
+                "repository": "efcore",
+                "startMinute": 46.552,
+                "durationMinutes": 1.876
+              },
+              {
+                "repository": "aspnetcore",
+                "startMinute": 48.538,
+                "durationMinutes": 16.455
+              },
+              {
+                "repository": "wpf",
+                "startMinute": 49.112,
+                "durationMinutes": 6.228
+              },
+              {
+                "repository": "windowsdesktop",
+                "startMinute": 55.377,
+                "durationMinutes": 3.629
+              }
+            ],
+            "criticalPath": [
+              "arcade",
+              "command-line-api",
+              "runtime",
+              "efcore",
+              "aspnetcore"
+            ]
+          }
+        },
+        {
+          "jobName": "Windows_x86_BuildPass2",
+          "agentName": "NetCore-Public-XL 1",
+          "result": "succeeded",
+          "startTime": "2026-12-03T06:41:13.9600000+00:00",
+          "finishTime": "2026-12-03T06:55:06.4866667+00:00",
+          "durationMinutes": 13.875,
+          "buildMinutes": 8.263,
+          "tasks": [
+            {
+              "name": "Initialize job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:41:14.0900000+00:00",
+              "finishTime": "2026-12-03T06:41:19.3866667+00:00",
+              "durationMinutes": 0.088
+            },
+            {
+              "name": "Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:41:19.3933333+00:00",
+              "finishTime": "2026-12-03T06:43:35.1733333+00:00",
+              "durationMinutes": 2.263
+            },
+            {
+              "name": "Initialize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:43:35.1733333+00:00",
+              "finishTime": "2026-12-03T06:44:22.7333333+00:00",
+              "durationMinutes": 0.793
+            },
+            {
+              "name": "Create artifact staging directories",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:44:22.7333333+00:00",
+              "finishTime": "2026-12-03T06:44:24.6233333+00:00",
+              "durationMinutes": 0.032
+            },
+            {
+              "name": "Download Previous Build (Linux_x64)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:44:24.6233333+00:00",
+              "finishTime": "2026-12-03T06:44:31.7033333+00:00",
+              "durationMinutes": 0.118
+            },
+            {
+              "name": "Download Previous Build (Linux_Alpine_x64)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:44:31.7033333+00:00",
+              "finishTime": "2026-12-03T06:44:57.0266667+00:00",
+              "durationMinutes": 0.422
+            },
+            {
+              "name": "Download Previous Build (Linux_arm64)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:44:57.0266667+00:00",
+              "finishTime": "2026-12-03T06:45:11.1300000+00:00",
+              "durationMinutes": 0.235
+            },
+            {
+              "name": "Download Previous Build (Linux_Alpine_arm64)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:45:11.1300000+00:00",
+              "finishTime": "2026-12-03T06:45:24.8900000+00:00",
+              "durationMinutes": 0.229
+            },
+            {
+              "name": "Download Previous Build (Linux_arm)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:45:24.8933333+00:00",
+              "finishTime": "2026-12-03T06:45:39.2933333+00:00",
+              "durationMinutes": 0.24
+            },
+            {
+              "name": "Download Previous Build (Linux_Alpine_arm)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:45:39.2933333+00:00",
+              "finishTime": "2026-12-03T06:45:53.1133333+00:00",
+              "durationMinutes": 0.23
+            },
+            {
+              "name": "Install Node 24.14.1",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:45:53.1166667+00:00",
+              "finishTime": "2026-12-03T06:46:04.3133333+00:00",
+              "durationMinutes": 0.187
+            },
+            {
+              "name": "Enable WER LocalDumps for crossgen2",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:46:04.3133333+00:00",
+              "finishTime": "2026-12-03T06:46:10.6766667+00:00",
+              "durationMinutes": 0.106
+            },
+            {
+              "name": "Build",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:46:10.6766667+00:00",
+              "finishTime": "2026-12-03T06:54:26.4800000+00:00",
+              "durationMinutes": 8.263
+            },
+            {
+              "name": "Run Tests",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:54:26.4800000+00:00",
+              "finishTime": "2026-12-03T06:54:36.3300000+00:00",
+              "durationMinutes": 0.164
+            },
+            {
+              "name": "Copy logs to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:54:36.3300000+00:00",
+              "finishTime": "2026-12-03T06:54:36.5000000+00:00",
+              "durationMinutes": 0.003
+            },
+            {
+              "name": "Copy TestResults to BuildLogs staging",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:54:36.5000000+00:00",
+              "finishTime": "2026-12-03T06:54:36.6700000+00:00",
+              "durationMinutes": 0.003
+            },
+            {
+              "name": "Copy unmerged artifacts to staging directory",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:54:36.6700000+00:00",
+              "finishTime": "2026-12-03T06:54:36.6766667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish BuildLogs",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:54:36.6766667+00:00",
+              "finishTime": "2026-12-03T06:54:38.8133333+00:00",
+              "durationMinutes": 0.036
+            },
+            {
+              "name": "Publish Test Results",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:54:38.8166667+00:00",
+              "finishTime": "2026-12-03T06:54:44.6566667+00:00",
+              "durationMinutes": 0.097
+            },
+            {
+              "name": "Publish Scenario Test Results",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:54:44.6566667+00:00",
+              "finishTime": "2026-12-03T06:54:44.6633333+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Artifacts (On Success)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:54:44.6633333+00:00",
+              "finishTime": "2026-12-03T06:54:48.4000000+00:00",
+              "durationMinutes": 0.062
+            },
+            {
+              "name": "Publish Artifacts (On Failure)",
+              "result": "skipped",
+              "startTime": "2026-12-03T06:54:48.4000000+00:00",
+              "finishTime": "2026-12-03T06:54:48.4066667+00:00",
+              "durationMinutes": 0.0
+            },
+            {
+              "name": "Publish Vertical Manifest",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:54:48.4066667+00:00",
+              "finishTime": "2026-12-03T06:54:48.8633333+00:00",
+              "durationMinutes": 0.008
+            },
+            {
+              "name": "Component Detection (auto-injected by policy)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:54:48.8633333+00:00",
+              "finishTime": "2026-12-03T06:54:49.8200000+00:00",
+              "durationMinutes": 0.016
+            },
+            {
+              "name": "Finalize CodeQL (auto-injected)",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:54:49.8200000+00:00",
+              "finishTime": "2026-12-03T06:55:06.1166667+00:00",
+              "durationMinutes": 0.272
+            },
+            {
+              "name": "Post-job: Checkout dotnet/dotnet@main to s",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:55:06.1166667+00:00",
+              "finishTime": "2026-12-03T06:55:06.4133333+00:00",
+              "durationMinutes": 0.005
+            },
+            {
+              "name": "Finalize Job",
+              "result": "succeeded",
+              "startTime": "2026-12-03T06:55:06.4166667+00:00",
+              "finishTime": "2026-12-03T06:55:06.4633333+00:00",
+              "durationMinutes": 0.001
+            }
+          ],
+          "repoTimeline": {
+            "wallMinutes": 7.796,
+            "repos": [
+              {
+                "repository": "runtime",
+                "startMinute": 0,
+                "durationMinutes": 7.796
+              }
+            ],
+            "criticalPath": [
+              "runtime"
+            ]
+          }
+        }
+      ]
     }
   ],
   "signals": [
@@ -711904,7 +722756,8 @@ globalThis.vmrBuildTimeData = {
       "iosSimulatorNoiseAdjusted": false,
       "persistence": "transient",
       "followUpImpactMinutes": [
-        -13.159
+        -13.159,
+        12.153
       ],
       "repoComparison": {
         "pattern": "uniform",
@@ -711936,6 +722789,55 @@ globalThis.vmrBuildTimeData = {
         "otherMedianRatio": 3.013
       },
       "analysisRecommendation": "transient-skip"
+    },
+    {
+      "buildId": 1705738,
+      "buildNumber": "20261202.57",
+      "finishTime": "2026-12-03T08:14:57.9406002+00:00",
+      "jobName": "tvOS_Shortstack_arm64",
+      "agentName": "Azure Pipelines 23",
+      "selectedMinutes": 178.768,
+      "baselineMinutes": 70.026,
+      "impactMinutes": 108.742,
+      "thresholdMinutes": 50.932,
+      "robustSigmaMinutes": 16.977,
+      "baselineRunCount": 28,
+      "buildSelectedMinutes": 161.207,
+      "buildBaselineMinutes": 60.812,
+      "buildImpactMinutes": 100.395,
+      "iosSimulatorNoiseAdjusted": false,
+      "persistence": "pending",
+      "followUpImpactMinutes": [],
+      "repoComparison": {
+        "pattern": "mixed",
+        "baselineTimelineCount": 25,
+        "criticalPath": [
+          {
+            "repository": "arcade",
+            "selectedMinutes": 4.293,
+            "baselineMinutes": 2.111,
+            "impactMinutes": 2.182
+          },
+          {
+            "repository": "command-line-api",
+            "selectedMinutes": 0.899,
+            "baselineMinutes": 0.628,
+            "impactMinutes": 0.271
+          },
+          {
+            "repository": "runtime",
+            "selectedMinutes": 149.955,
+            "baselineMinutes": 53.551,
+            "impactMinutes": 96.404
+          }
+        ],
+        "criticalPathImpactMinutes": 98.857,
+        "dominantRepository": "runtime",
+        "dominantRatio": 2.8,
+        "otherRepoCount": 3,
+        "otherMedianRatio": 1.47
+      },
+      "analysisRecommendation": "await-next-run"
     }
   ],
   "investigations": [
