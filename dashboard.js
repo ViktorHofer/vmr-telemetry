@@ -7,6 +7,10 @@
   const chartTooltip = document.querySelector("#chart-tooltip");
   const stats = document.querySelector("#job-stats");
   const investigations = document.querySelector("#investigations");
+  const tabButtons = [...document.querySelectorAll("[role='tab'][data-tab]")];
+  const tabPanels = new Map(
+    tabButtons.map((button) => [button.dataset.tab, document.querySelector(`#${button.getAttribute("aria-controls")}`)]),
+  );
   const signalByKey = new Map(
     data.signals.map((signal) => [`${signal.buildId}|${signal.jobName}`, signal]),
   );
@@ -28,11 +32,13 @@
   const requestedJob = parameters.get("job");
   const requestedMetric = parameters.get("metric");
   const requestedDays = parameters.get("days");
+  const requestedTab = parameters.get("tab");
   const defaultJob = requestedJob && jobs.includes(requestedJob)
     ? requestedJob
     : jobs.includes("Windows_x64")
       ? "Windows_x64"
       : jobs[0];
+  const defaultTab = tabPanels.has(requestedTab) ? requestedTab : "selected";
   if (["durationMinutes", "buildMinutes"].includes(requestedMetric)) {
     metricSelect.value = requestedMetric;
   }
@@ -766,11 +772,54 @@
     root.querySelectorAll("button[data-job]").forEach((button) => {
       button.addEventListener("click", () => {
         jobSelect.value = button.dataset.job;
+        activateTab("selected");
         updateSelectedJobUrl();
         renderChart();
         renderResources();
         document.querySelector(".chart-panel").scrollIntoView({ behavior: "smooth" });
       });
+    });
+  }
+
+  function activateTab(tabName, updateUrl = true) {
+    const selectedTab = tabPanels.has(tabName) ? tabName : "selected";
+    for (const button of tabButtons) {
+      const selected = button.dataset.tab === selectedTab;
+      button.setAttribute("aria-selected", String(selected));
+      button.tabIndex = selected ? 0 : -1;
+    }
+    for (const [name, panel] of tabPanels) {
+      panel.hidden = name !== selectedTab;
+    }
+    if (updateUrl) {
+      const url = new URL(globalThis.location.href);
+      if (selectedTab === "selected") {
+        url.searchParams.delete("tab");
+      } else {
+        url.searchParams.set("tab", selectedTab);
+      }
+      globalThis.history.replaceState(null, "", url);
+    }
+  }
+
+  for (const [index, button] of tabButtons.entries()) {
+    button.addEventListener("click", () => activateTab(button.dataset.tab));
+    button.addEventListener("keydown", (event) => {
+      const direction = event.key === "ArrowRight" ? 1 : event.key === "ArrowLeft" ? -1 : 0;
+      let nextIndex = index;
+      if (direction !== 0) {
+        nextIndex = (index + direction + tabButtons.length) % tabButtons.length;
+      } else if (event.key === "Home") {
+        nextIndex = 0;
+      } else if (event.key === "End") {
+        nextIndex = tabButtons.length - 1;
+      } else {
+        return;
+      }
+      event.preventDefault();
+      const nextButton = tabButtons[nextIndex];
+      activateTab(nextButton.dataset.tab);
+      nextButton.focus();
     });
   }
 
@@ -942,5 +991,6 @@
     globalThis.history.replaceState(null, "", url);
     renderAll();
   });
+  activateTab(defaultTab, false);
   renderAll();
 })();

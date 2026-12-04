@@ -121,6 +121,59 @@ h2 {
   font-size: 0.9rem;
 }
 
+.dashboard-tabs {
+  position: sticky;
+  z-index: 8;
+  top: 0;
+  display: flex;
+  gap: 8px;
+  margin: 20px 0;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  padding: 8px;
+  overflow-x: auto;
+  background: rgba(8, 11, 18, 0.9);
+  box-shadow: 0 12px 35px rgba(0, 0, 0, 0.24);
+  backdrop-filter: blur(14px);
+}
+
+.dashboard-tabs button {
+  flex: 1 0 auto;
+  border: 1px solid transparent;
+  border-radius: 9px;
+  padding: 10px 14px;
+  background: transparent;
+  color: var(--muted);
+  font: inherit;
+  font-size: 0.86rem;
+  font-weight: 800;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.dashboard-tabs button:hover {
+  color: var(--text);
+}
+
+.dashboard-tabs button[aria-selected="true"] {
+  border-color: rgba(103, 183, 255, 0.35);
+  background: rgba(103, 183, 255, 0.14);
+  color: var(--accent);
+}
+
+.dashboard-tabs button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.tab-panel[hidden] {
+  display: none;
+}
+
+.tab-panel > .panel:first-child {
+  margin-top: 0;
+}
+
 .panel {
   margin-top: 20px;
   padding: 24px;
@@ -651,5 +704,9 @@ td .muted {
 
   .panel {
     padding: 16px;
+  }
+
+  .dashboard-tabs {
+    margin-inline: -4px;
   }
 }

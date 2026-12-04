@@ -19,6 +19,7 @@ To open a specific view, pass a job and metric in the query string:
 
 - Whole-job duration: `?job=<job-name>&metric=durationMinutes`
 - Build-task duration: `?job=<job-name>&metric=buildMinutes`
+- Dashboard section: `?tab=resources`, `?tab=optimization`, or `?tab=variance` (`selected` is the default)
 
 For local use, serve this repository with a static web server and open `index.html`.
 

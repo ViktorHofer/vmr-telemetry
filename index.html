@@ -34,7 +34,23 @@
 
     <section id="summary" class="summary-grid" aria-label="Dataset summary"></section>
 
-    <section class="panel chart-panel">
+    <nav class="dashboard-tabs" role="tablist" aria-label="Dashboard sections">
+      <button id="tab-selected" type="button" role="tab" aria-controls="panel-selected" aria-selected="true" data-tab="selected">
+        Selected job
+      </button>
+      <button id="tab-resources" type="button" role="tab" aria-controls="panel-resources" aria-selected="false" tabindex="-1" data-tab="resources">
+        Resources
+      </button>
+      <button id="tab-optimization" type="button" role="tab" aria-controls="panel-optimization" aria-selected="false" tabindex="-1" data-tab="optimization">
+        Optimization &amp; paths
+      </button>
+      <button id="tab-variance" type="button" role="tab" aria-controls="panel-variance" aria-selected="false" tabindex="-1" data-tab="variance">
+        Variance &amp; investigations
+      </button>
+    </nav>
+
+    <section id="panel-selected" class="tab-panel" role="tabpanel" aria-labelledby="tab-selected">
+      <section class="panel chart-panel">
       <div class="panel-header">
         <div>
           <p class="eyebrow">Trend explorer</p>
@@ -82,67 +98,74 @@
         <h3>Resource history</h3>
         <div id="resource-history" class="resource-history"></div>
       </div>
+      </section>
     </section>
 
-    <section class="panel resource-panel">
-      <div class="panel-header">
-        <div>
-          <p id="resource-eyebrow" class="eyebrow">Selected range</p>
-          <h2>Resource pressure across jobs</h2>
+    <section id="panel-resources" class="tab-panel" role="tabpanel" aria-labelledby="tab-resources" hidden>
+      <section class="panel resource-panel">
+        <div class="panel-header">
+          <div>
+            <p id="resource-eyebrow" class="eyebrow">Selected range</p>
+            <h2>Resource pressure across jobs</h2>
+          </div>
+          <span id="resource-coverage" class="pill"></span>
         </div>
-        <span id="resource-coverage" class="pill"></span>
-      </div>
-      <p class="muted small">Aggregated from the complete resource-monitor JSONL. CPU, memory, swap, disk, PSI, process groups, and critical-path contention are retained without embedding every 15-second sample.</p>
-      <div id="resource-summary" class="job-stats"></div>
+        <p class="muted small">Aggregated from the complete resource-monitor JSONL. CPU, memory, swap, disk, PSI, process groups, and critical-path contention are retained without embedding every 15-second sample.</p>
+        <div id="resource-summary" class="job-stats"></div>
 
-      <div class="resource-section-divider"></div>
-      <h3>All monitored jobs</h3>
-      <p class="muted small">Latest monitored passing run in the selected range. Color emphasizes pressure, not duration; compare repeated runs of the same job before assigning causality.</p>
-      <div id="resource-jobs" class="table-wrap"></div>
+        <div class="resource-section-divider"></div>
+        <h3>All monitored jobs</h3>
+        <p class="muted small">Latest monitored passing run in the selected range. Color emphasizes pressure, not duration; compare repeated runs of the same job before assigning causality.</p>
+        <div id="resource-jobs" class="table-wrap"></div>
+      </section>
     </section>
 
-    <section class="panel">
-      <div class="panel-header">
-        <div>
-          <p id="opportunity-eyebrow" class="eyebrow">Selected range</p>
-          <h2>Optimization opportunities</h2>
+    <section id="panel-optimization" class="tab-panel" role="tabpanel" aria-labelledby="tab-optimization" hidden>
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p id="opportunity-eyebrow" class="eyebrow">Selected range</p>
+            <h2>Optimization opportunities</h2>
+          </div>
+          <span id="opportunity-window" class="pill"></span>
         </div>
-        <span id="opportunity-window" class="pill"></span>
-      </div>
-      <div id="opportunity-summary" class="job-stats"></div>
-      <h3>Longest jobs</h3>
-      <p class="muted small">Median whole-job time, split into the main Build task and everything else.</p>
-      <div id="longest-jobs" class="table-wrap"></div>
-      <h3>Repository critical paths</h3>
-      <p class="muted small">The dependency chain that controlled when each job's root orchestration build finished, from RepoBuild intervals and RepositoryReference edges. Bars show the most common path in the range at median start and duration, scaled to the repo wall time. Parallelism is total repository build minutes divided by repo wall time; a low value means one chain dominates.</p>
-      <div id="critical-repos" class="bottlenecks"></div>
-      <div id="parallelism" class="table-wrap"></div>
+        <div id="opportunity-summary" class="job-stats"></div>
+        <h3>Longest jobs</h3>
+        <p class="muted small">Median whole-job time, split into the main Build task and everything else.</p>
+        <div id="longest-jobs" class="table-wrap"></div>
+        <h3>Repository critical paths</h3>
+        <p class="muted small">The dependency chain that controlled when each job's root orchestration build finished, from RepoBuild intervals and RepositoryReference edges. Bars show the most common path in the range at median start and duration, scaled to the repo wall time. Parallelism is total repository build minutes divided by repo wall time; a low value means one chain dominates.</p>
+        <div id="critical-repos" class="bottlenecks"></div>
+        <div id="parallelism" class="table-wrap"></div>
+      </section>
     </section>
 
-    <section class="panel">
-      <div class="panel-header">
-        <div>
-          <p class="eyebrow">Automatic triage</p>
-          <h2>Variance signals</h2>
+    <section id="panel-variance" class="tab-panel" role="tabpanel" aria-labelledby="tab-variance" hidden>
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Automatic triage</p>
+            <h2>Variance signals</h2>
+          </div>
+          <span id="signal-count" class="pill"></span>
         </div>
-        <span id="signal-count" class="pill"></span>
-      </div>
-      <p class="muted small">Persistence compares the next passing runs with the frozen baseline. Repository pattern compares the critical-path repository against unrelated repositories in the same job: uniform slowdowns point at the agent or shared resources rather than one repository.</p>
-      <div id="signals" class="table-wrap"></div>
-      <h3>Agents with repeated signals</h3>
-      <p class="muted small">Agent names are pool slot labels; the VM behind a label may be reimaged between runs, so treat clusters as a lead, not proof.</p>
-      <div id="agents" class="table-wrap"></div>
-    </section>
+        <p class="muted small">Persistence compares the next passing runs with the frozen baseline. Repository pattern compares the critical-path repository against unrelated repositories in the same job: uniform slowdowns point at the agent or shared resources rather than one repository.</p>
+        <div id="signals" class="table-wrap"></div>
+        <h3>Agents with repeated signals</h3>
+        <p class="muted small">Agent names are pool slot labels; the VM behind a label may be reimaged between runs, so treat clusters as a lead, not proof.</p>
+        <div id="agents" class="table-wrap"></div>
+      </section>
 
-    <section class="panel">
-      <div class="panel-header">
-        <div>
-          <p class="eyebrow">Variance-aware findings</p>
-          <h2>Investigated regressions</h2>
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Variance-aware findings</p>
+            <h2>Investigated regressions</h2>
+          </div>
+          <span id="investigation-count" class="pill"></span>
         </div>
-        <span id="investigation-count" class="pill"></span>
-      </div>
-      <div id="investigations" class="investigation-list"></div>
+        <div id="investigations" class="investigation-list"></div>
+      </section>
     </section>
   </main>
 
