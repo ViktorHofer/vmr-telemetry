@@ -412,6 +412,25 @@ h3 {
   font-size: 1rem;
 }
 
+.subsection-header {
+  display: flex !important;
+  flex-direction: row !important;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  margin-top: 24px;
+  border-top: 1px solid var(--border);
+  padding-top: 24px;
+}
+
+.subsection-header h3 {
+  margin: 0;
+}
+
+.subsection-header .pill {
+  margin-left: auto;
+}
+
 .small {
   margin-bottom: 10px;
   font-size: 0.82rem;
@@ -453,6 +472,11 @@ h3 {
   border-bottom: 1px solid var(--border);
   padding: 10px 0;
   font-size: 0.82rem;
+}
+
+.selected-path-row {
+  grid-template-columns: 1fr;
+  gap: 6px;
 }
 
 .path-job {

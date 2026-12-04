@@ -321,7 +321,7 @@
     const groups = usage.groups ?? [];
     document.querySelector("#resource-attribution").innerHTML = table(
       ["Group", "CPU", "Job CPU", "Peak memory", "Active", "Starts", "Read", "Write"],
-      groups.slice(0, 14).map((group) => [
+      groups.map((group) => [
         `<strong>${escapeHtml(group.name)}</strong>`,
         minutesOrNA(group.cpuMinutes),
         minutesOrNA(group.jobCpuMinutes),
@@ -482,6 +482,83 @@
     wireJobButtons(investigations);
   }
 
+  function getCriticalPathRow(jobName, runs) {
+    const timelineRuns = runs.filter((job) => job.repoTimeline);
+    if (timelineRuns.length === 0) return null;
+
+    const pathCounts = new Map();
+    for (const { repoTimeline: timeline } of timelineRuns) {
+      const key = timeline.criticalPath.join(">");
+      pathCounts.set(key, (pathCounts.get(key) ?? 0) + 1);
+    }
+    const [pathKey, pathRuns] = [...pathCounts.entries()].sort((left, right) => right[1] - left[1])[0];
+    const path = pathKey ? pathKey.split(">") : [];
+    const matching = timelineRuns.filter((job) => job.repoTimeline.criticalPath.join(">") === pathKey);
+    const wall = median(timelineRuns.map((job) => job.repoTimeline.wallMinutes));
+    const segments = path.map((repository) => {
+      const entries = matching
+        .map((job) => {
+          const interval = job.repoTimeline.repos.find((repo) => repo.repository === repository);
+          const resources = job.resourceUsage?.repos?.find((repo) => repo.repository === repository);
+          return interval ? { interval, resources } : null;
+        })
+        .filter(Boolean);
+      const resourceEntries = entries.map((entry) => entry.resources).filter(Boolean);
+      const latestResources = resourceEntries.at(-1);
+      return {
+        repository,
+        start: median(entries.map((entry) => entry.interval.startMinute ?? 0)),
+        duration: median(entries.map((entry) => entry.interval.durationMinutes)),
+        cpuMinutes: medianOrNull(resourceEntries.map((entry) => entry.cpuMinutes)),
+        jobCpuMinutes: medianOrNull(resourceEntries.map((entry) => entry.jobCpuMinutes)),
+        compilerServerCpuMinutes: medianOrNull(resourceEntries.map((entry) => entry.compilerServerCpuMinutes)),
+        soloPct: medianOrNull(resourceEntries.map((entry) => entry.soloPct)),
+        peakMemoryGB: medianOrNull(resourceEntries.map((entry) => entry.peakMemoryGB)),
+        readGB: medianOrNull(resourceEntries.map((entry) => entry.readGB)),
+        writeGB: medianOrNull(resourceEntries.map((entry) => entry.writeGB)),
+        machineBusyPct: medianOrNull(resourceEntries.map((entry) => entry.machineBusyPct)),
+        otherCores: medianOrNull(resourceEntries.map((entry) => entry.otherCores)),
+        contenders: latestResources?.contenders ?? {},
+      };
+    });
+    const repoTotal = median(timelineRuns.map((job) =>
+      job.repoTimeline.repos.reduce((sum, repo) => sum + repo.durationMinutes, 0)));
+    return {
+      jobName,
+      wall,
+      repoTotal,
+      repoCount: timelineRuns.at(-1).repoTimeline.repos.length,
+      runs: timelineRuns.length,
+      pathRuns,
+      segments,
+      dominant: segments.reduce((best, segment) =>
+        !best || segment.duration > best.duration ? segment : best, null),
+    };
+  }
+
+  function renderSelectedJobPath() {
+    const jobName = jobSelect.value;
+    const runs = view.builds
+      .map((build) => build.jobs.find((job) => job.jobName === jobName))
+      .filter((job) => job && isPassing(job));
+    const row = getCriticalPathRow(jobName, runs);
+    const coverage = document.querySelector("#selected-path-coverage");
+    const container = document.querySelector("#selected-parallelism");
+    if (!row) {
+      coverage.textContent = "No timelines";
+      container.innerHTML = '<p class="muted small">No repository timeline is available for this job in the selected range.</p>';
+      return;
+    }
+
+    coverage.textContent = `${row.runs}/${runs.length} runs with timelines`;
+    container.innerHTML = `<div class="path-row selected-path-row">
+      <div class="path-job">
+        <span class="muted small">${minutes(row.wall)} repo wall · ${(row.repoTotal / row.wall).toFixed(2)}x parallelism · ${row.repoCount} repos</span>
+      </div>
+      <div>${criticalPathCell(row)}</div>
+    </div>`;
+  }
+
   function renderOpportunities() {
     const windowEnd = view.end;
     const windowStart = view.start ?? new Date(view.builds[0].finishTime).getTime();
@@ -559,57 +636,8 @@
 
     const pathRows = [];
     for (const [jobName, runs] of runsByJob) {
-      const timelineRuns = runs.filter((job) => job.repoTimeline);
-      if (timelineRuns.length === 0) continue;
-
-      const pathCounts = new Map();
-      for (const { repoTimeline: timeline } of timelineRuns) {
-        const key = timeline.criticalPath.join(">");
-        pathCounts.set(key, (pathCounts.get(key) ?? 0) + 1);
-      }
-      const [pathKey, pathRuns] = [...pathCounts.entries()].sort((left, right) => right[1] - left[1])[0];
-      const path = pathKey ? pathKey.split(">") : [];
-      const matching = timelineRuns.filter((job) => job.repoTimeline.criticalPath.join(">") === pathKey);
-      const wall = median(timelineRuns.map((job) => job.repoTimeline.wallMinutes));
-      const segments = path.map((repository) => {
-        const entries = matching
-          .map((job) => {
-            const interval = job.repoTimeline.repos.find((repo) => repo.repository === repository);
-            const resources = job.resourceUsage?.repos?.find((repo) => repo.repository === repository);
-            return interval ? { interval, resources } : null;
-          })
-          .filter(Boolean);
-        const resourceEntries = entries.map((entry) => entry.resources).filter(Boolean);
-        const latestResources = resourceEntries.at(-1);
-        return {
-          repository,
-          start: median(entries.map((entry) => entry.interval.startMinute ?? 0)),
-          duration: median(entries.map((entry) => entry.interval.durationMinutes)),
-          cpuMinutes: medianOrNull(resourceEntries.map((entry) => entry.cpuMinutes)),
-          jobCpuMinutes: medianOrNull(resourceEntries.map((entry) => entry.jobCpuMinutes)),
-          compilerServerCpuMinutes: medianOrNull(resourceEntries.map((entry) => entry.compilerServerCpuMinutes)),
-          soloPct: medianOrNull(resourceEntries.map((entry) => entry.soloPct)),
-          peakMemoryGB: medianOrNull(resourceEntries.map((entry) => entry.peakMemoryGB)),
-          readGB: medianOrNull(resourceEntries.map((entry) => entry.readGB)),
-          writeGB: medianOrNull(resourceEntries.map((entry) => entry.writeGB)),
-          machineBusyPct: medianOrNull(resourceEntries.map((entry) => entry.machineBusyPct)),
-          otherCores: medianOrNull(resourceEntries.map((entry) => entry.otherCores)),
-          contenders: latestResources?.contenders ?? {},
-        };
-      });
-      const repoTotal = median(timelineRuns.map((job) =>
-        job.repoTimeline.repos.reduce((sum, repo) => sum + repo.durationMinutes, 0)));
-      pathRows.push({
-        jobName,
-        wall,
-        repoTotal,
-        repoCount: timelineRuns.at(-1).repoTimeline.repos.length,
-        runs: timelineRuns.length,
-        pathRuns,
-        segments,
-        dominant: segments.reduce((best, segment) =>
-          !best || segment.duration > best.duration ? segment : best, null),
-      });
+      const row = getCriticalPathRow(jobName, runs);
+      if (row) pathRows.push(row);
     }
 
     const dominantStats = new Map();
@@ -775,6 +803,7 @@
         updateSelectedJobUrl();
         renderChart();
         renderResources();
+        renderSelectedJobPath();
         document.querySelector(".chart-panel").scrollIntoView({ behavior: "smooth" });
       });
     });
@@ -964,6 +993,7 @@
     renderSummary();
     renderChart();
     renderResources();
+    renderSelectedJobPath();
     renderOpportunities();
     renderSignalTriage();
     renderInvestigations();
@@ -982,6 +1012,7 @@
     updateSelectedJobUrl();
     renderChart();
     renderResources();
+    renderSelectedJobPath();
   });
   metricSelect.addEventListener("change", renderChart);
   rangeSelect.addEventListener("change", () => {
