@@ -428,13 +428,6 @@ h3 {
   font-size: 0.76rem;
 }
 
-.resource-detail-grid {
-  display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(420px, 0.85fr);
-  gap: 24px;
-  align-items: start;
-}
-
 .selected-resource-section {
   margin-top: 24px;
   border-top: 1px solid var(--border);
@@ -626,10 +619,6 @@ td .muted {
   .path-row {
     grid-template-columns: 1fr;
     gap: 6px;
-  }
-
-  .resource-detail-grid {
-    grid-template-columns: 1fr;
   }
 
   .hero,
