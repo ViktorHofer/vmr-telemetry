@@ -1,5 +1,5 @@
 globalThis.vmrBuildTimeData = {
-  "generatedAt": "2026-12-04T08:45:16.8107290+00:00",
+  "generatedAt": "2026-12-04T09:10:27.7687735+00:00",
   "pipeline": {
     "organization": "dnceng-public",
     "project": "public",
@@ -682195,7 +682195,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Android_Shortstack_arm64",
@@ -682383,7 +682384,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Android_Shortstack_x64",
@@ -682571,7 +682573,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Browser_Shortstack_wasm",
@@ -682759,7 +682762,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "iOS_Shortstack_arm64",
@@ -682954,7 +682958,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "iOSSimulator_Shortstack_arm64",
@@ -683149,7 +683154,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_Alpine_arm",
@@ -683354,7 +683360,8 @@ globalThis.vmrBuildTimeData = {
               "efcore",
               "aspnetcore"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_Alpine_arm64",
@@ -683625,7 +683632,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_Alpine_x64",
@@ -683896,7 +683904,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_arm",
@@ -684101,7 +684110,8 @@ globalThis.vmrBuildTimeData = {
               "efcore",
               "aspnetcore"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_arm64",
@@ -684372,7 +684382,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_Pgo_arm64",
@@ -684643,7 +684654,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_Pgo_x64",
@@ -684914,7 +684926,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_x64",
@@ -685185,7 +685198,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "LinuxBionic_Shortstack_arm",
@@ -685373,7 +685387,8 @@ globalThis.vmrBuildTimeData = {
               "cecil",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "LinuxBionic_Shortstack_arm64",
@@ -685561,7 +685576,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "LinuxBionic_Shortstack_x64",
@@ -685749,7 +685765,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "MacCatalyst_Shortstack_arm64",
@@ -685944,7 +685961,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "MacCatalyst_Shortstack_x64",
@@ -686139,7 +686157,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "OSX_arm64",
@@ -686417,7 +686436,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "OSX_x64",
@@ -686695,7 +686715,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_AlmaLinux8_Offline_MsftSdk_Validation_x64",
@@ -687218,7 +687239,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Alpine323_Offline_MsftSdk_Validation_x64",
@@ -687741,7 +687763,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_CentOSStream10_Offline_CurrentSourceBuiltSdk_Validation_x64",
@@ -688285,7 +688308,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_CentOSStream10_Offline_MsftSdk_Validation_x64",
@@ -688815,7 +688839,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_CentOSStream10_Offline_PreviousSourceBuiltSdk_Validation_x64",
@@ -689366,7 +689391,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_CentOSStream10_Online_MsftSdk_Validation_x64",
@@ -689875,7 +689901,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_CentOSStream10_Online_PreviousSourceBuiltSdk_Validation_x64",
@@ -690391,7 +690418,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Fedora43_Offline_CurrentSourceBuiltSdk_Validation_x64",
@@ -690935,7 +690963,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Fedora43_Offline_MsftSdk_Validation_x64",
@@ -691465,7 +691494,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Ubuntu2404_Offline_MsftSdk_Validation_x64",
@@ -691988,7 +692018,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Ubuntu2404Arm64_Offline_MsftSdk_arm64",
@@ -692241,7 +692272,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Ubuntu2404Arm64_Offline_MsftSdk_Validation_arm64",
@@ -692706,7 +692738,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "tvOSSimulator_Shortstack_arm64",
@@ -692901,7 +692934,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Ubuntu2404_Ubuntu_BuildTests_x64",
@@ -693172,7 +693206,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Wasi_Shortstack_wasm",
@@ -693360,7 +693395,8 @@ globalThis.vmrBuildTimeData = {
               "cecil",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_arm64",
@@ -693631,7 +693667,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_arm64_BuildPass3",
@@ -693830,7 +693867,8 @@ globalThis.vmrBuildTimeData = {
             "criticalPath": [
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_BuildTests_x64",
@@ -694101,7 +694139,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_Pgo_arm64",
@@ -694372,7 +694411,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_Pgo_x64",
@@ -694643,7 +694683,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_Pgo_x86",
@@ -694863,7 +694904,8 @@ globalThis.vmrBuildTimeData = {
               "efcore",
               "aspnetcore"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_Workloads_x64_BuildPass2",
@@ -695132,7 +695174,8 @@ globalThis.vmrBuildTimeData = {
             "criticalPath": [
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_x64",
@@ -695403,7 +695446,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_x64_BuildPass2",
@@ -695601,7 +695645,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_x64_BuildPass3",
@@ -695800,7 +695845,8 @@ globalThis.vmrBuildTimeData = {
             "criticalPath": [
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_x86",
@@ -696020,7 +696066,8 @@ globalThis.vmrBuildTimeData = {
               "efcore",
               "aspnetcore"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_x86_BuildPass2",
@@ -696233,7 +696280,8 @@ globalThis.vmrBuildTimeData = {
             "criticalPath": [
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         }
       ]
     },
@@ -696435,7 +696483,8 @@ globalThis.vmrBuildTimeData = {
               "cecil",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Android_Shortstack_arm64",
@@ -696623,7 +696672,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Android_Shortstack_x64",
@@ -696811,7 +696861,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Browser_Shortstack_wasm",
@@ -696999,7 +697050,8 @@ globalThis.vmrBuildTimeData = {
               "cecil",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "iOS_Shortstack_arm64",
@@ -697194,7 +697246,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "iOSSimulator_Shortstack_arm64",
@@ -697389,7 +697442,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_Alpine_arm",
@@ -697594,7 +697648,8 @@ globalThis.vmrBuildTimeData = {
               "efcore",
               "aspnetcore"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_Alpine_arm64",
@@ -697865,7 +697920,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_Alpine_x64",
@@ -698136,7 +698192,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_arm",
@@ -698341,7 +698398,8 @@ globalThis.vmrBuildTimeData = {
               "efcore",
               "aspnetcore"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_arm64",
@@ -698612,7 +698670,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_Pgo_arm64",
@@ -698883,7 +698942,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_Pgo_x64",
@@ -699154,7 +699214,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_x64",
@@ -699425,7 +699486,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "LinuxBionic_Shortstack_arm",
@@ -699613,7 +699675,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "LinuxBionic_Shortstack_arm64",
@@ -699801,7 +699864,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "LinuxBionic_Shortstack_x64",
@@ -699989,7 +700053,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "MacCatalyst_Shortstack_arm64",
@@ -700184,7 +700249,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "MacCatalyst_Shortstack_x64",
@@ -700379,7 +700445,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "OSX_arm64",
@@ -700657,7 +700724,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "OSX_x64",
@@ -700935,7 +701003,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_AlmaLinux8_Offline_MsftSdk_Validation_x64",
@@ -701458,7 +701527,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Alpine323_Offline_MsftSdk_Validation_x64",
@@ -701981,7 +702051,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_CentOSStream10_Offline_CurrentSourceBuiltSdk_Validation_x64",
@@ -702525,7 +702596,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_CentOSStream10_Offline_MsftSdk_Validation_x64",
@@ -703055,7 +703127,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_CentOSStream10_Offline_PreviousSourceBuiltSdk_Validation_x64",
@@ -703606,7 +703679,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_CentOSStream10_Online_MsftSdk_Validation_x64",
@@ -704115,7 +704189,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_CentOSStream10_Online_PreviousSourceBuiltSdk_Validation_x64",
@@ -704631,7 +704706,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Fedora43_Offline_CurrentSourceBuiltSdk_Validation_x64",
@@ -705175,7 +705251,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Fedora43_Offline_MsftSdk_Validation_x64",
@@ -705705,7 +705782,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Ubuntu2404_Offline_MsftSdk_Validation_x64",
@@ -706228,7 +706306,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Ubuntu2404Arm64_Offline_MsftSdk_arm64",
@@ -706481,7 +706560,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Ubuntu2404Arm64_Offline_MsftSdk_Validation_arm64",
@@ -706946,7 +707026,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "tvOSSimulator_Shortstack_arm64",
@@ -707141,7 +707222,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Ubuntu2404_Ubuntu_BuildTests_x64",
@@ -707412,7 +707494,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Wasi_Shortstack_wasm",
@@ -707600,7 +707683,8 @@ globalThis.vmrBuildTimeData = {
               "cecil",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_arm64",
@@ -707871,7 +707955,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_arm64_BuildPass3",
@@ -708070,7 +708155,8 @@ globalThis.vmrBuildTimeData = {
             "criticalPath": [
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_BuildTests_x64",
@@ -708341,7 +708427,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_Pgo_arm64",
@@ -708612,7 +708699,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_Pgo_x64",
@@ -708883,7 +708971,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_Pgo_x86",
@@ -709103,7 +709192,8 @@ globalThis.vmrBuildTimeData = {
               "efcore",
               "aspnetcore"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_Workloads_x64_BuildPass2",
@@ -709372,7 +709462,8 @@ globalThis.vmrBuildTimeData = {
             "criticalPath": [
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_x64",
@@ -709643,7 +709734,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_x64_BuildPass2",
@@ -709841,7 +709933,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_x64_BuildPass3",
@@ -710040,7 +710133,8 @@ globalThis.vmrBuildTimeData = {
             "criticalPath": [
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_x86",
@@ -710260,7 +710354,8 @@ globalThis.vmrBuildTimeData = {
               "efcore",
               "aspnetcore"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_x86_BuildPass2",
@@ -710473,7 +710568,8 @@ globalThis.vmrBuildTimeData = {
             "criticalPath": [
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         }
       ]
     },
@@ -710675,7 +710771,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Android_Shortstack_arm64",
@@ -710863,7 +710960,8 @@ globalThis.vmrBuildTimeData = {
               "cecil",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Android_Shortstack_x64",
@@ -711051,7 +711149,8 @@ globalThis.vmrBuildTimeData = {
               "cecil",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Browser_Shortstack_wasm",
@@ -711239,7 +711338,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "iOS_Shortstack_arm64",
@@ -711434,7 +711534,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "iOSSimulator_Shortstack_arm64",
@@ -711629,7 +711730,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_Alpine_arm",
@@ -711834,7 +711936,8 @@ globalThis.vmrBuildTimeData = {
               "efcore",
               "aspnetcore"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_Alpine_arm64",
@@ -712105,7 +712208,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_Alpine_x64",
@@ -712376,7 +712480,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_arm",
@@ -712581,7 +712686,8 @@ globalThis.vmrBuildTimeData = {
               "efcore",
               "aspnetcore"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_arm64",
@@ -712852,7 +712958,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_Pgo_arm64",
@@ -713123,7 +713230,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_Pgo_x64",
@@ -713394,7 +713502,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Linux_x64",
@@ -713665,7 +713774,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "LinuxBionic_Shortstack_arm",
@@ -713853,7 +713963,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "LinuxBionic_Shortstack_arm64",
@@ -714041,7 +714152,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "LinuxBionic_Shortstack_x64",
@@ -714229,7 +714341,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "MacCatalyst_Shortstack_arm64",
@@ -714424,7 +714537,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "MacCatalyst_Shortstack_x64",
@@ -714619,7 +714733,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "OSX_arm64",
@@ -714897,7 +715012,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "OSX_x64",
@@ -715175,7 +715291,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_AlmaLinux8_Offline_MsftSdk_x64",
@@ -715428,7 +715545,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Alpine323_Offline_MsftSdk_x64",
@@ -715681,7 +715799,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_CentOSStream10_Offline_CurrentSourceBuiltSdk_x64",
@@ -715955,7 +716074,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_CentOSStream10_Offline_MsftSdk_x64",
@@ -716215,7 +716335,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_CentOSStream10_Offline_PreviousSourceBuiltSdk_x64",
@@ -716475,7 +716596,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_CentOSStream10_Online_MsftSdk_x64",
@@ -716721,7 +716843,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_CentOSStream10_Online_PreviousSourceBuiltSdk_x64",
@@ -716974,7 +717097,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Fedora43_Offline_CurrentSourceBuiltSdk_x64",
@@ -717248,7 +717372,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Fedora43_Offline_MsftSdk_x64",
@@ -717508,7 +717633,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Ubuntu2404_Offline_MsftSdk_x64",
@@ -717761,7 +717887,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "SB_Ubuntu2404Arm64_Offline_MsftSdk_arm64",
@@ -718014,7 +718141,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "tvOS_Shortstack_arm64",
@@ -718209,7 +718337,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "tvOSSimulator_Shortstack_arm64",
@@ -718404,7 +718533,8 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Ubuntu2404_Ubuntu_BuildTests_x64",
@@ -718675,7 +718805,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Wasi_Shortstack_wasm",
@@ -718863,7 +718994,8 @@ globalThis.vmrBuildTimeData = {
               "cecil",
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_arm64",
@@ -719134,7 +719266,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_BuildTests_x64",
@@ -719405,7 +719538,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_Pgo_arm64",
@@ -719676,7 +719810,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_Pgo_x64",
@@ -719947,7 +720082,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_Pgo_x86",
@@ -720167,7 +720303,8 @@ globalThis.vmrBuildTimeData = {
               "efcore",
               "aspnetcore"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_Workloads_x64_BuildPass2",
@@ -720694,7 +720831,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_x64_BuildPass2",
@@ -720892,7 +721030,8 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_x86",
@@ -721112,7 +721251,8 @@ globalThis.vmrBuildTimeData = {
               "efcore",
               "aspnetcore"
             ]
-          }
+          },
+          "resourceUsage": null
         },
         {
           "jobName": "Windows_x86_BuildPass2",
@@ -721325,7 +721465,8 @@ globalThis.vmrBuildTimeData = {
             "criticalPath": [
               "runtime"
             ]
-          }
+          },
+          "resourceUsage": null
         }
       ]
     },
@@ -721527,6 +721668,69 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 4,
+            "samples": 103,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 71.2,
+            "cpuSaturatedPct": 32.2,
+            "memTotalGB": 15.63,
+            "memUsedPeakGB": 11.15,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 76.6,
+            "psiMemoryFullPeakPct": 3,
+            "psiIoFullPeakPct": 38,
+            "unattributedCpuMinutes": 1.38,
+            "compilerServerCpuMinutes": 12.1,
+            "otherProcessesCpuMinutes": 0.11,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 1.21,
+                "machineBusyPct": 81.4,
+                "otherCores": 1.71,
+                "psiCpuSomePct": 43.8,
+                "contenders": {
+                  "_compiler-server": 1.27
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.24,
+                "machineBusyPct": 86.1,
+                "otherCores": 2.92,
+                "psiCpuSomePct": 43,
+                "contenders": {
+                  "_compiler-server": 1.12,
+                  "_vmr": 0.92,
+                  "cecil": 0.38
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.17,
+                "machineBusyPct": 86.1,
+                "otherCores": 3.06,
+                "psiCpuSomePct": 43,
+                "contenders": {
+                  "_compiler-server": 1.12,
+                  "_vmr": 0.92,
+                  "command-line-api": 0.53
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 56.5,
+                "machineBusyPct": 71.6,
+                "otherCores": 0.51,
+                "psiCpuSomePct": 16.5,
+                "contenders": {
+                  "_compiler-server": 0.44
+                }
+              }
+            ]
           }
         },
         {
@@ -721714,6 +721918,68 @@ globalThis.vmrBuildTimeData = {
               "arcade",
               "command-line-api",
               "runtime"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 4,
+            "samples": 111,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 74,
+            "cpuSaturatedPct": 32.5,
+            "memTotalGB": 15.63,
+            "memUsedPeakGB": 10.81,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 67.4,
+            "psiMemoryFullPeakPct": 1.8,
+            "psiIoFullPeakPct": 49.3,
+            "unattributedCpuMinutes": 1.52,
+            "compilerServerCpuMinutes": 12.13,
+            "otherProcessesCpuMinutes": 0.07,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 1.06,
+                "machineBusyPct": 83.4,
+                "otherCores": 1.92,
+                "psiCpuSomePct": 47.3,
+                "contenders": {
+                  "_compiler-server": 1.19,
+                  "_vmr": 0.42
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.12,
+                "machineBusyPct": 93,
+                "otherCores": 3.61,
+                "psiCpuSomePct": 54.2,
+                "contenders": {
+                  "_vmr": 1.93,
+                  "_compiler-server": 1.35
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.1,
+                "machineBusyPct": 93,
+                "otherCores": 3.62,
+                "psiCpuSomePct": 54.2,
+                "contenders": {
+                  "_vmr": 1.93,
+                  "_compiler-server": 1.35
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 65.11,
+                "machineBusyPct": 74,
+                "otherCores": 0.47,
+                "psiCpuSomePct": 16.4,
+                "contenders": {
+                  "_compiler-server": 0.41
+                }
+              }
             ]
           }
         },
@@ -721903,6 +722169,69 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 4,
+            "samples": 112,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 73.7,
+            "cpuSaturatedPct": 35.1,
+            "memTotalGB": 15.63,
+            "memUsedPeakGB": 10.74,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 52.9,
+            "psiMemoryFullPeakPct": 2,
+            "psiIoFullPeakPct": 31.7,
+            "unattributedCpuMinutes": 1.6,
+            "compilerServerCpuMinutes": 12.16,
+            "otherProcessesCpuMinutes": 0.1,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 1.26,
+                "machineBusyPct": 83.7,
+                "otherCores": 1.73,
+                "psiCpuSomePct": 45.6,
+                "contenders": {
+                  "_compiler-server": 1.29
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.28,
+                "machineBusyPct": 87.3,
+                "otherCores": 2.87,
+                "psiCpuSomePct": 43.2,
+                "contenders": {
+                  "_compiler-server": 1.11,
+                  "_vmr": 0.89,
+                  "cecil": 0.41
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.18,
+                "machineBusyPct": 87.3,
+                "otherCores": 3.08,
+                "psiCpuSomePct": 43.2,
+                "contenders": {
+                  "_compiler-server": 1.11,
+                  "_vmr": 0.89,
+                  "command-line-api": 0.63
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 65.27,
+                "machineBusyPct": 73.5,
+                "otherCores": 0.47,
+                "psiCpuSomePct": 16.5,
+                "contenders": {
+                  "_compiler-server": 0.41
+                }
+              }
+            ]
           }
         },
         {
@@ -722090,6 +722419,69 @@ globalThis.vmrBuildTimeData = {
               "arcade",
               "command-line-api",
               "runtime"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 4,
+            "samples": 108,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 71.5,
+            "cpuSaturatedPct": 28.9,
+            "memTotalGB": 15.63,
+            "memUsedPeakGB": 11.36,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 81.9,
+            "psiMemoryFullPeakPct": 2.3,
+            "psiIoFullPeakPct": 63.6,
+            "unattributedCpuMinutes": 1.58,
+            "compilerServerCpuMinutes": 12.63,
+            "otherProcessesCpuMinutes": 0.09,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 1.4,
+                "machineBusyPct": 86.2,
+                "otherCores": 1.64,
+                "psiCpuSomePct": 44.7,
+                "contenders": {
+                  "_compiler-server": 1.32
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.19,
+                "machineBusyPct": 86.4,
+                "otherCores": 2.94,
+                "psiCpuSomePct": 40.4,
+                "contenders": {
+                  "_compiler-server": 1.1,
+                  "command-line-api": 0.83,
+                  "_vmr": 0.56
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.31,
+                "machineBusyPct": 86,
+                "otherCores": 2.64,
+                "psiCpuSomePct": 40.1,
+                "contenders": {
+                  "_compiler-server": 1.11,
+                  "_vmr": 0.57,
+                  "cecil": 0.49
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 59.59,
+                "machineBusyPct": 71,
+                "otherCores": 0.5,
+                "psiCpuSomePct": 18.5,
+                "contenders": {
+                  "_compiler-server": 0.44
+                }
+              }
             ]
           }
         },
@@ -722286,6 +722678,66 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 4,
+            "samples": 468,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 94,
+            "cpuSaturatedPct": 85.2,
+            "memTotalGB": 14,
+            "memUsedPeakGB": 8.76,
+            "swapUsedPeakGB": 0.89,
+            "unattributedCpuMinutes": 56.63,
+            "compilerServerCpuMinutes": 30.89,
+            "otherProcessesCpuMinutes": 163.04,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 2.38,
+                "machineBusyPct": 96.9,
+                "otherCores": 2.43,
+                "contenders": {
+                  "_other": 1.06,
+                  "_compiler-server": 0.84,
+                  "_unattributed": 0.37
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.22,
+                "machineBusyPct": 98.6,
+                "otherCores": 3.6,
+                "contenders": {
+                  "command-line-api": 0.97,
+                  "_other": 0.89,
+                  "_compiler-server": 0.75
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.59,
+                "machineBusyPct": 98.2,
+                "otherCores": 3.08,
+                "contenders": {
+                  "_other": 0.98,
+                  "_compiler-server": 0.73,
+                  "_unattributed": 0.57
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 183.46,
+                "machineBusyPct": 94.6,
+                "otherCores": 2.16,
+                "contenders": {
+                  "_other": 1.41,
+                  "_unattributed": 0.48,
+                  "_compiler-server": 0.25
+                }
+              }
+            ]
           }
         },
         {
@@ -722480,6 +722932,66 @@ globalThis.vmrBuildTimeData = {
               "arcade",
               "command-line-api",
               "runtime"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 4,
+            "samples": 328,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 91.7,
+            "cpuSaturatedPct": 78.6,
+            "memTotalGB": 14,
+            "memUsedPeakGB": 8.99,
+            "swapUsedPeakGB": 0.91,
+            "unattributedCpuMinutes": 39.65,
+            "compilerServerCpuMinutes": 24.11,
+            "otherProcessesCpuMinutes": 106.43,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 2.92,
+                "machineBusyPct": 96.6,
+                "otherCores": 2.35,
+                "contenders": {
+                  "_other": 1.09,
+                  "_compiler-server": 0.7,
+                  "_unattributed": 0.5
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.52,
+                "machineBusyPct": 96.9,
+                "otherCores": 3.01,
+                "contenders": {
+                  "_other": 0.86,
+                  "_compiler-server": 0.69,
+                  "_unattributed": 0.65
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.3,
+                "machineBusyPct": 97.2,
+                "otherCores": 3.37,
+                "contenders": {
+                  "command-line-api": 0.93,
+                  "_other": 0.85,
+                  "_compiler-server": 0.69
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 123.72,
+                "machineBusyPct": 92.6,
+                "otherCores": 2.1,
+                "contenders": {
+                  "_other": 1.33,
+                  "_unattributed": 0.48,
+                  "_compiler-server": 0.29
+                }
+              }
             ]
           }
         },
@@ -722685,6 +723197,103 @@ globalThis.vmrBuildTimeData = {
               "runtime",
               "efcore",
               "aspnetcore"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 162,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 45.2,
+            "cpuSaturatedPct": 11.7,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 14.49,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 25.7,
+            "psiMemoryFullPeakPct": 2.1,
+            "psiIoFullPeakPct": 16.5,
+            "unattributedCpuMinutes": 2.02,
+            "compilerServerCpuMinutes": 24.72,
+            "otherProcessesCpuMinutes": 0.37,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.85,
+                "machineBusyPct": 68.6,
+                "otherCores": 3.73,
+                "psiCpuSomePct": 24.9,
+                "contenders": {
+                  "_compiler-server": 1.83,
+                  "_vmr": 0.98,
+                  "command-line-api": 0.26
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.13,
+                "machineBusyPct": 65,
+                "otherCores": 4.94,
+                "psiCpuSomePct": 21.8,
+                "contenders": {
+                  "_compiler-server": 1.82,
+                  "_vmr": 1.6,
+                  "_other": 0.47
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.11,
+                "machineBusyPct": 70.8,
+                "otherCores": 5.37,
+                "psiCpuSomePct": 25.4,
+                "contenders": {
+                  "_compiler-server": 1.85,
+                  "_vmr": 1.79,
+                  "command-line-api": 0.57
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.2,
+                "machineBusyPct": 63.9,
+                "otherCores": 4.72,
+                "psiCpuSomePct": 21.2,
+                "contenders": {
+                  "_compiler-server": 1.82,
+                  "_vmr": 1.57,
+                  "_other": 0.46
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 94.11,
+                "machineBusyPct": 47.7,
+                "otherCores": 0.6,
+                "psiCpuSomePct": 7.1,
+                "contenders": {
+                  "_compiler-server": 0.52
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 1.1,
+                "machineBusyPct": 71.9,
+                "otherCores": 4.76,
+                "psiCpuSomePct": 25.6,
+                "contenders": {
+                  "_compiler-server": 4.42
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 20.4,
+                "machineBusyPct": 33.4,
+                "otherCores": 0.52,
+                "psiCpuSomePct": 9,
+                "contenders": {
+                  "_compiler-server": 0.41
+                }
+              }
             ]
           }
         },
@@ -722957,6 +723566,260 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 265,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 54.8,
+            "cpuSaturatedPct": 28,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 16.29,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 67.9,
+            "psiMemoryFullPeakPct": 1.3,
+            "psiIoFullPeakPct": 19.8,
+            "unattributedCpuMinutes": 6.19,
+            "compilerServerCpuMinutes": 52.16,
+            "otherProcessesCpuMinutes": 0.23,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.86,
+                "machineBusyPct": 71.4,
+                "otherCores": 3.89,
+                "psiCpuSomePct": 30.9,
+                "contenders": {
+                  "_compiler-server": 1.78,
+                  "_vmr": 1.09
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 2.45,
+                "machineBusyPct": 99.5,
+                "otherCores": 7.5,
+                "psiCpuSomePct": 90.9,
+                "contenders": {
+                  "_compiler-server": 3.69,
+                  "roslyn": 1.04,
+                  "runtime": 0.75
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.22,
+                "machineBusyPct": 96.6,
+                "otherCores": 7.26,
+                "psiCpuSomePct": 79.8,
+                "contenders": {
+                  "_compiler-server": 1.48,
+                  "_vmr": 1,
+                  "msbuild": 0.92
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 22.01,
+                "machineBusyPct": 89.1,
+                "otherCores": 5.83,
+                "psiCpuSomePct": 68.9,
+                "contenders": {
+                  "roslyn": 2.24,
+                  "_compiler-server": 1.68,
+                  "runtime": 1.25
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.18,
+                "machineBusyPct": 97.1,
+                "otherCores": 7.47,
+                "psiCpuSomePct": 80.5,
+                "contenders": {
+                  "_compiler-server": 1.4,
+                  "msbuild": 1.12,
+                  "_vmr": 1.1
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.17,
+                "machineBusyPct": 97.2,
+                "otherCores": 7.49,
+                "psiCpuSomePct": 80.5,
+                "contenders": {
+                  "_compiler-server": 1.4,
+                  "msbuild": 1.12,
+                  "_vmr": 1.1
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.32,
+                "machineBusyPct": 97.6,
+                "otherCores": 7.3,
+                "psiCpuSomePct": 81,
+                "contenders": {
+                  "_compiler-server": 1.33,
+                  "msbuild": 1.28,
+                  "_vmr": 1.18
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.17,
+                "machineBusyPct": 97.2,
+                "otherCores": 7.5,
+                "psiCpuSomePct": 80.6,
+                "contenders": {
+                  "_compiler-server": 1.4,
+                  "msbuild": 1.11,
+                  "_vmr": 1.09
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.19,
+                "machineBusyPct": 97.4,
+                "otherCores": 7.5,
+                "psiCpuSomePct": 80.9,
+                "contenders": {
+                  "_compiler-server": 1.36,
+                  "msbuild": 1.21,
+                  "_vmr": 1.14
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.07,
+                "machineBusyPct": 95.6,
+                "otherCores": 7.54,
+                "psiCpuSomePct": 77.2,
+                "contenders": {
+                  "_compiler-server": 1.51,
+                  "_vmr": 1.08,
+                  "msbuild": 0.79
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 1.57,
+                "machineBusyPct": 99.5,
+                "otherCores": 7.6,
+                "psiCpuSomePct": 91.7,
+                "contenders": {
+                  "_compiler-server": 3.54,
+                  "roslyn": 1.07,
+                  "runtime": 0.65
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.45,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.43,
+                "psiCpuSomePct": 90.1,
+                "contenders": {
+                  "_compiler-server": 2.11,
+                  "msbuild": 1.25,
+                  "vstest": 1.07
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 2.28,
+                "machineBusyPct": 100,
+                "otherCores": 7.2,
+                "psiCpuSomePct": 94.6,
+                "contenders": {
+                  "_compiler-server": 3.42,
+                  "roslyn": 1.22,
+                  "runtime": 0.85
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 114.11,
+                "machineBusyPct": 65.2,
+                "otherCores": 2.53,
+                "psiCpuSomePct": 30.3,
+                "contenders": {
+                  "_compiler-server": 0.9,
+                  "roslyn": 0.89,
+                  "fsharp": 0.51
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 37.79,
+                "machineBusyPct": 97.7,
+                "otherCores": 4.61,
+                "psiCpuSomePct": 86.7,
+                "contenders": {
+                  "_compiler-server": 2.16,
+                  "runtime": 0.95,
+                  "fsharp": 0.86
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0.18,
+                "machineBusyPct": 100,
+                "otherCores": 7.75,
+                "psiCpuSomePct": 97.6,
+                "contenders": {
+                  "_compiler-server": 3.34,
+                  "roslyn": 1.37,
+                  "runtime": 1.21
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.66,
+                "machineBusyPct": 73.8,
+                "otherCores": 4.09,
+                "psiCpuSomePct": 35.3,
+                "contenders": {
+                  "efcore": 2.27,
+                  "_compiler-server": 1.17,
+                  "_vmr": 0.32
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 1.34,
+                "machineBusyPct": 77.8,
+                "otherCores": 5.01,
+                "psiCpuSomePct": 38.3,
+                "contenders": {
+                  "_compiler-server": 4.04,
+                  "sourcelink": 0.58
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 19.62,
+                "machineBusyPct": 31.4,
+                "otherCores": 0.5,
+                "psiCpuSomePct": 9.3,
+                "contenders": {
+                  "_compiler-server": 0.4
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 21.58,
+                "machineBusyPct": 31.5,
+                "otherCores": 0.63,
+                "psiCpuSomePct": 26.4,
+                "contenders": {
+                  "_compiler-server": 0.35,
+                  "_unattributed": 0.25
+                }
+              }
+            ]
           }
         },
         {
@@ -723228,6 +724091,260 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 264,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 54.4,
+            "cpuSaturatedPct": 27.7,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 16.19,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 42,
+            "psiMemoryFullPeakPct": 1.7,
+            "psiIoFullPeakPct": 16.1,
+            "unattributedCpuMinutes": 6.21,
+            "compilerServerCpuMinutes": 52.09,
+            "otherProcessesCpuMinutes": 0.52,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.73,
+                "machineBusyPct": 69.6,
+                "otherCores": 3.97,
+                "psiCpuSomePct": 27.8,
+                "contenders": {
+                  "_compiler-server": 1.83,
+                  "_vmr": 1.2
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 1.7,
+                "machineBusyPct": 99.7,
+                "otherCores": 7.62,
+                "psiCpuSomePct": 92.4,
+                "contenders": {
+                  "_compiler-server": 3.6,
+                  "roslyn": 1.03,
+                  "runtime": 0.62
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 21.32,
+                "machineBusyPct": 88.5,
+                "otherCores": 5.79,
+                "psiCpuSomePct": 68.9,
+                "contenders": {
+                  "roslyn": 2.26,
+                  "_compiler-server": 1.69,
+                  "runtime": 1.15
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 2.65,
+                "machineBusyPct": 99.7,
+                "otherCores": 7.41,
+                "psiCpuSomePct": 92.5,
+                "contenders": {
+                  "_compiler-server": 3.57,
+                  "roslyn": 1.03,
+                  "runtime": 0.62
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.19,
+                "machineBusyPct": 98.3,
+                "otherCores": 7.56,
+                "psiCpuSomePct": 83.5,
+                "contenders": {
+                  "_compiler-server": 1.33,
+                  "msbuild": 1.3,
+                  "_vmr": 0.86
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.16,
+                "machineBusyPct": 98.1,
+                "otherCores": 7.55,
+                "psiCpuSomePct": 83.2,
+                "contenders": {
+                  "_compiler-server": 1.28,
+                  "msbuild": 1.2,
+                  "_vmr": 0.76
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.17,
+                "machineBusyPct": 98,
+                "otherCores": 7.52,
+                "psiCpuSomePct": 83.2,
+                "contenders": {
+                  "_compiler-server": 1.28,
+                  "msbuild": 1.19,
+                  "_vmr": 0.75
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.41,
+                "machineBusyPct": 98.5,
+                "otherCores": 7.23,
+                "psiCpuSomePct": 84.2,
+                "contenders": {
+                  "_compiler-server": 1.37,
+                  "msbuild": 1.32,
+                  "_vmr": 0.84
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.21,
+                "machineBusyPct": 97.3,
+                "otherCores": 7.19,
+                "psiCpuSomePct": 82,
+                "contenders": {
+                  "_compiler-server": 1.13,
+                  "msbuild": 0.92,
+                  "command-line-api": 0.85
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.15,
+                "machineBusyPct": 98.3,
+                "otherCores": 7.61,
+                "psiCpuSomePct": 83.6,
+                "contenders": {
+                  "_compiler-server": 1.31,
+                  "msbuild": 1.27,
+                  "_vmr": 0.82
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.15,
+                "machineBusyPct": 98,
+                "otherCores": 7.54,
+                "psiCpuSomePct": 83.2,
+                "contenders": {
+                  "_compiler-server": 1.26,
+                  "msbuild": 1.18,
+                  "command-line-api": 0.75
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.45,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.46,
+                "psiCpuSomePct": 90.5,
+                "contenders": {
+                  "_compiler-server": 2.38,
+                  "msbuild": 1.18,
+                  "vstest": 1.03
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 2.31,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.32,
+                "psiCpuSomePct": 94.3,
+                "contenders": {
+                  "_compiler-server": 3.77,
+                  "roslyn": 1.12,
+                  "runtime": 0.77
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 113.56,
+                "machineBusyPct": 64.6,
+                "otherCores": 2.5,
+                "psiCpuSomePct": 29.7,
+                "contenders": {
+                  "_compiler-server": 0.9,
+                  "roslyn": 0.87,
+                  "fsharp": 0.49
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 37.18,
+                "machineBusyPct": 98.1,
+                "otherCores": 4.64,
+                "psiCpuSomePct": 87.2,
+                "contenders": {
+                  "_compiler-server": 2.2,
+                  "runtime": 0.95,
+                  "fsharp": 0.84
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0.19,
+                "machineBusyPct": 100,
+                "otherCores": 7.74,
+                "psiCpuSomePct": 97.3,
+                "contenders": {
+                  "_compiler-server": 3.52,
+                  "roslyn": 1.28,
+                  "runtime": 1.02
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 1.12,
+                "machineBusyPct": 75.8,
+                "otherCores": 5.15,
+                "psiCpuSomePct": 38.6,
+                "contenders": {
+                  "_compiler-server": 3.92,
+                  "sourcelink": 0.67,
+                  "_vmr": 0.42
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.83,
+                "machineBusyPct": 71.4,
+                "otherCores": 3.74,
+                "psiCpuSomePct": 38.5,
+                "contenders": {
+                  "efcore": 1.91,
+                  "_compiler-server": 1.22,
+                  "_vmr": 0.37
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 19.62,
+                "machineBusyPct": 31.4,
+                "otherCores": 0.47,
+                "psiCpuSomePct": 8.5,
+                "contenders": {
+                  "_compiler-server": 0.39
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 21.36,
+                "machineBusyPct": 31.2,
+                "otherCores": 0.63,
+                "psiCpuSomePct": 25.7,
+                "contenders": {
+                  "_compiler-server": 0.35
+                }
+              }
+            ]
           }
         },
         {
@@ -723432,6 +724549,103 @@ globalThis.vmrBuildTimeData = {
               "runtime",
               "efcore",
               "aspnetcore"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 164,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 46.2,
+            "cpuSaturatedPct": 12.3,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 14.14,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 35.2,
+            "psiMemoryFullPeakPct": 0.9,
+            "psiIoFullPeakPct": 17.8,
+            "unattributedCpuMinutes": 2.13,
+            "compilerServerCpuMinutes": 25.4,
+            "otherProcessesCpuMinutes": 0.27,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.87,
+                "machineBusyPct": 67.7,
+                "otherCores": 3.59,
+                "psiCpuSomePct": 22.6,
+                "contenders": {
+                  "_compiler-server": 1.87,
+                  "_vmr": 1.03,
+                  "command-line-api": 0.28
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.25,
+                "machineBusyPct": 66.6,
+                "otherCores": 4.7,
+                "psiCpuSomePct": 18.7,
+                "contenders": {
+                  "_compiler-server": 1.8,
+                  "_vmr": 1.7,
+                  "runtime": 0.44
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0,
+                "machineBusyPct": 78.8,
+                "otherCores": 6.3,
+                "psiCpuSomePct": 25,
+                "contenders": {
+                  "_vmr": 2.42,
+                  "_compiler-server": 1.88,
+                  "command-line-api": 1.01
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.15,
+                "machineBusyPct": 66.7,
+                "otherCores": 4.96,
+                "psiCpuSomePct": 18.8,
+                "contenders": {
+                  "_compiler-server": 1.8,
+                  "_vmr": 1.71,
+                  "command-line-api": 0.63
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 98.55,
+                "machineBusyPct": 49.7,
+                "otherCores": 0.6,
+                "psiCpuSomePct": 7.5,
+                "contenders": {
+                  "_compiler-server": 0.53
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 1.03,
+                "machineBusyPct": 69.6,
+                "otherCores": 4.62,
+                "psiCpuSomePct": 33.3,
+                "contenders": {
+                  "_compiler-server": 4.28
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 20.25,
+                "machineBusyPct": 32.2,
+                "otherCores": 0.5,
+                "psiCpuSomePct": 8.8,
+                "contenders": {
+                  "_compiler-server": 0.43
+                }
+              }
             ]
           }
         },
@@ -723704,6 +724918,261 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 286,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 52.7,
+            "cpuSaturatedPct": 26.3,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 18.74,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 48.2,
+            "psiMemoryFullPeakPct": 1.6,
+            "psiIoFullPeakPct": 15.7,
+            "unattributedCpuMinutes": 7.81,
+            "compilerServerCpuMinutes": 51.89,
+            "otherProcessesCpuMinutes": 0.66,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.93,
+                "machineBusyPct": 73,
+                "otherCores": 3.91,
+                "psiCpuSomePct": 33.2,
+                "contenders": {
+                  "_compiler-server": 1.8,
+                  "_vmr": 0.97
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.18,
+                "machineBusyPct": 96.5,
+                "otherCores": 7.36,
+                "psiCpuSomePct": 78,
+                "contenders": {
+                  "_compiler-server": 1.35,
+                  "msbuild": 0.97,
+                  "_vmr": 0.93
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 2.42,
+                "machineBusyPct": 99.6,
+                "otherCores": 7.47,
+                "psiCpuSomePct": 91.3,
+                "contenders": {
+                  "_compiler-server": 3.63,
+                  "roslyn": 1.06,
+                  "runtime": 0.62
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.19,
+                "machineBusyPct": 97.5,
+                "otherCores": 7.51,
+                "psiCpuSomePct": 80.4,
+                "contenders": {
+                  "_compiler-server": 1.35,
+                  "msbuild": 1.3,
+                  "_vmr": 1.14
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.18,
+                "machineBusyPct": 97.4,
+                "otherCores": 7.51,
+                "psiCpuSomePct": 80.3,
+                "contenders": {
+                  "_compiler-server": 1.35,
+                  "msbuild": 1.28,
+                  "_vmr": 1.12
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.33,
+                "machineBusyPct": 97.7,
+                "otherCores": 7.32,
+                "psiCpuSomePct": 81,
+                "contenders": {
+                  "msbuild": 1.39,
+                  "_compiler-server": 1.34,
+                  "_vmr": 1.2
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 1.59,
+                "machineBusyPct": 99.6,
+                "otherCores": 7.61,
+                "psiCpuSomePct": 92,
+                "contenders": {
+                  "_compiler-server": 3.56,
+                  "roslyn": 1.02,
+                  "runtime": 0.65
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.06,
+                "machineBusyPct": 96.5,
+                "otherCores": 7.63,
+                "psiCpuSomePct": 78,
+                "contenders": {
+                  "_compiler-server": 1.36,
+                  "msbuild": 0.96,
+                  "_vmr": 0.91
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 21.32,
+                "machineBusyPct": 89.1,
+                "otherCores": 5.85,
+                "psiCpuSomePct": 68.9,
+                "contenders": {
+                  "roslyn": 2.25,
+                  "_compiler-server": 1.66,
+                  "runtime": 1.25
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.2,
+                "machineBusyPct": 97.2,
+                "otherCores": 7.42,
+                "psiCpuSomePct": 79.8,
+                "contenders": {
+                  "_compiler-server": 1.35,
+                  "msbuild": 1.2,
+                  "_vmr": 1.05
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.18,
+                "machineBusyPct": 97.6,
+                "otherCores": 7.54,
+                "psiCpuSomePct": 80.8,
+                "contenders": {
+                  "_compiler-server": 1.35,
+                  "msbuild": 1.33,
+                  "_vmr": 1.13
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.39,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.56,
+                "psiCpuSomePct": 91.7,
+                "contenders": {
+                  "_compiler-server": 2.93,
+                  "vstest": 0.99,
+                  "msbuild": 0.9
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 2.33,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.25,
+                "psiCpuSomePct": 94.3,
+                "contenders": {
+                  "_compiler-server": 3.61,
+                  "roslyn": 1.18,
+                  "runtime": 0.83
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 37.39,
+                "machineBusyPct": 98.2,
+                "otherCores": 4.66,
+                "psiCpuSomePct": 86.5,
+                "contenders": {
+                  "_compiler-server": 2.15,
+                  "runtime": 1.01,
+                  "fsharp": 0.86
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 118.04,
+                "machineBusyPct": 64,
+                "otherCores": 2.43,
+                "psiCpuSomePct": 29.3,
+                "contenders": {
+                  "_compiler-server": 0.86,
+                  "roslyn": 0.85,
+                  "fsharp": 0.48
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0.16,
+                "machineBusyPct": 100,
+                "otherCores": 7.76,
+                "psiCpuSomePct": 98.2,
+                "contenders": {
+                  "_compiler-server": 2.97,
+                  "roslyn": 1.42,
+                  "runtime": 1.33
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.87,
+                "machineBusyPct": 74.8,
+                "otherCores": 4.02,
+                "psiCpuSomePct": 41.3,
+                "contenders": {
+                  "efcore": 1.73,
+                  "_compiler-server": 1.46,
+                  "_vmr": 0.58
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 1.07,
+                "machineBusyPct": 76.6,
+                "otherCores": 5.27,
+                "psiCpuSomePct": 43.4,
+                "contenders": {
+                  "_compiler-server": 4,
+                  "sourcelink": 0.67,
+                  "_vmr": 0.46
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 21.66,
+                "machineBusyPct": 33.8,
+                "otherCores": 0.51,
+                "psiCpuSomePct": 11.9,
+                "contenders": {
+                  "_compiler-server": 0.39
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 26.14,
+                "machineBusyPct": 28.5,
+                "otherCores": 0.56,
+                "psiCpuSomePct": 28.2,
+                "contenders": {
+                  "_compiler-server": 0.26,
+                  "_unattributed": 0.26
+                }
+              }
+            ]
           }
         },
         {
@@ -723974,6 +725443,261 @@ globalThis.vmrBuildTimeData = {
               "efcore",
               "aspnetcore",
               "sdk"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 294,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 54.2,
+            "cpuSaturatedPct": 27.3,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 16.99,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 32,
+            "psiMemoryFullPeakPct": 1.7,
+            "psiIoFullPeakPct": 15.2,
+            "unattributedCpuMinutes": 8.18,
+            "compilerServerCpuMinutes": 56.92,
+            "otherProcessesCpuMinutes": 0.71,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.89,
+                "machineBusyPct": 73.6,
+                "otherCores": 4.09,
+                "psiCpuSomePct": 31.2,
+                "contenders": {
+                  "_compiler-server": 1.89,
+                  "_vmr": 1.23
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.07,
+                "machineBusyPct": 95.9,
+                "otherCores": 7.58,
+                "psiCpuSomePct": 75.6,
+                "contenders": {
+                  "_compiler-server": 1.42,
+                  "_vmr": 1.12,
+                  "command-line-api": 0.76
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 2.6,
+                "machineBusyPct": 99.5,
+                "otherCores": 7.49,
+                "psiCpuSomePct": 90.9,
+                "contenders": {
+                  "_compiler-server": 3.8,
+                  "roslyn": 1.01,
+                  "runtime": 0.66
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.17,
+                "machineBusyPct": 96.9,
+                "otherCores": 7.4,
+                "psiCpuSomePct": 78.2,
+                "contenders": {
+                  "_compiler-server": 1.39,
+                  "_vmr": 1.01,
+                  "msbuild": 0.91
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.15,
+                "machineBusyPct": 96.8,
+                "otherCores": 7.42,
+                "psiCpuSomePct": 78.2,
+                "contenders": {
+                  "_compiler-server": 1.39,
+                  "_vmr": 1,
+                  "msbuild": 0.87
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.32,
+                "machineBusyPct": 97.7,
+                "otherCores": 7.32,
+                "psiCpuSomePct": 78,
+                "contenders": {
+                  "_compiler-server": 1.38,
+                  "msbuild": 1.32,
+                  "_vmr": 1.17
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.17,
+                "machineBusyPct": 97.5,
+                "otherCores": 7.52,
+                "psiCpuSomePct": 78.1,
+                "contenders": {
+                  "_compiler-server": 1.38,
+                  "msbuild": 1.2,
+                  "_vmr": 1.12
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 22.68,
+                "machineBusyPct": 88.9,
+                "otherCores": 5.82,
+                "psiCpuSomePct": 68.9,
+                "contenders": {
+                  "roslyn": 2.25,
+                  "_compiler-server": 1.72,
+                  "runtime": 1.18
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.22,
+                "machineBusyPct": 97.3,
+                "otherCores": 7.37,
+                "psiCpuSomePct": 78.3,
+                "contenders": {
+                  "_compiler-server": 1.38,
+                  "msbuild": 1.11,
+                  "_vmr": 1.08
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 1.8,
+                "machineBusyPct": 99.6,
+                "otherCores": 7.59,
+                "psiCpuSomePct": 91.4,
+                "contenders": {
+                  "_compiler-server": 3.6,
+                  "roslyn": 1.03,
+                  "runtime": 0.64
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.17,
+                "machineBusyPct": 97.6,
+                "otherCores": 7.52,
+                "psiCpuSomePct": 78.6,
+                "contenders": {
+                  "_compiler-server": 1.38,
+                  "msbuild": 1.22,
+                  "_vmr": 1.1
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.43,
+                "machineBusyPct": 99.8,
+                "otherCores": 7.48,
+                "psiCpuSomePct": 89.8,
+                "contenders": {
+                  "_compiler-server": 2.51,
+                  "msbuild": 1.04,
+                  "vstest": 0.99
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 2.54,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.32,
+                "psiCpuSomePct": 93.7,
+                "contenders": {
+                  "_compiler-server": 3.88,
+                  "roslyn": 1.14,
+                  "runtime": 0.75
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 126.88,
+                "machineBusyPct": 64.6,
+                "otherCores": 2.44,
+                "psiCpuSomePct": 29.5,
+                "contenders": {
+                  "_compiler-server": 0.89,
+                  "roslyn": 0.84,
+                  "fsharp": 0.48
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 39.34,
+                "machineBusyPct": 98.5,
+                "otherCores": 4.69,
+                "psiCpuSomePct": 87.8,
+                "contenders": {
+                  "_compiler-server": 2.23,
+                  "runtime": 0.98,
+                  "fsharp": 0.83
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0.15,
+                "machineBusyPct": 100,
+                "otherCores": 7.8,
+                "psiCpuSomePct": 98,
+                "contenders": {
+                  "_compiler-server": 3.36,
+                  "roslyn": 1.34,
+                  "runtime": 1.25
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.37,
+                "machineBusyPct": 72.5,
+                "otherCores": 5.14,
+                "psiCpuSomePct": 36.2,
+                "contenders": {
+                  "efcore": 1.79,
+                  "_compiler-server": 1.54,
+                  "_vmr": 0.91
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 1.19,
+                "machineBusyPct": 76.8,
+                "otherCores": 5.22,
+                "psiCpuSomePct": 39.5,
+                "contenders": {
+                  "_compiler-server": 4.07,
+                  "_vmr": 0.57,
+                  "_other": 0.28
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 22,
+                "machineBusyPct": 33.6,
+                "otherCores": 0.59,
+                "psiCpuSomePct": 18.2,
+                "contenders": {
+                  "_compiler-server": 0.4
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 24.83,
+                "machineBusyPct": 30.4,
+                "otherCores": 0.63,
+                "psiCpuSomePct": 26.2,
+                "contenders": {
+                  "_compiler-server": 0.33,
+                  "_unattributed": 0.25
+                }
+              }
             ]
           }
         },
@@ -724246,6 +725970,260 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 260,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 64.5,
+            "cpuSaturatedPct": 32.8,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 16.79,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 38.4,
+            "psiMemoryFullPeakPct": 1.7,
+            "psiIoFullPeakPct": 16.9,
+            "unattributedCpuMinutes": 5.51,
+            "compilerServerCpuMinutes": 51.84,
+            "otherProcessesCpuMinutes": 0.74,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.89,
+                "machineBusyPct": 72.6,
+                "otherCores": 3.94,
+                "psiCpuSomePct": 30.9,
+                "contenders": {
+                  "_compiler-server": 1.84,
+                  "_vmr": 0.99
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 21.57,
+                "machineBusyPct": 89.3,
+                "otherCores": 5.85,
+                "psiCpuSomePct": 68.7,
+                "contenders": {
+                  "roslyn": 2.25,
+                  "_compiler-server": 1.67,
+                  "runtime": 1.26
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 2.57,
+                "machineBusyPct": 99.4,
+                "otherCores": 7.43,
+                "psiCpuSomePct": 90.1,
+                "contenders": {
+                  "_compiler-server": 3.66,
+                  "roslyn": 1.05,
+                  "runtime": 0.64
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.17,
+                "machineBusyPct": 96.3,
+                "otherCores": 7.41,
+                "psiCpuSomePct": 79.3,
+                "contenders": {
+                  "_compiler-server": 1.45,
+                  "msbuild": 1.13,
+                  "_vmr": 0.95
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.3,
+                "machineBusyPct": 96.9,
+                "otherCores": 7.27,
+                "psiCpuSomePct": 80.6,
+                "contenders": {
+                  "_compiler-server": 1.44,
+                  "msbuild": 1.27,
+                  "_vmr": 1.02
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.15,
+                "machineBusyPct": 95.8,
+                "otherCores": 7.36,
+                "psiCpuSomePct": 78.1,
+                "contenders": {
+                  "_compiler-server": 1.46,
+                  "msbuild": 0.98,
+                  "_vmr": 0.87
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.17,
+                "machineBusyPct": 96.1,
+                "otherCores": 7.38,
+                "psiCpuSomePct": 79,
+                "contenders": {
+                  "_compiler-server": 1.45,
+                  "msbuild": 1.07,
+                  "_vmr": 0.92
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.08,
+                "machineBusyPct": 93.5,
+                "otherCores": 7.34,
+                "psiCpuSomePct": 71.4,
+                "contenders": {
+                  "_compiler-server": 1.43,
+                  "_vmr": 1.08,
+                  "msbuild": 0.77
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.2,
+                "machineBusyPct": 95.6,
+                "otherCores": 7.2,
+                "psiCpuSomePct": 77.7,
+                "contenders": {
+                  "_compiler-server": 1.46,
+                  "msbuild": 0.93,
+                  "_vmr": 0.84
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 1.54,
+                "machineBusyPct": 99.5,
+                "otherCores": 7.59,
+                "psiCpuSomePct": 91.9,
+                "contenders": {
+                  "_compiler-server": 3.5,
+                  "roslyn": 1.01,
+                  "runtime": 0.68
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.18,
+                "machineBusyPct": 96.8,
+                "otherCores": 7.45,
+                "psiCpuSomePct": 80.5,
+                "contenders": {
+                  "_compiler-server": 1.44,
+                  "msbuild": 1.22,
+                  "_vmr": 0.98
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.42,
+                "machineBusyPct": 100,
+                "otherCores": 7.45,
+                "psiCpuSomePct": 91.6,
+                "contenders": {
+                  "_compiler-server": 2.64,
+                  "msbuild": 1.15,
+                  "vstest": 0.98
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 2.25,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.26,
+                "psiCpuSomePct": 94.4,
+                "contenders": {
+                  "_compiler-server": 3.62,
+                  "roslyn": 1.16,
+                  "runtime": 0.81
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 37.37,
+                "machineBusyPct": 98.5,
+                "otherCores": 4.68,
+                "psiCpuSomePct": 86.8,
+                "contenders": {
+                  "_compiler-server": 2.16,
+                  "runtime": 1.04,
+                  "fsharp": 0.85
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 120.09,
+                "machineBusyPct": 64.9,
+                "otherCores": 2.44,
+                "psiCpuSomePct": 29.5,
+                "contenders": {
+                  "_compiler-server": 0.87,
+                  "roslyn": 0.86,
+                  "fsharp": 0.48
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0.11,
+                "machineBusyPct": 100,
+                "otherCores": 7.85,
+                "psiCpuSomePct": 97.7,
+                "contenders": {
+                  "_compiler-server": 3.18,
+                  "roslyn": 1.42,
+                  "runtime": 1.09
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 1.13,
+                "machineBusyPct": 75,
+                "otherCores": 5.05,
+                "psiCpuSomePct": 40.1,
+                "contenders": {
+                  "_compiler-server": 3.89,
+                  "_vmr": 0.41,
+                  "_other": 0.31
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.41,
+                "machineBusyPct": 72.5,
+                "otherCores": 4.95,
+                "psiCpuSomePct": 36.6,
+                "contenders": {
+                  "efcore": 1.77,
+                  "_compiler-server": 1.73,
+                  "_other": 0.68
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 27.12,
+                "machineBusyPct": 55.3,
+                "otherCores": 0.63,
+                "psiCpuSomePct": 16.6,
+                "contenders": {
+                  "_compiler-server": 0.54
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 55.47,
+                "machineBusyPct": 66.3,
+                "otherCores": 0.58,
+                "psiCpuSomePct": 23.4,
+                "contenders": {
+                  "_compiler-server": 0.33
+                }
+              }
+            ]
           }
         },
         {
@@ -724517,6 +726495,259 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 244,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 58.9,
+            "cpuSaturatedPct": 32.1,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 18.94,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 64.3,
+            "psiMemoryFullPeakPct": 1.7,
+            "psiIoFullPeakPct": 17.7,
+            "unattributedCpuMinutes": 4.99,
+            "compilerServerCpuMinutes": 52.74,
+            "otherProcessesCpuMinutes": 0.77,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.9,
+                "machineBusyPct": 73.9,
+                "otherCores": 3.98,
+                "psiCpuSomePct": 30.8,
+                "contenders": {
+                  "_compiler-server": 1.83,
+                  "_vmr": 0.92
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 2.66,
+                "machineBusyPct": 99.5,
+                "otherCores": 7.43,
+                "psiCpuSomePct": 91.1,
+                "contenders": {
+                  "_compiler-server": 3.61,
+                  "roslyn": 1.05,
+                  "runtime": 0.62
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.2,
+                "machineBusyPct": 97.2,
+                "otherCores": 7.42,
+                "psiCpuSomePct": 79.8,
+                "contenders": {
+                  "_compiler-server": 1.32,
+                  "msbuild": 1.18,
+                  "_vmr": 0.95
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.19,
+                "machineBusyPct": 97.6,
+                "otherCores": 7.53,
+                "psiCpuSomePct": 80.8,
+                "contenders": {
+                  "msbuild": 1.33,
+                  "_compiler-server": 1.33,
+                  "_vmr": 1.07
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.18,
+                "machineBusyPct": 97.1,
+                "otherCores": 7.45,
+                "psiCpuSomePct": 79.6,
+                "contenders": {
+                  "_compiler-server": 1.31,
+                  "msbuild": 1.14,
+                  "_vmr": 0.92
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.19,
+                "machineBusyPct": 97.6,
+                "otherCores": 7.54,
+                "psiCpuSomePct": 81,
+                "contenders": {
+                  "msbuild": 1.35,
+                  "_compiler-server": 1.33,
+                  "_vmr": 1.08
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.33,
+                "machineBusyPct": 97.8,
+                "otherCores": 7.33,
+                "psiCpuSomePct": 81.4,
+                "contenders": {
+                  "msbuild": 1.43,
+                  "_compiler-server": 1.33,
+                  "_vmr": 1.13
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.08,
+                "machineBusyPct": 96,
+                "otherCores": 7.56,
+                "psiCpuSomePct": 75.8,
+                "contenders": {
+                  "_compiler-server": 1.32,
+                  "msbuild": 0.9,
+                  "_vmr": 0.87
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.2,
+                "machineBusyPct": 97.4,
+                "otherCores": 7.47,
+                "psiCpuSomePct": 80.5,
+                "contenders": {
+                  "_compiler-server": 1.32,
+                  "msbuild": 1.27,
+                  "_vmr": 1.01
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 1.83,
+                "machineBusyPct": 99.6,
+                "otherCores": 7.56,
+                "psiCpuSomePct": 92.2,
+                "contenders": {
+                  "_compiler-server": 3.5,
+                  "roslyn": 1.03,
+                  "runtime": 0.64
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 22.02,
+                "machineBusyPct": 89.3,
+                "otherCores": 5.87,
+                "psiCpuSomePct": 68.1,
+                "contenders": {
+                  "roslyn": 2.24,
+                  "_compiler-server": 1.67,
+                  "runtime": 1.29
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.45,
+                "machineBusyPct": 100,
+                "otherCores": 7.59,
+                "psiCpuSomePct": 93.5,
+                "contenders": {
+                  "_compiler-server": 2.97,
+                  "vstest": 1.07,
+                  "roslyn": 0.79
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 2.6,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.22,
+                "psiCpuSomePct": 94.5,
+                "contenders": {
+                  "_compiler-server": 3.74,
+                  "roslyn": 1.15,
+                  "runtime": 0.79
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 38.47,
+                "machineBusyPct": 98.2,
+                "otherCores": 4.66,
+                "psiCpuSomePct": 85.3,
+                "contenders": {
+                  "_compiler-server": 2.15,
+                  "runtime": 1.02,
+                  "fsharp": 0.85
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 120.41,
+                "machineBusyPct": 64.2,
+                "otherCores": 2.44,
+                "psiCpuSomePct": 29.4,
+                "contenders": {
+                  "_compiler-server": 0.87,
+                  "roslyn": 0.86,
+                  "fsharp": 0.48
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0.17,
+                "machineBusyPct": 100,
+                "otherCores": 7.74,
+                "psiCpuSomePct": 97.5,
+                "contenders": {
+                  "_compiler-server": 3.1,
+                  "runtime": 1.37,
+                  "roslyn": 1.3
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 1.13,
+                "machineBusyPct": 74.2,
+                "otherCores": 5.03,
+                "psiCpuSomePct": 35.5,
+                "contenders": {
+                  "_compiler-server": 3.9,
+                  "_vmr": 0.68
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.27,
+                "machineBusyPct": 73.1,
+                "otherCores": 5.45,
+                "psiCpuSomePct": 35.8,
+                "contenders": {
+                  "efcore": 1.8,
+                  "_compiler-server": 1.57,
+                  "_vmr": 1.4
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 14.47,
+                "machineBusyPct": 44,
+                "otherCores": 0.9,
+                "psiCpuSomePct": 16.8,
+                "contenders": {
+                  "_compiler-server": 0.7
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 17.01,
+                "machineBusyPct": 35.1,
+                "otherCores": 0.74,
+                "psiCpuSomePct": 29.1,
+                "contenders": {
+                  "_compiler-server": 0.5
+                }
+              }
+            ]
           }
         },
         {
@@ -724704,6 +726935,69 @@ globalThis.vmrBuildTimeData = {
               "arcade",
               "command-line-api",
               "runtime"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 4,
+            "samples": 69,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 66.6,
+            "cpuSaturatedPct": 13.1,
+            "memTotalGB": 15.63,
+            "memUsedPeakGB": 11.2,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 65.4,
+            "psiMemoryFullPeakPct": 2,
+            "psiIoFullPeakPct": 45.6,
+            "unattributedCpuMinutes": 1.03,
+            "compilerServerCpuMinutes": 10.97,
+            "otherProcessesCpuMinutes": 0.06,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 1.42,
+                "machineBusyPct": 86.1,
+                "otherCores": 1.58,
+                "psiCpuSomePct": 44.2,
+                "contenders": {
+                  "_compiler-server": 1.3
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.3,
+                "machineBusyPct": 89.5,
+                "otherCores": 2.6,
+                "psiCpuSomePct": 43,
+                "contenders": {
+                  "_compiler-server": 1.23,
+                  "cecil": 0.64,
+                  "_vmr": 0.33
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.2,
+                "machineBusyPct": 92,
+                "otherCores": 2.96,
+                "psiCpuSomePct": 46.8,
+                "contenders": {
+                  "_compiler-server": 1.24,
+                  "command-line-api": 1.11,
+                  "_vmr": 0.32
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 30.65,
+                "machineBusyPct": 65.4,
+                "otherCores": 0.69,
+                "psiCpuSomePct": 20.5,
+                "contenders": {
+                  "_compiler-server": 0.6
+                }
+              }
             ]
           }
         },
@@ -724893,6 +727187,69 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 4,
+            "samples": 117,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 74.5,
+            "cpuSaturatedPct": 37.7,
+            "memTotalGB": 15.63,
+            "memUsedPeakGB": 10.74,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 62.5,
+            "psiMemoryFullPeakPct": 2.1,
+            "psiIoFullPeakPct": 39,
+            "unattributedCpuMinutes": 1.67,
+            "compilerServerCpuMinutes": 12.64,
+            "otherProcessesCpuMinutes": 0.11,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 1.38,
+                "machineBusyPct": 86.8,
+                "otherCores": 1.66,
+                "psiCpuSomePct": 45.7,
+                "contenders": {
+                  "_compiler-server": 1.32
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.22,
+                "machineBusyPct": 85.4,
+                "otherCores": 2.84,
+                "psiCpuSomePct": 36.9,
+                "contenders": {
+                  "_compiler-server": 1.12,
+                  "command-line-api": 0.77,
+                  "_vmr": 0.49
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.29,
+                "machineBusyPct": 85.4,
+                "otherCores": 2.65,
+                "psiCpuSomePct": 36.9,
+                "contenders": {
+                  "_compiler-server": 1.12,
+                  "cecil": 0.58,
+                  "_vmr": 0.49
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 69.49,
+                "machineBusyPct": 74.2,
+                "otherCores": 0.47,
+                "psiCpuSomePct": 16.5,
+                "contenders": {
+                  "_compiler-server": 0.4
+                }
+              }
+            ]
           }
         },
         {
@@ -725080,6 +727437,70 @@ globalThis.vmrBuildTimeData = {
               "arcade",
               "command-line-api",
               "runtime"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 4,
+            "samples": 114,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 75.3,
+            "cpuSaturatedPct": 36,
+            "memTotalGB": 15.63,
+            "memUsedPeakGB": 10.95,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 61.3,
+            "psiMemoryFullPeakPct": 2.2,
+            "psiIoFullPeakPct": 37,
+            "unattributedCpuMinutes": 1.68,
+            "compilerServerCpuMinutes": 12.31,
+            "otherProcessesCpuMinutes": 0.05,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.92,
+                "machineBusyPct": 87,
+                "otherCores": 2.29,
+                "psiCpuSomePct": 44.7,
+                "contenders": {
+                  "_compiler-server": 1.3,
+                  "_vmr": 0.86
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.33,
+                "machineBusyPct": 86.1,
+                "otherCores": 2.51,
+                "psiCpuSomePct": 38.9,
+                "contenders": {
+                  "_compiler-server": 1.15,
+                  "cecil": 0.57,
+                  "_vmr": 0.37
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.2,
+                "machineBusyPct": 86.6,
+                "otherCores": 2.87,
+                "psiCpuSomePct": 39.3,
+                "contenders": {
+                  "_compiler-server": 1.14,
+                  "command-line-api": 0.98,
+                  "_vmr": 0.35
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 68.58,
+                "machineBusyPct": 75,
+                "otherCores": 0.47,
+                "psiCpuSomePct": 16.9,
+                "contenders": {
+                  "_compiler-server": 0.4
+                }
+              }
             ]
           }
         },
@@ -725276,6 +727697,66 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 4,
+            "samples": 217,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 88.5,
+            "cpuSaturatedPct": 66,
+            "memTotalGB": 14,
+            "memUsedPeakGB": 8.85,
+            "swapUsedPeakGB": 0.77,
+            "unattributedCpuMinutes": 23.43,
+            "compilerServerCpuMinutes": 15.74,
+            "otherProcessesCpuMinutes": 58.01,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 1.7,
+                "machineBusyPct": 93,
+                "otherCores": 2.35,
+                "contenders": {
+                  "_other": 0.99,
+                  "_compiler-server": 0.79,
+                  "_unattributed": 0.29
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.37,
+                "machineBusyPct": 95.7,
+                "otherCores": 3.07,
+                "contenders": {
+                  "_compiler-server": 0.82,
+                  "_other": 0.78,
+                  "_vmr": 0.49
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.23,
+                "machineBusyPct": 96.2,
+                "otherCores": 3.37,
+                "contenders": {
+                  "command-line-api": 0.84,
+                  "_compiler-server": 0.82,
+                  "_other": 0.75
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 90.23,
+                "machineBusyPct": 89.6,
+                "otherCores": 1.81,
+                "contenders": {
+                  "_other": 1.09,
+                  "_unattributed": 0.43,
+                  "_compiler-server": 0.28
+                }
+              }
+            ]
           }
         },
         {
@@ -725470,6 +727951,66 @@ globalThis.vmrBuildTimeData = {
               "arcade",
               "command-line-api",
               "runtime"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 4,
+            "samples": 236,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 89.7,
+            "cpuSaturatedPct": 71.5,
+            "memTotalGB": 14,
+            "memUsedPeakGB": 8.84,
+            "swapUsedPeakGB": 0.37,
+            "unattributedCpuMinutes": 23.93,
+            "compilerServerCpuMinutes": 17.07,
+            "otherProcessesCpuMinutes": 66.34,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 2.03,
+                "machineBusyPct": 96,
+                "otherCores": 2.33,
+                "contenders": {
+                  "_other": 1.05,
+                  "_compiler-server": 0.84,
+                  "_unattributed": 0.3
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.29,
+                "machineBusyPct": 96.7,
+                "otherCores": 3.32,
+                "contenders": {
+                  "_other": 0.87,
+                  "command-line-api": 0.8,
+                  "_compiler-server": 0.74
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.41,
+                "machineBusyPct": 96.1,
+                "otherCores": 3.14,
+                "contenders": {
+                  "_other": 0.88,
+                  "_compiler-server": 0.76,
+                  "_unattributed": 0.64
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 99.2,
+                "machineBusyPct": 90.4,
+                "otherCores": 1.83,
+                "contenders": {
+                  "_other": 1.15,
+                  "_unattributed": 0.4,
+                  "_compiler-server": 0.28
+                }
+              }
             ]
           }
         },
@@ -725749,6 +728290,238 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 9,
+            "samples": 144,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 56.4,
+            "cpuSaturatedPct": 22.2,
+            "memTotalGB": 62,
+            "memUsedPeakGB": 25.58,
+            "swapUsedPeakGB": 0,
+            "unattributedCpuMinutes": 6.4,
+            "compilerServerCpuMinutes": 27.09,
+            "otherProcessesCpuMinutes": 7.03,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.71,
+                "machineBusyPct": 47,
+                "otherCores": 2.83,
+                "contenders": {
+                  "_compiler-server": 0.74,
+                  "_vmr": 0.64,
+                  "_other": 0.45
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.1,
+                "machineBusyPct": 95.1,
+                "otherCores": 8.39,
+                "contenders": {
+                  "_vmr": 2.36,
+                  "_compiler-server": 1.68,
+                  "msbuild": 0.77
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.11,
+                "machineBusyPct": 94.8,
+                "otherCores": 8.34,
+                "contenders": {
+                  "_vmr": 2.35,
+                  "_compiler-server": 1.7,
+                  "msbuild": 0.75
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 17.72,
+                "machineBusyPct": 84.2,
+                "otherCores": 5.93,
+                "contenders": {
+                  "roslyn": 1.85,
+                  "runtime": 1.51,
+                  "_compiler-server": 1.41
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 1.64,
+                "machineBusyPct": 98.8,
+                "otherCores": 8.2,
+                "contenders": {
+                  "_compiler-server": 3.05,
+                  "roslyn": 0.88,
+                  "runtime": 0.78
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 1.27,
+                "machineBusyPct": 99.1,
+                "otherCores": 8.36,
+                "contenders": {
+                  "_compiler-server": 3.16,
+                  "roslyn": 0.79,
+                  "runtime": 0.79
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.33,
+                "machineBusyPct": 96.7,
+                "otherCores": 7.99,
+                "contenders": {
+                  "_vmr": 2.21,
+                  "_compiler-server": 1.54,
+                  "msbuild": 1.01
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.07,
+                "machineBusyPct": 95.6,
+                "otherCores": 8.5,
+                "contenders": {
+                  "_vmr": 2.39,
+                  "_compiler-server": 1.65,
+                  "msbuild": 0.82
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.07,
+                "machineBusyPct": 96.1,
+                "otherCores": 8.55,
+                "contenders": {
+                  "_vmr": 2.41,
+                  "_compiler-server": 1.62,
+                  "msbuild": 0.86
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.06,
+                "machineBusyPct": 94.8,
+                "otherCores": 8.42,
+                "contenders": {
+                  "_vmr": 2.34,
+                  "_compiler-server": 1.7,
+                  "msbuild": 0.74
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.06,
+                "machineBusyPct": 95.7,
+                "otherCores": 8.53,
+                "contenders": {
+                  "_vmr": 2.39,
+                  "_compiler-server": 1.64,
+                  "msbuild": 0.83
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.3,
+                "machineBusyPct": 99.9,
+                "otherCores": 8.47,
+                "contenders": {
+                  "_compiler-server": 2.03,
+                  "msbuild": 1.48,
+                  "vstest": 1.22
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 1.73,
+                "machineBusyPct": 100,
+                "otherCores": 7.97,
+                "contenders": {
+                  "_compiler-server": 3.58,
+                  "runtime": 0.9,
+                  "roslyn": 0.86
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 19.75,
+                "machineBusyPct": 87.3,
+                "otherCores": 5.47,
+                "contenders": {
+                  "_compiler-server": 1.64,
+                  "fsharp": 1.49,
+                  "runtime": 1.29
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 69.67,
+                "machineBusyPct": 61.5,
+                "otherCores": 2.78,
+                "contenders": {
+                  "_compiler-server": 0.78,
+                  "roslyn": 0.78,
+                  "fsharp": 0.69
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0.12,
+                "machineBusyPct": 100,
+                "otherCores": 8.69,
+                "contenders": {
+                  "_compiler-server": 4.08,
+                  "roslyn": 1.13,
+                  "runtime": 1.02
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.01,
+                "machineBusyPct": 61.8,
+                "otherCores": 5.53,
+                "contenders": {
+                  "_unattributed": 2.63,
+                  "efcore": 1.44,
+                  "runtime": 0.59
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 0.84,
+                "machineBusyPct": 66.2,
+                "otherCores": 4.76,
+                "contenders": {
+                  "_compiler-server": 2.97,
+                  "_unattributed": 1.05,
+                  "_other": 0.3
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 9.22,
+                "machineBusyPct": 40.6,
+                "otherCores": 0.97,
+                "contenders": {
+                  "_compiler-server": 0.61
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 15.79,
+                "machineBusyPct": 43,
+                "otherCores": 0.8,
+                "contenders": {
+                  "_compiler-server": 0.44
+                }
+              }
+            ]
           }
         },
         {
@@ -726026,6 +728799,238 @@ globalThis.vmrBuildTimeData = {
               "efcore",
               "aspnetcore",
               "sdk"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 9,
+            "samples": 176,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 50.5,
+            "cpuSaturatedPct": 19.9,
+            "memTotalGB": 62,
+            "memUsedPeakGB": 25.38,
+            "swapUsedPeakGB": 0,
+            "unattributedCpuMinutes": 6.12,
+            "compilerServerCpuMinutes": 27.76,
+            "otherProcessesCpuMinutes": 10.1,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.63,
+                "machineBusyPct": 69.5,
+                "otherCores": 4.96,
+                "contenders": {
+                  "_other": 2.44,
+                  "_compiler-server": 0.76,
+                  "_vmr": 0.73
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 1.33,
+                "machineBusyPct": 99,
+                "otherCores": 8.3,
+                "contenders": {
+                  "_compiler-server": 3.2,
+                  "vstest": 0.82,
+                  "runtime": 0.77
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.1,
+                "machineBusyPct": 94.1,
+                "otherCores": 8.29,
+                "contenders": {
+                  "_vmr": 2.38,
+                  "_compiler-server": 1.65,
+                  "nuget-client": 0.82
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.08,
+                "machineBusyPct": 94.4,
+                "otherCores": 8.38,
+                "contenders": {
+                  "_vmr": 2.39,
+                  "_compiler-server": 1.63,
+                  "nuget-client": 0.84
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.07,
+                "machineBusyPct": 94.5,
+                "otherCores": 8.41,
+                "contenders": {
+                  "_vmr": 2.39,
+                  "_compiler-server": 1.63,
+                  "nuget-client": 0.85
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 17.68,
+                "machineBusyPct": 85.1,
+                "otherCores": 6.09,
+                "contenders": {
+                  "roslyn": 1.79,
+                  "runtime": 1.73,
+                  "_compiler-server": 1.41
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.34,
+                "machineBusyPct": 96.1,
+                "otherCores": 7.87,
+                "contenders": {
+                  "_vmr": 2.25,
+                  "_compiler-server": 1.57,
+                  "nuget-client": 0.93
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.07,
+                "machineBusyPct": 95.7,
+                "otherCores": 8.53,
+                "contenders": {
+                  "_vmr": 2.42,
+                  "_compiler-server": 1.58,
+                  "nuget-client": 0.93
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.06,
+                "machineBusyPct": 93.4,
+                "otherCores": 8.29,
+                "contenders": {
+                  "_vmr": 2.36,
+                  "_compiler-server": 1.67,
+                  "nuget-client": 0.77
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.06,
+                "machineBusyPct": 95.5,
+                "otherCores": 8.52,
+                "contenders": {
+                  "_vmr": 2.42,
+                  "_compiler-server": 1.59,
+                  "nuget-client": 0.91
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 1.66,
+                "machineBusyPct": 97.9,
+                "otherCores": 8.11,
+                "contenders": {
+                  "_compiler-server": 3.08,
+                  "runtime": 0.78,
+                  "vstest": 0.76
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.35,
+                "machineBusyPct": 99.9,
+                "otherCores": 8.34,
+                "contenders": {
+                  "_compiler-server": 2.68,
+                  "msbuild": 1.42,
+                  "vstest": 1.31
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 1.75,
+                "machineBusyPct": 100,
+                "otherCores": 7.98,
+                "contenders": {
+                  "_compiler-server": 3.58,
+                  "runtime": 0.91,
+                  "roslyn": 0.82
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 75.11,
+                "machineBusyPct": 59.6,
+                "otherCores": 2.64,
+                "contenders": {
+                  "_compiler-server": 0.74,
+                  "roslyn": 0.73,
+                  "fsharp": 0.63
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 20.06,
+                "machineBusyPct": 94.7,
+                "otherCores": 5.58,
+                "contenders": {
+                  "_compiler-server": 1.99,
+                  "runtime": 1.3,
+                  "fsharp": 1.08
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0.07,
+                "machineBusyPct": 100,
+                "otherCores": 8.82,
+                "contenders": {
+                  "_compiler-server": 3.41,
+                  "roslyn": 1.4,
+                  "runtime": 1.22
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.63,
+                "machineBusyPct": 73,
+                "otherCores": 4.12,
+                "contenders": {
+                  "efcore": 1.95,
+                  "runtime": 0.63,
+                  "_other": 0.57
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 0.85,
+                "machineBusyPct": 70.6,
+                "otherCores": 5.07,
+                "contenders": {
+                  "_compiler-server": 2.97,
+                  "sourcelink": 0.9,
+                  "_unattributed": 0.48
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 11.92,
+                "machineBusyPct": 30.5,
+                "otherCores": 0.67,
+                "contenders": {
+                  "_compiler-server": 0.4
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 20.23,
+                "machineBusyPct": 31.8,
+                "otherCores": 0.53,
+                "contenders": {
+                  "_compiler-server": 0.27
+                }
+              }
             ]
           }
         },
@@ -726550,6 +729555,253 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 180,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 59.2,
+            "cpuSaturatedPct": 23.4,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 10.05,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 34.5,
+            "psiMemoryFullPeakPct": 0.2,
+            "psiIoFullPeakPct": 20.5,
+            "unattributedCpuMinutes": 2.11,
+            "compilerServerCpuMinutes": 26.76,
+            "otherProcessesCpuMinutes": 0.29,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "cpuMinutes": 19.09,
+                "machineBusyPct": 80.1,
+                "otherCores": 1.5,
+                "psiCpuSomePct": 45.5,
+                "contenders": {
+                  "_compiler-server": 1.29
+                }
+              },
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.18,
+                "machineBusyPct": 62.8,
+                "otherCores": 4.68,
+                "psiCpuSomePct": 32.1,
+                "contenders": {
+                  "_vmr": 1.57,
+                  "_compiler-server": 0.95,
+                  "fsharp": 0.29
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.13,
+                "machineBusyPct": 90.8,
+                "otherCores": 6.92,
+                "psiCpuSomePct": 54.3,
+                "contenders": {
+                  "_vmr": 1.73,
+                  "_compiler-server": 1.49,
+                  "fsharp": 0.87
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.13,
+                "machineBusyPct": 91.3,
+                "otherCores": 6.88,
+                "psiCpuSomePct": 56.5,
+                "contenders": {
+                  "_vmr": 1.77,
+                  "_compiler-server": 1.5,
+                  "fsharp": 0.7
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 19.86,
+                "machineBusyPct": 67.5,
+                "otherCores": 2.81,
+                "psiCpuSomePct": 22.5,
+                "contenders": {
+                  "runtime": 2.08,
+                  "_compiler-server": 0.4
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.12,
+                "machineBusyPct": 90.9,
+                "otherCores": 6.94,
+                "psiCpuSomePct": 54.5,
+                "contenders": {
+                  "_vmr": 1.73,
+                  "_compiler-server": 1.49,
+                  "fsharp": 0.86
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.12,
+                "machineBusyPct": 91,
+                "otherCores": 6.94,
+                "psiCpuSomePct": 55.3,
+                "contenders": {
+                  "_vmr": 1.75,
+                  "_compiler-server": 1.49,
+                  "fsharp": 0.8
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.1,
+                "machineBusyPct": 91.2,
+                "otherCores": 6.99,
+                "psiCpuSomePct": 56.4,
+                "contenders": {
+                  "_vmr": 1.76,
+                  "_compiler-server": 1.5,
+                  "fsharp": 0.71
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.11,
+                "machineBusyPct": 91,
+                "otherCores": 6.96,
+                "psiCpuSomePct": 55.1,
+                "contenders": {
+                  "_vmr": 1.74,
+                  "_compiler-server": 1.49,
+                  "fsharp": 0.81
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.1,
+                "machineBusyPct": 90.8,
+                "otherCores": 7,
+                "psiCpuSomePct": 54.2,
+                "contenders": {
+                  "_vmr": 1.73,
+                  "_compiler-server": 1.48,
+                  "fsharp": 0.88
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.25,
+                "machineBusyPct": 89,
+                "otherCores": 6.19,
+                "psiCpuSomePct": 45.6,
+                "contenders": {
+                  "runtime": 1.65,
+                  "_vmr": 1.54,
+                  "fsharp": 1.45
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 99.34,
+                "machineBusyPct": 59.9,
+                "otherCores": 1.2,
+                "psiCpuSomePct": 10.1,
+                "contenders": {
+                  "fsharp": 0.71,
+                  "_compiler-server": 0.38
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0,
+                "machineBusyPct": 83.1,
+                "otherCores": 6.65,
+                "psiCpuSomePct": 31.1,
+                "contenders": {
+                  "runtime": 4.79,
+                  "fsharp": 1.13,
+                  "_vmr": 0.69
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 3.2,
+                "machineBusyPct": 86.1,
+                "otherCores": 4.9,
+                "psiCpuSomePct": 48.3,
+                "contenders": {
+                  "_compiler-server": 3.92,
+                  "_vmr": 0.49,
+                  "vstest": 0.28
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.06,
+                "machineBusyPct": 87.5,
+                "otherCores": 6.95,
+                "psiCpuSomePct": 57.8,
+                "contenders": {
+                  "roslyn": 2.67,
+                  "_vmr": 1.52,
+                  "vstest": 1.46
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 0.49,
+                "machineBusyPct": 88.5,
+                "otherCores": 6.11,
+                "psiCpuSomePct": 52.5,
+                "contenders": {
+                  "roslyn": 3.13,
+                  "_vmr": 1.36,
+                  "_compiler-server": 1.15
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 0.34,
+                "machineBusyPct": 61.7,
+                "otherCores": 4.25,
+                "psiCpuSomePct": 22,
+                "contenders": {
+                  "_compiler-server": 3.15,
+                  "_vmr": 0.9
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 0.48,
+                "machineBusyPct": 51.8,
+                "otherCores": 3.27,
+                "psiCpuSomePct": 13.4,
+                "contenders": {
+                  "_compiler-server": 2.25,
+                  "_vmr": 0.8
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 9.88,
+                "machineBusyPct": 58.7,
+                "otherCores": 1.02,
+                "psiCpuSomePct": 21.4,
+                "contenders": {
+                  "_compiler-server": 0.8
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 23.25,
+                "machineBusyPct": 45.9,
+                "otherCores": 0.1,
+                "psiCpuSomePct": 11.7,
+                "contenders": {}
+              }
+            ]
           }
         },
         {
@@ -727072,6 +730324,251 @@ globalThis.vmrBuildTimeData = {
               "nuget-client",
               "aspnetcore",
               "sdk"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 204,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 58.3,
+            "cpuSaturatedPct": 23.6,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 8.77,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 36.4,
+            "psiMemoryFullPeakPct": 0,
+            "psiIoFullPeakPct": 22.9,
+            "unattributedCpuMinutes": 2.57,
+            "compilerServerCpuMinutes": 26.94,
+            "otherProcessesCpuMinutes": 0.14,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "cpuMinutes": 20.56,
+                "machineBusyPct": 58.8,
+                "otherCores": 1.01,
+                "psiCpuSomePct": 28.3,
+                "contenders": {
+                  "_compiler-server": 0.92
+                }
+              },
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.03,
+                "machineBusyPct": 35,
+                "otherCores": 2.75,
+                "psiCpuSomePct": 9.5,
+                "contenders": {
+                  "_vmr": 1.9,
+                  "_compiler-server": 0.46
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.15,
+                "machineBusyPct": 70.6,
+                "otherCores": 5.34,
+                "psiCpuSomePct": 36.6,
+                "contenders": {
+                  "_vmr": 1.47,
+                  "fsharp": 1.01,
+                  "_compiler-server": 0.85
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.14,
+                "machineBusyPct": 71,
+                "otherCores": 5.26,
+                "psiCpuSomePct": 44.4,
+                "contenders": {
+                  "_compiler-server": 1.12,
+                  "fsharp": 0.75,
+                  "_vmr": 0.59
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 21.02,
+                "machineBusyPct": 66.4,
+                "otherCores": 2.8,
+                "psiCpuSomePct": 23.5,
+                "contenders": {
+                  "runtime": 2.11,
+                  "_compiler-server": 0.36
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.14,
+                "machineBusyPct": 70.8,
+                "otherCores": 5.34,
+                "psiCpuSomePct": 38.6,
+                "contenders": {
+                  "_vmr": 1.25,
+                  "fsharp": 0.95,
+                  "_compiler-server": 0.91
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.17,
+                "machineBusyPct": 70.9,
+                "otherCores": 5.25,
+                "psiCpuSomePct": 40,
+                "contenders": {
+                  "_vmr": 1.09,
+                  "_compiler-server": 0.96,
+                  "fsharp": 0.9
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.16,
+                "machineBusyPct": 70.8,
+                "otherCores": 5.32,
+                "psiCpuSomePct": 37.9,
+                "contenders": {
+                  "_vmr": 1.33,
+                  "fsharp": 0.98,
+                  "_compiler-server": 0.89
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.14,
+                "machineBusyPct": 70.8,
+                "otherCores": 5.37,
+                "psiCpuSomePct": 37.8,
+                "contenders": {
+                  "_vmr": 1.34,
+                  "fsharp": 0.98,
+                  "_compiler-server": 0.88
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.14,
+                "machineBusyPct": 70.9,
+                "otherCores": 5.36,
+                "psiCpuSomePct": 38.7,
+                "contenders": {
+                  "_vmr": 1.25,
+                  "fsharp": 0.96,
+                  "_compiler-server": 0.91
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.09,
+                "machineBusyPct": 77.6,
+                "otherCores": 6.04,
+                "psiCpuSomePct": 25.2,
+                "contenders": {
+                  "runtime": 2.17,
+                  "_vmr": 2.03,
+                  "fsharp": 1.32
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 119.37,
+                "machineBusyPct": 62.3,
+                "otherCores": 1.09,
+                "psiCpuSomePct": 10,
+                "contenders": {
+                  "fsharp": 0.67,
+                  "_compiler-server": 0.34
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0.01,
+                "machineBusyPct": 79.5,
+                "otherCores": 6.35,
+                "psiCpuSomePct": 23.4,
+                "contenders": {
+                  "runtime": 3.7,
+                  "fsharp": 1.76,
+                  "_vmr": 0.7
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 3.33,
+                "machineBusyPct": 79.6,
+                "otherCores": 4.56,
+                "psiCpuSomePct": 47.4,
+                "contenders": {
+                  "_compiler-server": 3.42,
+                  "vstest": 0.46,
+                  "_vmr": 0.31
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 0.89,
+                "machineBusyPct": 81.7,
+                "otherCores": 5.27,
+                "psiCpuSomePct": 47.1,
+                "contenders": {
+                  "roslyn": 2.78,
+                  "_compiler-server": 1.19,
+                  "sourcelink": 0.81
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.58,
+                "machineBusyPct": 77.4,
+                "otherCores": 4.92,
+                "psiCpuSomePct": 48.4,
+                "contenders": {
+                  "roslyn": 2.36,
+                  "vstest": 1.21,
+                  "_compiler-server": 0.66
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 0.7,
+                "machineBusyPct": 51,
+                "otherCores": 2.9,
+                "psiCpuSomePct": 17.5,
+                "contenders": {
+                  "_compiler-server": 2.64
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 0.61,
+                "machineBusyPct": 37.4,
+                "otherCores": 2.14,
+                "psiCpuSomePct": 7.8,
+                "contenders": {
+                  "_compiler-server": 1.45,
+                  "_vmr": 0.6
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 11.36,
+                "machineBusyPct": 58.7,
+                "otherCores": 0.83,
+                "psiCpuSomePct": 22,
+                "contenders": {
+                  "_compiler-server": 0.71
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 22.54,
+                "machineBusyPct": 46.4,
+                "otherCores": 0.1,
+                "psiCpuSomePct": 13.4,
+                "contenders": {}
+              }
             ]
           }
         },
@@ -727617,6 +731114,255 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 166,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 57,
+            "cpuSaturatedPct": 18.1,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 9.9,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 28.1,
+            "psiMemoryFullPeakPct": 0.1,
+            "psiIoFullPeakPct": 19.1,
+            "unattributedCpuMinutes": 2.22,
+            "compilerServerCpuMinutes": 27.11,
+            "otherProcessesCpuMinutes": 3.21,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "cpuMinutes": 19.25,
+                "machineBusyPct": 82.5,
+                "otherCores": 1.83,
+                "psiCpuSomePct": 49.1,
+                "contenders": {
+                  "_compiler-server": 1.39,
+                  "_other": 0.27
+                }
+              },
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0,
+                "machineBusyPct": 56.9,
+                "otherCores": 4.55,
+                "psiCpuSomePct": 14.5,
+                "contenders": {
+                  "_vmr": 2.86,
+                  "_compiler-server": 1.01,
+                  "_other": 0.46
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.01,
+                "machineBusyPct": 96.3,
+                "otherCores": 7.7,
+                "psiCpuSomePct": 66,
+                "contenders": {
+                  "_vmr": 4.48,
+                  "_compiler-server": 1.66,
+                  "fsharp": 0.83
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.01,
+                "machineBusyPct": 96.7,
+                "otherCores": 7.74,
+                "psiCpuSomePct": 66.5,
+                "contenders": {
+                  "_vmr": 4.49,
+                  "_compiler-server": 1.66,
+                  "fsharp": 0.84
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0,
+                "machineBusyPct": 96.9,
+                "otherCores": 7.75,
+                "psiCpuSomePct": 66.7,
+                "contenders": {
+                  "_vmr": 4.5,
+                  "_compiler-server": 1.66,
+                  "fsharp": 0.85
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.01,
+                "machineBusyPct": 96.3,
+                "otherCores": 7.7,
+                "psiCpuSomePct": 66,
+                "contenders": {
+                  "_vmr": 4.47,
+                  "_compiler-server": 1.66,
+                  "fsharp": 0.83
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0,
+                "machineBusyPct": 96.7,
+                "otherCores": 7.74,
+                "psiCpuSomePct": 66.5,
+                "contenders": {
+                  "_vmr": 4.49,
+                  "_compiler-server": 1.66,
+                  "fsharp": 0.84
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 20.07,
+                "machineBusyPct": 66.5,
+                "otherCores": 2.68,
+                "psiCpuSomePct": 21.4,
+                "contenders": {
+                  "runtime": 1.98,
+                  "_compiler-server": 0.42
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0,
+                "machineBusyPct": 97.6,
+                "otherCores": 7.81,
+                "psiCpuSomePct": 67.8,
+                "contenders": {
+                  "_vmr": 4.53,
+                  "_compiler-server": 1.68,
+                  "fsharp": 0.86
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0,
+                "machineBusyPct": 97.9,
+                "otherCores": 7.83,
+                "psiCpuSomePct": 68,
+                "contenders": {
+                  "_vmr": 4.54,
+                  "_compiler-server": 1.68,
+                  "fsharp": 0.87
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.04,
+                "machineBusyPct": 91.3,
+                "otherCores": 7.28,
+                "psiCpuSomePct": 45.6,
+                "contenders": {
+                  "runtime": 2.91,
+                  "_vmr": 1.63,
+                  "fsharp": 1.43
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 76.03,
+                "machineBusyPct": 57,
+                "otherCores": 1.37,
+                "psiCpuSomePct": 11,
+                "contenders": {
+                  "fsharp": 0.83,
+                  "_compiler-server": 0.43
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0.04,
+                "machineBusyPct": 76.5,
+                "otherCores": 6.06,
+                "psiCpuSomePct": 28.6,
+                "contenders": {
+                  "runtime": 3.54,
+                  "fsharp": 1.39,
+                  "_vmr": 0.6
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.19,
+                "machineBusyPct": 85.2,
+                "otherCores": 6.4,
+                "psiCpuSomePct": 46.9,
+                "contenders": {
+                  "roslyn": 2.22,
+                  "_other": 1.33,
+                  "vstest": 1.26
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 2.93,
+                "machineBusyPct": 84.3,
+                "otherCores": 5.03,
+                "psiCpuSomePct": 49.2,
+                "contenders": {
+                  "_compiler-server": 3.69,
+                  "_other": 0.54,
+                  "_vmr": 0.34
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 0.65,
+                "machineBusyPct": 89.1,
+                "otherCores": 5.94,
+                "psiCpuSomePct": 52.9,
+                "contenders": {
+                  "roslyn": 2.68,
+                  "_compiler-server": 1.38,
+                  "_other": 0.98
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 0.4,
+                "machineBusyPct": 64.7,
+                "otherCores": 4.16,
+                "psiCpuSomePct": 27.2,
+                "contenders": {
+                  "_compiler-server": 3.42,
+                  "nuget-client": 0.34
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 0.64,
+                "machineBusyPct": 57.9,
+                "otherCores": 3.56,
+                "psiCpuSomePct": 16.3,
+                "contenders": {
+                  "_compiler-server": 2.47,
+                  "aspnetcore": 0.56,
+                  "_vmr": 0.26
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 9.44,
+                "machineBusyPct": 45.5,
+                "otherCores": 0.91,
+                "psiCpuSomePct": 16.5,
+                "contenders": {
+                  "_compiler-server": 0.61
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 21.25,
+                "machineBusyPct": 43,
+                "otherCores": 0.08,
+                "psiCpuSomePct": 11.7,
+                "contenders": {}
+              }
+            ]
           }
         },
         {
@@ -728146,6 +731892,253 @@ globalThis.vmrBuildTimeData = {
               "nuget-client",
               "aspnetcore",
               "sdk"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 167,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 56,
+            "cpuSaturatedPct": 17.4,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 9.6,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 36.3,
+            "psiMemoryFullPeakPct": 0.1,
+            "psiIoFullPeakPct": 21.7,
+            "unattributedCpuMinutes": 2.18,
+            "compilerServerCpuMinutes": 26.68,
+            "otherProcessesCpuMinutes": 0.44,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "cpuMinutes": 18.61,
+                "machineBusyPct": 80.4,
+                "otherCores": 1.53,
+                "psiCpuSomePct": 45.7,
+                "contenders": {
+                  "_compiler-server": 1.35
+                }
+              },
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0,
+                "machineBusyPct": 47.7,
+                "otherCores": 3.82,
+                "psiCpuSomePct": 11.5,
+                "contenders": {
+                  "_vmr": 2.92,
+                  "_compiler-server": 0.66
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 19.42,
+                "machineBusyPct": 67,
+                "otherCores": 2.65,
+                "psiCpuSomePct": 21.6,
+                "contenders": {
+                  "runtime": 1.91,
+                  "_compiler-server": 0.42
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.22,
+                "machineBusyPct": 98.7,
+                "otherCores": 7.05,
+                "psiCpuSomePct": 69.2,
+                "contenders": {
+                  "_vmr": 3.95,
+                  "_compiler-server": 1.61,
+                  "fsharp": 0.9
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0,
+                "machineBusyPct": 99.1,
+                "otherCores": 7.93,
+                "psiCpuSomePct": 69.9,
+                "contenders": {
+                  "_vmr": 4.01,
+                  "_compiler-server": 1.63,
+                  "fsharp": 0.89
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0,
+                "machineBusyPct": 99.1,
+                "otherCores": 7.93,
+                "psiCpuSomePct": 69.9,
+                "contenders": {
+                  "_vmr": 4.01,
+                  "_compiler-server": 1.63,
+                  "fsharp": 0.89
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0,
+                "machineBusyPct": 99.1,
+                "otherCores": 7.93,
+                "psiCpuSomePct": 69.9,
+                "contenders": {
+                  "_vmr": 4.01,
+                  "_compiler-server": 1.63,
+                  "fsharp": 0.89
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0,
+                "machineBusyPct": 99.1,
+                "otherCores": 7.93,
+                "psiCpuSomePct": 69.9,
+                "contenders": {
+                  "_vmr": 4.01,
+                  "_compiler-server": 1.63,
+                  "fsharp": 0.89
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0,
+                "machineBusyPct": 99.1,
+                "otherCores": 7.93,
+                "psiCpuSomePct": 69.9,
+                "contenders": {
+                  "_vmr": 4.01,
+                  "_compiler-server": 1.63,
+                  "fsharp": 0.89
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0,
+                "machineBusyPct": 99.1,
+                "otherCores": 7.93,
+                "psiCpuSomePct": 69.9,
+                "contenders": {
+                  "_vmr": 4.01,
+                  "_compiler-server": 1.63,
+                  "fsharp": 0.89
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.03,
+                "machineBusyPct": 91.2,
+                "otherCores": 7.26,
+                "psiCpuSomePct": 44.7,
+                "contenders": {
+                  "runtime": 2.85,
+                  "_vmr": 1.55,
+                  "fsharp": 1.39
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 74.63,
+                "machineBusyPct": 57,
+                "otherCores": 1.38,
+                "psiCpuSomePct": 10.9,
+                "contenders": {
+                  "fsharp": 0.82,
+                  "_compiler-server": 0.44
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0.06,
+                "machineBusyPct": 80.2,
+                "otherCores": 6.29,
+                "psiCpuSomePct": 29.5,
+                "contenders": {
+                  "runtime": 3.67,
+                  "fsharp": 1.41,
+                  "_vmr": 0.63
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 3.12,
+                "machineBusyPct": 85.3,
+                "otherCores": 4.89,
+                "psiCpuSomePct": 51.9,
+                "contenders": {
+                  "_compiler-server": 3.9,
+                  "_vmr": 0.48,
+                  "vstest": 0.27
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.03,
+                "machineBusyPct": 90.3,
+                "otherCores": 7.21,
+                "psiCpuSomePct": 60.5,
+                "contenders": {
+                  "roslyn": 2.73,
+                  "vstest": 1.56,
+                  "_vmr": 1.4
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 0.47,
+                "machineBusyPct": 87.7,
+                "otherCores": 6.01,
+                "psiCpuSomePct": 53.4,
+                "contenders": {
+                  "roslyn": 3.14,
+                  "_vmr": 1.27,
+                  "_compiler-server": 1.09
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 0.31,
+                "machineBusyPct": 65.9,
+                "otherCores": 4.73,
+                "psiCpuSomePct": 24.8,
+                "contenders": {
+                  "_compiler-server": 3.29,
+                  "_vmr": 1.24
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 0.42,
+                "machineBusyPct": 50.5,
+                "otherCores": 3.19,
+                "psiCpuSomePct": 12.5,
+                "contenders": {
+                  "_compiler-server": 2.13,
+                  "_vmr": 0.91
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 9.34,
+                "machineBusyPct": 61.1,
+                "otherCores": 1.17,
+                "psiCpuSomePct": 23.2,
+                "contenders": {
+                  "_compiler-server": 0.84,
+                  "_vmr": 0.26
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 22.3,
+                "machineBusyPct": 43.3,
+                "otherCores": 0.09,
+                "psiCpuSomePct": 10.2,
+                "contenders": {}
+              }
             ]
           }
         },
@@ -728698,6 +732691,255 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 169,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 56.1,
+            "cpuSaturatedPct": 18.4,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 9.74,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 97.7,
+            "psiMemoryFullPeakPct": 1.2,
+            "psiIoFullPeakPct": 37.7,
+            "unattributedCpuMinutes": 2.1,
+            "compilerServerCpuMinutes": 27.93,
+            "otherProcessesCpuMinutes": 3.1,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "cpuMinutes": 19.41,
+                "machineBusyPct": 81.8,
+                "otherCores": 1.74,
+                "psiCpuSomePct": 49.1,
+                "contenders": {
+                  "_compiler-server": 1.41
+                }
+              },
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0,
+                "machineBusyPct": 52.8,
+                "otherCores": 4.22,
+                "psiCpuSomePct": 14.1,
+                "contenders": {
+                  "_vmr": 2.54,
+                  "_compiler-server": 0.91,
+                  "_other": 0.54
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.01,
+                "machineBusyPct": 97.4,
+                "otherCores": 7.79,
+                "psiCpuSomePct": 70.5,
+                "contenders": {
+                  "_vmr": 3.33,
+                  "_compiler-server": 1.63,
+                  "fsharp": 0.92
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.01,
+                "machineBusyPct": 97,
+                "otherCores": 7.76,
+                "psiCpuSomePct": 70,
+                "contenders": {
+                  "_vmr": 3.32,
+                  "_compiler-server": 1.62,
+                  "fsharp": 0.91
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.22,
+                "machineBusyPct": 97.6,
+                "otherCores": 7.01,
+                "psiCpuSomePct": 70,
+                "contenders": {
+                  "_vmr": 3.26,
+                  "_compiler-server": 1.6,
+                  "fsharp": 0.96
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.17,
+                "machineBusyPct": 97.9,
+                "otherCores": 7.2,
+                "psiCpuSomePct": 70.9,
+                "contenders": {
+                  "_vmr": 3.31,
+                  "_compiler-server": 1.62,
+                  "fsharp": 0.94
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 20.32,
+                "machineBusyPct": 68.1,
+                "otherCores": 2.8,
+                "psiCpuSomePct": 23.1,
+                "contenders": {
+                  "runtime": 2.05,
+                  "_compiler-server": 0.44
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0,
+                "machineBusyPct": 98.7,
+                "otherCores": 7.9,
+                "psiCpuSomePct": 72.2,
+                "contenders": {
+                  "_vmr": 3.35,
+                  "_compiler-server": 1.65,
+                  "fsharp": 0.95
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0,
+                "machineBusyPct": 98.7,
+                "otherCores": 7.9,
+                "psiCpuSomePct": 72.1,
+                "contenders": {
+                  "_vmr": 3.35,
+                  "_compiler-server": 1.65,
+                  "fsharp": 0.95
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0,
+                "machineBusyPct": 98.8,
+                "otherCores": 7.9,
+                "psiCpuSomePct": 72.2,
+                "contenders": {
+                  "_vmr": 3.35,
+                  "_compiler-server": 1.65,
+                  "fsharp": 0.95
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.01,
+                "machineBusyPct": 90.4,
+                "otherCores": 7.23,
+                "psiCpuSomePct": 43,
+                "contenders": {
+                  "runtime": 2.88,
+                  "fsharp": 1.57,
+                  "_vmr": 1.53
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 77,
+                "machineBusyPct": 58.4,
+                "otherCores": 1.42,
+                "psiCpuSomePct": 11.8,
+                "contenders": {
+                  "fsharp": 0.85,
+                  "_compiler-server": 0.45
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0.01,
+                "machineBusyPct": 76.5,
+                "otherCores": 6.12,
+                "psiCpuSomePct": 26.9,
+                "contenders": {
+                  "runtime": 3.66,
+                  "fsharp": 1.61,
+                  "_vmr": 0.53
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 3.37,
+                "machineBusyPct": 87.5,
+                "otherCores": 4.99,
+                "psiCpuSomePct": 47.9,
+                "contenders": {
+                  "_compiler-server": 3.92,
+                  "_vmr": 0.34,
+                  "_other": 0.33
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 0.54,
+                "machineBusyPct": 89.1,
+                "otherCores": 6.18,
+                "psiCpuSomePct": 55.6,
+                "contenders": {
+                  "roslyn": 3.04,
+                  "_compiler-server": 1.17,
+                  "_vmr": 0.95
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.1,
+                "machineBusyPct": 89.3,
+                "otherCores": 7.03,
+                "psiCpuSomePct": 60.1,
+                "contenders": {
+                  "roslyn": 2.61,
+                  "vstest": 1.34,
+                  "_other": 1.15
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 0.34,
+                "machineBusyPct": 68.6,
+                "otherCores": 4.89,
+                "psiCpuSomePct": 26.2,
+                "contenders": {
+                  "_compiler-server": 3.45,
+                  "_other": 0.73,
+                  "_vmr": 0.63
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 0.45,
+                "machineBusyPct": 51,
+                "otherCores": 3.19,
+                "psiCpuSomePct": 12.8,
+                "contenders": {
+                  "_compiler-server": 2.05,
+                  "_vmr": 0.59,
+                  "_other": 0.48
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 8.71,
+                "machineBusyPct": 66.9,
+                "otherCores": 1.25,
+                "psiCpuSomePct": 29.4,
+                "contenders": {
+                  "_compiler-server": 1.03
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 15.74,
+                "machineBusyPct": 46.7,
+                "otherCores": 0.21,
+                "psiCpuSomePct": 16.9,
+                "contenders": {}
+              }
+            ]
           }
         },
         {
@@ -729206,6 +733448,252 @@ globalThis.vmrBuildTimeData = {
               "nuget-client",
               "aspnetcore",
               "sdk"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 165,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 59,
+            "cpuSaturatedPct": 20.1,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 10.83,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 45.6,
+            "psiMemoryFullPeakPct": 0.2,
+            "psiIoFullPeakPct": 18.7,
+            "unattributedCpuMinutes": 8.39,
+            "compilerServerCpuMinutes": 25.48,
+            "otherProcessesCpuMinutes": 0.15,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "cpuMinutes": 19.29,
+                "machineBusyPct": 77.9,
+                "otherCores": 1.27,
+                "psiCpuSomePct": 43,
+                "contenders": {
+                  "_compiler-server": 1.07
+                }
+              },
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.13,
+                "machineBusyPct": 61.7,
+                "otherCores": 4.74,
+                "psiCpuSomePct": 29.6,
+                "contenders": {
+                  "_vmr": 1.96,
+                  "_compiler-server": 0.57,
+                  "cecil": 0.3
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.11,
+                "machineBusyPct": 84.7,
+                "otherCores": 6.48,
+                "psiCpuSomePct": 45.6,
+                "contenders": {
+                  "_vmr": 2.39,
+                  "_compiler-server": 1.12,
+                  "fsharp": 0.67
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.11,
+                "machineBusyPct": 85.8,
+                "otherCores": 6.64,
+                "psiCpuSomePct": 46.1,
+                "contenders": {
+                  "_vmr": 2.37,
+                  "_compiler-server": 1.35,
+                  "fsharp": 0.92
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.11,
+                "machineBusyPct": 85.5,
+                "otherCores": 6.6,
+                "psiCpuSomePct": 45.9,
+                "contenders": {
+                  "_vmr": 2.37,
+                  "_compiler-server": 1.28,
+                  "fsharp": 0.84
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.09,
+                "machineBusyPct": 84.8,
+                "otherCores": 6.54,
+                "psiCpuSomePct": 45.6,
+                "contenders": {
+                  "_vmr": 2.39,
+                  "_compiler-server": 1.13,
+                  "fsharp": 0.67
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.12,
+                "machineBusyPct": 85.8,
+                "otherCores": 6.63,
+                "psiCpuSomePct": 46.1,
+                "contenders": {
+                  "_vmr": 2.37,
+                  "_compiler-server": 1.34,
+                  "fsharp": 0.91
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 19.4,
+                "machineBusyPct": 67,
+                "otherCores": 2.72,
+                "psiCpuSomePct": 30.3,
+                "contenders": {
+                  "runtime": 1.87,
+                  "_compiler-server": 0.41
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.1,
+                "machineBusyPct": 85.7,
+                "otherCores": 6.66,
+                "psiCpuSomePct": 46,
+                "contenders": {
+                  "_vmr": 2.37,
+                  "_compiler-server": 1.33,
+                  "fsharp": 0.9
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.1,
+                "machineBusyPct": 85.5,
+                "otherCores": 6.62,
+                "psiCpuSomePct": 45.9,
+                "contenders": {
+                  "_vmr": 2.37,
+                  "_compiler-server": 1.29,
+                  "fsharp": 0.85
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.23,
+                "machineBusyPct": 89.4,
+                "otherCores": 6.44,
+                "psiCpuSomePct": 46,
+                "contenders": {
+                  "_vmr": 2,
+                  "runtime": 1.53,
+                  "_compiler-server": 1.43
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 75.65,
+                "machineBusyPct": 58.2,
+                "otherCores": 1.51,
+                "psiCpuSomePct": 26,
+                "contenders": {
+                  "fsharp": 0.8,
+                  "_compiler-server": 0.42
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0,
+                "machineBusyPct": 94.7,
+                "otherCores": 7.57,
+                "psiCpuSomePct": 42.1,
+                "contenders": {
+                  "runtime": 5.33,
+                  "fsharp": 1.25,
+                  "_vmr": 0.88
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.1,
+                "machineBusyPct": 85.2,
+                "otherCores": 6.69,
+                "psiCpuSomePct": 59.2,
+                "contenders": {
+                  "roslyn": 2.47,
+                  "_vmr": 1.9,
+                  "vstest": 1.29
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 3.26,
+                "machineBusyPct": 84.8,
+                "otherCores": 4.86,
+                "psiCpuSomePct": 49.9,
+                "contenders": {
+                  "_compiler-server": 3.68,
+                  "_vmr": 0.61,
+                  "vstest": 0.27
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 0.53,
+                "machineBusyPct": 84.3,
+                "otherCores": 5.81,
+                "psiCpuSomePct": 54.7,
+                "contenders": {
+                  "roslyn": 3,
+                  "_vmr": 1.58,
+                  "_compiler-server": 0.89
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 0.59,
+                "machineBusyPct": 69.2,
+                "otherCores": 4.36,
+                "psiCpuSomePct": 32.6,
+                "contenders": {
+                  "_compiler-server": 3.42,
+                  "_vmr": 0.66
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 0.88,
+                "machineBusyPct": 51.3,
+                "otherCores": 2.42,
+                "psiCpuSomePct": 23.8,
+                "contenders": {
+                  "_compiler-server": 1.87
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 9.88,
+                "machineBusyPct": 61.6,
+                "otherCores": 1.22,
+                "psiCpuSomePct": 34.5,
+                "contenders": {
+                  "_compiler-server": 0.8
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 23.45,
+                "machineBusyPct": 47.6,
+                "otherCores": 0.27,
+                "psiCpuSomePct": 26.4,
+                "contenders": {}
+              }
             ]
           }
         },
@@ -729722,6 +734210,255 @@ globalThis.vmrBuildTimeData = {
               "nuget-client",
               "aspnetcore",
               "sdk"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 163,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 58.8,
+            "cpuSaturatedPct": 18.5,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 9.4,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 31.4,
+            "psiMemoryFullPeakPct": 0.2,
+            "psiIoFullPeakPct": 22.9,
+            "unattributedCpuMinutes": 2,
+            "compilerServerCpuMinutes": 26.32,
+            "otherProcessesCpuMinutes": 2.96,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "cpuMinutes": 19.48,
+                "machineBusyPct": 81.6,
+                "otherCores": 1.51,
+                "psiCpuSomePct": 47.4,
+                "contenders": {
+                  "_compiler-server": 1.15
+                }
+              },
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.14,
+                "machineBusyPct": 70.6,
+                "otherCores": 5.47,
+                "psiCpuSomePct": 31.8,
+                "contenders": {
+                  "_vmr": 2.15,
+                  "_compiler-server": 0.65,
+                  "_other": 0.38
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.11,
+                "machineBusyPct": 88.5,
+                "otherCores": 6.83,
+                "psiCpuSomePct": 47.2,
+                "contenders": {
+                  "_vmr": 2.06,
+                  "_compiler-server": 1.23,
+                  "fsharp": 0.84
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.13,
+                "machineBusyPct": 88.6,
+                "otherCores": 6.85,
+                "psiCpuSomePct": 47.5,
+                "contenders": {
+                  "_vmr": 2.01,
+                  "_compiler-server": 1.31,
+                  "fsharp": 0.94
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 20.71,
+                "machineBusyPct": 67.7,
+                "otherCores": 2.78,
+                "psiCpuSomePct": 21.9,
+                "contenders": {
+                  "runtime": 2.02,
+                  "_compiler-server": 0.42
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.1,
+                "machineBusyPct": 88.5,
+                "otherCores": 6.82,
+                "psiCpuSomePct": 47,
+                "contenders": {
+                  "_vmr": 2.09,
+                  "_compiler-server": 1.18,
+                  "fsharp": 0.79
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.08,
+                "machineBusyPct": 88.5,
+                "otherCores": 6.84,
+                "psiCpuSomePct": 46.7,
+                "contenders": {
+                  "_vmr": 2.12,
+                  "_compiler-server": 1.13,
+                  "fsharp": 0.72
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.09,
+                "machineBusyPct": 88.6,
+                "otherCores": 6.92,
+                "psiCpuSomePct": 47.5,
+                "contenders": {
+                  "_vmr": 2.01,
+                  "_compiler-server": 1.32,
+                  "fsharp": 0.95
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.1,
+                "machineBusyPct": 88.6,
+                "otherCores": 6.87,
+                "psiCpuSomePct": 47.3,
+                "contenders": {
+                  "_vmr": 2.04,
+                  "_compiler-server": 1.26,
+                  "fsharp": 0.88
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.09,
+                "machineBusyPct": 88.6,
+                "otherCores": 6.92,
+                "psiCpuSomePct": 47.6,
+                "contenders": {
+                  "_vmr": 2,
+                  "_compiler-server": 1.33,
+                  "fsharp": 0.96
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.23,
+                "machineBusyPct": 90.9,
+                "otherCores": 6.64,
+                "psiCpuSomePct": 49.7,
+                "contenders": {
+                  "runtime": 1.95,
+                  "_vmr": 1.47,
+                  "fsharp": 1.4
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 77.59,
+                "machineBusyPct": 57.6,
+                "otherCores": 1.41,
+                "psiCpuSomePct": 11.5,
+                "contenders": {
+                  "fsharp": 0.84,
+                  "_compiler-server": 0.43
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0,
+                "machineBusyPct": 95.1,
+                "otherCores": 7.61,
+                "psiCpuSomePct": 51.1,
+                "contenders": {
+                  "runtime": 4.87,
+                  "fsharp": 1.43,
+                  "_vmr": 0.75
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.07,
+                "machineBusyPct": 89.6,
+                "otherCores": 7.11,
+                "psiCpuSomePct": 59.1,
+                "contenders": {
+                  "roslyn": 2.52,
+                  "vstest": 1.47,
+                  "_vmr": 1.25
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 0.52,
+                "machineBusyPct": 86.2,
+                "otherCores": 5.92,
+                "psiCpuSomePct": 51.3,
+                "contenders": {
+                  "roslyn": 2.95,
+                  "_vmr": 1.08,
+                  "_compiler-server": 0.93
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 3.12,
+                "machineBusyPct": 81.6,
+                "otherCores": 4.73,
+                "psiCpuSomePct": 41.7,
+                "contenders": {
+                  "_compiler-server": 3.52,
+                  "_vmr": 0.4,
+                  "_other": 0.4
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 0.51,
+                "machineBusyPct": 70.4,
+                "otherCores": 4.72,
+                "psiCpuSomePct": 28.8,
+                "contenders": {
+                  "_compiler-server": 3.76,
+                  "_other": 0.4,
+                  "nuget-client": 0.27
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 0.71,
+                "machineBusyPct": 54.3,
+                "otherCores": 3.18,
+                "psiCpuSomePct": 13.2,
+                "contenders": {
+                  "_compiler-server": 2.15,
+                  "aspnetcore": 0.47,
+                  "_vmr": 0.27
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 9.04,
+                "machineBusyPct": 64.7,
+                "otherCores": 1.18,
+                "psiCpuSomePct": 27.4,
+                "contenders": {
+                  "_compiler-server": 0.95
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 22.05,
+                "machineBusyPct": 45.3,
+                "otherCores": 0.09,
+                "psiCpuSomePct": 11.8,
+                "contenders": {}
+              }
             ]
           }
         },
@@ -730267,6 +735004,255 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 171,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 58.6,
+            "cpuSaturatedPct": 20.5,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 9.95,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 23.5,
+            "psiMemoryFullPeakPct": 0.1,
+            "psiIoFullPeakPct": 11.6,
+            "unattributedCpuMinutes": 2.4,
+            "compilerServerCpuMinutes": 28.05,
+            "otherProcessesCpuMinutes": 2.92,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "cpuMinutes": 20.01,
+                "machineBusyPct": 83.1,
+                "otherCores": 1.7,
+                "psiCpuSomePct": 47.9,
+                "contenders": {
+                  "_compiler-server": 1.41
+                }
+              },
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0,
+                "machineBusyPct": 47.2,
+                "otherCores": 3.77,
+                "psiCpuSomePct": 12.4,
+                "contenders": {
+                  "_vmr": 2.65,
+                  "_compiler-server": 0.67,
+                  "_other": 0.39
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.18,
+                "machineBusyPct": 98.5,
+                "otherCores": 7.26,
+                "psiCpuSomePct": 69.5,
+                "contenders": {
+                  "_vmr": 2.85,
+                  "_compiler-server": 1.56,
+                  "fsharp": 0.9
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0,
+                "machineBusyPct": 99.7,
+                "otherCores": 7.98,
+                "psiCpuSomePct": 74.1,
+                "contenders": {
+                  "_vmr": 3.02,
+                  "_compiler-server": 1.65,
+                  "fsharp": 0.81
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0,
+                "machineBusyPct": 99.7,
+                "otherCores": 7.98,
+                "psiCpuSomePct": 74.1,
+                "contenders": {
+                  "_vmr": 3.02,
+                  "_compiler-server": 1.65,
+                  "fsharp": 0.81
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0,
+                "machineBusyPct": 99.7,
+                "otherCores": 7.98,
+                "psiCpuSomePct": 74.1,
+                "contenders": {
+                  "_vmr": 3.02,
+                  "_compiler-server": 1.65,
+                  "fsharp": 0.81
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0,
+                "machineBusyPct": 99.7,
+                "otherCores": 7.98,
+                "psiCpuSomePct": 74.1,
+                "contenders": {
+                  "_vmr": 3.02,
+                  "_compiler-server": 1.65,
+                  "fsharp": 0.81
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 20.89,
+                "machineBusyPct": 68.4,
+                "otherCores": 2.82,
+                "psiCpuSomePct": 22.8,
+                "contenders": {
+                  "runtime": 2.07,
+                  "_compiler-server": 0.44
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.16,
+                "machineBusyPct": 98.7,
+                "otherCores": 7.31,
+                "psiCpuSomePct": 70.1,
+                "contenders": {
+                  "_vmr": 2.88,
+                  "_compiler-server": 1.57,
+                  "fsharp": 0.88
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.17,
+                "machineBusyPct": 99.6,
+                "otherCores": 7.31,
+                "psiCpuSomePct": 73.6,
+                "contenders": {
+                  "_vmr": 3,
+                  "_compiler-server": 1.64,
+                  "fsharp": 0.82
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.02,
+                "machineBusyPct": 91.3,
+                "otherCores": 7.29,
+                "psiCpuSomePct": 41.6,
+                "contenders": {
+                  "runtime": 2.28,
+                  "_vmr": 1.83,
+                  "fsharp": 1.43
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 82.29,
+                "machineBusyPct": 58.6,
+                "otherCores": 1.38,
+                "psiCpuSomePct": 11.2,
+                "contenders": {
+                  "fsharp": 0.83,
+                  "_compiler-server": 0.43
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0.02,
+                "machineBusyPct": 82,
+                "otherCores": 6.55,
+                "psiCpuSomePct": 29.4,
+                "contenders": {
+                  "runtime": 3.91,
+                  "fsharp": 1.62,
+                  "_vmr": 0.64
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 0.56,
+                "machineBusyPct": 88.6,
+                "otherCores": 6.1,
+                "psiCpuSomePct": 53.3,
+                "contenders": {
+                  "roslyn": 2.99,
+                  "_compiler-server": 1.12,
+                  "_vmr": 0.95
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 3.35,
+                "machineBusyPct": 87.1,
+                "otherCores": 4.99,
+                "psiCpuSomePct": 48.1,
+                "contenders": {
+                  "_compiler-server": 3.9,
+                  "_other": 0.34,
+                  "_vmr": 0.34
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.12,
+                "machineBusyPct": 87.8,
+                "otherCores": 6.88,
+                "psiCpuSomePct": 54,
+                "contenders": {
+                  "roslyn": 2.46,
+                  "vstest": 1.33,
+                  "_other": 1.17
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 0.28,
+                "machineBusyPct": 69.7,
+                "otherCores": 5.1,
+                "psiCpuSomePct": 25.2,
+                "contenders": {
+                  "_compiler-server": 3.4,
+                  "_other": 0.88,
+                  "_vmr": 0.73
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 0.44,
+                "machineBusyPct": 50.8,
+                "otherCores": 3.2,
+                "psiCpuSomePct": 13.3,
+                "contenders": {
+                  "_compiler-server": 1.97,
+                  "_vmr": 0.62,
+                  "_other": 0.57
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 10.48,
+                "machineBusyPct": 45.8,
+                "otherCores": 0.72,
+                "psiCpuSomePct": 16.8,
+                "contenders": {
+                  "_compiler-server": 0.61
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 22.79,
+                "machineBusyPct": 46.6,
+                "otherCores": 0.1,
+                "psiCpuSomePct": 12.9,
+                "contenders": {}
+              }
+            ]
           }
         },
         {
@@ -730797,6 +735783,255 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 166,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 57.2,
+            "cpuSaturatedPct": 18.2,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 9.87,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 65.4,
+            "psiMemoryFullPeakPct": 0.3,
+            "psiIoFullPeakPct": 30.8,
+            "unattributedCpuMinutes": 2.08,
+            "compilerServerCpuMinutes": 26.6,
+            "otherProcessesCpuMinutes": 0.16,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "cpuMinutes": 18.95,
+                "machineBusyPct": 79.7,
+                "otherCores": 1.49,
+                "psiCpuSomePct": 45.3,
+                "contenders": {
+                  "_compiler-server": 1.27
+                }
+              },
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.2,
+                "machineBusyPct": 60.8,
+                "otherCores": 4.47,
+                "psiCpuSomePct": 31.7,
+                "contenders": {
+                  "_vmr": 1.5,
+                  "_compiler-server": 0.88,
+                  "fsharp": 0.3
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.13,
+                "machineBusyPct": 91.4,
+                "otherCores": 6.92,
+                "psiCpuSomePct": 54.8,
+                "contenders": {
+                  "_vmr": 1.95,
+                  "_compiler-server": 1.51,
+                  "fsharp": 0.8
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.13,
+                "machineBusyPct": 91.2,
+                "otherCores": 6.94,
+                "psiCpuSomePct": 53.7,
+                "contenders": {
+                  "_vmr": 2,
+                  "_compiler-server": 1.49,
+                  "fsharp": 0.88
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 19.9,
+                "machineBusyPct": 68,
+                "otherCores": 2.69,
+                "psiCpuSomePct": 22.1,
+                "contenders": {
+                  "runtime": 1.99,
+                  "_compiler-server": 0.44
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.11,
+                "machineBusyPct": 91.2,
+                "otherCores": 7,
+                "psiCpuSomePct": 53.7,
+                "contenders": {
+                  "_vmr": 2,
+                  "_compiler-server": 1.49,
+                  "fsharp": 0.88
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.11,
+                "machineBusyPct": 92,
+                "otherCores": 6.94,
+                "psiCpuSomePct": 58,
+                "contenders": {
+                  "_vmr": 1.81,
+                  "_compiler-server": 1.58,
+                  "fsharp": 0.59
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.11,
+                "machineBusyPct": 91.5,
+                "otherCores": 6.97,
+                "psiCpuSomePct": 55.4,
+                "contenders": {
+                  "_vmr": 1.93,
+                  "_compiler-server": 1.52,
+                  "fsharp": 0.77
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.12,
+                "machineBusyPct": 91.8,
+                "otherCores": 6.93,
+                "psiCpuSomePct": 56.7,
+                "contenders": {
+                  "_vmr": 1.87,
+                  "_compiler-server": 1.55,
+                  "fsharp": 0.68
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.1,
+                "machineBusyPct": 91.3,
+                "otherCores": 7.01,
+                "psiCpuSomePct": 54.2,
+                "contenders": {
+                  "_vmr": 1.98,
+                  "_compiler-server": 1.5,
+                  "fsharp": 0.85
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0,
+                "machineBusyPct": 89.4,
+                "otherCores": 7.16,
+                "psiCpuSomePct": 44.2,
+                "contenders": {
+                  "_vmr": 2.41,
+                  "runtime": 1.81,
+                  "fsharp": 1.51
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 76.56,
+                "machineBusyPct": 56.9,
+                "otherCores": 1.37,
+                "psiCpuSomePct": 10.9,
+                "contenders": {
+                  "fsharp": 0.82,
+                  "_compiler-server": 0.43
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0,
+                "machineBusyPct": 80.8,
+                "otherCores": 6.46,
+                "psiCpuSomePct": 28.5,
+                "contenders": {
+                  "runtime": 4.76,
+                  "fsharp": 1.16,
+                  "_vmr": 0.5
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.19,
+                "machineBusyPct": 84.8,
+                "otherCores": 6.39,
+                "psiCpuSomePct": 48.5,
+                "contenders": {
+                  "roslyn": 2.39,
+                  "_vmr": 1.83,
+                  "vstest": 1.12
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 0.56,
+                "machineBusyPct": 88.3,
+                "otherCores": 6.06,
+                "psiCpuSomePct": 53.1,
+                "contenders": {
+                  "roslyn": 2.89,
+                  "_vmr": 1.42,
+                  "_compiler-server": 1.36
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 2.98,
+                "machineBusyPct": 85.8,
+                "otherCores": 5.08,
+                "psiCpuSomePct": 46.5,
+                "contenders": {
+                  "_compiler-server": 3.81,
+                  "_vmr": 0.82,
+                  "vstest": 0.29
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 0.41,
+                "machineBusyPct": 65.6,
+                "otherCores": 4.31,
+                "psiCpuSomePct": 27,
+                "contenders": {
+                  "_compiler-server": 3.52,
+                  "_vmr": 0.41,
+                  "nuget-client": 0.32
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 0.57,
+                "machineBusyPct": 54.3,
+                "otherCores": 3.43,
+                "psiCpuSomePct": 13.7,
+                "contenders": {
+                  "_compiler-server": 2.34,
+                  "_vmr": 0.52,
+                  "aspnetcore": 0.51
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 9.7,
+                "machineBusyPct": 61.1,
+                "otherCores": 1.12,
+                "psiCpuSomePct": 25.1,
+                "contenders": {
+                  "_compiler-server": 0.85
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 22.65,
+                "machineBusyPct": 44.4,
+                "otherCores": 0.14,
+                "psiCpuSomePct": 11.9,
+                "contenders": {}
+              }
+            ]
           }
         },
         {
@@ -731320,6 +736555,252 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 181,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 59.1,
+            "cpuSaturatedPct": 21,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 9.7,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 39.3,
+            "psiMemoryFullPeakPct": 0,
+            "psiIoFullPeakPct": 13.7,
+            "unattributedCpuMinutes": 2.27,
+            "compilerServerCpuMinutes": 28.12,
+            "otherProcessesCpuMinutes": 0.2,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "cpuMinutes": 20.13,
+                "machineBusyPct": 81,
+                "otherCores": 1.57,
+                "psiCpuSomePct": 46,
+                "contenders": {
+                  "_compiler-server": 1.38
+                }
+              },
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.29,
+                "machineBusyPct": 55.7,
+                "otherCores": 3.75,
+                "psiCpuSomePct": 27.3,
+                "contenders": {
+                  "_vmr": 1.42,
+                  "_compiler-server": 0.86
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0,
+                "machineBusyPct": 93.5,
+                "otherCores": 7.48,
+                "psiCpuSomePct": 61.6,
+                "contenders": {
+                  "_vmr": 2.06,
+                  "_compiler-server": 1.68,
+                  "command-line-api": 0.54
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.12,
+                "machineBusyPct": 92.4,
+                "otherCores": 7.04,
+                "psiCpuSomePct": 57.4,
+                "contenders": {
+                  "_vmr": 1.93,
+                  "_compiler-server": 1.54,
+                  "fsharp": 0.79
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.13,
+                "machineBusyPct": 92.2,
+                "otherCores": 7,
+                "psiCpuSomePct": 56.6,
+                "contenders": {
+                  "_vmr": 1.91,
+                  "_compiler-server": 1.51,
+                  "fsharp": 0.83
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.13,
+                "machineBusyPct": 92.3,
+                "otherCores": 7.02,
+                "psiCpuSomePct": 57,
+                "contenders": {
+                  "_vmr": 1.92,
+                  "_compiler-server": 1.53,
+                  "fsharp": 0.81
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.12,
+                "machineBusyPct": 92.7,
+                "otherCores": 7.03,
+                "psiCpuSomePct": 58.4,
+                "contenders": {
+                  "_vmr": 1.96,
+                  "_compiler-server": 1.57,
+                  "fsharp": 0.73
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 20.08,
+                "machineBusyPct": 68.6,
+                "otherCores": 2.87,
+                "psiCpuSomePct": 23.8,
+                "contenders": {
+                  "runtime": 2.12,
+                  "_compiler-server": 0.41
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.12,
+                "machineBusyPct": 92.9,
+                "otherCores": 7.01,
+                "psiCpuSomePct": 59.1,
+                "contenders": {
+                  "_vmr": 1.98,
+                  "_compiler-server": 1.59,
+                  "fsharp": 0.68
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.11,
+                "machineBusyPct": 92.7,
+                "otherCores": 7.05,
+                "psiCpuSomePct": 58.4,
+                "contenders": {
+                  "_vmr": 1.96,
+                  "_compiler-server": 1.57,
+                  "fsharp": 0.72
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.24,
+                "machineBusyPct": 89,
+                "otherCores": 6.23,
+                "psiCpuSomePct": 44.1,
+                "contenders": {
+                  "runtime": 2.07,
+                  "fsharp": 1.53,
+                  "_vmr": 1.5
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 97.59,
+                "machineBusyPct": 60.8,
+                "otherCores": 1.25,
+                "psiCpuSomePct": 10.8,
+                "contenders": {
+                  "fsharp": 0.74,
+                  "_compiler-server": 0.4
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0,
+                "machineBusyPct": 83.9,
+                "otherCores": 6.71,
+                "psiCpuSomePct": 29.6,
+                "contenders": {
+                  "runtime": 4.57,
+                  "fsharp": 1.44,
+                  "_vmr": 0.6
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 3.09,
+                "machineBusyPct": 87.3,
+                "otherCores": 5.1,
+                "psiCpuSomePct": 52.3,
+                "contenders": {
+                  "_compiler-server": 3.95,
+                  "_vmr": 0.56
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.4,
+                "machineBusyPct": 84.9,
+                "otherCores": 5.4,
+                "psiCpuSomePct": 53.9,
+                "contenders": {
+                  "roslyn": 2.51,
+                  "vstest": 1.4,
+                  "_vmr": 0.65
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 0.4,
+                "machineBusyPct": 88.6,
+                "otherCores": 6.36,
+                "psiCpuSomePct": 54.6,
+                "contenders": {
+                  "roslyn": 2.97,
+                  "_vmr": 1.33,
+                  "_compiler-server": 1.15
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 0.48,
+                "machineBusyPct": 70.7,
+                "otherCores": 4.78,
+                "psiCpuSomePct": 31.8,
+                "contenders": {
+                  "_compiler-server": 3.94,
+                  "_vmr": 0.62
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 0.76,
+                "machineBusyPct": 51,
+                "otherCores": 2.7,
+                "psiCpuSomePct": 13.5,
+                "contenders": {
+                  "_compiler-server": 1.99,
+                  "aspnetcore": 0.36,
+                  "_vmr": 0.3
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 10.04,
+                "machineBusyPct": 61.1,
+                "otherCores": 1.12,
+                "psiCpuSomePct": 23,
+                "contenders": {
+                  "_compiler-server": 0.82
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 22.69,
+                "machineBusyPct": 40.5,
+                "otherCores": 0.12,
+                "psiCpuSomePct": 9.6,
+                "contenders": {}
+              }
+            ]
           }
         },
         {
@@ -731572,6 +737053,242 @@ globalThis.vmrBuildTimeData = {
               "nuget-client",
               "aspnetcore",
               "sdk"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 2,
+            "samples": 411,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 89.6,
+            "cpuSaturatedPct": 65.3,
+            "memTotalGB": 15.59,
+            "memUsedPeakGB": 7.51,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 90.5,
+            "psiMemoryFullPeakPct": 10.2,
+            "psiIoFullPeakPct": 65,
+            "unattributedCpuMinutes": 2.8,
+            "compilerServerCpuMinutes": 25.1,
+            "otherProcessesCpuMinutes": 0.07,
+            "repos": [
+              {
+                "repository": "source-build-assets",
+                "cpuMinutes": 13.9,
+                "machineBusyPct": 95.2,
+                "otherCores": 0.43,
+                "psiCpuSomePct": 68.7,
+                "contenders": {
+                  "_compiler-server": 0.36
+                }
+              },
+              {
+                "repository": "arcade",
+                "cpuMinutes": 0.29,
+                "machineBusyPct": 92.1,
+                "otherCores": 1.33,
+                "psiCpuSomePct": 57,
+                "contenders": {
+                  "_vmr": 1.02,
+                  "_compiler-server": 0.25
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.12,
+                "machineBusyPct": 100,
+                "otherCores": 1.75,
+                "psiCpuSomePct": 97.2,
+                "contenders": {
+                  "_vmr": 0.56,
+                  "_compiler-server": 0.4
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.12,
+                "machineBusyPct": 100,
+                "otherCores": 1.7,
+                "psiCpuSomePct": 97.3,
+                "contenders": {
+                  "_vmr": 0.46,
+                  "_compiler-server": 0.39,
+                  "command-line-api": 0.31
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.12,
+                "machineBusyPct": 100,
+                "otherCores": 1.66,
+                "psiCpuSomePct": 97.3,
+                "contenders": {
+                  "_vmr": 0.39,
+                  "_compiler-server": 0.38,
+                  "command-line-api": 0.35
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 20.12,
+                "machineBusyPct": 99.4,
+                "otherCores": 0.87,
+                "psiCpuSomePct": 83.1,
+                "contenders": {
+                  "runtime": 0.64
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.16,
+                "machineBusyPct": 100,
+                "otherCores": 1.69,
+                "psiCpuSomePct": 98.6,
+                "contenders": {
+                  "fsharp": 0.54,
+                  "_compiler-server": 0.45,
+                  "_vmr": 0.3
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.12,
+                "machineBusyPct": 100,
+                "otherCores": 1.63,
+                "psiCpuSomePct": 98.8,
+                "contenders": {
+                  "fsharp": 0.6,
+                  "_compiler-server": 0.45,
+                  "cecil": 0.34
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.1,
+                "machineBusyPct": 100,
+                "otherCores": 1.65,
+                "psiCpuSomePct": 97,
+                "contenders": {
+                  "fsharp": 0.75,
+                  "winforms": 0.42,
+                  "_vmr": 0.3
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.12,
+                "machineBusyPct": 100,
+                "otherCores": 1.6,
+                "psiCpuSomePct": 97.1,
+                "contenders": {
+                  "fsharp": 0.75,
+                  "diagnostics": 0.33,
+                  "_vmr": 0.3
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 80.71,
+                "machineBusyPct": 90.3,
+                "otherCores": 0.52,
+                "psiCpuSomePct": 39,
+                "contenders": {
+                  "fsharp": 0.31
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.25,
+                "machineBusyPct": 100,
+                "otherCores": 1.65,
+                "psiCpuSomePct": 98.5,
+                "contenders": {
+                  "runtime": 0.69,
+                  "fsharp": 0.54
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0.02,
+                "machineBusyPct": 99.9,
+                "otherCores": 1.98,
+                "psiCpuSomePct": 97.7,
+                "contenders": {
+                  "runtime": 0.93,
+                  "fsharp": 0.57,
+                  "_vmr": 0.39
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 2.09,
+                "machineBusyPct": 94.8,
+                "otherCores": 1.48,
+                "psiCpuSomePct": 75,
+                "contenders": {
+                  "_compiler-server": 1.16
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 0.83,
+                "machineBusyPct": 98.3,
+                "otherCores": 1.52,
+                "psiCpuSomePct": 95.7,
+                "contenders": {
+                  "roslyn": 0.62,
+                  "_compiler-server": 0.55
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 0.41,
+                "machineBusyPct": 96.4,
+                "otherCores": 1.48,
+                "psiCpuSomePct": 94,
+                "contenders": {
+                  "roslyn": 0.58,
+                  "vstest": 0.51
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 0.54,
+                "machineBusyPct": 95.5,
+                "otherCores": 1.49,
+                "psiCpuSomePct": 41.5,
+                "contenders": {
+                  "_compiler-server": 1.33
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 0.84,
+                "machineBusyPct": 91.2,
+                "otherCores": 1.04,
+                "psiCpuSomePct": 53.6,
+                "contenders": {
+                  "_compiler-server": 0.91
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 8.16,
+                "machineBusyPct": 90.3,
+                "otherCores": 0.43,
+                "psiCpuSomePct": 49.4,
+                "contenders": {
+                  "_compiler-server": 0.34
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 22.36,
+                "machineBusyPct": 84.9,
+                "otherCores": 0.05,
+                "psiCpuSomePct": 35.9,
+                "contenders": {}
+              }
             ]
           }
         },
@@ -732038,6 +737755,66 @@ globalThis.vmrBuildTimeData = {
               "command-line-api",
               "runtime"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 4,
+            "samples": 250,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 89.6,
+            "cpuSaturatedPct": 67.4,
+            "memTotalGB": 14,
+            "memUsedPeakGB": 8.92,
+            "swapUsedPeakGB": 0.84,
+            "unattributedCpuMinutes": 28.76,
+            "compilerServerCpuMinutes": 17.55,
+            "otherProcessesCpuMinutes": 70.48,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 2.84,
+                "machineBusyPct": 97.3,
+                "otherCores": 2.66,
+                "contenders": {
+                  "_other": 1.14,
+                  "_compiler-server": 0.76,
+                  "_unattributed": 0.57
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.6,
+                "machineBusyPct": 98.4,
+                "otherCores": 3.12,
+                "contenders": {
+                  "_other": 0.9,
+                  "_compiler-server": 0.71,
+                  "_unattributed": 0.61
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.35,
+                "machineBusyPct": 98.5,
+                "otherCores": 3.44,
+                "contenders": {
+                  "command-line-api": 0.88,
+                  "_other": 0.87,
+                  "_compiler-server": 0.69
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 100.7,
+                "machineBusyPct": 90.7,
+                "otherCores": 1.87,
+                "contenders": {
+                  "_other": 1.15,
+                  "_unattributed": 0.45,
+                  "_compiler-server": 0.26
+                }
+              }
+            ]
           }
         },
         {
@@ -732232,6 +738009,66 @@ globalThis.vmrBuildTimeData = {
               "arcade",
               "command-line-api",
               "runtime"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 4,
+            "samples": 204,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 88.5,
+            "cpuSaturatedPct": 62.7,
+            "memTotalGB": 14,
+            "memUsedPeakGB": 8.86,
+            "swapUsedPeakGB": 0.78,
+            "unattributedCpuMinutes": 22.45,
+            "compilerServerCpuMinutes": 14.95,
+            "otherProcessesCpuMinutes": 55.86,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 2.02,
+                "machineBusyPct": 94.9,
+                "otherCores": 2.34,
+                "contenders": {
+                  "_other": 0.87,
+                  "_compiler-server": 0.79,
+                  "_unattributed": 0.49
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.44,
+                "machineBusyPct": 96.6,
+                "otherCores": 3.05,
+                "contenders": {
+                  "_compiler-server": 0.77,
+                  "_other": 0.77,
+                  "_unattributed": 0.57
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.26,
+                "machineBusyPct": 97.4,
+                "otherCores": 3.37,
+                "contenders": {
+                  "command-line-api": 0.93,
+                  "_compiler-server": 0.8,
+                  "_other": 0.65
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 82.68,
+                "machineBusyPct": 89.7,
+                "otherCores": 1.85,
+                "contenders": {
+                  "_other": 1.13,
+                  "_unattributed": 0.43,
+                  "_compiler-server": 0.28
+                }
+              }
             ]
           }
         },
@@ -732504,6 +738341,258 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 244,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 67.4,
+            "cpuSaturatedPct": 39.8,
+            "memTotalGB": 31.35,
+            "memUsedPeakGB": 21.75,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 63.1,
+            "psiMemoryFullPeakPct": 1.4,
+            "psiIoFullPeakPct": 30.5,
+            "unattributedCpuMinutes": 5.59,
+            "compilerServerCpuMinutes": 85.02,
+            "otherProcessesCpuMinutes": 0.55,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 2.17,
+                "machineBusyPct": 55.9,
+                "otherCores": 1.84,
+                "psiCpuSomePct": 19,
+                "contenders": {
+                  "_compiler-server": 1.47
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 1.72,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.59,
+                "psiCpuSomePct": 93.3,
+                "contenders": {
+                  "_compiler-server": 3.31,
+                  "roslyn": 0.99,
+                  "vstest": 0.66
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.14,
+                "machineBusyPct": 99.2,
+                "otherCores": 7.57,
+                "psiCpuSomePct": 85.1,
+                "contenders": {
+                  "msbuild": 0.97,
+                  "_compiler-server": 0.92,
+                  "command-line-api": 0.86
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.57,
+                "machineBusyPct": 99.6,
+                "otherCores": 7.28,
+                "psiCpuSomePct": 87.2,
+                "contenders": {
+                  "_compiler-server": 1.41,
+                  "msbuild": 1.35,
+                  "nuget-client": 0.73
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.15,
+                "machineBusyPct": 99.4,
+                "otherCores": 7.65,
+                "psiCpuSomePct": 86.7,
+                "contenders": {
+                  "_compiler-server": 1.11,
+                  "msbuild": 1.07,
+                  "command-line-api": 0.84
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.22,
+                "machineBusyPct": 99.5,
+                "otherCores": 7.58,
+                "psiCpuSomePct": 86.9,
+                "contenders": {
+                  "msbuild": 1.21,
+                  "_compiler-server": 1.21,
+                  "command-line-api": 0.8
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 2.79,
+                "machineBusyPct": 99.7,
+                "otherCores": 7.49,
+                "psiCpuSomePct": 91.7,
+                "contenders": {
+                  "_compiler-server": 3.79,
+                  "roslyn": 1,
+                  "runtime": 0.56
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 21.8,
+                "machineBusyPct": 92.1,
+                "otherCores": 6.19,
+                "psiCpuSomePct": 74,
+                "contenders": {
+                  "_compiler-server": 2.27,
+                  "roslyn": 2.14,
+                  "runtime": 1.05
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.27,
+                "machineBusyPct": 99.5,
+                "otherCores": 7.57,
+                "psiCpuSomePct": 86.8,
+                "contenders": {
+                  "msbuild": 1.32,
+                  "_compiler-server": 1.29,
+                  "command-line-api": 0.77
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 0.25,
+                "machineBusyPct": 99.4,
+                "otherCores": 7.51,
+                "psiCpuSomePct": 86.9,
+                "contenders": {
+                  "_compiler-server": 1.18,
+                  "msbuild": 1.17,
+                  "command-line-api": 0.81
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.25,
+                "machineBusyPct": 99.5,
+                "otherCores": 7.6,
+                "psiCpuSomePct": 86.8,
+                "contenders": {
+                  "msbuild": 1.31,
+                  "_compiler-server": 1.28,
+                  "command-line-api": 0.77
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 2.87,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.24,
+                "psiCpuSomePct": 94.1,
+                "contenders": {
+                  "_compiler-server": 3.59,
+                  "roslyn": 1.12,
+                  "runtime": 0.71
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 0.46,
+                "machineBusyPct": 100,
+                "otherCores": 7.52,
+                "psiCpuSomePct": 92.6,
+                "contenders": {
+                  "_compiler-server": 3.18,
+                  "vstest": 1.24,
+                  "msbuild": 0.83
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 126.03,
+                "machineBusyPct": 72.8,
+                "otherCores": 3.04,
+                "psiCpuSomePct": 36.1,
+                "contenders": {
+                  "_compiler-server": 1.45,
+                  "roslyn": 0.88,
+                  "fsharp": 0.47
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 39.62,
+                "machineBusyPct": 98.2,
+                "otherCores": 5.14,
+                "psiCpuSomePct": 84.8,
+                "contenders": {
+                  "_compiler-server": 2.73,
+                  "runtime": 1.01,
+                  "fsharp": 0.85
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 0.1,
+                "machineBusyPct": 100,
+                "otherCores": 7.86,
+                "psiCpuSomePct": 98.4,
+                "contenders": {
+                  "_compiler-server": 3.19,
+                  "roslyn": 1.41,
+                  "runtime": 1.18
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 1.75,
+                "machineBusyPct": 78.3,
+                "otherCores": 5.25,
+                "psiCpuSomePct": 44,
+                "contenders": {
+                  "_compiler-server": 4.13,
+                  "sourcelink": 0.61,
+                  "_vmr": 0.29
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 1.11,
+                "machineBusyPct": 78.6,
+                "otherCores": 4.09,
+                "psiCpuSomePct": 43.5,
+                "contenders": {
+                  "efcore": 2.38,
+                  "_compiler-server": 1.13
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 15.18,
+                "machineBusyPct": 43.3,
+                "otherCores": 0.81,
+                "psiCpuSomePct": 15.7,
+                "contenders": {
+                  "_compiler-server": 0.66
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 16.01,
+                "machineBusyPct": 46.8,
+                "otherCores": 1.26,
+                "psiCpuSomePct": 31.8,
+                "contenders": {
+                  "_compiler-server": 0.98
+                }
+              }
+            ]
           }
         },
         {
@@ -732691,6 +738780,69 @@ globalThis.vmrBuildTimeData = {
               "arcade",
               "command-line-api",
               "runtime"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 4,
+            "samples": 94,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 70.1,
+            "cpuSaturatedPct": 25.8,
+            "memTotalGB": 15.63,
+            "memUsedPeakGB": 10.94,
+            "swapUsedPeakGB": 0,
+            "diskBusyPeakPct": 59.6,
+            "psiMemoryFullPeakPct": 1.8,
+            "psiIoFullPeakPct": 43.2,
+            "unattributedCpuMinutes": 1.27,
+            "compilerServerCpuMinutes": 12.28,
+            "otherProcessesCpuMinutes": 0.1,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 1.45,
+                "machineBusyPct": 88.1,
+                "otherCores": 1.61,
+                "psiCpuSomePct": 51,
+                "contenders": {
+                  "_compiler-server": 1.33
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.33,
+                "machineBusyPct": 85.2,
+                "otherCores": 2.54,
+                "psiCpuSomePct": 40.2,
+                "contenders": {
+                  "_compiler-server": 1.1,
+                  "cecil": 0.56,
+                  "_vmr": 0.45
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.21,
+                "machineBusyPct": 85.4,
+                "otherCores": 2.85,
+                "psiCpuSomePct": 40.3,
+                "contenders": {
+                  "_compiler-server": 1.09,
+                  "command-line-api": 0.89,
+                  "_vmr": 0.44
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 48.73,
+                "machineBusyPct": 69.4,
+                "otherCores": 0.55,
+                "psiCpuSomePct": 16.8,
+                "contenders": {
+                  "_compiler-server": 0.49
+                }
+              }
             ]
           }
         },
@@ -732963,6 +739115,241 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 366,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 70.6,
+            "cpuSaturatedPct": 46.2,
+            "memTotalGB": 32,
+            "memUsedPeakGB": 15.66,
+            "diskBusyPeakPct": 62.5,
+            "unattributedCpuMinutes": 145.26,
+            "compilerServerCpuMinutes": 87.66,
+            "otherProcessesCpuMinutes": 38.71,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 1.39,
+                "machineBusyPct": 77.7,
+                "otherCores": 4.16,
+                "contenders": {
+                  "_compiler-server": 2.88,
+                  "_vmr": 0.49,
+                  "_other": 0.4
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 20.04,
+                "machineBusyPct": 97.1,
+                "otherCores": 6.58,
+                "contenders": {
+                  "_unattributed": 2.18,
+                  "_compiler-server": 1.44,
+                  "roslyn": 1.28
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.28,
+                "machineBusyPct": 98.2,
+                "otherCores": 7.37,
+                "contenders": {
+                  "_compiler-server": 1.58,
+                  "_unattributed": 1,
+                  "command-line-api": 0.97
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.29,
+                "machineBusyPct": 98.1,
+                "otherCores": 7.29,
+                "contenders": {
+                  "_compiler-server": 1.53,
+                  "command-line-api": 1.01,
+                  "_unattributed": 0.92
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.3,
+                "machineBusyPct": 98.2,
+                "otherCores": 7.35,
+                "contenders": {
+                  "_compiler-server": 1.61,
+                  "_unattributed": 1.02,
+                  "command-line-api": 0.96
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.78,
+                "machineBusyPct": 98.6,
+                "otherCores": 7.27,
+                "contenders": {
+                  "_compiler-server": 2.35,
+                  "vstest": 0.98,
+                  "nuget-client": 0.88
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.23,
+                "machineBusyPct": 98.2,
+                "otherCores": 7.43,
+                "contenders": {
+                  "_compiler-server": 1.57,
+                  "command-line-api": 0.99,
+                  "_unattributed": 0.96
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 2.42,
+                "machineBusyPct": 99.7,
+                "otherCores": 7.55,
+                "contenders": {
+                  "_compiler-server": 2.87,
+                  "fsharp": 1.11,
+                  "roslyn": 0.78
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 2.08,
+                "machineBusyPct": 99.7,
+                "otherCores": 7.6,
+                "contenders": {
+                  "_compiler-server": 2.86,
+                  "fsharp": 1.1,
+                  "roslyn": 0.78
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.22,
+                "machineBusyPct": 98.4,
+                "otherCores": 7.44,
+                "contenders": {
+                  "_compiler-server": 1.64,
+                  "command-line-api": 1.02,
+                  "_unattributed": 0.9
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 2.66,
+                "machineBusyPct": 99.8,
+                "otherCores": 7.55,
+                "contenders": {
+                  "_compiler-server": 3.1,
+                  "fsharp": 1.25,
+                  "roslyn": 0.84
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 134.5,
+                "machineBusyPct": 74.1,
+                "otherCores": 3.71,
+                "contenders": {
+                  "_unattributed": 1.85,
+                  "_compiler-server": 0.63,
+                  "_other": 0.47
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 21.75,
+                "machineBusyPct": 99,
+                "otherCores": 6.37,
+                "contenders": {
+                  "_unattributed": 2.35,
+                  "_compiler-server": 1.52,
+                  "fsharp": 1.09
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 1.83,
+                "machineBusyPct": 95.3,
+                "otherCores": 6.95,
+                "contenders": {
+                  "_compiler-server": 4.75,
+                  "efcore": 0.51,
+                  "_unattributed": 0.51
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 1.44,
+                "machineBusyPct": 95.6,
+                "otherCores": 6.96,
+                "contenders": {
+                  "_compiler-server": 4.57,
+                  "winforms": 0.82,
+                  "sourcelink": 0.53
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 1.12,
+                "machineBusyPct": 95.2,
+                "otherCores": 6.73,
+                "contenders": {
+                  "_compiler-server": 3.56,
+                  "efcore": 1.11,
+                  "winforms": 1.06
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 24.89,
+                "machineBusyPct": 73.4,
+                "otherCores": 4.17,
+                "contenders": {
+                  "_compiler-server": 1.52,
+                  "_unattributed": 1.45,
+                  "wpf": 0.48
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 6.96,
+                "machineBusyPct": 87.3,
+                "otherCores": 5.82,
+                "contenders": {
+                  "_compiler-server": 1.81,
+                  "aspnetcore": 1.69,
+                  "_unattributed": 1.6
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 3.18,
+                "machineBusyPct": 52,
+                "otherCores": 3.24,
+                "contenders": {
+                  "_unattributed": 2.1,
+                  "aspnetcore": 0.76,
+                  "_other": 0.35
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 16.68,
+                "machineBusyPct": 41.8,
+                "otherCores": 1.97,
+                "contenders": {
+                  "_compiler-server": 1.02,
+                  "_unattributed": 0.81
+                }
+              }
+            ]
           }
         },
         {
@@ -733161,6 +739548,33 @@ globalThis.vmrBuildTimeData = {
             ],
             "criticalPath": [
               "sdk"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 9,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 27.2,
+            "cpuSaturatedPct": 0,
+            "memTotalGB": 32,
+            "memUsedPeakGB": 7.68,
+            "diskBusyPeakPct": 18.2,
+            "unattributedCpuMinutes": 0.56,
+            "compilerServerCpuMinutes": 0.8,
+            "otherProcessesCpuMinutes": 0.67,
+            "repos": [
+              {
+                "repository": "sdk",
+                "cpuMinutes": 1.9,
+                "machineBusyPct": 25,
+                "otherCores": 1.06,
+                "contenders": {
+                  "_compiler-server": 0.32,
+                  "_other": 0.32,
+                  "_unattributed": 0.29
+                }
+              }
             ]
           }
         },
@@ -733433,6 +739847,241 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 340,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 73.3,
+            "cpuSaturatedPct": 48.6,
+            "memTotalGB": 32,
+            "memUsedPeakGB": 18.64,
+            "diskBusyPeakPct": 62.4,
+            "unattributedCpuMinutes": 131.8,
+            "compilerServerCpuMinutes": 108.66,
+            "otherProcessesCpuMinutes": 35.3,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 2.03,
+                "machineBusyPct": 60.7,
+                "otherCores": 3.11,
+                "contenders": {
+                  "_compiler-server": 2.05,
+                  "_unattributed": 0.56,
+                  "_vmr": 0.32
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.71,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.26,
+                "contenders": {
+                  "_compiler-server": 1.35,
+                  "_unattributed": 1.32,
+                  "fsharp": 0.88
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.31,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.56,
+                "contenders": {
+                  "_compiler-server": 1.37,
+                  "_unattributed": 1.29,
+                  "command-line-api": 0.96
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 19.73,
+                "machineBusyPct": 99.2,
+                "otherCores": 6.77,
+                "contenders": {
+                  "_compiler-server": 2.07,
+                  "_unattributed": 1.95,
+                  "roslyn": 1.26
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.17,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.63,
+                "contenders": {
+                  "command-line-api": 1.09,
+                  "_compiler-server": 1.03,
+                  "_unattributed": 0.88
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 3.19,
+                "machineBusyPct": 100,
+                "otherCores": 7.57,
+                "contenders": {
+                  "_compiler-server": 2.76,
+                  "_unattributed": 1.17,
+                  "fsharp": 1.08
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 1.9,
+                "machineBusyPct": 100,
+                "otherCores": 7.75,
+                "contenders": {
+                  "_compiler-server": 2.65,
+                  "_unattributed": 1.36,
+                  "fsharp": 1.06
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.25,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.61,
+                "contenders": {
+                  "_compiler-server": 1.33,
+                  "_unattributed": 1.17,
+                  "command-line-api": 0.99
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.29,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.57,
+                "contenders": {
+                  "_compiler-server": 1.38,
+                  "_unattributed": 1.23,
+                  "command-line-api": 0.97
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.23,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.65,
+                "contenders": {
+                  "_compiler-server": 1.33,
+                  "_unattributed": 1.17,
+                  "command-line-api": 0.99
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 3.11,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.63,
+                "contenders": {
+                  "_compiler-server": 3.09,
+                  "_unattributed": 1.24,
+                  "fsharp": 1.08
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 109.99,
+                "machineBusyPct": 74.7,
+                "otherCores": 4.07,
+                "contenders": {
+                  "_unattributed": 1.75,
+                  "_compiler-server": 1.07,
+                  "_other": 0.43
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 23.1,
+                "machineBusyPct": 98,
+                "otherCores": 6.47,
+                "contenders": {
+                  "_unattributed": 2.08,
+                  "_compiler-server": 2.02,
+                  "fsharp": 1.12
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 2.49,
+                "machineBusyPct": 95.4,
+                "otherCores": 6.93,
+                "contenders": {
+                  "_compiler-server": 4.87,
+                  "efcore": 0.63,
+                  "_unattributed": 0.47
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 2.29,
+                "machineBusyPct": 96.5,
+                "otherCores": 6.99,
+                "contenders": {
+                  "_compiler-server": 4.8,
+                  "winforms": 0.8,
+                  "sourcelink": 0.43
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 1.34,
+                "machineBusyPct": 95.3,
+                "otherCores": 6.66,
+                "contenders": {
+                  "_compiler-server": 2.77,
+                  "efcore": 1.32,
+                  "winforms": 1.26
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 27.1,
+                "machineBusyPct": 78,
+                "otherCores": 4.26,
+                "contenders": {
+                  "_compiler-server": 1.6,
+                  "_unattributed": 1.5,
+                  "_other": 0.52
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 6.65,
+                "machineBusyPct": 87.7,
+                "otherCores": 5.94,
+                "contenders": {
+                  "_compiler-server": 1.89,
+                  "aspnetcore": 1.74,
+                  "_unattributed": 1.58
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 1.97,
+                "machineBusyPct": 52.2,
+                "otherCores": 3.19,
+                "contenders": {
+                  "_unattributed": 2.1,
+                  "_other": 0.57,
+                  "aspnetcore": 0.47
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 13.45,
+                "machineBusyPct": 45.1,
+                "otherCores": 1.92,
+                "contenders": {
+                  "_unattributed": 0.89,
+                  "_compiler-server": 0.82
+                }
+              }
+            ]
           }
         },
         {
@@ -733703,6 +740352,241 @@ globalThis.vmrBuildTimeData = {
               "efcore",
               "aspnetcore",
               "sdk"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 337,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 72.7,
+            "cpuSaturatedPct": 48.4,
+            "memTotalGB": 32,
+            "memUsedPeakGB": 16.07,
+            "diskBusyPeakPct": 36.4,
+            "unattributedCpuMinutes": 141.02,
+            "compilerServerCpuMinutes": 87.26,
+            "otherProcessesCpuMinutes": 36.58,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 1.19,
+                "machineBusyPct": 68.5,
+                "otherCores": 3.81,
+                "contenders": {
+                  "_compiler-server": 2.36,
+                  "_unattributed": 0.51,
+                  "_vmr": 0.5
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.24,
+                "machineBusyPct": 97.6,
+                "otherCores": 7.38,
+                "contenders": {
+                  "_unattributed": 1.77,
+                  "_compiler-server": 1.65,
+                  "nuget-client": 0.96
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.19,
+                "machineBusyPct": 97.4,
+                "otherCores": 7.43,
+                "contenders": {
+                  "_unattributed": 1.69,
+                  "_compiler-server": 1.54,
+                  "nuget-client": 0.95
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 1.95,
+                "machineBusyPct": 99.7,
+                "otherCores": 7.7,
+                "contenders": {
+                  "_compiler-server": 2.6,
+                  "_unattributed": 1.53,
+                  "fsharp": 1.05
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 19.76,
+                "machineBusyPct": 98.2,
+                "otherCores": 6.66,
+                "contenders": {
+                  "_unattributed": 2.33,
+                  "_compiler-server": 1.43,
+                  "roslyn": 1.36
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.05,
+                "machineBusyPct": 96.7,
+                "otherCores": 7.67,
+                "contenders": {
+                  "_unattributed": 1.42,
+                  "_compiler-server": 1.15,
+                  "command-line-api": 1.15
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.45,
+                "machineBusyPct": 97.8,
+                "otherCores": 7.06,
+                "contenders": {
+                  "_unattributed": 1.83,
+                  "_compiler-server": 1.76,
+                  "nuget-client": 0.99
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.21,
+                "machineBusyPct": 97.9,
+                "otherCores": 7.4,
+                "contenders": {
+                  "_unattributed": 1.63,
+                  "_compiler-server": 1.57,
+                  "nuget-client": 1.01
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 2.32,
+                "machineBusyPct": 99.7,
+                "otherCores": 7.58,
+                "contenders": {
+                  "_compiler-server": 2.94,
+                  "fsharp": 1.12,
+                  "_unattributed": 0.86
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.25,
+                "machineBusyPct": 98.3,
+                "otherCores": 7.4,
+                "contenders": {
+                  "_unattributed": 1.76,
+                  "_compiler-server": 1.76,
+                  "nuget-client": 1.03
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 2.25,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.66,
+                "contenders": {
+                  "_compiler-server": 2.69,
+                  "_unattributed": 1.59,
+                  "fsharp": 1.08
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 22.49,
+                "machineBusyPct": 99.5,
+                "otherCores": 6.4,
+                "contenders": {
+                  "_unattributed": 2.41,
+                  "_compiler-server": 1.55,
+                  "fsharp": 1.07
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 124.81,
+                "machineBusyPct": 74.3,
+                "otherCores": 3.82,
+                "contenders": {
+                  "_unattributed": 1.86,
+                  "_compiler-server": 0.67,
+                  "_other": 0.46
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 1.77,
+                "machineBusyPct": 94.9,
+                "otherCores": 6.92,
+                "contenders": {
+                  "_compiler-server": 4.76,
+                  "efcore": 0.54,
+                  "_other": 0.46
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 1.13,
+                "machineBusyPct": 97.2,
+                "otherCores": 6.71,
+                "contenders": {
+                  "_compiler-server": 3.42,
+                  "efcore": 1.2,
+                  "winforms": 1.11
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 1.43,
+                "machineBusyPct": 96.6,
+                "otherCores": 7,
+                "contenders": {
+                  "_compiler-server": 4.6,
+                  "winforms": 0.85,
+                  "sourcelink": 0.57
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 23.22,
+                "machineBusyPct": 72.4,
+                "otherCores": 4.14,
+                "contenders": {
+                  "_compiler-server": 1.53,
+                  "_unattributed": 1.42,
+                  "wpf": 0.51
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 7.13,
+                "machineBusyPct": 89.4,
+                "otherCores": 5.9,
+                "contenders": {
+                  "_compiler-server": 1.9,
+                  "aspnetcore": 1.74,
+                  "_unattributed": 1.58
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 2.58,
+                "machineBusyPct": 58.2,
+                "otherCores": 3.56,
+                "contenders": {
+                  "_unattributed": 2.29,
+                  "_other": 0.63,
+                  "aspnetcore": 0.6
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 9.61,
+                "machineBusyPct": 53.4,
+                "otherCores": 3.05,
+                "contenders": {
+                  "_compiler-server": 1.73,
+                  "_unattributed": 1.16
+                }
+              }
             ]
           }
         },
@@ -733975,6 +740859,240 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 299,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 72.7,
+            "cpuSaturatedPct": 46.3,
+            "memTotalGB": 32,
+            "memUsedPeakGB": 16.3,
+            "diskBusyPeakPct": 60.1,
+            "unattributedCpuMinutes": 130.36,
+            "compilerServerCpuMinutes": 81.88,
+            "otherProcessesCpuMinutes": 30.96,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 1.36,
+                "machineBusyPct": 69.6,
+                "otherCores": 3.64,
+                "contenders": {
+                  "_compiler-server": 2.64,
+                  "_vmr": 0.47
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 2.66,
+                "machineBusyPct": 99.7,
+                "otherCores": 7.55,
+                "contenders": {
+                  "_compiler-server": 2.82,
+                  "fsharp": 1.1,
+                  "_unattributed": 0.89
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.14,
+                "machineBusyPct": 97.4,
+                "otherCores": 7.53,
+                "contenders": {
+                  "_compiler-server": 1.49,
+                  "_unattributed": 1.05,
+                  "command-line-api": 0.95
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.47,
+                "machineBusyPct": 98.3,
+                "otherCores": 7.22,
+                "contenders": {
+                  "_compiler-server": 1.65,
+                  "_unattributed": 1.36,
+                  "nuget-client": 0.95
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.27,
+                "machineBusyPct": 97.7,
+                "otherCores": 7.28,
+                "contenders": {
+                  "_compiler-server": 1.55,
+                  "_unattributed": 1.05,
+                  "command-line-api": 0.92
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.3,
+                "machineBusyPct": 98.2,
+                "otherCores": 7.39,
+                "contenders": {
+                  "_compiler-server": 1.63,
+                  "_unattributed": 1.28,
+                  "nuget-client": 0.93
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 18.97,
+                "machineBusyPct": 97.2,
+                "otherCores": 6.56,
+                "contenders": {
+                  "_unattributed": 2.28,
+                  "_compiler-server": 1.53,
+                  "roslyn": 1.31
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.2,
+                "machineBusyPct": 97.9,
+                "otherCores": 7.44,
+                "contenders": {
+                  "_compiler-server": 1.61,
+                  "_unattributed": 1.02,
+                  "command-line-api": 0.92
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.21,
+                "machineBusyPct": 98,
+                "otherCores": 7.47,
+                "contenders": {
+                  "_compiler-server": 1.64,
+                  "_unattributed": 1.12,
+                  "nuget-client": 0.91
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 1.92,
+                "machineBusyPct": 99.8,
+                "otherCores": 7.7,
+                "contenders": {
+                  "_compiler-server": 2.58,
+                  "_unattributed": 1.4,
+                  "fsharp": 1.09
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 2.59,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.61,
+                "contenders": {
+                  "_compiler-server": 2.68,
+                  "_unattributed": 1.48,
+                  "fsharp": 1.11
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 20.48,
+                "machineBusyPct": 98.3,
+                "otherCores": 6.43,
+                "contenders": {
+                  "_unattributed": 2.38,
+                  "_compiler-server": 1.58,
+                  "fsharp": 1.19
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 92.71,
+                "machineBusyPct": 72.9,
+                "otherCores": 4,
+                "contenders": {
+                  "_unattributed": 1.96,
+                  "_compiler-server": 0.72,
+                  "_other": 0.43
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 1.39,
+                "machineBusyPct": 94.9,
+                "otherCores": 6.83,
+                "contenders": {
+                  "_compiler-server": 4.48,
+                  "winforms": 0.83,
+                  "sourcelink": 0.57
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 1.04,
+                "machineBusyPct": 94.7,
+                "otherCores": 6.46,
+                "contenders": {
+                  "_compiler-server": 2.76,
+                  "efcore": 1.38,
+                  "winforms": 1.19
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 1.84,
+                "machineBusyPct": 94.1,
+                "otherCores": 6.72,
+                "contenders": {
+                  "_compiler-server": 4.7,
+                  "efcore": 0.6,
+                  "sourcelink": 0.45
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 25.64,
+                "machineBusyPct": 75.4,
+                "otherCores": 4.18,
+                "contenders": {
+                  "_unattributed": 1.55,
+                  "_compiler-server": 1.45,
+                  "_other": 0.5
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 6.67,
+                "machineBusyPct": 89.2,
+                "otherCores": 5.94,
+                "contenders": {
+                  "_compiler-server": 1.89,
+                  "aspnetcore": 1.77,
+                  "_unattributed": 1.6
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 2.21,
+                "machineBusyPct": 59,
+                "otherCores": 3.67,
+                "contenders": {
+                  "_unattributed": 2.47,
+                  "_other": 0.72,
+                  "aspnetcore": 0.42
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 7.47,
+                "machineBusyPct": 57,
+                "otherCores": 3.42,
+                "contenders": {
+                  "_compiler-server": 2.09,
+                  "_unattributed": 1.17
+                }
+              }
+            ]
           }
         },
         {
@@ -734194,6 +741312,132 @@ globalThis.vmrBuildTimeData = {
               "runtime",
               "efcore",
               "aspnetcore"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 222,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 61.5,
+            "cpuSaturatedPct": 28.4,
+            "memTotalGB": 32,
+            "memUsedPeakGB": 15.41,
+            "diskBusyPeakPct": 27.9,
+            "unattributedCpuMinutes": 99.66,
+            "compilerServerCpuMinutes": 48.98,
+            "otherProcessesCpuMinutes": 29.29,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 1.22,
+                "machineBusyPct": 73.7,
+                "otherCores": 4.08,
+                "contenders": {
+                  "_compiler-server": 2.83,
+                  "_vmr": 0.38,
+                  "_unattributed": 0.33
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.13,
+                "machineBusyPct": 76.3,
+                "otherCores": 5.65,
+                "contenders": {
+                  "_unattributed": 1.86,
+                  "command-line-api": 1.22,
+                  "_compiler-server": 1.17
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.17,
+                "machineBusyPct": 71.5,
+                "otherCores": 5.24,
+                "contenders": {
+                  "_unattributed": 1.74,
+                  "_compiler-server": 1.27,
+                  "command-line-api": 1.01
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.36,
+                "machineBusyPct": 68.3,
+                "otherCores": 4.59,
+                "contenders": {
+                  "_unattributed": 1.66,
+                  "_compiler-server": 1.34,
+                  "cecil": 0.41
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 56.9,
+                "machineBusyPct": 56.3,
+                "otherCores": 3.02,
+                "contenders": {
+                  "_unattributed": 2.03,
+                  "_other": 0.54,
+                  "_compiler-server": 0.43
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 1.74,
+                "machineBusyPct": 87.9,
+                "otherCores": 6.3,
+                "contenders": {
+                  "_compiler-server": 4.82,
+                  "efcore": 0.63,
+                  "_unattributed": 0.38
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 1.59,
+                "machineBusyPct": 88.5,
+                "otherCores": 6.41,
+                "contenders": {
+                  "_compiler-server": 4.93,
+                  "winforms": 0.78,
+                  "_other": 0.35
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 22.85,
+                "machineBusyPct": 71.2,
+                "otherCores": 4.04,
+                "contenders": {
+                  "_unattributed": 1.5,
+                  "_compiler-server": 1.38,
+                  "_other": 0.53
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 6.03,
+                "machineBusyPct": 88.8,
+                "otherCores": 6.03,
+                "contenders": {
+                  "_compiler-server": 1.92,
+                  "aspnetcore": 1.76,
+                  "_unattributed": 1.67
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 2.56,
+                "machineBusyPct": 60.9,
+                "otherCores": 3.77,
+                "contenders": {
+                  "_unattributed": 2.35,
+                  "_other": 0.73,
+                  "aspnetcore": 0.65
+                }
+              }
             ]
           }
         },
@@ -734463,6 +741707,32 @@ globalThis.vmrBuildTimeData = {
             ],
             "criticalPath": [
               "sdk"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 76,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 63.8,
+            "cpuSaturatedPct": 37.1,
+            "memTotalGB": 32,
+            "memUsedPeakGB": 9.25,
+            "diskBusyPeakPct": 59.8,
+            "unattributedCpuMinutes": 16.1,
+            "compilerServerCpuMinutes": 0.32,
+            "otherProcessesCpuMinutes": 10.92,
+            "repos": [
+              {
+                "repository": "sdk",
+                "cpuMinutes": 68.03,
+                "machineBusyPct": 63.8,
+                "otherCores": 1.47,
+                "contenders": {
+                  "_unattributed": 0.86,
+                  "_other": 0.58
+                }
+              }
             ]
           }
         },
@@ -734735,6 +742005,241 @@ globalThis.vmrBuildTimeData = {
               "aspnetcore",
               "sdk"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 355,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 68.8,
+            "cpuSaturatedPct": 43.7,
+            "memTotalGB": 32,
+            "memUsedPeakGB": 17.01,
+            "diskBusyPeakPct": 63.5,
+            "unattributedCpuMinutes": 137.35,
+            "compilerServerCpuMinutes": 86.78,
+            "otherProcessesCpuMinutes": 37.09,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 1.31,
+                "machineBusyPct": 75.8,
+                "otherCores": 4.17,
+                "contenders": {
+                  "_compiler-server": 2.75,
+                  "_vmr": 0.52,
+                  "_unattributed": 0.46
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.49,
+                "machineBusyPct": 96.7,
+                "otherCores": 7,
+                "contenders": {
+                  "_unattributed": 2.12,
+                  "_compiler-server": 1.37,
+                  "nuget-client": 0.91
+                }
+              },
+              {
+                "repository": "deployment-tools",
+                "cpuMinutes": 0.32,
+                "machineBusyPct": 96.4,
+                "otherCores": 7.22,
+                "contenders": {
+                  "_unattributed": 1.98,
+                  "_compiler-server": 1.34,
+                  "nuget-client": 0.85
+                }
+              },
+              {
+                "repository": "fsharp",
+                "cpuMinutes": 19.81,
+                "machineBusyPct": 96.8,
+                "otherCores": 6.57,
+                "contenders": {
+                  "_unattributed": 2.16,
+                  "_compiler-server": 1.49,
+                  "roslyn": 1.48
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.26,
+                "machineBusyPct": 96.2,
+                "otherCores": 7.29,
+                "contenders": {
+                  "_unattributed": 1.88,
+                  "_compiler-server": 1.32,
+                  "command-line-api": 0.84
+                }
+              },
+              {
+                "repository": "nuget-client",
+                "cpuMinutes": 2.01,
+                "machineBusyPct": 99.7,
+                "otherCores": 7.64,
+                "contenders": {
+                  "_compiler-server": 2.82,
+                  "fsharp": 1.13,
+                  "_unattributed": 0.82
+                }
+              },
+              {
+                "repository": "msbuild",
+                "cpuMinutes": 2.99,
+                "machineBusyPct": 99.7,
+                "otherCores": 7.5,
+                "contenders": {
+                  "_compiler-server": 2.86,
+                  "fsharp": 1.11,
+                  "_unattributed": 0.86
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.21,
+                "machineBusyPct": 97,
+                "otherCores": 7.39,
+                "contenders": {
+                  "_unattributed": 1.91,
+                  "_compiler-server": 1.36,
+                  "nuget-client": 0.88
+                }
+              },
+              {
+                "repository": "symreader",
+                "cpuMinutes": 0.2,
+                "machineBusyPct": 96.5,
+                "otherCores": 7.3,
+                "contenders": {
+                  "_unattributed": 1.58,
+                  "_compiler-server": 1.29,
+                  "command-line-api": 0.98
+                }
+              },
+              {
+                "repository": "diagnostics",
+                "cpuMinutes": 0.19,
+                "machineBusyPct": 97.9,
+                "otherCores": 7.43,
+                "contenders": {
+                  "_unattributed": 1.68,
+                  "_compiler-server": 1.37,
+                  "command-line-api": 0.96
+                }
+              },
+              {
+                "repository": "vstest",
+                "cpuMinutes": 2.53,
+                "machineBusyPct": 99.9,
+                "otherCores": 7.59,
+                "contenders": {
+                  "_compiler-server": 2.98,
+                  "fsharp": 1.23,
+                  "_unattributed": 0.89
+                }
+              },
+              {
+                "repository": "roslyn",
+                "cpuMinutes": 25.24,
+                "machineBusyPct": 96.3,
+                "otherCores": 6.18,
+                "contenders": {
+                  "_unattributed": 2.18,
+                  "_compiler-server": 1.47,
+                  "fsharp": 1.2
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 107.1,
+                "machineBusyPct": 71.7,
+                "otherCores": 3.87,
+                "contenders": {
+                  "_unattributed": 1.83,
+                  "_compiler-server": 0.67,
+                  "_other": 0.46
+                }
+              },
+              {
+                "repository": "sourcelink",
+                "cpuMinutes": 1,
+                "machineBusyPct": 91.7,
+                "otherCores": 6.27,
+                "contenders": {
+                  "_compiler-server": 2.1,
+                  "efcore": 1.36,
+                  "winforms": 1.21
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 1.82,
+                "machineBusyPct": 95.2,
+                "otherCores": 6.85,
+                "contenders": {
+                  "_compiler-server": 4.64,
+                  "winforms": 0.8,
+                  "_unattributed": 0.43
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 1.85,
+                "machineBusyPct": 93.6,
+                "otherCores": 6.76,
+                "contenders": {
+                  "_compiler-server": 4.51,
+                  "efcore": 0.67,
+                  "_unattributed": 0.55
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 28.95,
+                "machineBusyPct": 73.2,
+                "otherCores": 3.97,
+                "contenders": {
+                  "_unattributed": 1.45,
+                  "_compiler-server": 1.32,
+                  "_other": 0.49
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 6.94,
+                "machineBusyPct": 89.8,
+                "otherCores": 6,
+                "contenders": {
+                  "_compiler-server": 1.87,
+                  "aspnetcore": 1.71,
+                  "_unattributed": 1.65
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 3.82,
+                "machineBusyPct": 48.7,
+                "otherCores": 2.74,
+                "contenders": {
+                  "_unattributed": 1.69,
+                  "aspnetcore": 0.56,
+                  "_other": 0.45
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 17.61,
+                "machineBusyPct": 43.2,
+                "otherCores": 2,
+                "contenders": {
+                  "_compiler-server": 1.19,
+                  "_unattributed": 0.63
+                }
+              }
+            ]
           }
         },
         {
@@ -734932,6 +742437,43 @@ globalThis.vmrBuildTimeData = {
             "criticalPath": [
               "aspnetcore",
               "sdk"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 26,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 52.8,
+            "cpuSaturatedPct": 3.9,
+            "memTotalGB": 32,
+            "memUsedPeakGB": 8.6,
+            "diskBusyPeakPct": 8.2,
+            "unattributedCpuMinutes": 13.88,
+            "compilerServerCpuMinutes": 1.18,
+            "otherProcessesCpuMinutes": 4.99,
+            "repos": [
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 5.35,
+                "machineBusyPct": 52.4,
+                "otherCores": 3.26,
+                "contenders": {
+                  "_unattributed": 2.32,
+                  "_other": 0.8
+                }
+              },
+              {
+                "repository": "sdk",
+                "cpuMinutes": 0.54,
+                "machineBusyPct": 61.7,
+                "otherCores": 3.88,
+                "contenders": {
+                  "_compiler-server": 1.64,
+                  "_unattributed": 1.56,
+                  "_other": 0.53
+                }
+              }
             ]
           }
         },
@@ -735131,6 +742673,33 @@ globalThis.vmrBuildTimeData = {
             ],
             "criticalPath": [
               "sdk"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 10,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 31.9,
+            "cpuSaturatedPct": 0,
+            "memTotalGB": 32,
+            "memUsedPeakGB": 7.62,
+            "diskBusyPeakPct": 20.1,
+            "unattributedCpuMinutes": 0.83,
+            "compilerServerCpuMinutes": 0.83,
+            "otherProcessesCpuMinutes": 1.5,
+            "repos": [
+              {
+                "repository": "sdk",
+                "cpuMinutes": 2,
+                "machineBusyPct": 30.7,
+                "otherCores": 1.56,
+                "contenders": {
+                  "_other": 0.72,
+                  "_unattributed": 0.38,
+                  "_compiler-server": 0.3
+                }
+              }
             ]
           }
         },
@@ -735352,6 +742921,132 @@ globalThis.vmrBuildTimeData = {
               "efcore",
               "aspnetcore"
             ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 225,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 62.2,
+            "cpuSaturatedPct": 25.4,
+            "memTotalGB": 32,
+            "memUsedPeakGB": 15.76,
+            "diskBusyPeakPct": 29.1,
+            "unattributedCpuMinutes": 102.7,
+            "compilerServerCpuMinutes": 49.33,
+            "otherProcessesCpuMinutes": 28.77,
+            "repos": [
+              {
+                "repository": "arcade",
+                "cpuMinutes": 1.26,
+                "machineBusyPct": 70.6,
+                "otherCores": 3.95,
+                "contenders": {
+                  "_compiler-server": 2.65,
+                  "_unattributed": 0.42,
+                  "_vmr": 0.39
+                }
+              },
+              {
+                "repository": "cecil",
+                "cpuMinutes": 0.12,
+                "machineBusyPct": 71,
+                "otherCores": 5.44,
+                "contenders": {
+                  "_unattributed": 2.39,
+                  "_compiler-server": 1.59,
+                  "command-line-api": 0.41
+                }
+              },
+              {
+                "repository": "xdt",
+                "cpuMinutes": 0.13,
+                "machineBusyPct": 72.4,
+                "otherCores": 5.48,
+                "contenders": {
+                  "_unattributed": 2.36,
+                  "_compiler-server": 1.52,
+                  "command-line-api": 0.51
+                }
+              },
+              {
+                "repository": "command-line-api",
+                "cpuMinutes": 0.21,
+                "machineBusyPct": 70.3,
+                "otherCores": 5.27,
+                "contenders": {
+                  "_unattributed": 2.41,
+                  "_compiler-server": 1.63,
+                  "_other": 0.4
+                }
+              },
+              {
+                "repository": "runtime",
+                "cpuMinutes": 60.83,
+                "machineBusyPct": 57.2,
+                "otherCores": 3.01,
+                "contenders": {
+                  "_unattributed": 2.04,
+                  "_other": 0.53,
+                  "_compiler-server": 0.43
+                }
+              },
+              {
+                "repository": "winforms",
+                "cpuMinutes": 1.77,
+                "machineBusyPct": 91.6,
+                "otherCores": 6.57,
+                "contenders": {
+                  "_compiler-server": 4.99,
+                  "efcore": 0.56,
+                  "_unattributed": 0.47
+                }
+              },
+              {
+                "repository": "efcore",
+                "cpuMinutes": 1.45,
+                "machineBusyPct": 93,
+                "otherCores": 6.73,
+                "contenders": {
+                  "_compiler-server": 5.03,
+                  "winforms": 0.92,
+                  "_unattributed": 0.35
+                }
+              },
+              {
+                "repository": "aspnetcore",
+                "cpuMinutes": 22.66,
+                "machineBusyPct": 70.9,
+                "otherCores": 4.1,
+                "contenders": {
+                  "_unattributed": 1.53,
+                  "_compiler-server": 1.42,
+                  "_other": 0.5
+                }
+              },
+              {
+                "repository": "wpf",
+                "cpuMinutes": 5.88,
+                "machineBusyPct": 85.5,
+                "otherCores": 5.87,
+                "contenders": {
+                  "_compiler-server": 1.81,
+                  "aspnetcore": 1.73,
+                  "_unattributed": 1.63
+                }
+              },
+              {
+                "repository": "windowsdesktop",
+                "cpuMinutes": 3.23,
+                "machineBusyPct": 58.3,
+                "otherCores": 3.61,
+                "contenders": {
+                  "_unattributed": 2.3,
+                  "aspnetcore": 0.66,
+                  "_other": 0.62
+                }
+              }
+            ]
           }
         },
         {
@@ -735564,6 +743259,32 @@ globalThis.vmrBuildTimeData = {
             ],
             "criticalPath": [
               "runtime"
+            ]
+          },
+          "resourceUsage": {
+            "cpuCount": 8,
+            "samples": 33,
+            "intervalSeconds": 15,
+            "complete": true,
+            "cpuBusyAvgPct": 70.4,
+            "cpuSaturatedPct": 49.2,
+            "memTotalGB": 32,
+            "memUsedPeakGB": 7.79,
+            "diskBusyPeakPct": 9.6,
+            "unattributedCpuMinutes": 26.45,
+            "compilerServerCpuMinutes": 0.65,
+            "otherProcessesCpuMinutes": 9.03,
+            "repos": [
+              {
+                "repository": "runtime",
+                "cpuMinutes": 9.11,
+                "machineBusyPct": 70.6,
+                "otherCores": 4.53,
+                "contenders": {
+                  "_unattributed": 3.31,
+                  "_other": 1.12
+                }
+              }
             ]
           }
         }
@@ -736035,7 +743756,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 1.138,
         "otherRepoCount": 7,
-        "otherMedianRatio": 1.137
+        "otherMedianRatio": 1.137,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "transient-skip"
     },
@@ -736124,7 +743848,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 1.153,
         "otherRepoCount": 5,
-        "otherMedianRatio": 1.313
+        "otherMedianRatio": 1.313,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "transient-skip"
     },
@@ -736195,7 +743922,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 1.127,
         "otherRepoCount": 14,
-        "otherMedianRatio": 1.186
+        "otherMedianRatio": 1.186,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "transient-skip"
     },
@@ -736266,7 +743996,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 1.286,
         "otherRepoCount": 17,
-        "otherMedianRatio": 1.169
+        "otherMedianRatio": 1.169,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "transient-skip"
     },
@@ -736319,7 +744052,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 1.337,
         "otherRepoCount": 1,
-        "otherMedianRatio": null
+        "otherMedianRatio": null,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "inner-binlog"
     },
@@ -736372,7 +744108,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 1.343,
         "otherRepoCount": 1,
-        "otherMedianRatio": null
+        "otherMedianRatio": null,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "inner-binlog"
     },
@@ -736425,7 +744164,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 1.96,
         "otherRepoCount": 3,
-        "otherMedianRatio": 1.61
+        "otherMedianRatio": 1.61,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "transient-skip"
     },
@@ -736478,7 +744220,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 1.358,
         "otherRepoCount": 1,
-        "otherMedianRatio": null
+        "otherMedianRatio": null,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "inner-binlog"
     },
@@ -736567,7 +744312,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 1.117,
         "otherRepoCount": 5,
-        "otherMedianRatio": 1.072
+        "otherMedianRatio": 1.072,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "transient-skip"
     },
@@ -736620,7 +744368,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 1.353,
         "otherRepoCount": 1,
-        "otherMedianRatio": null
+        "otherMedianRatio": null,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "inner-binlog"
     },
@@ -736673,7 +744424,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 1.806,
         "otherRepoCount": 3,
-        "otherMedianRatio": 2.822
+        "otherMedianRatio": 2.822,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "transient-skip"
     },
@@ -736726,7 +744480,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 1.277,
         "otherRepoCount": 1,
-        "otherMedianRatio": null
+        "otherMedianRatio": null,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "inner-binlog"
     },
@@ -736779,7 +744536,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 1.286,
         "otherRepoCount": 1,
-        "otherMedianRatio": null
+        "otherMedianRatio": null,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "inner-binlog"
     },
@@ -736868,7 +744628,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 1.076,
         "otherRepoCount": 5,
-        "otherMedianRatio": 1.077
+        "otherMedianRatio": 1.077,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "transient-skip"
     },
@@ -736921,7 +744684,8 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": null,
         "otherRepoCount": 0,
-        "otherMedianRatio": null
+        "otherMedianRatio": null,
+        "resourceEvidence": null
       },
       "analysisRecommendation": "transient-skip"
     },
@@ -736974,7 +744738,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 2.222,
         "otherRepoCount": 3,
-        "otherMedianRatio": 1.214
+        "otherMedianRatio": 1.214,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "transient-skip"
     },
@@ -737027,7 +744794,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 2.406,
         "otherRepoCount": 3,
-        "otherMedianRatio": 3.013
+        "otherMedianRatio": 3.013,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "transient-skip"
     },
@@ -737078,7 +744848,10 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 2.8,
         "otherRepoCount": 3,
-        "otherMedianRatio": 1.47
+        "otherMedianRatio": 1.47,
+        "resourceEvidence": {
+          "verdict": "no-resource-data"
+        }
       },
       "analysisRecommendation": "transient-skip"
     },
@@ -737127,7 +744900,11 @@ globalThis.vmrBuildTimeData = {
         "dominantRepository": "runtime",
         "dominantRatio": 1.97,
         "otherRepoCount": 3,
-        "otherMedianRatio": 0.959
+        "otherMedianRatio": 0.959,
+        "resourceEvidence": {
+          "verdict": "insufficient-resource-baseline",
+          "baselineCount": 0
+        }
       },
       "analysisRecommendation": "await-next-run"
     }

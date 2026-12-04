@@ -15,6 +15,7 @@
     "transient-skip": "Transient, skip",
     "await-next-run": "Await next run",
     "machine-wide": "Machine-wide, no repo blame",
+    "resource-contention": "Agent contention (resource data)",
     "inner-binlog": "Inner binlog analysis",
     "root-binlog-review": "Root binlog review",
   };
@@ -434,13 +435,17 @@
         const pattern = comparison.pattern
           ? `${escapeHtml(comparison.pattern)}${comparison.dominantRepository ? ` <span class="muted">(${escapeHtml(comparison.dominantRepository)} ${ratio(comparison.dominantRatio)}, others ${ratio(comparison.otherMedianRatio)})</span>` : ""}`
           : "n/a";
+        const evidence = comparison.resourceEvidence;
+        const resources = evidence && evidence.verdict !== "no-resource-data"
+          ? `<br><span class="muted">resources: ${escapeHtml(evidence.verdict)}${evidence.cpuRatio != null ? `, CPU ${ratio(evidence.cpuRatio)}` : ""}</span>`
+          : "";
         return [
           formatDate(signal.finishTime),
           `${jobButton(signal.jobName)} <span class="muted">${signal.buildId}${investigated.has(`${signal.buildId}|${signal.jobName}`) ? " / investigated" : ""}</span>`,
           `<span class="impact">${signed1(signal.impactMinutes)}</span>`,
           signal.buildImpactMinutes == null ? "n/a" : signed1(signal.buildImpactMinutes),
           badge(signal.persistence ?? "n/a"),
-          pattern,
+          pattern + resources,
           badge(signal.analysisRecommendation ?? "n/a", recommendationLabels[signal.analysisRecommendation]),
           escapeHtml(signal.agentName ?? "n/a"),
         ];

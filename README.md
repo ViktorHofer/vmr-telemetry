@@ -39,10 +39,19 @@ The dashboard reads the canonical accumulated dataset from [`data.js`](data.js).
 
 Each passing job also records `agentName` and, while the BuildLogs artifact is retained (about four weeks), a `repoTimeline`. The timeline comes from the root orchestration binlog (`artifacts/log/Release/Build.binlog`). It holds the wall-clock `RepoBuild` interval for each repository and the critical path, which follows `RepositoryReference` edges back from the repository that finished last. [`tools/RepoTimeline.cs`](tools/RepoTimeline.cs) extracts it. The collector downloads only that file from the artifact.
 
+Jobs built with the VMR resource monitor (`eng/resource-monitor`, enabled in CI with `resourceMonitor`) also publish `artifacts/log/Release/resource-usage.jsonl`, sampled every 15 seconds. The collector downloads it alongside the binlog. `tools/RepoTimeline.cs` summarizes it into the job's `resourceUsage`:
+
+- Job-level fields: `cpuCount`, `cpuBusyAvgPct`, `cpuSaturatedPct`, `memTotalGB`, `memUsedPeakGB`, `swapUsedPeakGB`, `diskBusyPeakPct`, the Linux PSI peaks, and the CPU minutes of the shared compiler server, unattributed processes, and other processes.
+- `repos`: one entry per repository, covering its `RepoBuild` window: its own `cpuMinutes`, the average `machineBusyPct`, `otherCores` (the cores used by everything else on the agent), Linux `psiCpuSomePct`, and the top `contenders` by cores.
+
+`resourceUsage` is `null` for jobs whose artifact has no samples, such as builds from before the monitor existed. Binlog timestamps use the agent's local clock (UTC on Linux and Windows, Pacific time on macOS). The extractor aligns them to the UTC samples by rounding the difference to 15 minutes.
+
+Per-repository CPU excludes the shared compiler server (`_compiler-server`), which runs most C# compilation. On Windows it also misses short-lived processes, which land in `_unattributed`. Compare a repository's CPU only with the same job in other runs.
+
 ## Updating the data
 
 1. Start from the latest repository worktree so the existing `data.js` is present.
-2. Run `.\collect.ps1` incrementally, without `-RefreshAll`. Timelines are attached for new builds and builds from the last 7 days. Use `-BackfillRepoTimelines` once to fill every retained build. Use `-SkipRepoTimelines` to skip binlog downloads.
+2. Run `.\collect.ps1` incrementally, without `-RefreshAll`. Timelines are attached for new builds and builds from the last 7 days. Use `-BackfillRepoTimelines` once to fill every retained build. Use `-SkipRepoTimelines` to skip binlog and resource-usage downloads.
 3. Confirm that prior retained build history and investigations remain in `data.js`.
 4. Review the dashboard, then commit and push the data update to this repository.
 
@@ -61,12 +70,19 @@ Each signal records these triage fields:
   - `mixed`: neither of the above clearly applies.
   - `outside-repo-builds`: the critical path does not explain the Build-task increase.
   - Or a reason the comparison could not be made.
+- `repoComparison.resourceEvidence`: compares the dominant repository's `resourceUsage.repos` entry with the same job's baseline runs. Its `verdict` is one of:
+  - `repo-work`: the repository used at least 15% more CPU, enough to explain at least half of its wall-clock growth. Its own work grew.
+  - `contention`: its CPU stayed within 10% while the rest of the agent used at least max(1, 15% of cores) more cores. `increasedContenders` names the groups that grew.
+  - `waiting`: its CPU stayed flat without more contention. Look for I/O, network, or serialization waits.
+  - `mixed`: CPU grew, but too little to explain the slowdown.
+  - `no-resource-data`: the selected job has no resource entry for the repository. `insufficient-resource-baseline`: fewer than three baseline runs have one.
 - `analysisRecommendation`: the next step:
   - `pipeline-tasks`: the movement is outside the Build task.
   - `transient-skip`: a one-off spike.
   - `await-next-run`: wait for a follow-up run.
   - `machine-wide`: a uniform slowdown. Report it as agent or shared-resource contention, not a repository regression.
-  - `inner-binlog`: the slowdown is `localized`, `mixed`, or has too few parallel repositories to compare. Compare the dominant repository's inner binlog work with a baseline. Only this step can establish repository-owned causality.
+  - `resource-contention`: a `localized`, `mixed`, or under-compared slowdown whose resource verdict is `contention`. Report it as contention from `increasedContenders` or the agent, not a regression of the dominant repository.
+  - `inner-binlog`: the slowdown is `localized`, `mixed`, or has too few parallel repositories to compare, and resource data does not show contention. Compare the dominant repository's inner binlog work with a baseline. A `repo-work` verdict supports, but does not replace, that comparison. Only this step can establish repository-owned causality.
   - `root-binlog-review`: review the root binlog manually.
 
 Reserve deep inner-binlog analysis for `inner-binlog` signals.

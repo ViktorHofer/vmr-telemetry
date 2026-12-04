@@ -215,6 +215,77 @@ function Get-SignalPersistence([object[]]$FollowUps, [double]$BaselineMedian, [d
     return 'transient'
 }
 
+function Get-RepoResourceEntry($Job, [string]$Repository) {
+    if ($null -eq $Job.resourceUsage) {
+        return $null
+    }
+
+    return @($Job.resourceUsage.repos) | Where-Object { $_.repository -eq $Repository } | Select-Object -First 1
+}
+
+function Get-ResourceEvidence($Job, [object[]]$BaselineJobs, [string]$Repository, $WallRatio) {
+    # Compares the repository's own CPU time and the CPU used by everything else on the agent during
+    # its RepoBuild interval with the baseline runs. More CPU time means the repository did more
+    # work. The same CPU time while other work took more cores means it was slowed by contention.
+    $selected = Get-RepoResourceEntry $Job $Repository
+    if ($null -eq $selected) {
+        return [ordered]@{ verdict = 'no-resource-data' }
+    }
+
+    $baseline = @($BaselineJobs | ForEach-Object { Get-RepoResourceEntry $_ $Repository } | Where-Object { $null -ne $_ })
+    $baselineCpu = Get-Median ([double[]]@($baseline | ForEach-Object { [double]$_.cpuMinutes }))
+    if ($baseline.Count -lt 3 -or $baselineCpu -le 0) {
+        return [ordered]@{ verdict = 'insufficient-resource-baseline'; baselineCount = $baseline.Count }
+    }
+
+    $withOther = @($baseline | Where-Object { $null -ne $_.otherCores })
+    $baselineOther = if ($withOther.Count -eq 0) { $null } else { Get-Median ([double[]]@($withOther | ForEach-Object { [double]$_.otherCores })) }
+    $otherDelta = if ($null -eq $baselineOther -or $null -eq $selected.otherCores) { $null } else { [double]$selected.otherCores - $baselineOther }
+    $withBusy = @($baseline | Where-Object { $null -ne $_.machineBusyPct })
+    $baselineBusy = if ($withBusy.Count -eq 0) { $null } else { Get-Median ([double[]]@($withBusy | ForEach-Object { [double]$_.machineBusyPct })) }
+    $cpuRatio = [double]$selected.cpuMinutes / $baselineCpu
+    $cpuCount = [double]$Job.resourceUsage.cpuCount
+
+    $increasedContenders = @(foreach ($name in @(if ($null -ne $selected.contenders) { $selected.contenders.Keys })) {
+        $selectedCores = [double]$selected.contenders[$name]
+        $baselineCores = Get-Median ([double[]]@($baseline | ForEach-Object {
+            if ($null -ne $_.contenders -and $_.contenders.Contains($name)) { [double]$_.contenders[$name] } else { 0.0 }
+        }))
+        if ($selectedCores - $baselineCores -ge 0.5) {
+            [ordered]@{
+                name = [string]$name
+                selectedCores = [Math]::Round($selectedCores, 2)
+                baselineCores = [Math]::Round($baselineCores, 2)
+            }
+        }
+    }) | Sort-Object { $_.selectedCores - $_.baselineCores } -Descending | Select-Object -First 3
+
+    $verdict = if ($cpuRatio -ge 1.15 -and ($null -eq $WallRatio -or ($cpuRatio - 1) -ge 0.5 * ($WallRatio - 1))) {
+        'repo-work'
+    } elseif ($cpuRatio -le 1.1 -and $null -ne $otherDelta -and $otherDelta -ge [Math]::Max(1, 0.15 * $cpuCount)) {
+        'contention'
+    } elseif ($cpuRatio -le 1.1) {
+        # Same work, no extra load from others: the time went to waiting (I/O, network, serialization).
+        'waiting'
+    } else {
+        'mixed'
+    }
+
+    return [ordered]@{
+        verdict = $verdict
+        repository = $Repository
+        baselineCount = $baseline.Count
+        selectedCpuMinutes = [Math]::Round([double]$selected.cpuMinutes, 2)
+        baselineCpuMinutes = [Math]::Round($baselineCpu, 2)
+        cpuRatio = [Math]::Round($cpuRatio, 3)
+        selectedOtherCores = $selected.otherCores
+        baselineOtherCores = if ($null -eq $baselineOther) { $null } else { [Math]::Round($baselineOther, 2) }
+        selectedMachineBusyPct = $selected.machineBusyPct
+        baselineMachineBusyPct = if ($null -eq $baselineBusy) { $null } else { [Math]::Round($baselineBusy, 1) }
+        increasedContenders = @($increasedContenders)
+    }
+}
+
 function Get-RepoComparison($Job, [object[]]$BaselineJobs, $BuildImpact) {
     $timeline = $Job.repoTimeline
     if ($null -eq $timeline) {
@@ -268,6 +339,7 @@ function Get-RepoComparison($Job, [object[]]$BaselineJobs, $BuildImpact) {
         dominantRatio = $null
         otherRepoCount = 0
         otherMedianRatio = $null
+        resourceEvidence = $null
     }
 
     if ($null -eq $dominant -or ($null -ne $BuildImpact -and $BuildImpact -gt 0 -and $pathImpact -lt 0.5 * $BuildImpact)) {
@@ -289,6 +361,7 @@ function Get-RepoComparison($Job, [object[]]$BaselineJobs, $BuildImpact) {
     })
 
     $result.dominantRatio = if ($null -eq $dominantRatio) { $null } else { [Math]::Round($dominantRatio, 3) }
+    $result.resourceEvidence = Get-ResourceEvidence $Job $BaselineJobs $dominant.repository $dominantRatio
     $result.otherRepoCount = $otherRatios.Count
     if ($otherRatios.Count -lt 2 -or $null -eq $dominantRatio) {
         $result.pattern = 'insufficient-parallel-evidence'
@@ -309,7 +382,7 @@ function Get-RepoComparison($Job, [object[]]$BaselineJobs, $BuildImpact) {
     return $result
 }
 
-function Get-AnalysisRecommendation([double]$Impact, $BuildImpact, [string]$Persistence, [string]$Pattern) {
+function Get-AnalysisRecommendation([double]$Impact, $BuildImpact, [string]$Persistence, [string]$Pattern, [string]$ResourceVerdict) {
     if ($null -eq $BuildImpact -or $BuildImpact -lt 0.5 * $Impact) {
         return 'pipeline-tasks'
     }
@@ -323,6 +396,11 @@ function Get-AnalysisRecommendation([double]$Impact, $BuildImpact, [string]$Pers
         return 'machine-wide'
     }
     if ($Pattern -in @('localized', 'mixed', 'insufficient-parallel-evidence')) {
+        # Resource samples show the dominant repository did the same CPU work while other work on
+        # the agent took more cores, so the slowdown is contention rather than repository work.
+        if ($ResourceVerdict -eq 'contention') {
+            return 'resource-contention'
+        }
         # Without a clean uniform slowdown, only the dominant repository's inner binlog can show
         # whether its intrinsic work changed.
         return 'inner-binlog'
@@ -408,7 +486,7 @@ function Get-VarianceSignals($Builds) {
                 persistence = $persistence
                 followUpImpactMinutes = @($followUps | ForEach-Object { [Math]::Round([double]$_.durationMinutes - $median, 3) })
                 repoComparison = $repoComparison
-                analysisRecommendation = Get-AnalysisRecommendation $impact $buildImpact $persistence $repoComparison.pattern
+                analysisRecommendation = Get-AnalysisRecommendation $impact $buildImpact $persistence $repoComparison.pattern $repoComparison.resourceEvidence.verdict
             })
         }
     }
@@ -475,10 +553,11 @@ function Add-AgentNames($Builds) {
 }
 
 function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
-    # Downloads only the root orchestration binlog from each job's BuildLogs pipeline artifact and
-    # extracts RepoBuild intervals plus the RepositoryReference critical path. A job's repoTimeline
-    # is set to $null when the data is permanently unavailable; it stays absent after transient
-    # failures so that a later run retries.
+    # Downloads only the root orchestration binlog and the resource monitor's resource-usage.jsonl
+    # from each job's BuildLogs pipeline artifact. It extracts RepoBuild intervals, the
+    # RepositoryReference critical path and per-repository resource usage. A job's repoTimeline or
+    # resourceUsage is set to $null when the data is permanently unavailable; it stays absent after
+    # transient failures so that a later run retries.
     $work = [Collections.Generic.List[object]]::new()
     $tempRoot = Join-Path ([IO.Path]::GetTempPath()) "vmr-telemetry-$([Guid]::NewGuid().ToString('N'))"
     foreach ($build in $Builds) {
@@ -487,7 +566,9 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
         }
 
         $pending = @($build.jobs | Where-Object {
-            -not $_.Contains('repoTimeline') -and (Test-PassingJob $_) -and $null -ne $_.buildMinutes
+            (Test-PassingJob $_) -and $null -ne $_.buildMinutes -and (
+                -not $_.Contains('repoTimeline') -or
+                ($null -ne $_.repoTimeline -and -not $_.Contains('resourceUsage')))
         })
         if ($pending.Count -eq 0) {
             continue
@@ -498,7 +579,10 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
         } catch {
             if ((Get-StatusCode $_) -eq 404) {
                 foreach ($job in $pending) {
-                    $job.repoTimeline = $null
+                    if (-not $job.Contains('repoTimeline')) {
+                        $job.repoTimeline = $null
+                    }
+                    $job.resourceUsage = $null
                 }
             } else {
                 Write-Warning "Unable to list artifacts for build $($build.buildId): $($_.Exception.Message)"
@@ -513,7 +597,10 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
                 Sort-Object { [int]([regex]::Match($_.name, $pattern).Groups[1].Value) } -Descending |
                 Select-Object -First 1
             if (-not $artifact) {
-                $job.repoTimeline = $null
+                if (-not $job.Contains('repoTimeline')) {
+                    $job.repoTimeline = $null
+                }
+                $job.resourceUsage = $null
                 continue
             }
 
@@ -521,6 +608,7 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
                 key = "$($build.buildId)|$($job.jobName)"
                 downloadUrl = [string]$artifact.resource.downloadUrl
                 path = Join-Path $tempRoot "$($build.buildId)-$($work.Count).binlog"
+                resourcePath = Join-Path $tempRoot "$($build.buildId)-$($work.Count).jsonl"
                 job = $job
             })
         }
@@ -539,43 +627,56 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
             Write-Host "Downloading root orchestration binlogs $($offset + 1)-$($offset + $chunk.Count) of $($work.Count)"
             $downloads = $chunk | ForEach-Object -ThrottleLimit 8 -Parallel {
                 $item = $_
-                $status = 'missing'
-                foreach ($configuration in @('Release', 'Debug')) {
-                    $subPath = [Uri]::EscapeDataString("/artifacts/log/$configuration/Build.binlog")
-                    $url = $item.downloadUrl -replace 'format=zip', "format=file&subPath=$subPath"
+                function Get-ArtifactFile([string]$SubPath, [string]$OutFile) {
+                    $url = $item.downloadUrl -replace 'format=zip', "format=file&subPath=$([Uri]::EscapeDataString($SubPath))"
                     for ($attempt = 1; $attempt -le 3; $attempt++) {
                         try {
-                            Invoke-WebRequest -Uri $url -OutFile $item.path -ErrorAction Stop
-                            $status = 'downloaded'
-                            break
+                            Invoke-WebRequest -Uri $url -OutFile $OutFile -ErrorAction Stop
+                            return 'downloaded'
                         } catch {
                             $response = $_.Exception.Response
                             if ($null -ne $response -and [int]$response.StatusCode -eq 404) {
-                                break
+                                return 'missing'
                             }
-                            $status = 'failed'
                             Start-Sleep -Seconds (2 * $attempt)
                         }
+                    }
+                    return 'failed'
+                }
+
+                $status = 'missing'
+                $resourceStatus = 'missing'
+                foreach ($configuration in @('Release', 'Debug')) {
+                    $status = Get-ArtifactFile "/artifacts/log/$configuration/Build.binlog" $item.path
+                    if ($status -eq 'downloaded') {
+                        $resourceStatus = Get-ArtifactFile "/artifacts/log/$configuration/resource-usage.jsonl" $item.resourcePath
                     }
                     if ($status -ne 'missing') {
                         break
                     }
                 }
-                [pscustomobject]@{ key = $item.key; status = $status }
+                [pscustomobject]@{ key = $item.key; status = $status; resourceStatus = $resourceStatus }
             }
 
             $statusByKey = @{}
+            $resourceStatusByKey = @{}
             foreach ($download in $downloads) {
                 $statusByKey[$download.key] = $download.status
+                $resourceStatusByKey[$download.key] = $download.resourceStatus
             }
 
             $downloaded = @($chunk | Where-Object { $statusByKey[$_.key] -eq 'downloaded' })
             foreach ($item in @($chunk | Where-Object { $statusByKey[$_.key] -eq 'missing' })) {
-                $item.job.repoTimeline = $null
+                if (-not $item.job.Contains('repoTimeline')) {
+                    $item.job.repoTimeline = $null
+                }
+                $item.job.resourceUsage = $null
             }
-            $failedCount = @($chunk | Where-Object { $statusByKey[$_.key] -eq 'failed' }).Count
+            $failedCount = @($chunk | Where-Object {
+                $statusByKey[$_.key] -eq 'failed' -or $resourceStatusByKey[$_.key] -eq 'failed'
+            }).Count
             if ($failedCount -gt 0) {
-                Write-Warning "$failedCount binlog downloads failed transiently; they will be retried next run."
+                Write-Warning "$failedCount binlog or resource-usage downloads failed transiently; they will be retried next run."
             }
             if ($downloaded.Count -eq 0) {
                 continue
@@ -583,9 +684,14 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
 
             $manifestPath = Join-Path $tempRoot 'manifest.json'
             $outputPath = Join-Path $tempRoot 'timelines.json'
-            ConvertTo-Json -InputObject @($downloaded | ForEach-Object { @{ key = $_.key; path = $_.path } }) |
-                Set-Content -Path $manifestPath -Encoding utf8
-            Write-Host "Extracting repository timelines from $($downloaded.Count) binlogs"
+            ConvertTo-Json -InputObject @($downloaded | ForEach-Object {
+                $entry = @{ key = $_.key; path = $_.path }
+                if ($resourceStatusByKey[$_.key] -eq 'downloaded') {
+                    $entry.resourcePath = $_.resourcePath
+                }
+                $entry
+            }) | Set-Content -Path $manifestPath -Encoding utf8
+            Write-Host "Extracting repository timelines and resource usage from $($downloaded.Count) binlogs"
             & dotnet run (Join-Path $PSScriptRoot 'tools/RepoTimeline.cs') -- $manifestPath $outputPath | Out-Host
             if ($LASTEXITCODE -ne 0) {
                 throw "RepoTimeline extraction failed with exit code $LASTEXITCODE."
@@ -596,6 +702,7 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
                 $timeline = $timelines[$item.key]
                 if ($null -eq $timeline -or $timeline.ContainsKey('error')) {
                     $item.job.repoTimeline = $null
+                    $item.job.resourceUsage = $null
                     continue
                 }
                 $item.job.repoTimeline = [ordered]@{
@@ -608,6 +715,16 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
                         }
                     })
                     criticalPath = @($timeline.criticalPath)
+                }
+                switch ($resourceStatusByKey[$item.key]) {
+                    'downloaded' {
+                        if ($timeline.ContainsKey('resourceUsageError')) {
+                            Write-Warning "Unable to analyze resource usage for $($item.key): $($timeline.resourceUsageError)"
+                        }
+                        $item.job.resourceUsage = $timeline.resourceUsage
+                    }
+                    # Jobs built before the resource monitor was enabled have no resource-usage.jsonl.
+                    'missing' { $item.job.resourceUsage = $null }
                 }
             }
             Get-ChildItem -Path $tempRoot -File | Remove-Item -Force -ErrorAction SilentlyContinue
@@ -654,6 +771,9 @@ foreach ($build in $queriedBuilds) {
                 }
                 if ($previousJob.Contains('repoTimeline') -and $previousJob.finishTime -eq $job.finishTime) {
                     $job.repoTimeline = $previousJob.repoTimeline
+                    if ($previousJob.Contains('resourceUsage')) {
+                        $job.resourceUsage = $previousJob.resourceUsage
+                    }
                 }
                 if ($null -eq $job.agentName -and $previousJob.Contains('agentName')) {
                     $job.agentName = $previousJob.agentName
