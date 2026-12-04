@@ -1,5 +1,5 @@
 globalThis.vmrBuildTimeData = {
-  "generatedAt": "2026-12-04T09:21:49.7226323+00:00",
+  "generatedAt": "2026-12-04T09:39:56.8033639+00:00",
   "pipeline": {
     "organization": "dnceng-public",
     "project": "public",
@@ -721670,27 +721670,123 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Azure Linux 4.0 (Container Image)",
+            "arch": "x64",
             "cpuCount": 4,
             "samples": 103,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 1.6,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 8.5,
+            "runnablePeak": 27,
+            "blockedPeak": 19,
+            "memDirtyPeakGB": 0.6,
+            "diskQueuePeak": 61.3,
+            "psiCpuSomePeakPct": 67.8,
+            "psiMemorySomePeakPct": 3.6,
+            "psiMemoryFullPeakPct": 3,
+            "psiIoSomePeakPct": 45,
+            "psiIoFullPeakPct": 38,
+            "cgroupMemoryPeakGB": 12.89,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 25.63,
             "cpuBusyAvgPct": 71.2,
             "cpuSaturatedPct": 32.2,
+            "cpuOversubscribedPct": 55.6,
             "memTotalGB": 15.63,
             "memUsedPeakGB": 11.15,
+            "memAvailableMinGB": 4.48,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 6425,
+            "diskReadGB": 1.58,
+            "diskWriteGB": 15.61,
             "diskBusyPeakPct": 76.6,
-            "psiMemoryFullPeakPct": 3,
-            "psiIoFullPeakPct": 38,
+            "diskFreeMinGB": 79.02,
             "unattributedCpuMinutes": 1.38,
             "compilerServerCpuMinutes": 12.1,
             "otherProcessesCpuMinutes": 0.11,
+            "samplerCpuMinutes": 0.04,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 56.5,
+                "peakMemoryGB": 8.99,
+                "activeMinutes": 24.13,
+                "readGB": 0.57,
+                "writeGB": 9.45
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 12.1,
+                "peakMemoryGB": 2.05,
+                "activeMinutes": 25.63,
+                "readGB": 0.2,
+                "writeGB": 0.31
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 1.31,
+                "peakMemoryGB": 0.81,
+                "activeMinutes": 25.63,
+                "readGB": 0.75,
+                "writeGB": 1.34
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 1.21,
+                "peakMemoryGB": 1.02,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 1.99
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.24,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 1.23
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.17,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.23
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.11,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 25.63,
+                "readGB": 0,
+                "writeGB": 0
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.09
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.08
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 1.21,
                 "machineBusyPct": 81.4,
                 "otherCores": 1.71,
+                "peakMemoryGB": 1.02,
+                "readGB": 0,
+                "writeGB": 1.93,
                 "psiCpuSomePct": 43.8,
                 "contenders": {
                   "_compiler-server": 1.27
@@ -721701,6 +721797,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.24,
                 "machineBusyPct": 86.1,
                 "otherCores": 2.92,
+                "peakMemoryGB": 0.25,
+                "writeGB": 0.85,
                 "psiCpuSomePct": 43,
                 "contenders": {
                   "_compiler-server": 1.12,
@@ -721713,6 +721811,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.17,
                 "machineBusyPct": 86.1,
                 "otherCores": 3.06,
+                "peakMemoryGB": 0.26,
+                "writeGB": 0.16,
                 "psiCpuSomePct": 43,
                 "contenders": {
                   "_compiler-server": 1.12,
@@ -721725,6 +721825,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 56.5,
                 "machineBusyPct": 71.6,
                 "otherCores": 0.51,
+                "peakMemoryGB": 8.99,
+                "readGB": 0.57,
+                "writeGB": 9.27,
                 "psiCpuSomePct": 16.5,
                 "contenders": {
                   "_compiler-server": 0.44
@@ -721921,27 +722024,123 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Azure Linux 4.0 (Container Image)",
+            "arch": "x64",
             "cpuCount": 4,
             "samples": 111,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 1.5,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 9.8,
+            "runnablePeak": 29,
+            "blockedPeak": 16,
+            "memDirtyPeakGB": 0.46,
+            "diskQueuePeak": 64.7,
+            "psiCpuSomePeakPct": 67.5,
+            "psiMemorySomePeakPct": 2,
+            "psiMemoryFullPeakPct": 1.8,
+            "psiIoSomePeakPct": 61.5,
+            "psiIoFullPeakPct": 49.3,
+            "cgroupMemoryPeakGB": 12.25,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 27.68,
             "cpuBusyAvgPct": 74,
             "cpuSaturatedPct": 32.5,
+            "cpuOversubscribedPct": 57.8,
             "memTotalGB": 15.63,
             "memUsedPeakGB": 10.81,
+            "memAvailableMinGB": 4.82,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 6823,
+            "diskReadGB": 1.96,
+            "diskWriteGB": 16.85,
             "diskBusyPeakPct": 67.4,
-            "psiMemoryFullPeakPct": 1.8,
-            "psiIoFullPeakPct": 49.3,
+            "diskFreeMinGB": 78.03,
             "unattributedCpuMinutes": 1.52,
             "compilerServerCpuMinutes": 12.13,
             "otherProcessesCpuMinutes": 0.07,
+            "samplerCpuMinutes": 0.04,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 65.11,
+                "peakMemoryGB": 8.9,
+                "activeMinutes": 26.18,
+                "readGB": 0.88,
+                "writeGB": 10.72
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 12.13,
+                "peakMemoryGB": 1.97,
+                "activeMinutes": 27.68,
+                "readGB": 0.3,
+                "writeGB": 0.31
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 1.86,
+                "peakMemoryGB": 0.81,
+                "activeMinutes": 27.68,
+                "readGB": 0.51,
+                "writeGB": 2.62
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 1.06,
+                "peakMemoryGB": 1.01,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 1.88
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.12,
+                "peakMemoryGB": 0.23,
+                "activeMinutes": 26.68,
+                "readGB": 0,
+                "writeGB": 0.21
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.1,
+                "peakMemoryGB": 0.24,
+                "activeMinutes": 26.68,
+                "readGB": 0,
+                "writeGB": 0.1
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.07,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 27.68,
+                "readGB": 0,
+                "writeGB": 0
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.09
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.07
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 1.06,
                 "machineBusyPct": 83.4,
                 "otherCores": 1.92,
+                "peakMemoryGB": 1.01,
+                "readGB": 0,
+                "writeGB": 1.83,
                 "psiCpuSomePct": 47.3,
                 "contenders": {
                   "_compiler-server": 1.19,
@@ -721953,6 +722152,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.12,
                 "machineBusyPct": 93,
                 "otherCores": 3.61,
+                "peakMemoryGB": 0.23,
+                "writeGB": 0.07,
                 "psiCpuSomePct": 54.2,
                 "contenders": {
                   "_vmr": 1.93,
@@ -721964,6 +722165,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.1,
                 "machineBusyPct": 93,
                 "otherCores": 3.62,
+                "peakMemoryGB": 0.24,
+                "writeGB": 0.03,
                 "psiCpuSomePct": 54.2,
                 "contenders": {
                   "_vmr": 1.93,
@@ -721975,6 +722178,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 65.11,
                 "machineBusyPct": 74,
                 "otherCores": 0.47,
+                "peakMemoryGB": 8.9,
+                "readGB": 0.88,
+                "writeGB": 10.72,
                 "psiCpuSomePct": 16.4,
                 "contenders": {
                   "_compiler-server": 0.41
@@ -722171,27 +722377,123 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Azure Linux 4.0 (Container Image)",
+            "arch": "x64",
             "cpuCount": 4,
             "samples": 112,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 1.2,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 8.2,
+            "runnablePeak": 27,
+            "blockedPeak": 16,
+            "memDirtyPeakGB": 0.98,
+            "diskQueuePeak": 76.4,
+            "psiCpuSomePeakPct": 72.5,
+            "psiMemorySomePeakPct": 2.2,
+            "psiMemoryFullPeakPct": 2,
+            "psiIoSomePeakPct": 44.5,
+            "psiIoFullPeakPct": 31.7,
+            "cgroupMemoryPeakGB": 13.44,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 27.8,
             "cpuBusyAvgPct": 73.7,
             "cpuSaturatedPct": 35.1,
+            "cpuOversubscribedPct": 59.3,
             "memTotalGB": 15.63,
             "memUsedPeakGB": 10.74,
+            "memAvailableMinGB": 4.89,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 7367,
+            "diskReadGB": 1.1,
+            "diskWriteGB": 16.7,
             "diskBusyPeakPct": 52.9,
-            "psiMemoryFullPeakPct": 2,
-            "psiIoFullPeakPct": 31.7,
+            "diskFreeMinGB": 77.66,
             "unattributedCpuMinutes": 1.6,
             "compilerServerCpuMinutes": 12.16,
             "otherProcessesCpuMinutes": 0.1,
+            "samplerCpuMinutes": 0.04,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 65.27,
+                "peakMemoryGB": 8.69,
+                "activeMinutes": 26.55,
+                "readGB": 0.61,
+                "writeGB": 10.48
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 12.16,
+                "peakMemoryGB": 1.97,
+                "activeMinutes": 27.8,
+                "readGB": 0.24,
+                "writeGB": 0.31
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 1.26,
+                "peakMemoryGB": 1.09,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 2.04
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 1.14,
+                "peakMemoryGB": 0.82,
+                "activeMinutes": 27.8,
+                "readGB": 0.18,
+                "writeGB": 1.21
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.28,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 1.33
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.18,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.23
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.1,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 27.8,
+                "readGB": 0,
+                "writeGB": 0
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.09
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.08
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 1.26,
                 "machineBusyPct": 83.7,
                 "otherCores": 1.73,
+                "peakMemoryGB": 1.09,
+                "readGB": 0,
+                "writeGB": 1.99,
                 "psiCpuSomePct": 45.6,
                 "contenders": {
                   "_compiler-server": 1.29
@@ -722202,6 +722504,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.28,
                 "machineBusyPct": 87.3,
                 "otherCores": 2.87,
+                "peakMemoryGB": 0.26,
+                "readGB": 0,
+                "writeGB": 1.02,
                 "psiCpuSomePct": 43.2,
                 "contenders": {
                   "_compiler-server": 1.11,
@@ -722214,6 +722519,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.18,
                 "machineBusyPct": 87.3,
                 "otherCores": 3.08,
+                "peakMemoryGB": 0.26,
+                "readGB": 0,
+                "writeGB": 0.18,
                 "psiCpuSomePct": 43.2,
                 "contenders": {
                   "_compiler-server": 1.11,
@@ -722226,6 +722534,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 65.27,
                 "machineBusyPct": 73.5,
                 "otherCores": 0.47,
+                "peakMemoryGB": 8.69,
+                "readGB": 0.61,
+                "writeGB": 10.29,
                 "psiCpuSomePct": 16.5,
                 "contenders": {
                   "_compiler-server": 0.41
@@ -722422,27 +722733,123 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Azure Linux 4.0 (Container Image)",
+            "arch": "x64",
             "cpuCount": 4,
             "samples": 108,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 1.6,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 9.1,
+            "runnablePeak": 25,
+            "blockedPeak": 9,
+            "memDirtyPeakGB": 0.24,
+            "diskQueuePeak": 81.6,
+            "psiCpuSomePeakPct": 65.3,
+            "psiMemorySomePeakPct": 2.5,
+            "psiMemoryFullPeakPct": 2.3,
+            "psiIoSomePeakPct": 77.2,
+            "psiIoFullPeakPct": 63.6,
+            "cgroupMemoryPeakGB": 13.61,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 26.87,
             "cpuBusyAvgPct": 71.5,
             "cpuSaturatedPct": 28.9,
+            "cpuOversubscribedPct": 59.5,
             "memTotalGB": 15.63,
             "memUsedPeakGB": 11.36,
+            "memAvailableMinGB": 4.26,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 7738,
+            "diskReadGB": 1.02,
+            "diskWriteGB": 18.11,
             "diskBusyPeakPct": 81.9,
-            "psiMemoryFullPeakPct": 2.3,
-            "psiIoFullPeakPct": 63.6,
+            "diskFreeMinGB": 77.48,
             "unattributedCpuMinutes": 1.58,
             "compilerServerCpuMinutes": 12.63,
             "otherProcessesCpuMinutes": 0.09,
+            "samplerCpuMinutes": 0.05,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 59.59,
+                "peakMemoryGB": 9.54,
+                "activeMinutes": 25.62,
+                "readGB": 0.64,
+                "writeGB": 11.62
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 12.63,
+                "peakMemoryGB": 1.92,
+                "activeMinutes": 26.87,
+                "readGB": 0.26,
+                "writeGB": 0.31
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 1.4,
+                "peakMemoryGB": 1.04,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 2.1
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 1.11,
+                "peakMemoryGB": 0.8,
+                "activeMinutes": 26.87,
+                "readGB": 0.07,
+                "writeGB": 1.16
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.31,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 1.41
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.19,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.23
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.09,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 26.87,
+                "readGB": 0,
+                "writeGB": 0
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.09
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.07
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 1.4,
                 "machineBusyPct": 86.2,
                 "otherCores": 1.64,
+                "peakMemoryGB": 1.04,
+                "readGB": 0,
+                "writeGB": 2.06,
                 "psiCpuSomePct": 44.7,
                 "contenders": {
                   "_compiler-server": 1.32
@@ -722453,6 +722860,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.19,
                 "machineBusyPct": 86.4,
                 "otherCores": 2.94,
+                "peakMemoryGB": 0.26,
+                "readGB": 0,
+                "writeGB": 0.2,
                 "psiCpuSomePct": 40.4,
                 "contenders": {
                   "_compiler-server": 1.1,
@@ -722465,6 +722875,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.31,
                 "machineBusyPct": 86,
                 "otherCores": 2.64,
+                "peakMemoryGB": 0.26,
+                "writeGB": 1.23,
                 "psiCpuSomePct": 40.1,
                 "contenders": {
                   "_compiler-server": 1.11,
@@ -722477,6 +722889,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 59.59,
                 "machineBusyPct": 71,
                 "otherCores": 0.5,
+                "peakMemoryGB": 9.54,
+                "readGB": 0.64,
+                "writeGB": 11.46,
                 "psiCpuSomePct": 18.5,
                 "contenders": {
                   "_compiler-server": 0.44
@@ -722680,24 +723095,114 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "macOS 15.7.9",
+            "arch": "x64",
             "cpuCount": 4,
             "samples": 468,
             "intervalSeconds": 15,
             "complete": true,
+            "load1mPeak": 23.8,
+            "durationMinutes": 117,
             "cpuBusyAvgPct": 94,
             "cpuSaturatedPct": 85.2,
             "memTotalGB": 14,
             "memUsedPeakGB": 8.76,
+            "memAvailableMinGB": 5.24,
             "swapUsedPeakGB": 0.89,
+            "swapInGB": 0.64,
+            "swapOutGB": 1.11,
+            "majorFaults": 3830940,
+            "diskFreeMinGB": 169.39,
             "unattributedCpuMinutes": 56.63,
             "compilerServerCpuMinutes": 30.89,
             "otherProcessesCpuMinutes": 163.04,
+            "samplerCpuMinutes": 0.28,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 183.46,
+                "peakMemoryGB": 7.25,
+                "activeMinutes": 113.25
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 163.04,
+                "peakMemoryGB": 5.02,
+                "activeMinutes": 117
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 30.89,
+                "peakMemoryGB": 1.7,
+                "activeMinutes": 85.25
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 2.69,
+                "peakMemoryGB": 0.51,
+                "activeMinutes": 117
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 2.38,
+                "peakMemoryGB": 0.83,
+                "activeMinutes": 1.75
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.59,
+                "peakMemoryGB": 0.27,
+                "activeMinutes": 0.75
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.22,
+                "peakMemoryGB": 0.17,
+                "activeMinutes": 0.75
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "mds_stores",
+                "peakCores": 1.33
+              },
+              {
+                "name": "provjobd3377890423",
+                "peakCores": 0.52
+              },
+              {
+                "name": "WeatherWidget",
+                "peakCores": 0.41
+              },
+              {
+                "name": "mds",
+                "peakCores": 0.4
+              },
+              {
+                "name": "parsec-fbf",
+                "peakCores": 0.23
+              },
+              {
+                "name": "mdworker_shared",
+                "peakCores": 0.17
+              },
+              {
+                "name": "Agent.Worker",
+                "peakCores": 0.16
+              },
+              {
+                "name": "launchd",
+                "peakCores": 0.14
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 2.38,
                 "machineBusyPct": 96.9,
                 "otherCores": 2.43,
+                "peakMemoryGB": 0.83,
                 "contenders": {
                   "_other": 1.06,
                   "_compiler-server": 0.84,
@@ -722709,6 +723214,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.22,
                 "machineBusyPct": 98.6,
                 "otherCores": 3.6,
+                "peakMemoryGB": 0.17,
                 "contenders": {
                   "command-line-api": 0.97,
                   "_other": 0.89,
@@ -722720,6 +723226,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.59,
                 "machineBusyPct": 98.2,
                 "otherCores": 3.08,
+                "peakMemoryGB": 0.27,
                 "contenders": {
                   "_other": 0.98,
                   "_compiler-server": 0.73,
@@ -722731,6 +723238,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 183.46,
                 "machineBusyPct": 94.6,
                 "otherCores": 2.16,
+                "peakMemoryGB": 7.25,
                 "contenders": {
                   "_other": 1.41,
                   "_unattributed": 0.48,
@@ -722935,24 +723443,114 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "macOS 15.7.9",
+            "arch": "x64",
             "cpuCount": 4,
             "samples": 328,
             "intervalSeconds": 15,
             "complete": true,
+            "load1mPeak": 21.5,
+            "durationMinutes": 81.79,
             "cpuBusyAvgPct": 91.7,
             "cpuSaturatedPct": 78.6,
             "memTotalGB": 14,
             "memUsedPeakGB": 8.99,
+            "memAvailableMinGB": 5.01,
             "swapUsedPeakGB": 0.91,
+            "swapInGB": 0.54,
+            "swapOutGB": 1,
+            "majorFaults": 3718603,
+            "diskFreeMinGB": 169.11,
             "unattributedCpuMinutes": 39.65,
             "compilerServerCpuMinutes": 24.11,
             "otherProcessesCpuMinutes": 106.43,
+            "samplerCpuMinutes": 0.19,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 123.72,
+                "peakMemoryGB": 7.54,
+                "activeMinutes": 77.54
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 106.43,
+                "peakMemoryGB": 5.12,
+                "activeMinutes": 81.79
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 24.11,
+                "peakMemoryGB": 1.82,
+                "activeMinutes": 67.5
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 2.92,
+                "peakMemoryGB": 0.78,
+                "activeMinutes": 2
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 2.4,
+                "peakMemoryGB": 0.51,
+                "activeMinutes": 81.79
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.52,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.5
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.3,
+                "peakMemoryGB": 0.19,
+                "activeMinutes": 0.5
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "mds_stores",
+                "peakCores": 0.81
+              },
+              {
+                "name": "mds",
+                "peakCores": 0.48
+              },
+              {
+                "name": "provjobd1200060657",
+                "peakCores": 0.46
+              },
+              {
+                "name": "WeatherWidget",
+                "peakCores": 0.3
+              },
+              {
+                "name": "fseventsd",
+                "peakCores": 0.21
+              },
+              {
+                "name": "mdworker_shared",
+                "peakCores": 0.18
+              },
+              {
+                "name": "duetexpertd",
+                "peakCores": 0.13
+              },
+              {
+                "name": "NewsToday2",
+                "peakCores": 0.1
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 2.92,
                 "machineBusyPct": 96.6,
                 "otherCores": 2.35,
+                "peakMemoryGB": 0.78,
                 "contenders": {
                   "_other": 1.09,
                   "_compiler-server": 0.7,
@@ -722964,6 +723562,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.52,
                 "machineBusyPct": 96.9,
                 "otherCores": 3.01,
+                "peakMemoryGB": 0.26,
                 "contenders": {
                   "_other": 0.86,
                   "_compiler-server": 0.69,
@@ -722975,6 +723574,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.3,
                 "machineBusyPct": 97.2,
                 "otherCores": 3.37,
+                "peakMemoryGB": 0.19,
                 "contenders": {
                   "command-line-api": 0.93,
                   "_other": 0.85,
@@ -722986,6 +723586,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 123.72,
                 "machineBusyPct": 92.6,
                 "otherCores": 2.1,
+                "peakMemoryGB": 7.54,
                 "contenders": {
                   "_other": 1.33,
                   "_unattributed": 0.48,
@@ -723200,27 +723801,147 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Azure Linux 4.0 (Container Image)",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 162,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.6,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 10.6,
+            "runnablePeak": 27,
+            "blockedPeak": 8,
+            "memDirtyPeakGB": 0.6,
+            "diskQueuePeak": 41.2,
+            "psiCpuSomePeakPct": 69.3,
+            "psiMemorySomePeakPct": 3.1,
+            "psiMemoryFullPeakPct": 2.1,
+            "psiIoSomePeakPct": 20.5,
+            "psiIoFullPeakPct": 16.5,
+            "cgroupMemoryPeakGB": 21.76,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 40.5,
             "cpuBusyAvgPct": 45.2,
             "cpuSaturatedPct": 11.7,
+            "cpuOversubscribedPct": 30.9,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 14.49,
+            "memAvailableMinGB": 16.86,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 6258,
+            "diskReadGB": 0.52,
+            "diskWriteGB": 29.12,
             "diskBusyPeakPct": 25.7,
-            "psiMemoryFullPeakPct": 2.1,
-            "psiIoFullPeakPct": 16.5,
+            "diskFreeMinGB": 43.83,
             "unattributedCpuMinutes": 2.02,
             "compilerServerCpuMinutes": 24.72,
             "otherProcessesCpuMinutes": 0.37,
+            "samplerCpuMinutes": 0.05,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 94.11,
+                "peakMemoryGB": 12.79,
+                "activeMinutes": 29.25,
+                "readGB": 0.03,
+                "writeGB": 13.17
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 24.72,
+                "peakMemoryGB": 3.71,
+                "activeMinutes": 40.5,
+                "readGB": 0.11,
+                "writeGB": 0.56
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 20.4,
+                "peakMemoryGB": 5.67,
+                "activeMinutes": 9.25,
+                "readGB": 0.15,
+                "writeGB": 5.51
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 2.48,
+                "peakMemoryGB": 1.03,
+                "activeMinutes": 40.5,
+                "readGB": 0.06,
+                "writeGB": 2.1
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 1.1,
+                "peakMemoryGB": 1.31,
+                "activeMinutes": 1,
+                "readGB": 0.16,
+                "writeGB": 2.48
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.85,
+                "peakMemoryGB": 0.95,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 1.82
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.37,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 40.5,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.2,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 1.13
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.13,
+                "peakMemoryGB": 0.24,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.22
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.11,
+                "peakMemoryGB": 0.36,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.13
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.3
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.19
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 0.85,
                 "machineBusyPct": 68.6,
                 "otherCores": 3.73,
+                "peakMemoryGB": 0.95,
+                "readGB": 0,
+                "writeGB": 1.78,
                 "psiCpuSomePct": 24.9,
                 "contenders": {
                   "_compiler-server": 1.83,
@@ -723233,6 +723954,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.13,
                 "machineBusyPct": 65,
                 "otherCores": 4.94,
+                "peakMemoryGB": 0.24,
+                "writeGB": 0.08,
                 "psiCpuSomePct": 21.8,
                 "contenders": {
                   "_compiler-server": 1.82,
@@ -723245,6 +723968,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.11,
                 "machineBusyPct": 70.8,
                 "otherCores": 5.37,
+                "peakMemoryGB": 0.36,
+                "writeGB": 0.05,
                 "psiCpuSomePct": 25.4,
                 "contenders": {
                   "_compiler-server": 1.85,
@@ -723257,6 +723982,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.2,
                 "machineBusyPct": 63.9,
                 "otherCores": 4.72,
+                "peakMemoryGB": 0.25,
+                "writeGB": 0.43,
                 "psiCpuSomePct": 21.2,
                 "contenders": {
                   "_compiler-server": 1.82,
@@ -723269,6 +723996,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 94.11,
                 "machineBusyPct": 47.7,
                 "otherCores": 0.6,
+                "peakMemoryGB": 12.79,
+                "readGB": 0.03,
+                "writeGB": 13.03,
                 "psiCpuSomePct": 7.1,
                 "contenders": {
                   "_compiler-server": 0.52
@@ -723279,6 +724009,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.1,
                 "machineBusyPct": 71.9,
                 "otherCores": 4.76,
+                "peakMemoryGB": 1.31,
+                "readGB": 0.12,
+                "writeGB": 2.04,
                 "psiCpuSomePct": 25.6,
                 "contenders": {
                   "_compiler-server": 4.42
@@ -723289,6 +724022,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 20.4,
                 "machineBusyPct": 33.4,
                 "otherCores": 0.52,
+                "peakMemoryGB": 5.67,
+                "readGB": 0.15,
+                "writeGB": 5.49,
                 "psiCpuSomePct": 9,
                 "contenders": {
                   "_compiler-server": 0.41
@@ -723568,27 +724304,251 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Azure Linux 4.0 (Container Image)",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 265,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.5,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 63,
+            "runnablePeak": 104,
+            "blockedPeak": 9,
+            "memDirtyPeakGB": 0.68,
+            "diskQueuePeak": 76.9,
+            "psiCpuSomePeakPct": 99.7,
+            "psiMemorySomePeakPct": 2.2,
+            "psiMemoryFullPeakPct": 1.3,
+            "psiIoSomePeakPct": 27.6,
+            "psiIoFullPeakPct": 19.8,
+            "cgroupMemoryPeakGB": 24.35,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 66.02,
             "cpuBusyAvgPct": 54.8,
             "cpuSaturatedPct": 28,
+            "cpuOversubscribedPct": 39.4,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 16.29,
+            "memAvailableMinGB": 15.06,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 14966,
+            "diskReadGB": 3.1,
+            "diskWriteGB": 77.11,
             "diskBusyPeakPct": 67.9,
-            "psiMemoryFullPeakPct": 1.3,
-            "psiIoFullPeakPct": 19.8,
+            "diskFreeMinGB": 38.02,
             "unattributedCpuMinutes": 6.19,
             "compilerServerCpuMinutes": 52.16,
             "otherProcessesCpuMinutes": 0.23,
+            "samplerCpuMinutes": 0.1,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 114.11,
+                "peakMemoryGB": 12.25,
+                "activeMinutes": 65.02,
+                "readGB": 0.52,
+                "writeGB": 14.28
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 52.16,
+                "peakMemoryGB": 6.46,
+                "activeMinutes": 66.02,
+                "readGB": 0.63,
+                "writeGB": 1.1
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 37.79,
+                "peakMemoryGB": 7.31,
+                "activeMinutes": 65.02,
+                "readGB": 0.35,
+                "writeGB": 13.36
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 22.01,
+                "peakMemoryGB": 4.37,
+                "activeMinutes": 17,
+                "readGB": 0.1,
+                "writeGB": 7.32
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 21.58,
+                "peakMemoryGB": 4.66,
+                "activeMinutes": 11.77,
+                "readGB": 0.34,
+                "writeGB": 9.27
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 19.62,
+                "peakMemoryGB": 5.33,
+                "activeMinutes": 21.27,
+                "readGB": 0.14,
+                "writeGB": 5.62
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 4.57,
+                "peakMemoryGB": 1.41,
+                "activeMinutes": 66.02,
+                "readGB": 0.08,
+                "writeGB": 3.49
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 2.45,
+                "peakMemoryGB": 2,
+                "activeMinutes": 5.25,
+                "readGB": 0.24,
+                "writeGB": 5.02
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 2.28,
+                "peakMemoryGB": 1.65,
+                "activeMinutes": 65.02,
+                "readGB": 0.03,
+                "writeGB": 3.1
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 1.57,
+                "peakMemoryGB": 1.44,
+                "activeMinutes": 4.25,
+                "readGB": 0.02,
+                "writeGB": 0.8
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 1.34,
+                "peakMemoryGB": 1.45,
+                "activeMinutes": 1.25,
+                "readGB": 0,
+                "writeGB": 2.51
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.86,
+                "peakMemoryGB": 1.16,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 1.82
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.66,
+                "peakMemoryGB": 1.04,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 1.27
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.45,
+                "peakMemoryGB": 0.74,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 0.49
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.32,
+                "peakMemoryGB": 0.39,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 1.41
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.23,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 66.02,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.22,
+                "peakMemoryGB": 0.49,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.4
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.19,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.23
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 0.18,
+                "peakMemoryGB": 0.45,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.18,
+                "peakMemoryGB": 0.38,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.17
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.17,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.25
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.17,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.07,
+                "peakMemoryGB": 0.21,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.1
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "MSBuild",
+                "peakCores": 0.1
+              },
+              {
+                "name": "rm",
+                "peakCores": 0.1
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 0.86,
                 "machineBusyPct": 71.4,
                 "otherCores": 3.89,
+                "peakMemoryGB": 1.16,
+                "readGB": 0,
+                "writeGB": 1.75,
                 "psiCpuSomePct": 30.9,
                 "contenders": {
                   "_compiler-server": 1.78,
@@ -723600,6 +724560,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.45,
                 "machineBusyPct": 99.5,
                 "otherCores": 7.5,
+                "peakMemoryGB": 2,
+                "readGB": 0.24,
+                "writeGB": 5,
                 "psiCpuSomePct": 90.9,
                 "contenders": {
                   "_compiler-server": 3.69,
@@ -723612,6 +724575,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.22,
                 "machineBusyPct": 96.6,
                 "otherCores": 7.26,
+                "peakMemoryGB": 0.49,
+                "writeGB": 0.34,
                 "psiCpuSomePct": 79.8,
                 "contenders": {
                   "_compiler-server": 1.48,
@@ -723624,6 +724589,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 22.01,
                 "machineBusyPct": 89.1,
                 "otherCores": 5.83,
+                "peakMemoryGB": 4.37,
+                "readGB": 0.1,
+                "writeGB": 7.32,
                 "psiCpuSomePct": 68.9,
                 "contenders": {
                   "roslyn": 2.24,
@@ -723636,6 +724604,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.18,
                 "machineBusyPct": 97.1,
                 "otherCores": 7.47,
+                "peakMemoryGB": 0.38,
+                "writeGB": 0.11,
                 "psiCpuSomePct": 80.5,
                 "contenders": {
                   "_compiler-server": 1.4,
@@ -723648,6 +724618,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.17,
                 "machineBusyPct": 97.2,
                 "otherCores": 7.49,
+                "peakMemoryGB": 0.25,
+                "writeGB": 0.19,
                 "psiCpuSomePct": 80.5,
                 "contenders": {
                   "_compiler-server": 1.4,
@@ -723660,6 +724632,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.32,
                 "machineBusyPct": 97.6,
                 "otherCores": 7.3,
+                "peakMemoryGB": 0.39,
+                "writeGB": 1.35,
                 "psiCpuSomePct": 81,
                 "contenders": {
                   "_compiler-server": 1.33,
@@ -723672,6 +724646,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.17,
                 "machineBusyPct": 97.2,
                 "otherCores": 7.5,
+                "peakMemoryGB": 0.25,
+                "writeGB": 0.1,
                 "psiCpuSomePct": 80.6,
                 "contenders": {
                   "_compiler-server": 1.4,
@@ -723684,6 +724660,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.19,
                 "machineBusyPct": 97.4,
                 "otherCores": 7.5,
+                "peakMemoryGB": 0.26,
+                "writeGB": 0.17,
                 "psiCpuSomePct": 80.9,
                 "contenders": {
                   "_compiler-server": 1.36,
@@ -723696,6 +724674,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.07,
                 "machineBusyPct": 95.6,
                 "otherCores": 7.54,
+                "peakMemoryGB": 0.21,
+                "writeGB": 0.04,
                 "psiCpuSomePct": 77.2,
                 "contenders": {
                   "_compiler-server": 1.51,
@@ -723708,6 +724688,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.57,
                 "machineBusyPct": 99.5,
                 "otherCores": 7.6,
+                "peakMemoryGB": 1.44,
+                "readGB": 0.02,
+                "writeGB": 0.74,
                 "psiCpuSomePct": 91.7,
                 "contenders": {
                   "_compiler-server": 3.54,
@@ -723720,6 +724703,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.45,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.43,
+                "peakMemoryGB": 0.74,
+                "readGB": 0,
+                "writeGB": 0.44,
                 "psiCpuSomePct": 90.1,
                 "contenders": {
                   "_compiler-server": 2.11,
@@ -723732,6 +724718,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.28,
                 "machineBusyPct": 100,
                 "otherCores": 7.2,
+                "peakMemoryGB": 1.65,
+                "readGB": 0.03,
+                "writeGB": 3.04,
                 "psiCpuSomePct": 94.6,
                 "contenders": {
                   "_compiler-server": 3.42,
@@ -723744,6 +724733,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 114.11,
                 "machineBusyPct": 65.2,
                 "otherCores": 2.53,
+                "peakMemoryGB": 12.25,
+                "readGB": 0.52,
+                "writeGB": 14.29,
                 "psiCpuSomePct": 30.3,
                 "contenders": {
                   "_compiler-server": 0.9,
@@ -723756,6 +724748,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 37.79,
                 "machineBusyPct": 97.7,
                 "otherCores": 4.61,
+                "peakMemoryGB": 7.31,
+                "readGB": 0.35,
+                "writeGB": 13.36,
                 "psiCpuSomePct": 86.7,
                 "contenders": {
                   "_compiler-server": 2.16,
@@ -723768,6 +724763,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.18,
                 "machineBusyPct": 100,
                 "otherCores": 7.75,
+                "peakMemoryGB": 0.45,
+                "readGB": 0,
+                "writeGB": 0.16,
                 "psiCpuSomePct": 97.6,
                 "contenders": {
                   "_compiler-server": 3.34,
@@ -723780,6 +724778,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.66,
                 "machineBusyPct": 73.8,
                 "otherCores": 4.09,
+                "peakMemoryGB": 1.04,
+                "readGB": 0,
+                "writeGB": 1.19,
                 "psiCpuSomePct": 35.3,
                 "contenders": {
                   "efcore": 2.27,
@@ -723792,6 +724793,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.34,
                 "machineBusyPct": 77.8,
                 "otherCores": 5.01,
+                "peakMemoryGB": 1.45,
+                "readGB": 0,
+                "writeGB": 2.42,
                 "psiCpuSomePct": 38.3,
                 "contenders": {
                   "_compiler-server": 4.04,
@@ -723803,6 +724807,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 19.62,
                 "machineBusyPct": 31.4,
                 "otherCores": 0.5,
+                "peakMemoryGB": 5.33,
+                "readGB": 0.14,
+                "writeGB": 5.61,
                 "psiCpuSomePct": 9.3,
                 "contenders": {
                   "_compiler-server": 0.4
@@ -723813,6 +724820,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 21.58,
                 "machineBusyPct": 31.5,
                 "otherCores": 0.63,
+                "peakMemoryGB": 4.66,
+                "readGB": 0.34,
+                "writeGB": 9.27,
                 "psiCpuSomePct": 26.4,
                 "contenders": {
                   "_compiler-server": 0.35,
@@ -724093,27 +725103,251 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Azure Linux 4.0 (Container Image)",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 264,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.5,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 64.5,
+            "runnablePeak": 82,
+            "blockedPeak": 6,
+            "memDirtyPeakGB": 0.69,
+            "diskQueuePeak": 46.5,
+            "psiCpuSomePeakPct": 99.7,
+            "psiMemorySomePeakPct": 2.5,
+            "psiMemoryFullPeakPct": 1.7,
+            "psiIoSomePeakPct": 27.4,
+            "psiIoFullPeakPct": 16.1,
+            "cgroupMemoryPeakGB": 26.33,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 65.92,
             "cpuBusyAvgPct": 54.4,
             "cpuSaturatedPct": 27.7,
+            "cpuOversubscribedPct": 39.1,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 16.19,
+            "memAvailableMinGB": 15.16,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 14408,
+            "diskReadGB": 3.02,
+            "diskWriteGB": 76.78,
             "diskBusyPeakPct": 42,
-            "psiMemoryFullPeakPct": 1.7,
-            "psiIoFullPeakPct": 16.1,
+            "diskFreeMinGB": 37.75,
             "unattributedCpuMinutes": 6.21,
             "compilerServerCpuMinutes": 52.09,
             "otherProcessesCpuMinutes": 0.52,
+            "samplerCpuMinutes": 0.1,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 113.56,
+                "peakMemoryGB": 12.2,
+                "activeMinutes": 42.5,
+                "readGB": 0.53,
+                "writeGB": 14.4
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 52.09,
+                "peakMemoryGB": 6.15,
+                "activeMinutes": 65.92,
+                "readGB": 0.52,
+                "writeGB": 1.1
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 37.18,
+                "peakMemoryGB": 7,
+                "activeMinutes": 11.5,
+                "readGB": 0.38,
+                "writeGB": 14.25
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 21.36,
+                "peakMemoryGB": 4.99,
+                "activeMinutes": 11.42,
+                "readGB": 0.35,
+                "writeGB": 9.17
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 21.32,
+                "peakMemoryGB": 4.58,
+                "activeMinutes": 16.5,
+                "readGB": 0.1,
+                "writeGB": 6.77
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 19.62,
+                "peakMemoryGB": 5.14,
+                "activeMinutes": 9.75,
+                "readGB": 0.14,
+                "writeGB": 6.01
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 3.98,
+                "peakMemoryGB": 1.33,
+                "activeMinutes": 65.92,
+                "readGB": 0.08,
+                "writeGB": 3.49
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 2.65,
+                "peakMemoryGB": 2.04,
+                "activeMinutes": 4.75,
+                "readGB": 0.18,
+                "writeGB": 5.1
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 2.31,
+                "peakMemoryGB": 1.54,
+                "activeMinutes": 64.92,
+                "readGB": 0.16,
+                "writeGB": 3.09
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 1.7,
+                "peakMemoryGB": 1.46,
+                "activeMinutes": 4.75,
+                "readGB": 0.01,
+                "writeGB": 0.81
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 1.12,
+                "peakMemoryGB": 1.08,
+                "activeMinutes": 1,
+                "readGB": 0,
+                "writeGB": 2.34
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.83,
+                "peakMemoryGB": 1.21,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 1.28
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.73,
+                "peakMemoryGB": 0.74,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 1.8
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.52,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 65.92,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.45,
+                "peakMemoryGB": 0.76,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 0.49
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.41,
+                "peakMemoryGB": 0.6,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 1.42
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.21,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.4
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 0.19,
+                "peakMemoryGB": 0.46,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.19,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.23
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.17,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.25
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.16,
+                "peakMemoryGB": 0.37,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.17
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.15,
+                "peakMemoryGB": 0.37,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.13
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.15,
+                "peakMemoryGB": 0.24,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.16
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.36
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.23
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 0.73,
                 "machineBusyPct": 69.6,
                 "otherCores": 3.97,
+                "peakMemoryGB": 0.74,
+                "readGB": 0,
+                "writeGB": 1.8,
                 "psiCpuSomePct": 27.8,
                 "contenders": {
                   "_compiler-server": 1.83,
@@ -724125,6 +725359,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.7,
                 "machineBusyPct": 99.7,
                 "otherCores": 7.62,
+                "peakMemoryGB": 1.46,
+                "readGB": 0.01,
+                "writeGB": 0.81,
                 "psiCpuSomePct": 92.4,
                 "contenders": {
                   "_compiler-server": 3.6,
@@ -724137,6 +725374,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 21.32,
                 "machineBusyPct": 88.5,
                 "otherCores": 5.79,
+                "peakMemoryGB": 4.58,
+                "readGB": 0.1,
+                "writeGB": 6.77,
                 "psiCpuSomePct": 68.9,
                 "contenders": {
                   "roslyn": 2.26,
@@ -724149,6 +725389,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.65,
                 "machineBusyPct": 99.7,
                 "otherCores": 7.41,
+                "peakMemoryGB": 2.04,
+                "readGB": 0.18,
+                "writeGB": 5.1,
                 "psiCpuSomePct": 92.5,
                 "contenders": {
                   "_compiler-server": 3.57,
@@ -724161,6 +725404,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.19,
                 "machineBusyPct": 98.3,
                 "otherCores": 7.56,
+                "peakMemoryGB": 0.26,
+                "writeGB": 0.23,
                 "psiCpuSomePct": 83.5,
                 "contenders": {
                   "_compiler-server": 1.33,
@@ -724173,6 +725418,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.16,
                 "machineBusyPct": 98.1,
                 "otherCores": 7.55,
+                "peakMemoryGB": 0.37,
+                "writeGB": 0.16,
                 "psiCpuSomePct": 83.2,
                 "contenders": {
                   "_compiler-server": 1.28,
@@ -724185,6 +725432,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.17,
                 "machineBusyPct": 98,
                 "otherCores": 7.52,
+                "peakMemoryGB": 0.25,
+                "writeGB": 0.25,
                 "psiCpuSomePct": 83.2,
                 "contenders": {
                   "_compiler-server": 1.28,
@@ -724197,6 +725446,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.41,
                 "machineBusyPct": 98.5,
                 "otherCores": 7.23,
+                "peakMemoryGB": 0.6,
+                "readGB": 0,
+                "writeGB": 1.41,
                 "psiCpuSomePct": 84.2,
                 "contenders": {
                   "_compiler-server": 1.37,
@@ -724209,6 +725461,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.21,
                 "machineBusyPct": 97.3,
                 "otherCores": 7.19,
+                "peakMemoryGB": 0.26,
+                "writeGB": 0.4,
                 "psiCpuSomePct": 82,
                 "contenders": {
                   "_compiler-server": 1.13,
@@ -724221,6 +725475,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.15,
                 "machineBusyPct": 98.3,
                 "otherCores": 7.61,
+                "peakMemoryGB": 0.24,
+                "writeGB": 0.15,
                 "psiCpuSomePct": 83.6,
                 "contenders": {
                   "_compiler-server": 1.31,
@@ -724233,6 +725489,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.15,
                 "machineBusyPct": 98,
                 "otherCores": 7.54,
+                "peakMemoryGB": 0.37,
+                "writeGB": 0.12,
                 "psiCpuSomePct": 83.2,
                 "contenders": {
                   "_compiler-server": 1.26,
@@ -724245,6 +725503,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.45,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.46,
+                "peakMemoryGB": 0.76,
+                "readGB": 0,
+                "writeGB": 0.49,
                 "psiCpuSomePct": 90.5,
                 "contenders": {
                   "_compiler-server": 2.38,
@@ -724257,6 +725518,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.31,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.32,
+                "peakMemoryGB": 1.54,
+                "readGB": 0.16,
+                "writeGB": 3.04,
                 "psiCpuSomePct": 94.3,
                 "contenders": {
                   "_compiler-server": 3.77,
@@ -724269,6 +725533,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 113.56,
                 "machineBusyPct": 64.6,
                 "otherCores": 2.5,
+                "peakMemoryGB": 12.2,
+                "readGB": 0.53,
+                "writeGB": 14.39,
                 "psiCpuSomePct": 29.7,
                 "contenders": {
                   "_compiler-server": 0.9,
@@ -724281,6 +725548,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 37.18,
                 "machineBusyPct": 98.1,
                 "otherCores": 4.64,
+                "peakMemoryGB": 7,
+                "readGB": 0.38,
+                "writeGB": 14.2,
                 "psiCpuSomePct": 87.2,
                 "contenders": {
                   "_compiler-server": 2.2,
@@ -724293,6 +725563,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.19,
                 "machineBusyPct": 100,
                 "otherCores": 7.74,
+                "peakMemoryGB": 0.46,
+                "readGB": 0,
+                "writeGB": 0.16,
                 "psiCpuSomePct": 97.3,
                 "contenders": {
                   "_compiler-server": 3.52,
@@ -724305,6 +725578,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.12,
                 "machineBusyPct": 75.8,
                 "otherCores": 5.15,
+                "peakMemoryGB": 1.08,
+                "readGB": 0,
+                "writeGB": 2.27,
                 "psiCpuSomePct": 38.6,
                 "contenders": {
                   "_compiler-server": 3.92,
@@ -724317,6 +725593,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.83,
                 "machineBusyPct": 71.4,
                 "otherCores": 3.74,
+                "peakMemoryGB": 1.21,
+                "readGB": 0,
+                "writeGB": 1.19,
                 "psiCpuSomePct": 38.5,
                 "contenders": {
                   "efcore": 1.91,
@@ -724329,6 +725608,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 19.62,
                 "machineBusyPct": 31.4,
                 "otherCores": 0.47,
+                "peakMemoryGB": 5.14,
+                "readGB": 0.14,
+                "writeGB": 6.01,
                 "psiCpuSomePct": 8.5,
                 "contenders": {
                   "_compiler-server": 0.39
@@ -724339,6 +725621,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 21.36,
                 "machineBusyPct": 31.2,
                 "otherCores": 0.63,
+                "peakMemoryGB": 4.99,
+                "readGB": 0.35,
+                "writeGB": 9.14,
                 "psiCpuSomePct": 25.7,
                 "contenders": {
                   "_compiler-server": 0.35
@@ -724552,27 +725837,139 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Azure Linux 4.0 (Container Image)",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 164,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.5,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 12.6,
+            "runnablePeak": 32,
+            "blockedPeak": 2,
+            "memDirtyPeakGB": 0.6,
+            "diskQueuePeak": 45.8,
+            "psiCpuSomePeakPct": 76.3,
+            "psiMemorySomePeakPct": 1.2,
+            "psiMemoryFullPeakPct": 0.9,
+            "psiIoSomePeakPct": 21.9,
+            "psiIoFullPeakPct": 17.8,
+            "cgroupMemoryPeakGB": 21.38,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 40.8,
             "cpuBusyAvgPct": 46.2,
             "cpuSaturatedPct": 12.3,
+            "cpuOversubscribedPct": 26.3,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 14.14,
+            "memAvailableMinGB": 17.22,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 6390,
+            "diskReadGB": 0.54,
+            "diskWriteGB": 29.31,
             "diskBusyPeakPct": 35.2,
-            "psiMemoryFullPeakPct": 0.9,
-            "psiIoFullPeakPct": 17.8,
+            "diskFreeMinGB": 43.13,
             "unattributedCpuMinutes": 2.13,
             "compilerServerCpuMinutes": 25.4,
             "otherProcessesCpuMinutes": 0.27,
+            "samplerCpuMinutes": 0.05,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 98.55,
+                "peakMemoryGB": 12.37,
+                "activeMinutes": 29.25,
+                "readGB": 0.04,
+                "writeGB": 14.03
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 25.4,
+                "peakMemoryGB": 3.8,
+                "activeMinutes": 40.8,
+                "readGB": 0.11,
+                "writeGB": 0.56
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 20.25,
+                "peakMemoryGB": 5.64,
+                "activeMinutes": 9.75,
+                "readGB": 0.16,
+                "writeGB": 5.51
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 2.05,
+                "peakMemoryGB": 1.05,
+                "activeMinutes": 40.8,
+                "readGB": 0.06,
+                "writeGB": 1.98
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 1.03,
+                "peakMemoryGB": 1.09,
+                "activeMinutes": 1,
+                "readGB": 0.16,
+                "writeGB": 2.42
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.87,
+                "peakMemoryGB": 1.08,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 1.82
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.27,
+                "peakMemoryGB": 0.06,
+                "activeMinutes": 40.8,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.25,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 1.41
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.15,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.23
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.79
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.09
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 0.87,
                 "machineBusyPct": 67.7,
                 "otherCores": 3.59,
+                "peakMemoryGB": 1.08,
+                "readGB": 0,
+                "writeGB": 1.72,
                 "psiCpuSomePct": 22.6,
                 "contenders": {
                   "_compiler-server": 1.87,
@@ -724585,6 +725982,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.25,
                 "machineBusyPct": 66.6,
                 "otherCores": 4.7,
+                "peakMemoryGB": 0.25,
+                "readGB": 0,
+                "writeGB": 0.67,
                 "psiCpuSomePct": 18.7,
                 "contenders": {
                   "_compiler-server": 1.8,
@@ -724609,6 +726009,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.15,
                 "machineBusyPct": 66.7,
                 "otherCores": 4.96,
+                "peakMemoryGB": 0.26,
+                "readGB": 0,
+                "writeGB": 0.11,
                 "psiCpuSomePct": 18.8,
                 "contenders": {
                   "_compiler-server": 1.8,
@@ -724621,6 +726024,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 98.55,
                 "machineBusyPct": 49.7,
                 "otherCores": 0.6,
+                "peakMemoryGB": 12.37,
+                "readGB": 0.04,
+                "writeGB": 13.92,
                 "psiCpuSomePct": 7.5,
                 "contenders": {
                   "_compiler-server": 0.53
@@ -724631,6 +726037,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.03,
                 "machineBusyPct": 69.6,
                 "otherCores": 4.62,
+                "peakMemoryGB": 1.09,
+                "readGB": 0.14,
+                "writeGB": 2.27,
                 "psiCpuSomePct": 33.3,
                 "contenders": {
                   "_compiler-server": 4.28
@@ -724641,6 +726050,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 20.25,
                 "machineBusyPct": 32.2,
                 "otherCores": 0.5,
+                "peakMemoryGB": 5.64,
+                "readGB": 0.15,
+                "writeGB": 5.46,
                 "psiCpuSomePct": 8.8,
                 "contenders": {
                   "_compiler-server": 0.43
@@ -724920,27 +726332,251 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Azure Linux 4.0 (Container Image)",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 286,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.5,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 62.1,
+            "runnablePeak": 96,
+            "blockedPeak": 2,
+            "memDirtyPeakGB": 1.13,
+            "diskQueuePeak": 46.3,
+            "psiCpuSomePeakPct": 99.4,
+            "psiMemorySomePeakPct": 2.1,
+            "psiMemoryFullPeakPct": 1.6,
+            "psiIoSomePeakPct": 27.1,
+            "psiIoFullPeakPct": 15.7,
+            "cgroupMemoryPeakGB": 27.86,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 71.27,
             "cpuBusyAvgPct": 52.7,
             "cpuSaturatedPct": 26.3,
+            "cpuOversubscribedPct": 36.5,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 18.74,
+            "memAvailableMinGB": 12.61,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 14982,
+            "diskReadGB": 3.81,
+            "diskWriteGB": 90.04,
             "diskBusyPeakPct": 48.2,
-            "psiMemoryFullPeakPct": 1.6,
-            "psiIoFullPeakPct": 15.7,
+            "diskFreeMinGB": 36.27,
             "unattributedCpuMinutes": 7.81,
             "compilerServerCpuMinutes": 51.89,
             "otherProcessesCpuMinutes": 0.66,
+            "samplerCpuMinutes": 0.11,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 118.04,
+                "peakMemoryGB": 14.67,
+                "activeMinutes": 44,
+                "readGB": 0.52,
+                "writeGB": 17.7
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 51.89,
+                "peakMemoryGB": 5.87,
+                "activeMinutes": 67.52,
+                "readGB": 0.54,
+                "writeGB": 1.1
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 37.39,
+                "peakMemoryGB": 7.07,
+                "activeMinutes": 11.75,
+                "readGB": 0.23,
+                "writeGB": 14.01
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 26.14,
+                "peakMemoryGB": 9.54,
+                "activeMinutes": 15,
+                "readGB": 0.36,
+                "writeGB": 17.59
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 21.66,
+                "peakMemoryGB": 6.54,
+                "activeMinutes": 10,
+                "readGB": 0.14,
+                "writeGB": 7
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 21.32,
+                "peakMemoryGB": 4.46,
+                "activeMinutes": 16.5,
+                "readGB": 0.1,
+                "writeGB": 6.77
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 4.86,
+                "peakMemoryGB": 1.42,
+                "activeMinutes": 71.27,
+                "readGB": 0.84,
+                "writeGB": 4.42
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 2.42,
+                "peakMemoryGB": 2.1,
+                "activeMinutes": 4.75,
+                "readGB": 0.19,
+                "writeGB": 5.02
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 2.33,
+                "peakMemoryGB": 1.61,
+                "activeMinutes": 70.27,
+                "readGB": 0,
+                "writeGB": 3.1
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 1.59,
+                "peakMemoryGB": 1.44,
+                "activeMinutes": 4.25,
+                "readGB": 0.01,
+                "writeGB": 0.8
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 1.07,
+                "peakMemoryGB": 1.03,
+                "activeMinutes": 26.27,
+                "readGB": 0,
+                "writeGB": 2.34
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.93,
+                "peakMemoryGB": 1.07,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 1.86
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.87,
+                "peakMemoryGB": 1.17,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 1.28
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.66,
+                "peakMemoryGB": 0.06,
+                "activeMinutes": 71.27,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.39,
+                "peakMemoryGB": 0.68,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 0.49
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.33,
+                "peakMemoryGB": 0.39,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 1.41
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.2,
+                "peakMemoryGB": 0.36,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.4
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.19,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.25
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.18,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.23
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.18,
+                "peakMemoryGB": 0.43,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.18,
+                "peakMemoryGB": 0.37,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.17
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 0.16,
+                "peakMemoryGB": 0.4,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.06,
+                "peakMemoryGB": 0.2,
+                "activeMinutes": 70.77,
+                "readGB": 0,
+                "writeGB": 0.1
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.53
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.23
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 0.93,
                 "machineBusyPct": 73,
                 "otherCores": 3.91,
+                "peakMemoryGB": 1.07,
+                "readGB": 0,
+                "writeGB": 1.75,
                 "psiCpuSomePct": 33.2,
                 "contenders": {
                   "_compiler-server": 1.8,
@@ -724952,6 +726588,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.18,
                 "machineBusyPct": 96.5,
                 "otherCores": 7.36,
+                "peakMemoryGB": 0.43,
+                "writeGB": 0.08,
                 "psiCpuSomePct": 78,
                 "contenders": {
                   "_compiler-server": 1.35,
@@ -724964,6 +726602,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.42,
                 "machineBusyPct": 99.6,
                 "otherCores": 7.47,
+                "peakMemoryGB": 2.1,
+                "readGB": 0.19,
+                "writeGB": 5,
                 "psiCpuSomePct": 91.3,
                 "contenders": {
                   "_compiler-server": 3.63,
@@ -724976,6 +726617,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.19,
                 "machineBusyPct": 97.5,
                 "otherCores": 7.51,
+                "peakMemoryGB": 0.25,
+                "writeGB": 0.2,
                 "psiCpuSomePct": 80.4,
                 "contenders": {
                   "_compiler-server": 1.35,
@@ -724988,6 +726631,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.18,
                 "machineBusyPct": 97.4,
                 "otherCores": 7.51,
+                "peakMemoryGB": 0.37,
+                "writeGB": 0.11,
                 "psiCpuSomePct": 80.3,
                 "contenders": {
                   "_compiler-server": 1.35,
@@ -725000,6 +726645,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.33,
                 "machineBusyPct": 97.7,
                 "otherCores": 7.32,
+                "peakMemoryGB": 0.39,
+                "writeGB": 1.36,
                 "psiCpuSomePct": 81,
                 "contenders": {
                   "msbuild": 1.39,
@@ -725012,6 +726659,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.59,
                 "machineBusyPct": 99.6,
                 "otherCores": 7.61,
+                "peakMemoryGB": 1.44,
+                "readGB": 0.01,
+                "writeGB": 0.75,
                 "psiCpuSomePct": 92,
                 "contenders": {
                   "_compiler-server": 3.56,
@@ -725024,6 +726674,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.06,
                 "machineBusyPct": 96.5,
                 "otherCores": 7.63,
+                "peakMemoryGB": 0.2,
+                "writeGB": 0.05,
                 "psiCpuSomePct": 78,
                 "contenders": {
                   "_compiler-server": 1.36,
@@ -725036,6 +726688,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 21.32,
                 "machineBusyPct": 89.1,
                 "otherCores": 5.85,
+                "peakMemoryGB": 4.46,
+                "readGB": 0.1,
+                "writeGB": 6.75,
                 "psiCpuSomePct": 68.9,
                 "contenders": {
                   "roslyn": 2.25,
@@ -725048,6 +726703,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.2,
                 "machineBusyPct": 97.2,
                 "otherCores": 7.42,
+                "peakMemoryGB": 0.36,
+                "writeGB": 0.34,
                 "psiCpuSomePct": 79.8,
                 "contenders": {
                   "_compiler-server": 1.35,
@@ -725060,6 +726717,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.18,
                 "machineBusyPct": 97.6,
                 "otherCores": 7.54,
+                "peakMemoryGB": 0.26,
+                "writeGB": 0.18,
                 "psiCpuSomePct": 80.8,
                 "contenders": {
                   "_compiler-server": 1.35,
@@ -725072,6 +726731,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.39,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.56,
+                "peakMemoryGB": 0.68,
+                "writeGB": 0.44,
                 "psiCpuSomePct": 91.7,
                 "contenders": {
                   "_compiler-server": 2.93,
@@ -725084,6 +726745,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.33,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.25,
+                "peakMemoryGB": 1.61,
+                "readGB": 0,
+                "writeGB": 3.1,
                 "psiCpuSomePct": 94.3,
                 "contenders": {
                   "_compiler-server": 3.61,
@@ -725096,6 +726760,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 37.39,
                 "machineBusyPct": 98.2,
                 "otherCores": 4.66,
+                "peakMemoryGB": 7.07,
+                "readGB": 0.23,
+                "writeGB": 14.01,
                 "psiCpuSomePct": 86.5,
                 "contenders": {
                   "_compiler-server": 2.15,
@@ -725108,6 +726775,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 118.04,
                 "machineBusyPct": 64,
                 "otherCores": 2.43,
+                "peakMemoryGB": 14.67,
+                "readGB": 0.52,
+                "writeGB": 17.7,
                 "psiCpuSomePct": 29.3,
                 "contenders": {
                   "_compiler-server": 0.86,
@@ -725120,6 +726790,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.16,
                 "machineBusyPct": 100,
                 "otherCores": 7.76,
+                "peakMemoryGB": 0.4,
+                "readGB": 0,
+                "writeGB": 0.16,
                 "psiCpuSomePct": 98.2,
                 "contenders": {
                   "_compiler-server": 2.97,
@@ -725132,6 +726805,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.87,
                 "machineBusyPct": 74.8,
                 "otherCores": 4.02,
+                "peakMemoryGB": 1.17,
+                "readGB": 0,
+                "writeGB": 0.93,
                 "psiCpuSomePct": 41.3,
                 "contenders": {
                   "efcore": 1.73,
@@ -725144,6 +726820,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.07,
                 "machineBusyPct": 76.6,
                 "otherCores": 5.27,
+                "peakMemoryGB": 1.03,
+                "readGB": 0,
+                "writeGB": 2.25,
                 "psiCpuSomePct": 43.4,
                 "contenders": {
                   "_compiler-server": 4,
@@ -725156,6 +726835,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 21.66,
                 "machineBusyPct": 33.8,
                 "otherCores": 0.51,
+                "peakMemoryGB": 6.54,
+                "readGB": 0.13,
+                "writeGB": 7,
                 "psiCpuSomePct": 11.9,
                 "contenders": {
                   "_compiler-server": 0.39
@@ -725166,6 +726848,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 26.14,
                 "machineBusyPct": 28.5,
                 "otherCores": 0.56,
+                "peakMemoryGB": 9.54,
+                "readGB": 0.36,
+                "writeGB": 17.54,
                 "psiCpuSomePct": 28.2,
                 "contenders": {
                   "_compiler-server": 0.26,
@@ -725446,27 +727131,251 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Azure Linux 4.0 (Container Image)",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 294,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.5,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 63.6,
+            "runnablePeak": 125,
+            "blockedPeak": 6,
+            "memDirtyPeakGB": 1.42,
+            "diskQueuePeak": 34.4,
+            "psiCpuSomePeakPct": 100,
+            "psiMemorySomePeakPct": 2.7,
+            "psiMemoryFullPeakPct": 1.7,
+            "psiIoSomePeakPct": 21.2,
+            "psiIoFullPeakPct": 15.2,
+            "cgroupMemoryPeakGB": 26.09,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 73.27,
             "cpuBusyAvgPct": 54.2,
             "cpuSaturatedPct": 27.3,
+            "cpuOversubscribedPct": 38.9,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 16.99,
+            "memAvailableMinGB": 14.36,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 15010,
+            "diskReadGB": 3.33,
+            "diskWriteGB": 82.26,
             "diskBusyPeakPct": 32,
-            "psiMemoryFullPeakPct": 1.7,
-            "psiIoFullPeakPct": 15.2,
+            "diskFreeMinGB": 37.73,
             "unattributedCpuMinutes": 8.18,
             "compilerServerCpuMinutes": 56.92,
             "otherProcessesCpuMinutes": 0.71,
+            "samplerCpuMinutes": 0.11,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 126.88,
+                "peakMemoryGB": 13.02,
+                "activeMinutes": 46.75,
+                "readGB": 0.53,
+                "writeGB": 17
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 56.92,
+                "peakMemoryGB": 6.47,
+                "activeMinutes": 71.27,
+                "readGB": 0.46,
+                "writeGB": 1.1
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 39.34,
+                "peakMemoryGB": 7.15,
+                "activeMinutes": 12.5,
+                "readGB": 0.35,
+                "writeGB": 14.72
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 24.83,
+                "peakMemoryGB": 5.55,
+                "activeMinutes": 14.02,
+                "readGB": 0.35,
+                "writeGB": 12.56
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 22.68,
+                "peakMemoryGB": 4.35,
+                "activeMinutes": 17.5,
+                "readGB": 0.1,
+                "writeGB": 6.76
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 22,
+                "peakMemoryGB": 6.08,
+                "activeMinutes": 24.52,
+                "readGB": 0.14,
+                "writeGB": 5.95
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 4.97,
+                "peakMemoryGB": 1.37,
+                "activeMinutes": 73.27,
+                "readGB": 0.07,
+                "writeGB": 2.72
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 2.6,
+                "peakMemoryGB": 1.86,
+                "activeMinutes": 5.5,
+                "readGB": 0.22,
+                "writeGB": 5.01
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 2.54,
+                "peakMemoryGB": 1.59,
+                "activeMinutes": 3.75,
+                "readGB": 0.18,
+                "writeGB": 3.09
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 1.8,
+                "peakMemoryGB": 1.38,
+                "activeMinutes": 4.75,
+                "readGB": 0.02,
+                "writeGB": 0.82
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 1.19,
+                "peakMemoryGB": 1.13,
+                "activeMinutes": 25.52,
+                "readGB": 0,
+                "writeGB": 2.33
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.89,
+                "peakMemoryGB": 1.08,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 1.82
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.71,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 73.27,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.43,
+                "peakMemoryGB": 0.82,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 0.48
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.37,
+                "peakMemoryGB": 0.32,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 1.24
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.32,
+                "peakMemoryGB": 0.38,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 1.4
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.22,
+                "peakMemoryGB": 0.35,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.39
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.17,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.22
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.17,
+                "peakMemoryGB": 0.39,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.17,
+                "peakMemoryGB": 0.24,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.24
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.15,
+                "peakMemoryGB": 0.32,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.15
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 0.15,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 0.15
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.07,
+                "peakMemoryGB": 0.19,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.09
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.38
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.21
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 0.89,
                 "machineBusyPct": 73.6,
                 "otherCores": 4.09,
+                "peakMemoryGB": 1.08,
+                "readGB": 0,
+                "writeGB": 1.71,
                 "psiCpuSomePct": 31.2,
                 "contenders": {
                   "_compiler-server": 1.89,
@@ -725478,6 +727387,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.07,
                 "machineBusyPct": 95.9,
                 "otherCores": 7.58,
+                "peakMemoryGB": 0.19,
+                "writeGB": 0.04,
                 "psiCpuSomePct": 75.6,
                 "contenders": {
                   "_compiler-server": 1.42,
@@ -725490,6 +727401,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.6,
                 "machineBusyPct": 99.5,
                 "otherCores": 7.49,
+                "peakMemoryGB": 1.86,
+                "readGB": 0.22,
+                "writeGB": 5,
                 "psiCpuSomePct": 90.9,
                 "contenders": {
                   "_compiler-server": 3.8,
@@ -725502,6 +727416,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.17,
                 "machineBusyPct": 96.9,
                 "otherCores": 7.4,
+                "peakMemoryGB": 0.39,
+                "writeGB": 0.1,
                 "psiCpuSomePct": 78.2,
                 "contenders": {
                   "_compiler-server": 1.39,
@@ -725514,6 +727430,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.15,
                 "machineBusyPct": 96.8,
                 "otherCores": 7.42,
+                "peakMemoryGB": 0.32,
+                "writeGB": 0.09,
                 "psiCpuSomePct": 78.2,
                 "contenders": {
                   "_compiler-server": 1.39,
@@ -725526,6 +727444,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.32,
                 "machineBusyPct": 97.7,
                 "otherCores": 7.32,
+                "peakMemoryGB": 0.38,
+                "writeGB": 1.35,
                 "psiCpuSomePct": 78,
                 "contenders": {
                   "_compiler-server": 1.38,
@@ -725538,6 +727458,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.17,
                 "machineBusyPct": 97.5,
                 "otherCores": 7.52,
+                "peakMemoryGB": 0.24,
+                "writeGB": 0.19,
                 "psiCpuSomePct": 78.1,
                 "contenders": {
                   "_compiler-server": 1.38,
@@ -725550,6 +727472,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 22.68,
                 "machineBusyPct": 88.9,
                 "otherCores": 5.82,
+                "peakMemoryGB": 4.35,
+                "readGB": 0.1,
+                "writeGB": 6.76,
                 "psiCpuSomePct": 68.9,
                 "contenders": {
                   "roslyn": 2.25,
@@ -725562,6 +727487,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.22,
                 "machineBusyPct": 97.3,
                 "otherCores": 7.37,
+                "peakMemoryGB": 0.35,
+                "writeGB": 0.33,
                 "psiCpuSomePct": 78.3,
                 "contenders": {
                   "_compiler-server": 1.38,
@@ -725574,6 +727501,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.8,
                 "machineBusyPct": 99.6,
                 "otherCores": 7.59,
+                "peakMemoryGB": 1.38,
+                "readGB": 0.02,
+                "writeGB": 0.76,
                 "psiCpuSomePct": 91.4,
                 "contenders": {
                   "_compiler-server": 3.6,
@@ -725586,6 +727516,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.17,
                 "machineBusyPct": 97.6,
                 "otherCores": 7.52,
+                "peakMemoryGB": 0.26,
+                "writeGB": 0.16,
                 "psiCpuSomePct": 78.6,
                 "contenders": {
                   "_compiler-server": 1.38,
@@ -725598,6 +727530,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.43,
                 "machineBusyPct": 99.8,
                 "otherCores": 7.48,
+                "peakMemoryGB": 0.82,
+                "writeGB": 0.44,
                 "psiCpuSomePct": 89.8,
                 "contenders": {
                   "_compiler-server": 2.51,
@@ -725610,6 +727544,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.54,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.32,
+                "peakMemoryGB": 1.59,
+                "readGB": 0.18,
+                "writeGB": 3.08,
                 "psiCpuSomePct": 93.7,
                 "contenders": {
                   "_compiler-server": 3.88,
@@ -725622,6 +727559,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 126.88,
                 "machineBusyPct": 64.6,
                 "otherCores": 2.44,
+                "peakMemoryGB": 13.02,
+                "readGB": 0.53,
+                "writeGB": 17,
                 "psiCpuSomePct": 29.5,
                 "contenders": {
                   "_compiler-server": 0.89,
@@ -725634,6 +727574,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 39.34,
                 "machineBusyPct": 98.5,
                 "otherCores": 4.69,
+                "peakMemoryGB": 7.15,
+                "readGB": 0.35,
+                "writeGB": 14.72,
                 "psiCpuSomePct": 87.8,
                 "contenders": {
                   "_compiler-server": 2.23,
@@ -725646,6 +727589,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.15,
                 "machineBusyPct": 100,
                 "otherCores": 7.8,
+                "peakMemoryGB": 0.25,
+                "readGB": 0,
+                "writeGB": 0.15,
                 "psiCpuSomePct": 98,
                 "contenders": {
                   "_compiler-server": 3.36,
@@ -725658,6 +727604,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.37,
                 "machineBusyPct": 72.5,
                 "otherCores": 5.14,
+                "peakMemoryGB": 0.32,
+                "readGB": 0,
+                "writeGB": 0.83,
                 "psiCpuSomePct": 36.2,
                 "contenders": {
                   "efcore": 1.79,
@@ -725670,6 +727619,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.19,
                 "machineBusyPct": 76.8,
                 "otherCores": 5.22,
+                "peakMemoryGB": 1.13,
+                "readGB": 0,
+                "writeGB": 2.16,
                 "psiCpuSomePct": 39.5,
                 "contenders": {
                   "_compiler-server": 4.07,
@@ -725682,6 +727634,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 22,
                 "machineBusyPct": 33.6,
                 "otherCores": 0.59,
+                "peakMemoryGB": 6.08,
+                "readGB": 0.14,
+                "writeGB": 5.95,
                 "psiCpuSomePct": 18.2,
                 "contenders": {
                   "_compiler-server": 0.4
@@ -725692,6 +727647,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 24.83,
                 "machineBusyPct": 30.4,
                 "otherCores": 0.63,
+                "peakMemoryGB": 5.55,
+                "readGB": 0.35,
+                "writeGB": 12.56,
                 "psiCpuSomePct": 26.2,
                 "contenders": {
                   "_compiler-server": 0.33,
@@ -725972,27 +727930,251 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Azure Linux 4.0 (Container Image)",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 260,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.5,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 67.9,
+            "runnablePeak": 96,
+            "blockedPeak": 8,
+            "memDirtyPeakGB": 0.94,
+            "diskQueuePeak": 45.7,
+            "psiCpuSomePeakPct": 99.7,
+            "psiMemorySomePeakPct": 2.6,
+            "psiMemoryFullPeakPct": 1.7,
+            "psiIoSomePeakPct": 26,
+            "psiIoFullPeakPct": 16.9,
+            "cgroupMemoryPeakGB": 26.09,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 64.8,
             "cpuBusyAvgPct": 64.5,
             "cpuSaturatedPct": 32.8,
+            "cpuOversubscribedPct": 50.9,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 16.79,
+            "memAvailableMinGB": 14.56,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 14865,
+            "diskReadGB": 2.86,
+            "diskWriteGB": 81.05,
             "diskBusyPeakPct": 38.4,
-            "psiMemoryFullPeakPct": 1.7,
-            "psiIoFullPeakPct": 16.9,
+            "diskFreeMinGB": 37.75,
             "unattributedCpuMinutes": 5.51,
             "compilerServerCpuMinutes": 51.84,
             "otherProcessesCpuMinutes": 0.74,
+            "samplerCpuMinutes": 0.1,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 120.09,
+                "peakMemoryGB": 12.8,
+                "activeMinutes": 43.75,
+                "readGB": 0.61,
+                "writeGB": 16.44
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 55.47,
+                "peakMemoryGB": 5.05,
+                "activeMinutes": 11.8,
+                "readGB": 0.35,
+                "writeGB": 12.47
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 51.84,
+                "peakMemoryGB": 5.78,
+                "activeMinutes": 64.55,
+                "readGB": 0.53,
+                "writeGB": 1.1
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 37.37,
+                "peakMemoryGB": 7.17,
+                "activeMinutes": 11.75,
+                "readGB": 0.39,
+                "writeGB": 13.26
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 27.12,
+                "peakMemoryGB": 5.41,
+                "activeMinutes": 7.25,
+                "readGB": 0.14,
+                "writeGB": 6.33
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 21.57,
+                "peakMemoryGB": 4.47,
+                "activeMinutes": 64.3,
+                "readGB": 0.1,
+                "writeGB": 6.76
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 4.2,
+                "peakMemoryGB": 1.32,
+                "activeMinutes": 64.8,
+                "readGB": 0.11,
+                "writeGB": 3.7
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 2.57,
+                "peakMemoryGB": 2.19,
+                "activeMinutes": 5,
+                "readGB": 0.17,
+                "writeGB": 5.05
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 2.25,
+                "peakMemoryGB": 1.64,
+                "activeMinutes": 3,
+                "readGB": 0.01,
+                "writeGB": 3.08
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 1.54,
+                "peakMemoryGB": 1.33,
+                "activeMinutes": 4,
+                "readGB": 0.01,
+                "writeGB": 0.79
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 1.13,
+                "peakMemoryGB": 1.07,
+                "activeMinutes": 1,
+                "readGB": 0,
+                "writeGB": 2.38
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.89,
+                "peakMemoryGB": 1.08,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 1.84
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.74,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 64.8,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.42,
+                "peakMemoryGB": 0.72,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 0.48
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.41,
+                "peakMemoryGB": 0.37,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 1.25
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.3,
+                "peakMemoryGB": 0.39,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 1.4
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.2,
+                "peakMemoryGB": 0.43,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.39
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.18,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.22
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.17,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.24
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.17,
+                "peakMemoryGB": 0.38,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.15,
+                "peakMemoryGB": 0.33,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.15
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 0.11,
+                "peakMemoryGB": 0.23,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.09
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.08,
+                "peakMemoryGB": 0.2,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.09
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.34
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.28
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 0.89,
                 "machineBusyPct": 72.6,
                 "otherCores": 3.94,
+                "peakMemoryGB": 1.08,
+                "readGB": 0,
+                "writeGB": 1.74,
                 "psiCpuSomePct": 30.9,
                 "contenders": {
                   "_compiler-server": 1.84,
@@ -726004,6 +728186,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 21.57,
                 "machineBusyPct": 89.3,
                 "otherCores": 5.85,
+                "peakMemoryGB": 4.47,
+                "readGB": 0.1,
+                "writeGB": 6.58,
                 "psiCpuSomePct": 68.7,
                 "contenders": {
                   "roslyn": 2.25,
@@ -726016,6 +728201,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.57,
                 "machineBusyPct": 99.4,
                 "otherCores": 7.43,
+                "peakMemoryGB": 2.19,
+                "readGB": 0.17,
+                "writeGB": 5.04,
                 "psiCpuSomePct": 90.1,
                 "contenders": {
                   "_compiler-server": 3.66,
@@ -726028,6 +728216,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.17,
                 "machineBusyPct": 96.3,
                 "otherCores": 7.41,
+                "peakMemoryGB": 0.25,
+                "writeGB": 0.19,
                 "psiCpuSomePct": 79.3,
                 "contenders": {
                   "_compiler-server": 1.45,
@@ -726040,6 +728230,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.3,
                 "machineBusyPct": 96.9,
                 "otherCores": 7.27,
+                "peakMemoryGB": 0.39,
+                "readGB": 0,
+                "writeGB": 1.35,
                 "psiCpuSomePct": 80.6,
                 "contenders": {
                   "_compiler-server": 1.44,
@@ -726052,6 +728245,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.15,
                 "machineBusyPct": 95.8,
                 "otherCores": 7.36,
+                "peakMemoryGB": 0.33,
+                "writeGB": 0.1,
                 "psiCpuSomePct": 78.1,
                 "contenders": {
                   "_compiler-server": 1.46,
@@ -726064,6 +728259,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.17,
                 "machineBusyPct": 96.1,
                 "otherCores": 7.38,
+                "peakMemoryGB": 0.38,
+                "writeGB": 0.11,
                 "psiCpuSomePct": 79,
                 "contenders": {
                   "_compiler-server": 1.45,
@@ -726076,6 +728273,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.08,
                 "machineBusyPct": 93.5,
                 "otherCores": 7.34,
+                "peakMemoryGB": 0.2,
+                "writeGB": 0.04,
                 "psiCpuSomePct": 71.4,
                 "contenders": {
                   "_compiler-server": 1.43,
@@ -726088,6 +728287,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.2,
                 "machineBusyPct": 95.6,
                 "otherCores": 7.2,
+                "peakMemoryGB": 0.43,
+                "writeGB": 0.34,
                 "psiCpuSomePct": 77.7,
                 "contenders": {
                   "_compiler-server": 1.46,
@@ -726100,6 +728301,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.54,
                 "machineBusyPct": 99.5,
                 "otherCores": 7.59,
+                "peakMemoryGB": 1.33,
+                "readGB": 0.01,
+                "writeGB": 0.74,
                 "psiCpuSomePct": 91.9,
                 "contenders": {
                   "_compiler-server": 3.5,
@@ -726112,6 +728316,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.18,
                 "machineBusyPct": 96.8,
                 "otherCores": 7.45,
+                "peakMemoryGB": 0.26,
+                "writeGB": 0.17,
                 "psiCpuSomePct": 80.5,
                 "contenders": {
                   "_compiler-server": 1.44,
@@ -726124,6 +728330,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.42,
                 "machineBusyPct": 100,
                 "otherCores": 7.45,
+                "peakMemoryGB": 0.72,
+                "writeGB": 0.44,
                 "psiCpuSomePct": 91.6,
                 "contenders": {
                   "_compiler-server": 2.64,
@@ -726136,6 +728344,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.25,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.26,
+                "peakMemoryGB": 1.64,
+                "readGB": 0.01,
+                "writeGB": 3.04,
                 "psiCpuSomePct": 94.4,
                 "contenders": {
                   "_compiler-server": 3.62,
@@ -726148,6 +728359,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 37.37,
                 "machineBusyPct": 98.5,
                 "otherCores": 4.68,
+                "peakMemoryGB": 7.17,
+                "readGB": 0.39,
+                "writeGB": 13.23,
                 "psiCpuSomePct": 86.8,
                 "contenders": {
                   "_compiler-server": 2.16,
@@ -726160,6 +728374,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 120.09,
                 "machineBusyPct": 64.9,
                 "otherCores": 2.44,
+                "peakMemoryGB": 12.8,
+                "readGB": 0.61,
+                "writeGB": 16.44,
                 "psiCpuSomePct": 29.5,
                 "contenders": {
                   "_compiler-server": 0.87,
@@ -726172,6 +728389,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.11,
                 "machineBusyPct": 100,
                 "otherCores": 7.85,
+                "peakMemoryGB": 0.23,
+                "readGB": 0,
+                "writeGB": 0.09,
                 "psiCpuSomePct": 97.7,
                 "contenders": {
                   "_compiler-server": 3.18,
@@ -726184,6 +728404,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.13,
                 "machineBusyPct": 75,
                 "otherCores": 5.05,
+                "peakMemoryGB": 1.07,
+                "readGB": 0,
+                "writeGB": 2.06,
                 "psiCpuSomePct": 40.1,
                 "contenders": {
                   "_compiler-server": 3.89,
@@ -726196,6 +728419,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.41,
                 "machineBusyPct": 72.5,
                 "otherCores": 4.95,
+                "peakMemoryGB": 0.37,
+                "readGB": 0,
+                "writeGB": 0.92,
                 "psiCpuSomePct": 36.6,
                 "contenders": {
                   "efcore": 1.77,
@@ -726208,6 +728434,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 27.12,
                 "machineBusyPct": 55.3,
                 "otherCores": 0.63,
+                "peakMemoryGB": 5.41,
+                "readGB": 0.14,
+                "writeGB": 6.26,
                 "psiCpuSomePct": 16.6,
                 "contenders": {
                   "_compiler-server": 0.54
@@ -726218,6 +728447,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 55.47,
                 "machineBusyPct": 66.3,
                 "otherCores": 0.58,
+                "peakMemoryGB": 5.05,
+                "readGB": 0.35,
+                "writeGB": 12.45,
                 "psiCpuSomePct": 23.4,
                 "contenders": {
                   "_compiler-server": 0.33
@@ -726497,27 +728729,251 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Azure Linux 4.0 (Container Image)",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 244,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.6,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 64.8,
+            "runnablePeak": 105,
+            "blockedPeak": 12,
+            "memDirtyPeakGB": 1.09,
+            "diskQueuePeak": 35.8,
+            "psiCpuSomePeakPct": 99.6,
+            "psiMemorySomePeakPct": 2.3,
+            "psiMemoryFullPeakPct": 1.7,
+            "psiIoSomePeakPct": 23,
+            "psiIoFullPeakPct": 17.7,
+            "cgroupMemoryPeakGB": 26.89,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 60.8,
             "cpuBusyAvgPct": 58.9,
             "cpuSaturatedPct": 32.1,
+            "cpuOversubscribedPct": 42.8,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 18.94,
+            "memAvailableMinGB": 12.41,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 14032,
+            "diskReadGB": 3.2,
+            "diskWriteGB": 89.31,
             "diskBusyPeakPct": 64.3,
-            "psiMemoryFullPeakPct": 1.7,
-            "psiIoFullPeakPct": 17.7,
+            "diskFreeMinGB": 36.87,
             "unattributedCpuMinutes": 4.99,
             "compilerServerCpuMinutes": 52.74,
             "otherProcessesCpuMinutes": 0.77,
+            "samplerCpuMinutes": 0.1,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 120.41,
+                "peakMemoryGB": 14.84,
+                "activeMinutes": 44.75,
+                "readGB": 0.48,
+                "writeGB": 17.59
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 52.74,
+                "peakMemoryGB": 5.38,
+                "activeMinutes": 60.8,
+                "readGB": 0.2,
+                "writeGB": 1.1
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 38.47,
+                "peakMemoryGB": 7.31,
+                "activeMinutes": 12.25,
+                "readGB": 0.33,
+                "writeGB": 16.26
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 22.02,
+                "peakMemoryGB": 4.09,
+                "activeMinutes": 17.25,
+                "readGB": 0.1,
+                "writeGB": 6.97
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 17.01,
+                "peakMemoryGB": 9.19,
+                "activeMinutes": 8.55,
+                "readGB": 0.36,
+                "writeGB": 16.65
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 14.47,
+                "peakMemoryGB": 5.83,
+                "activeMinutes": 14.05,
+                "readGB": 0.13,
+                "writeGB": 6.09
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 4.38,
+                "peakMemoryGB": 1.42,
+                "activeMinutes": 60.8,
+                "readGB": 0.92,
+                "writeGB": 4.04
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 2.66,
+                "peakMemoryGB": 2.2,
+                "activeMinutes": 5,
+                "readGB": 0.16,
+                "writeGB": 5.02
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 2.6,
+                "peakMemoryGB": 1.72,
+                "activeMinutes": 3.5,
+                "readGB": 0.17,
+                "writeGB": 3.17
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 1.83,
+                "peakMemoryGB": 1.51,
+                "activeMinutes": 4.5,
+                "readGB": 0.01,
+                "writeGB": 0.86
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 1.13,
+                "peakMemoryGB": 1.06,
+                "activeMinutes": 1,
+                "readGB": 0,
+                "writeGB": 2.34
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.9,
+                "peakMemoryGB": 0.93,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 1.83
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.77,
+                "peakMemoryGB": 0.06,
+                "activeMinutes": 60.8,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.45,
+                "peakMemoryGB": 0.71,
+                "activeMinutes": 1,
+                "readGB": 0,
+                "writeGB": 0.49
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.33,
+                "peakMemoryGB": 0.39,
+                "activeMinutes": 60.3,
+                "readGB": 0,
+                "writeGB": 1.41
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.27,
+                "peakMemoryGB": 0.31,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 1.09
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.2,
+                "peakMemoryGB": 0.38,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.17
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.2,
+                "peakMemoryGB": 0.35,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.4
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.19,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.23
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.19,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.25
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.18,
+                "peakMemoryGB": 0.32,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 0.17,
+                "peakMemoryGB": 0.43,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.08,
+                "peakMemoryGB": 0.21,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.1
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.38
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.21
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 0.9,
                 "machineBusyPct": 73.9,
                 "otherCores": 3.98,
+                "peakMemoryGB": 0.93,
+                "readGB": 0,
+                "writeGB": 1.79,
                 "psiCpuSomePct": 30.8,
                 "contenders": {
                   "_compiler-server": 1.83,
@@ -726529,6 +728985,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.66,
                 "machineBusyPct": 99.5,
                 "otherCores": 7.43,
+                "peakMemoryGB": 2.2,
+                "readGB": 0.16,
+                "writeGB": 4.99,
                 "psiCpuSomePct": 91.1,
                 "contenders": {
                   "_compiler-server": 3.61,
@@ -726541,6 +729000,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.2,
                 "machineBusyPct": 97.2,
                 "otherCores": 7.42,
+                "peakMemoryGB": 0.38,
+                "writeGB": 0.11,
                 "psiCpuSomePct": 79.8,
                 "contenders": {
                   "_compiler-server": 1.32,
@@ -726553,6 +729014,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.19,
                 "machineBusyPct": 97.6,
                 "otherCores": 7.53,
+                "peakMemoryGB": 0.25,
+                "writeGB": 0.2,
                 "psiCpuSomePct": 80.8,
                 "contenders": {
                   "msbuild": 1.33,
@@ -726565,6 +729028,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.18,
                 "machineBusyPct": 97.1,
                 "otherCores": 7.45,
+                "peakMemoryGB": 0.32,
+                "writeGB": 0.1,
                 "psiCpuSomePct": 79.6,
                 "contenders": {
                   "_compiler-server": 1.31,
@@ -726577,6 +729042,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.19,
                 "machineBusyPct": 97.6,
                 "otherCores": 7.54,
+                "peakMemoryGB": 0.26,
+                "writeGB": 0.18,
                 "psiCpuSomePct": 81,
                 "contenders": {
                   "msbuild": 1.35,
@@ -726589,6 +729056,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.33,
                 "machineBusyPct": 97.8,
                 "otherCores": 7.33,
+                "peakMemoryGB": 0.39,
+                "writeGB": 1.36,
                 "psiCpuSomePct": 81.4,
                 "contenders": {
                   "msbuild": 1.43,
@@ -726601,6 +729070,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.08,
                 "machineBusyPct": 96,
                 "otherCores": 7.56,
+                "peakMemoryGB": 0.21,
+                "writeGB": 0.05,
                 "psiCpuSomePct": 75.8,
                 "contenders": {
                   "_compiler-server": 1.32,
@@ -726613,6 +729084,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.2,
                 "machineBusyPct": 97.4,
                 "otherCores": 7.47,
+                "peakMemoryGB": 0.35,
+                "writeGB": 0.34,
                 "psiCpuSomePct": 80.5,
                 "contenders": {
                   "_compiler-server": 1.32,
@@ -726625,6 +729098,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.83,
                 "machineBusyPct": 99.6,
                 "otherCores": 7.56,
+                "peakMemoryGB": 1.51,
+                "readGB": 0.01,
+                "writeGB": 0.8,
                 "psiCpuSomePct": 92.2,
                 "contenders": {
                   "_compiler-server": 3.5,
@@ -726637,6 +729113,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 22.02,
                 "machineBusyPct": 89.3,
                 "otherCores": 5.87,
+                "peakMemoryGB": 4.09,
+                "readGB": 0.1,
+                "writeGB": 6.96,
                 "psiCpuSomePct": 68.1,
                 "contenders": {
                   "roslyn": 2.24,
@@ -726649,6 +729128,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.45,
                 "machineBusyPct": 100,
                 "otherCores": 7.59,
+                "peakMemoryGB": 0.71,
+                "writeGB": 0.44,
                 "psiCpuSomePct": 93.5,
                 "contenders": {
                   "_compiler-server": 2.97,
@@ -726661,6 +729142,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.6,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.22,
+                "peakMemoryGB": 1.72,
+                "readGB": 0.17,
+                "writeGB": 3.16,
                 "psiCpuSomePct": 94.5,
                 "contenders": {
                   "_compiler-server": 3.74,
@@ -726673,6 +729157,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 38.47,
                 "machineBusyPct": 98.2,
                 "otherCores": 4.66,
+                "peakMemoryGB": 7.31,
+                "readGB": 0.33,
+                "writeGB": 16.26,
                 "psiCpuSomePct": 85.3,
                 "contenders": {
                   "_compiler-server": 2.15,
@@ -726685,6 +729172,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 120.41,
                 "machineBusyPct": 64.2,
                 "otherCores": 2.44,
+                "peakMemoryGB": 14.84,
+                "readGB": 0.48,
+                "writeGB": 17.59,
                 "psiCpuSomePct": 29.4,
                 "contenders": {
                   "_compiler-server": 0.87,
@@ -726697,6 +729187,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.17,
                 "machineBusyPct": 100,
                 "otherCores": 7.74,
+                "peakMemoryGB": 0.43,
+                "readGB": 0,
+                "writeGB": 0.16,
                 "psiCpuSomePct": 97.5,
                 "contenders": {
                   "_compiler-server": 3.1,
@@ -726709,6 +729202,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.13,
                 "machineBusyPct": 74.2,
                 "otherCores": 5.03,
+                "peakMemoryGB": 1.06,
+                "readGB": 0,
+                "writeGB": 2.21,
                 "psiCpuSomePct": 35.5,
                 "contenders": {
                   "_compiler-server": 3.9,
@@ -726720,6 +729216,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.27,
                 "machineBusyPct": 73.1,
                 "otherCores": 5.45,
+                "peakMemoryGB": 0.31,
+                "writeGB": 0.55,
                 "psiCpuSomePct": 35.8,
                 "contenders": {
                   "efcore": 1.8,
@@ -726732,6 +729230,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 14.47,
                 "machineBusyPct": 44,
                 "otherCores": 0.9,
+                "peakMemoryGB": 5.83,
+                "readGB": 0.13,
+                "writeGB": 6.08,
                 "psiCpuSomePct": 16.8,
                 "contenders": {
                   "_compiler-server": 0.7
@@ -726742,6 +729243,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 17.01,
                 "machineBusyPct": 35.1,
                 "otherCores": 0.74,
+                "peakMemoryGB": 9.19,
+                "readGB": 0.35,
+                "writeGB": 16.65,
                 "psiCpuSomePct": 29.1,
                 "contenders": {
                   "_compiler-server": 0.5
@@ -726938,27 +729442,119 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Azure Linux 4.0 (Container Image)",
+            "arch": "x64",
             "cpuCount": 4,
             "samples": 69,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 1.7,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 7.1,
+            "runnablePeak": 19,
+            "blockedPeak": 0,
+            "memDirtyPeakGB": 0.08,
+            "diskQueuePeak": 67.3,
+            "psiCpuSomePeakPct": 62.4,
+            "psiMemorySomePeakPct": 2.3,
+            "psiMemoryFullPeakPct": 2,
+            "psiIoSomePeakPct": 64,
+            "psiIoFullPeakPct": 45.6,
+            "cgroupMemoryPeakGB": 13.6,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 17.2,
             "cpuBusyAvgPct": 66.6,
             "cpuSaturatedPct": 13.1,
+            "cpuOversubscribedPct": 40.7,
             "memTotalGB": 15.63,
             "memUsedPeakGB": 11.2,
+            "memAvailableMinGB": 4.42,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 4193,
+            "diskReadGB": 0.49,
+            "diskWriteGB": 12.54,
             "diskBusyPeakPct": 65.4,
-            "psiMemoryFullPeakPct": 2,
-            "psiIoFullPeakPct": 45.6,
+            "diskFreeMinGB": 81.82,
             "unattributedCpuMinutes": 1.03,
             "compilerServerCpuMinutes": 10.97,
             "otherProcessesCpuMinutes": 0.06,
+            "samplerCpuMinutes": 0.04,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 30.65,
+                "peakMemoryGB": 8.86,
+                "activeMinutes": 15.95,
+                "readGB": 0.21,
+                "writeGB": 6.23
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 10.97,
+                "peakMemoryGB": 1.94,
+                "activeMinutes": 17.2,
+                "readGB": 0.17,
+                "writeGB": 0.28
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 1.42,
+                "peakMemoryGB": 1.07,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 2.1
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 1.16,
+                "peakMemoryGB": 0.81,
+                "activeMinutes": 17.2,
+                "readGB": 0.06,
+                "writeGB": 0.98
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.3,
+                "peakMemoryGB": 0.39,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 1.41
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.2,
+                "peakMemoryGB": 0.34,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.24
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.06,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 17.2,
+                "readGB": 0,
+                "writeGB": 0
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.09
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 1.42,
                 "machineBusyPct": 86.1,
                 "otherCores": 1.58,
+                "peakMemoryGB": 1.07,
+                "readGB": 0,
+                "writeGB": 2.05,
                 "psiCpuSomePct": 44.2,
                 "contenders": {
                   "_compiler-server": 1.3
@@ -726969,6 +729565,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.3,
                 "machineBusyPct": 89.5,
                 "otherCores": 2.6,
+                "peakMemoryGB": 0.39,
+                "readGB": 0,
+                "writeGB": 1.29,
                 "psiCpuSomePct": 43,
                 "contenders": {
                   "_compiler-server": 1.23,
@@ -726981,6 +729580,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.2,
                 "machineBusyPct": 92,
                 "otherCores": 2.96,
+                "peakMemoryGB": 0.34,
+                "readGB": 0,
+                "writeGB": 0.22,
                 "psiCpuSomePct": 46.8,
                 "contenders": {
                   "_compiler-server": 1.24,
@@ -726993,6 +729595,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 30.65,
                 "machineBusyPct": 65.4,
                 "otherCores": 0.69,
+                "peakMemoryGB": 8.86,
+                "readGB": 0.21,
+                "writeGB": 6.14,
                 "psiCpuSomePct": 20.5,
                 "contenders": {
                   "_compiler-server": 0.6
@@ -727189,27 +729794,123 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Azure Linux 4.0 (Container Image)",
+            "arch": "x64",
             "cpuCount": 4,
             "samples": 117,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 1.3,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 9,
+            "runnablePeak": 21,
+            "blockedPeak": 9,
+            "memDirtyPeakGB": 0.34,
+            "diskQueuePeak": 72.2,
+            "psiCpuSomePeakPct": 68,
+            "psiMemorySomePeakPct": 2.4,
+            "psiMemoryFullPeakPct": 2.1,
+            "psiIoSomePeakPct": 49,
+            "psiIoFullPeakPct": 39,
+            "cgroupMemoryPeakGB": 13.46,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 29.22,
             "cpuBusyAvgPct": 74.5,
             "cpuSaturatedPct": 37.7,
+            "cpuOversubscribedPct": 62.4,
             "memTotalGB": 15.63,
             "memUsedPeakGB": 10.74,
+            "memAvailableMinGB": 4.88,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 7155,
+            "diskReadGB": 0.98,
+            "diskWriteGB": 17.67,
             "diskBusyPeakPct": 62.5,
-            "psiMemoryFullPeakPct": 2.1,
-            "psiIoFullPeakPct": 39,
+            "diskFreeMinGB": 77.58,
             "unattributedCpuMinutes": 1.67,
             "compilerServerCpuMinutes": 12.64,
             "otherProcessesCpuMinutes": 0.11,
+            "samplerCpuMinutes": 0.05,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 69.49,
+                "peakMemoryGB": 8.93,
+                "activeMinutes": 27.97,
+                "readGB": 0.58,
+                "writeGB": 11.27
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 12.64,
+                "peakMemoryGB": 1.93,
+                "activeMinutes": 29.22,
+                "readGB": 0.24,
+                "writeGB": 0.31
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 1.38,
+                "peakMemoryGB": 1.07,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 2.1
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 1.28,
+                "peakMemoryGB": 0.81,
+                "activeMinutes": 29.22,
+                "readGB": 0.07,
+                "writeGB": 1.16
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.29,
+                "peakMemoryGB": 0.27,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 1.41
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.22,
+                "peakMemoryGB": 0.27,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.23
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.11,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 29.22,
+                "readGB": 0,
+                "writeGB": 0
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.09
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.08
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 1.38,
                 "machineBusyPct": 86.8,
                 "otherCores": 1.66,
+                "peakMemoryGB": 1.07,
+                "readGB": 0,
+                "writeGB": 2.08,
                 "psiCpuSomePct": 45.7,
                 "contenders": {
                   "_compiler-server": 1.32
@@ -727220,6 +729921,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.22,
                 "machineBusyPct": 85.4,
                 "otherCores": 2.84,
+                "peakMemoryGB": 0.27,
+                "writeGB": 0.21,
                 "psiCpuSomePct": 36.9,
                 "contenders": {
                   "_compiler-server": 1.12,
@@ -727232,6 +729935,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.29,
                 "machineBusyPct": 85.4,
                 "otherCores": 2.65,
+                "peakMemoryGB": 0.27,
+                "readGB": 0,
+                "writeGB": 1.26,
                 "psiCpuSomePct": 36.9,
                 "contenders": {
                   "_compiler-server": 1.12,
@@ -727244,6 +729950,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 69.49,
                 "machineBusyPct": 74.2,
                 "otherCores": 0.47,
+                "peakMemoryGB": 8.93,
+                "readGB": 0.57,
+                "writeGB": 11.12,
                 "psiCpuSomePct": 16.5,
                 "contenders": {
                   "_compiler-server": 0.4
@@ -727440,27 +730149,119 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Azure Linux 4.0 (Container Image)",
+            "arch": "x64",
             "cpuCount": 4,
             "samples": 114,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 1.2,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 8.3,
+            "runnablePeak": 16,
+            "blockedPeak": 10,
+            "memDirtyPeakGB": 0.98,
+            "diskQueuePeak": 82.4,
+            "psiCpuSomePeakPct": 64.7,
+            "psiMemorySomePeakPct": 2.5,
+            "psiMemoryFullPeakPct": 2.2,
+            "psiIoSomePeakPct": 51.9,
+            "psiIoFullPeakPct": 37,
+            "cgroupMemoryPeakGB": 13.3,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 28.48,
             "cpuBusyAvgPct": 75.3,
             "cpuSaturatedPct": 36,
+            "cpuOversubscribedPct": 63.1,
             "memTotalGB": 15.63,
             "memUsedPeakGB": 10.95,
+            "memAvailableMinGB": 4.68,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 7228,
+            "diskReadGB": 1.08,
+            "diskWriteGB": 17.55,
             "diskBusyPeakPct": 61.3,
-            "psiMemoryFullPeakPct": 2.2,
-            "psiIoFullPeakPct": 37,
+            "diskFreeMinGB": 77.8,
             "unattributedCpuMinutes": 1.68,
             "compilerServerCpuMinutes": 12.31,
             "otherProcessesCpuMinutes": 0.05,
+            "samplerCpuMinutes": 0.04,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 68.58,
+                "peakMemoryGB": 8.96,
+                "activeMinutes": 27.23,
+                "readGB": 0.58,
+                "writeGB": 11.04
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 12.31,
+                "peakMemoryGB": 1.87,
+                "activeMinutes": 28.48,
+                "readGB": 0.24,
+                "writeGB": 0.31
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 1.78,
+                "peakMemoryGB": 0.81,
+                "activeMinutes": 28.48,
+                "readGB": 0.07,
+                "writeGB": 1.39
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.92,
+                "peakMemoryGB": 0.94,
+                "activeMinutes": 28.48,
+                "readGB": 0,
+                "writeGB": 1.82
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.33,
+                "peakMemoryGB": 0.39,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 1.41
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.2,
+                "peakMemoryGB": 0.27,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.23
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.05,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 28.48,
+                "readGB": 0,
+                "writeGB": 0
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "MSBuild",
+                "peakCores": 0.07
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 0.92,
                 "machineBusyPct": 87,
                 "otherCores": 2.29,
+                "peakMemoryGB": 0.94,
+                "readGB": 0,
+                "writeGB": 1.82,
                 "psiCpuSomePct": 44.7,
                 "contenders": {
                   "_compiler-server": 1.3,
@@ -727472,6 +730273,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.33,
                 "machineBusyPct": 86.1,
                 "otherCores": 2.51,
+                "peakMemoryGB": 0.39,
+                "readGB": 0,
+                "writeGB": 1.36,
                 "psiCpuSomePct": 38.9,
                 "contenders": {
                   "_compiler-server": 1.15,
@@ -727484,6 +730288,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.2,
                 "machineBusyPct": 86.6,
                 "otherCores": 2.87,
+                "peakMemoryGB": 0.27,
+                "writeGB": 0.22,
                 "psiCpuSomePct": 39.3,
                 "contenders": {
                   "_compiler-server": 1.14,
@@ -727496,6 +730302,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 68.58,
                 "machineBusyPct": 75,
                 "otherCores": 0.47,
+                "peakMemoryGB": 8.96,
+                "readGB": 0.58,
+                "writeGB": 10.86,
                 "psiCpuSomePct": 16.9,
                 "contenders": {
                   "_compiler-server": 0.4
@@ -727699,24 +730508,114 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "macOS 15.7.9",
+            "arch": "x64",
             "cpuCount": 4,
             "samples": 217,
             "intervalSeconds": 15,
             "complete": true,
+            "load1mPeak": 17.9,
+            "durationMinutes": 54.18,
             "cpuBusyAvgPct": 88.5,
             "cpuSaturatedPct": 66,
             "memTotalGB": 14,
             "memUsedPeakGB": 8.85,
+            "memAvailableMinGB": 5.15,
             "swapUsedPeakGB": 0.77,
+            "swapInGB": 0.64,
+            "swapOutGB": 1.15,
+            "majorFaults": 3283431,
+            "diskFreeMinGB": 169.53,
             "unattributedCpuMinutes": 23.43,
             "compilerServerCpuMinutes": 15.74,
             "otherProcessesCpuMinutes": 58.01,
+            "samplerCpuMinutes": 0.09,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 90.23,
+                "peakMemoryGB": 7.8,
+                "activeMinutes": 50.93
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 58.01,
+                "peakMemoryGB": 5.15,
+                "activeMinutes": 54.18
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 15.74,
+                "peakMemoryGB": 1.71,
+                "activeMinutes": 45
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 2.08,
+                "peakMemoryGB": 0.51,
+                "activeMinutes": 54.18
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 1.7,
+                "peakMemoryGB": 0.82,
+                "activeMinutes": 1.25
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.37,
+                "peakMemoryGB": 0.18,
+                "activeMinutes": 0.5
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.23,
+                "peakMemoryGB": 0.19,
+                "activeMinutes": 0.5
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "mds_stores",
+                "peakCores": 0.95
+              },
+              {
+                "name": "provjobd4073299059",
+                "peakCores": 0.46
+              },
+              {
+                "name": "mds",
+                "peakCores": 0.24
+              },
+              {
+                "name": "mdworker_shared",
+                "peakCores": 0.16
+              },
+              {
+                "name": "WeatherWidget",
+                "peakCores": 0.16
+              },
+              {
+                "name": "fseventsd",
+                "peakCores": 0.08
+              },
+              {
+                "name": "networkserviceproxy",
+                "peakCores": 0.08
+              },
+              {
+                "name": "trustd",
+                "peakCores": 0.07
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 1.7,
                 "machineBusyPct": 93,
                 "otherCores": 2.35,
+                "peakMemoryGB": 0.82,
                 "contenders": {
                   "_other": 0.99,
                   "_compiler-server": 0.79,
@@ -727728,6 +730627,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.37,
                 "machineBusyPct": 95.7,
                 "otherCores": 3.07,
+                "peakMemoryGB": 0.18,
                 "contenders": {
                   "_compiler-server": 0.82,
                   "_other": 0.78,
@@ -727739,6 +730639,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.23,
                 "machineBusyPct": 96.2,
                 "otherCores": 3.37,
+                "peakMemoryGB": 0.19,
                 "contenders": {
                   "command-line-api": 0.84,
                   "_compiler-server": 0.82,
@@ -727750,6 +730651,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 90.23,
                 "machineBusyPct": 89.6,
                 "otherCores": 1.81,
+                "peakMemoryGB": 7.8,
                 "contenders": {
                   "_other": 1.09,
                   "_unattributed": 0.43,
@@ -727954,24 +730856,114 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "macOS 15.7.9",
+            "arch": "x64",
             "cpuCount": 4,
             "samples": 236,
             "intervalSeconds": 15,
             "complete": true,
+            "load1mPeak": 19.1,
+            "durationMinutes": 58.8,
             "cpuBusyAvgPct": 89.7,
             "cpuSaturatedPct": 71.5,
             "memTotalGB": 14,
             "memUsedPeakGB": 8.84,
+            "memAvailableMinGB": 5.16,
             "swapUsedPeakGB": 0.37,
+            "swapInGB": 0.27,
+            "swapOutGB": 0.43,
+            "majorFaults": 3180163,
+            "diskFreeMinGB": 170.27,
             "unattributedCpuMinutes": 23.93,
             "compilerServerCpuMinutes": 17.07,
             "otherProcessesCpuMinutes": 66.34,
+            "samplerCpuMinutes": 0.1,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 99.2,
+                "peakMemoryGB": 7.4,
+                "activeMinutes": 55.8
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 66.34,
+                "peakMemoryGB": 5.06,
+                "activeMinutes": 58.8
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 17.07,
+                "peakMemoryGB": 1.71,
+                "activeMinutes": 47.5
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 2.03,
+                "peakMemoryGB": 0.85,
+                "activeMinutes": 1.25
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 1.64,
+                "peakMemoryGB": 0.51,
+                "activeMinutes": 58.8
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.41,
+                "peakMemoryGB": 0.18,
+                "activeMinutes": 0.5
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.29,
+                "peakMemoryGB": 0.19,
+                "activeMinutes": 0.5
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "mds_stores",
+                "peakCores": 0.96
+              },
+              {
+                "name": "provjobd1653037922",
+                "peakCores": 0.52
+              },
+              {
+                "name": "mds",
+                "peakCores": 0.22
+              },
+              {
+                "name": "fseventsd",
+                "peakCores": 0.2
+              },
+              {
+                "name": "mdworker_shared",
+                "peakCores": 0.18
+              },
+              {
+                "name": "WeatherWidget",
+                "peakCores": 0.15
+              },
+              {
+                "name": "Agent.Worker",
+                "peakCores": 0.11
+              },
+              {
+                "name": "trustd",
+                "peakCores": 0.07
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 2.03,
                 "machineBusyPct": 96,
                 "otherCores": 2.33,
+                "peakMemoryGB": 0.85,
                 "contenders": {
                   "_other": 1.05,
                   "_compiler-server": 0.84,
@@ -727983,6 +730975,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.29,
                 "machineBusyPct": 96.7,
                 "otherCores": 3.32,
+                "peakMemoryGB": 0.19,
                 "contenders": {
                   "_other": 0.87,
                   "command-line-api": 0.8,
@@ -727994,6 +730987,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.41,
                 "machineBusyPct": 96.1,
                 "otherCores": 3.14,
+                "peakMemoryGB": 0.18,
                 "contenders": {
                   "_other": 0.88,
                   "_compiler-server": 0.76,
@@ -728005,6 +730999,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 99.2,
                 "machineBusyPct": 90.4,
                 "otherCores": 1.83,
+                "peakMemoryGB": 7.4,
                 "contenders": {
                   "_other": 1.15,
                   "_unattributed": 0.4,
@@ -728292,24 +731287,210 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "macOS 26.6.2",
+            "arch": "arm64",
             "cpuCount": 9,
             "samples": 144,
             "intervalSeconds": 15,
             "complete": true,
+            "load1mPeak": 69.4,
+            "durationMinutes": 35.99,
             "cpuBusyAvgPct": 56.4,
             "cpuSaturatedPct": 22.2,
             "memTotalGB": 62,
             "memUsedPeakGB": 25.58,
+            "memAvailableMinGB": 36.42,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 1647958,
+            "diskFreeMinGB": 255.73,
             "unattributedCpuMinutes": 6.4,
             "compilerServerCpuMinutes": 27.09,
             "otherProcessesCpuMinutes": 7.03,
+            "samplerCpuMinutes": 0.04,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 69.67,
+                "peakMemoryGB": 15.07,
+                "activeMinutes": 25.5
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 27.09,
+                "peakMemoryGB": 5.27,
+                "activeMinutes": 35.75
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 19.75,
+                "peakMemoryGB": 7.3,
+                "activeMinutes": 8.5
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 17.72,
+                "peakMemoryGB": 5.4,
+                "activeMinutes": 10.75
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 15.79,
+                "peakMemoryGB": 5.9,
+                "activeMinutes": 5.24
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 9.22,
+                "peakMemoryGB": 6.08,
+                "activeMinutes": 3.5
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 7.03,
+                "peakMemoryGB": 14.38,
+                "activeMinutes": 35.99
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 2.39,
+                "peakMemoryGB": 1.47,
+                "activeMinutes": 35.99
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 1.73,
+                "peakMemoryGB": 2.02,
+                "activeMinutes": 2
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 1.64,
+                "peakMemoryGB": 1.67,
+                "activeMinutes": 2.5
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 1.27,
+                "peakMemoryGB": 1.69,
+                "activeMinutes": 2.25
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 0.84,
+                "peakMemoryGB": 1.38,
+                "activeMinutes": 0.5
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.71,
+                "peakMemoryGB": 0.58,
+                "activeMinutes": 0.5
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.33,
+                "peakMemoryGB": 0.63,
+                "activeMinutes": 0.5
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.3,
+                "peakMemoryGB": 1.02,
+                "activeMinutes": 0.5
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 0.12,
+                "peakMemoryGB": 0.38,
+                "activeMinutes": 0.5
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.11,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.25
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.1,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.25
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.07,
+                "peakMemoryGB": 0.24,
+                "activeMinutes": 0.25
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.07,
+                "peakMemoryGB": 0.24,
+                "activeMinutes": 0.25
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.06,
+                "peakMemoryGB": 0.23,
+                "activeMinutes": 0.25
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.06,
+                "peakMemoryGB": 0.22,
+                "activeMinutes": 0.25
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.01,
+                "peakMemoryGB": 0,
+                "activeMinutes": 0.25
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "apfsd",
+                "peakCores": 0.37
+              },
+              {
+                "name": "fseventsd",
+                "peakCores": 0.26
+              },
+              {
+                "name": "opendirectoryd",
+                "peakCores": 0.24
+              },
+              {
+                "name": "XprotectService",
+                "peakCores": 0.2
+              },
+              {
+                "name": "trustd",
+                "peakCores": 0.18
+              },
+              {
+                "name": "auditbeat",
+                "peakCores": 0.1
+              },
+              {
+                "name": "automountd",
+                "peakCores": 0.09
+              },
+              {
+                "name": "mds",
+                "peakCores": 0.07
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 0.71,
                 "machineBusyPct": 47,
                 "otherCores": 2.83,
+                "peakMemoryGB": 0.58,
                 "contenders": {
                   "_compiler-server": 0.74,
                   "_vmr": 0.64,
@@ -728321,6 +731502,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.1,
                 "machineBusyPct": 95.1,
                 "otherCores": 8.39,
+                "peakMemoryGB": 0.25,
                 "contenders": {
                   "_vmr": 2.36,
                   "_compiler-server": 1.68,
@@ -728332,6 +731514,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.11,
                 "machineBusyPct": 94.8,
                 "otherCores": 8.34,
+                "peakMemoryGB": 0.26,
                 "contenders": {
                   "_vmr": 2.35,
                   "_compiler-server": 1.7,
@@ -728343,6 +731526,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 17.72,
                 "machineBusyPct": 84.2,
                 "otherCores": 5.93,
+                "peakMemoryGB": 5.4,
                 "contenders": {
                   "roslyn": 1.85,
                   "runtime": 1.51,
@@ -728354,6 +731538,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.64,
                 "machineBusyPct": 98.8,
                 "otherCores": 8.2,
+                "peakMemoryGB": 1.67,
                 "contenders": {
                   "_compiler-server": 3.05,
                   "roslyn": 0.88,
@@ -728365,6 +731550,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.27,
                 "machineBusyPct": 99.1,
                 "otherCores": 8.36,
+                "peakMemoryGB": 1.69,
                 "contenders": {
                   "_compiler-server": 3.16,
                   "roslyn": 0.79,
@@ -728376,6 +731562,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.33,
                 "machineBusyPct": 96.7,
                 "otherCores": 7.99,
+                "peakMemoryGB": 0.63,
                 "contenders": {
                   "_vmr": 2.21,
                   "_compiler-server": 1.54,
@@ -728387,6 +731574,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.07,
                 "machineBusyPct": 95.6,
                 "otherCores": 8.5,
+                "peakMemoryGB": 0.24,
                 "contenders": {
                   "_vmr": 2.39,
                   "_compiler-server": 1.65,
@@ -728398,6 +731586,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.07,
                 "machineBusyPct": 96.1,
                 "otherCores": 8.55,
+                "peakMemoryGB": 0.24,
                 "contenders": {
                   "_vmr": 2.41,
                   "_compiler-server": 1.62,
@@ -728409,6 +731598,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.06,
                 "machineBusyPct": 94.8,
                 "otherCores": 8.42,
+                "peakMemoryGB": 0.23,
                 "contenders": {
                   "_vmr": 2.34,
                   "_compiler-server": 1.7,
@@ -728420,6 +731610,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.06,
                 "machineBusyPct": 95.7,
                 "otherCores": 8.53,
+                "peakMemoryGB": 0.22,
                 "contenders": {
                   "_vmr": 2.39,
                   "_compiler-server": 1.64,
@@ -728431,6 +731622,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.3,
                 "machineBusyPct": 99.9,
                 "otherCores": 8.47,
+                "peakMemoryGB": 1.02,
                 "contenders": {
                   "_compiler-server": 2.03,
                   "msbuild": 1.48,
@@ -728442,6 +731634,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.73,
                 "machineBusyPct": 100,
                 "otherCores": 7.97,
+                "peakMemoryGB": 2.02,
                 "contenders": {
                   "_compiler-server": 3.58,
                   "runtime": 0.9,
@@ -728453,6 +731646,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 19.75,
                 "machineBusyPct": 87.3,
                 "otherCores": 5.47,
+                "peakMemoryGB": 7.3,
                 "contenders": {
                   "_compiler-server": 1.64,
                   "fsharp": 1.49,
@@ -728464,6 +731658,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 69.67,
                 "machineBusyPct": 61.5,
                 "otherCores": 2.78,
+                "peakMemoryGB": 15.07,
                 "contenders": {
                   "_compiler-server": 0.78,
                   "roslyn": 0.78,
@@ -728475,6 +731670,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.12,
                 "machineBusyPct": 100,
                 "otherCores": 8.69,
+                "peakMemoryGB": 0.38,
                 "contenders": {
                   "_compiler-server": 4.08,
                   "roslyn": 1.13,
@@ -728486,6 +731682,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.01,
                 "machineBusyPct": 61.8,
                 "otherCores": 5.53,
+                "peakMemoryGB": 0,
                 "contenders": {
                   "_unattributed": 2.63,
                   "efcore": 1.44,
@@ -728497,6 +731694,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.84,
                 "machineBusyPct": 66.2,
                 "otherCores": 4.76,
+                "peakMemoryGB": 1.38,
                 "contenders": {
                   "_compiler-server": 2.97,
                   "_unattributed": 1.05,
@@ -728508,6 +731706,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 9.22,
                 "machineBusyPct": 40.6,
                 "otherCores": 0.97,
+                "peakMemoryGB": 6.08,
                 "contenders": {
                   "_compiler-server": 0.61
                 }
@@ -728517,6 +731716,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 15.79,
                 "machineBusyPct": 43,
                 "otherCores": 0.8,
+                "peakMemoryGB": 5.9,
                 "contenders": {
                   "_compiler-server": 0.44
                 }
@@ -728802,24 +732002,210 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "macOS 26.6.2",
+            "arch": "arm64",
             "cpuCount": 9,
             "samples": 176,
             "intervalSeconds": 15,
             "complete": true,
+            "load1mPeak": 98.8,
+            "durationMinutes": 43.95,
             "cpuBusyAvgPct": 50.5,
             "cpuSaturatedPct": 19.9,
             "memTotalGB": 62,
             "memUsedPeakGB": 25.38,
+            "memAvailableMinGB": 36.62,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 1740771,
+            "diskFreeMinGB": 256.17,
             "unattributedCpuMinutes": 6.12,
             "compilerServerCpuMinutes": 27.76,
             "otherProcessesCpuMinutes": 10.1,
+            "samplerCpuMinutes": 0.05,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 75.11,
+                "peakMemoryGB": 14.41,
+                "activeMinutes": 27.75
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 27.76,
+                "peakMemoryGB": 5.7,
+                "activeMinutes": 43.75
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 20.23,
+                "peakMemoryGB": 5.98,
+                "activeMinutes": 8.7
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 20.06,
+                "peakMemoryGB": 6.85,
+                "activeMinutes": 7
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 17.68,
+                "peakMemoryGB": 5.08,
+                "activeMinutes": 11.25
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 11.92,
+                "peakMemoryGB": 6.35,
+                "activeMinutes": 5.75
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 10.1,
+                "peakMemoryGB": 14.59,
+                "activeMinutes": 43.95
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 2.63,
+                "peakMemoryGB": 1.52,
+                "activeMinutes": 43.95
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 1.75,
+                "peakMemoryGB": 2.01,
+                "activeMinutes": 1.75
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 1.66,
+                "peakMemoryGB": 1.72,
+                "activeMinutes": 2.5
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 1.33,
+                "peakMemoryGB": 1.73,
+                "activeMinutes": 2.25
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 0.85,
+                "peakMemoryGB": 1.39,
+                "activeMinutes": 0.5
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.63,
+                "peakMemoryGB": 1.45,
+                "activeMinutes": 0.25
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.63,
+                "peakMemoryGB": 0.54,
+                "activeMinutes": 0.5
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.35,
+                "peakMemoryGB": 0.9,
+                "activeMinutes": 0.75
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.34,
+                "peakMemoryGB": 0.62,
+                "activeMinutes": 0.5
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.1,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.25
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.08,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.25
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 0.07,
+                "peakMemoryGB": 0.24,
+                "activeMinutes": 0.25
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.07,
+                "peakMemoryGB": 0.23,
+                "activeMinutes": 0.5
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.07,
+                "peakMemoryGB": 0.23,
+                "activeMinutes": 0.25
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.06,
+                "peakMemoryGB": 0.23,
+                "activeMinutes": 0.25
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.06,
+                "peakMemoryGB": 0.23,
+                "activeMinutes": 0.25
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "spotlightknowledged.updater",
+                "peakCores": 2.65
+              },
+              {
+                "name": "apsd",
+                "peakCores": 0.71
+              },
+              {
+                "name": "apfsd",
+                "peakCores": 0.43
+              },
+              {
+                "name": "fseventsd",
+                "peakCores": 0.27
+              },
+              {
+                "name": "opendirectoryd",
+                "peakCores": 0.25
+              },
+              {
+                "name": "XprotectService",
+                "peakCores": 0.18
+              },
+              {
+                "name": "cloudd",
+                "peakCores": 0.18
+              },
+              {
+                "name": "trustd",
+                "peakCores": 0.18
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 0.63,
                 "machineBusyPct": 69.5,
                 "otherCores": 4.96,
+                "peakMemoryGB": 0.54,
                 "contenders": {
                   "_other": 2.44,
                   "_compiler-server": 0.76,
@@ -728831,6 +732217,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.33,
                 "machineBusyPct": 99,
                 "otherCores": 8.3,
+                "peakMemoryGB": 1.73,
                 "contenders": {
                   "_compiler-server": 3.2,
                   "vstest": 0.82,
@@ -728842,6 +732229,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.1,
                 "machineBusyPct": 94.1,
                 "otherCores": 8.29,
+                "peakMemoryGB": 0.26,
                 "contenders": {
                   "_vmr": 2.38,
                   "_compiler-server": 1.65,
@@ -728853,6 +732241,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.08,
                 "machineBusyPct": 94.4,
                 "otherCores": 8.38,
+                "peakMemoryGB": 0.25,
                 "contenders": {
                   "_vmr": 2.39,
                   "_compiler-server": 1.63,
@@ -728864,6 +732253,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.07,
                 "machineBusyPct": 94.5,
                 "otherCores": 8.41,
+                "peakMemoryGB": 0.23,
                 "contenders": {
                   "_vmr": 2.39,
                   "_compiler-server": 1.63,
@@ -728875,6 +732265,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 17.68,
                 "machineBusyPct": 85.1,
                 "otherCores": 6.09,
+                "peakMemoryGB": 5.08,
                 "contenders": {
                   "roslyn": 1.79,
                   "runtime": 1.73,
@@ -728886,6 +732277,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.34,
                 "machineBusyPct": 96.1,
                 "otherCores": 7.87,
+                "peakMemoryGB": 0.62,
                 "contenders": {
                   "_vmr": 2.25,
                   "_compiler-server": 1.57,
@@ -728897,6 +732289,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.07,
                 "machineBusyPct": 95.7,
                 "otherCores": 8.53,
+                "peakMemoryGB": 0.23,
                 "contenders": {
                   "_vmr": 2.42,
                   "_compiler-server": 1.58,
@@ -728908,6 +732301,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.06,
                 "machineBusyPct": 93.4,
                 "otherCores": 8.29,
+                "peakMemoryGB": 0.23,
                 "contenders": {
                   "_vmr": 2.36,
                   "_compiler-server": 1.67,
@@ -728919,6 +732313,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.06,
                 "machineBusyPct": 95.5,
                 "otherCores": 8.52,
+                "peakMemoryGB": 0.23,
                 "contenders": {
                   "_vmr": 2.42,
                   "_compiler-server": 1.59,
@@ -728930,6 +732325,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.66,
                 "machineBusyPct": 97.9,
                 "otherCores": 8.11,
+                "peakMemoryGB": 1.72,
                 "contenders": {
                   "_compiler-server": 3.08,
                   "runtime": 0.78,
@@ -728941,6 +732337,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.35,
                 "machineBusyPct": 99.9,
                 "otherCores": 8.34,
+                "peakMemoryGB": 0.9,
                 "contenders": {
                   "_compiler-server": 2.68,
                   "msbuild": 1.42,
@@ -728952,6 +732349,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.75,
                 "machineBusyPct": 100,
                 "otherCores": 7.98,
+                "peakMemoryGB": 2.01,
                 "contenders": {
                   "_compiler-server": 3.58,
                   "runtime": 0.91,
@@ -728963,6 +732361,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 75.11,
                 "machineBusyPct": 59.6,
                 "otherCores": 2.64,
+                "peakMemoryGB": 14.41,
                 "contenders": {
                   "_compiler-server": 0.74,
                   "roslyn": 0.73,
@@ -728974,6 +732373,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 20.06,
                 "machineBusyPct": 94.7,
                 "otherCores": 5.58,
+                "peakMemoryGB": 6.85,
                 "contenders": {
                   "_compiler-server": 1.99,
                   "runtime": 1.3,
@@ -728985,6 +732385,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.07,
                 "machineBusyPct": 100,
                 "otherCores": 8.82,
+                "peakMemoryGB": 0.24,
                 "contenders": {
                   "_compiler-server": 3.41,
                   "roslyn": 1.4,
@@ -728996,6 +732397,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.63,
                 "machineBusyPct": 73,
                 "otherCores": 4.12,
+                "peakMemoryGB": 1.45,
                 "contenders": {
                   "efcore": 1.95,
                   "runtime": 0.63,
@@ -729007,6 +732409,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.85,
                 "machineBusyPct": 70.6,
                 "otherCores": 5.07,
+                "peakMemoryGB": 1.39,
                 "contenders": {
                   "_compiler-server": 2.97,
                   "sourcelink": 0.9,
@@ -729018,6 +732421,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 11.92,
                 "machineBusyPct": 30.5,
                 "otherCores": 0.67,
+                "peakMemoryGB": 6.35,
                 "contenders": {
                   "_compiler-server": 0.4
                 }
@@ -729027,6 +732431,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 20.23,
                 "machineBusyPct": 31.8,
                 "otherCores": 0.53,
+                "peakMemoryGB": 5.98,
                 "contenders": {
                   "_compiler-server": 0.27
                 }
@@ -729557,27 +732962,243 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "AlmaLinux 8.10 (Cerulean Leopard)",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 180,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.4,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 22.9,
+            "runnablePeak": 44,
+            "blockedPeak": 10,
+            "memDirtyPeakGB": 1.35,
+            "diskQueuePeak": 33.3,
+            "psiCpuSomePeakPct": 83.1,
+            "psiMemorySomePeakPct": 0.2,
+            "psiMemoryFullPeakPct": 0.2,
+            "psiIoSomePeakPct": 20.6,
+            "psiIoFullPeakPct": 20.5,
+            "cgroupMemoryPeakGB": 20.07,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 44.93,
             "cpuBusyAvgPct": 59.2,
             "cpuSaturatedPct": 23.4,
+            "cpuOversubscribedPct": 44,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 10.05,
+            "memAvailableMinGB": 21.3,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 5437,
+            "diskReadGB": 0.11,
+            "diskWriteGB": 34.99,
             "diskBusyPeakPct": 34.5,
-            "psiMemoryFullPeakPct": 0.2,
-            "psiIoFullPeakPct": 20.5,
+            "diskFreeMinGB": 42.9,
             "unattributedCpuMinutes": 2.11,
             "compilerServerCpuMinutes": 26.76,
             "otherProcessesCpuMinutes": 0.29,
+            "samplerCpuMinutes": 0.06,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 99.34,
+                "peakMemoryGB": 7.69,
+                "activeMinutes": 40.68,
+                "readGB": 0,
+                "writeGB": 9.5
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 26.76,
+                "peakMemoryGB": 3.57,
+                "activeMinutes": 44.93,
+                "readGB": 0,
+                "writeGB": 0.64
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 23.25,
+                "peakMemoryGB": 3.38,
+                "activeMinutes": 6.5,
+                "readGB": 0.1,
+                "writeGB": 8.17
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 19.86,
+                "peakMemoryGB": 4.08,
+                "activeMinutes": 7.5,
+                "readGB": 0,
+                "writeGB": 0.89
+              },
+              {
+                "name": "source-build-assets",
+                "cpuMinutes": 19.09,
+                "peakMemoryGB": 6.09,
+                "activeMinutes": 3.75,
+                "readGB": 0,
+                "writeGB": 0.47
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 9.88,
+                "peakMemoryGB": 4.93,
+                "activeMinutes": 2.75,
+                "readGB": 0,
+                "writeGB": 3.03
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 6.42,
+                "peakMemoryGB": 1.77,
+                "activeMinutes": 44.93,
+                "readGB": 0,
+                "writeGB": 10.76
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 3.2,
+                "peakMemoryGB": 2.5,
+                "activeMinutes": 1.75,
+                "readGB": 0,
+                "writeGB": 0.36
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 0.49,
+                "peakMemoryGB": 0.79,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.09
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 0.48,
+                "peakMemoryGB": 0.95,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.15
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 0.34,
+                "peakMemoryGB": 0.9,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.31
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.29,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 44.93,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.25,
+                "peakMemoryGB": 0.56,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.18
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.18,
+                "peakMemoryGB": 0.35,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.15
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.13,
+                "peakMemoryGB": 0.39,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.13,
+                "peakMemoryGB": 0.41,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.12,
+                "peakMemoryGB": 0.27,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.12,
+                "peakMemoryGB": 0.37,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.11,
+                "peakMemoryGB": 0.37,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.1,
+                "peakMemoryGB": 0.24,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.1,
+                "peakMemoryGB": 0.32,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.06,
+                "peakMemoryGB": 0.22,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.16
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.13
+              }
+            ],
             "repos": [
               {
                 "repository": "source-build-assets",
                 "cpuMinutes": 19.09,
                 "machineBusyPct": 80.1,
                 "otherCores": 1.5,
+                "peakMemoryGB": 6.09,
+                "readGB": 0,
+                "writeGB": 0.46,
                 "psiCpuSomePct": 45.5,
                 "contenders": {
                   "_compiler-server": 1.29
@@ -729588,6 +733209,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.18,
                 "machineBusyPct": 62.8,
                 "otherCores": 4.68,
+                "peakMemoryGB": 0.35,
+                "writeGB": 0.04,
                 "psiCpuSomePct": 32.1,
                 "contenders": {
                   "_vmr": 1.57,
@@ -729600,6 +733223,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.13,
                 "machineBusyPct": 90.8,
                 "otherCores": 6.92,
+                "peakMemoryGB": 0.39,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 54.3,
                 "contenders": {
                   "_vmr": 1.73,
@@ -729612,6 +733237,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.13,
                 "machineBusyPct": 91.3,
                 "otherCores": 6.88,
+                "peakMemoryGB": 0.41,
+                "writeGB": 0.11,
                 "psiCpuSomePct": 56.5,
                 "contenders": {
                   "_vmr": 1.77,
@@ -729624,6 +733251,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 19.86,
                 "machineBusyPct": 67.5,
                 "otherCores": 2.81,
+                "peakMemoryGB": 4.08,
+                "readGB": 0,
+                "writeGB": 0.8,
                 "psiCpuSomePct": 22.5,
                 "contenders": {
                   "runtime": 2.08,
@@ -729635,6 +733265,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.12,
                 "machineBusyPct": 90.9,
                 "otherCores": 6.94,
+                "peakMemoryGB": 0.27,
+                "readGB": 0,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 54.5,
                 "contenders": {
                   "_vmr": 1.73,
@@ -729647,6 +733280,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.12,
                 "machineBusyPct": 91,
                 "otherCores": 6.94,
+                "peakMemoryGB": 0.37,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 55.3,
                 "contenders": {
                   "_vmr": 1.75,
@@ -729659,6 +733294,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.1,
                 "machineBusyPct": 91.2,
                 "otherCores": 6.99,
+                "peakMemoryGB": 0.32,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 56.4,
                 "contenders": {
                   "_vmr": 1.76,
@@ -729671,6 +733308,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.11,
                 "machineBusyPct": 91,
                 "otherCores": 6.96,
+                "peakMemoryGB": 0.37,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 55.1,
                 "contenders": {
                   "_vmr": 1.74,
@@ -729683,6 +733322,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.1,
                 "machineBusyPct": 90.8,
                 "otherCores": 7,
+                "peakMemoryGB": 0.24,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 54.2,
                 "contenders": {
                   "_vmr": 1.73,
@@ -729695,6 +733336,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.25,
                 "machineBusyPct": 89,
                 "otherCores": 6.19,
+                "peakMemoryGB": 0.56,
+                "writeGB": 0.14,
                 "psiCpuSomePct": 45.6,
                 "contenders": {
                   "runtime": 1.65,
@@ -729707,6 +733350,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 99.34,
                 "machineBusyPct": 59.9,
                 "otherCores": 1.2,
+                "peakMemoryGB": 7.69,
+                "readGB": 0,
+                "writeGB": 9.49,
                 "psiCpuSomePct": 10.1,
                 "contenders": {
                   "fsharp": 0.71,
@@ -729730,6 +733376,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 3.2,
                 "machineBusyPct": 86.1,
                 "otherCores": 4.9,
+                "peakMemoryGB": 2.5,
+                "readGB": 0,
+                "writeGB": 0.34,
                 "psiCpuSomePct": 48.3,
                 "contenders": {
                   "_compiler-server": 3.92,
@@ -729742,6 +733391,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.06,
                 "machineBusyPct": 87.5,
                 "otherCores": 6.95,
+                "peakMemoryGB": 0.22,
+                "readGB": 0,
+                "writeGB": 0,
                 "psiCpuSomePct": 57.8,
                 "contenders": {
                   "roslyn": 2.67,
@@ -729754,6 +733406,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.49,
                 "machineBusyPct": 88.5,
                 "otherCores": 6.11,
+                "peakMemoryGB": 0.79,
+                "writeGB": 0.08,
                 "psiCpuSomePct": 52.5,
                 "contenders": {
                   "roslyn": 3.13,
@@ -729766,6 +733420,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.34,
                 "machineBusyPct": 61.7,
                 "otherCores": 4.25,
+                "peakMemoryGB": 0.9,
+                "readGB": 0,
+                "writeGB": 0.24,
                 "psiCpuSomePct": 22,
                 "contenders": {
                   "_compiler-server": 3.15,
@@ -729777,6 +733434,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.48,
                 "machineBusyPct": 51.8,
                 "otherCores": 3.27,
+                "peakMemoryGB": 0.95,
+                "writeGB": 0.14,
                 "psiCpuSomePct": 13.4,
                 "contenders": {
                   "_compiler-server": 2.25,
@@ -729788,6 +733447,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 9.88,
                 "machineBusyPct": 58.7,
                 "otherCores": 1.02,
+                "peakMemoryGB": 4.93,
+                "readGB": 0,
+                "writeGB": 2.98,
                 "psiCpuSomePct": 21.4,
                 "contenders": {
                   "_compiler-server": 0.8
@@ -729798,6 +733460,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 23.25,
                 "machineBusyPct": 45.9,
                 "otherCores": 0.1,
+                "peakMemoryGB": 3.38,
+                "readGB": 0.1,
+                "writeGB": 7.68,
                 "psiCpuSomePct": 11.7,
                 "contenders": {}
               }
@@ -730327,27 +733992,247 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Alpine Linux v3.23",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 204,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.3,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 16,
+            "runnablePeak": 42,
+            "blockedPeak": 0,
+            "memDirtyPeakGB": 1.1,
+            "diskQueuePeak": 36.3,
+            "psiCpuSomePeakPct": 73.8,
+            "psiMemorySomePeakPct": 0,
+            "psiMemoryFullPeakPct": 0,
+            "psiIoSomePeakPct": 23,
+            "psiIoFullPeakPct": 22.9,
+            "cgroupMemoryPeakGB": 18.2,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 50.9,
             "cpuBusyAvgPct": 58.3,
             "cpuSaturatedPct": 23.6,
+            "cpuOversubscribedPct": 43.7,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 8.77,
+            "memAvailableMinGB": 22.58,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 5286,
+            "diskReadGB": 0,
+            "diskWriteGB": 30.86,
             "diskBusyPeakPct": 36.4,
-            "psiMemoryFullPeakPct": 0,
-            "psiIoFullPeakPct": 22.9,
+            "diskFreeMinGB": 43.54,
             "unattributedCpuMinutes": 2.57,
             "compilerServerCpuMinutes": 26.94,
             "otherProcessesCpuMinutes": 0.14,
+            "samplerCpuMinutes": 0.06,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 119.37,
+                "peakMemoryGB": 7.07,
+                "activeMinutes": 30.75,
+                "readGB": 0,
+                "writeGB": 8.46
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 26.94,
+                "peakMemoryGB": 4.3,
+                "activeMinutes": 50.9,
+                "readGB": 0,
+                "writeGB": 0.64
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 22.54,
+                "peakMemoryGB": 2.45,
+                "activeMinutes": 6.25,
+                "readGB": 0,
+                "writeGB": 6.14
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 21.02,
+                "peakMemoryGB": 3.97,
+                "activeMinutes": 8.5,
+                "readGB": 0,
+                "writeGB": 1.44
+              },
+              {
+                "name": "source-build-assets",
+                "cpuMinutes": 20.56,
+                "peakMemoryGB": 5.76,
+                "activeMinutes": 5.5,
+                "readGB": 0,
+                "writeGB": 0.47
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 11.36,
+                "peakMemoryGB": 4.57,
+                "activeMinutes": 3,
+                "readGB": 0,
+                "writeGB": 2.97
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 5.58,
+                "peakMemoryGB": 1.51,
+                "activeMinutes": 50.9,
+                "readGB": 0,
+                "writeGB": 9.62
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 3.33,
+                "peakMemoryGB": 2.57,
+                "activeMinutes": 1.75,
+                "readGB": 0,
+                "writeGB": 0.32
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 0.89,
+                "peakMemoryGB": 0.74,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 0.7,
+                "peakMemoryGB": 0.78,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 0.49
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 0.61,
+                "peakMemoryGB": 0.97,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.23
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.58,
+                "peakMemoryGB": 0.32,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.1
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.17,
+                "peakMemoryGB": 0.38,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.16,
+                "peakMemoryGB": 0.23,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.15,
+                "peakMemoryGB": 0.35,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.14,
+                "peakMemoryGB": 0.34,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.14,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 50.9,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.14,
+                "peakMemoryGB": 0.22,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.14,
+                "peakMemoryGB": 0.33,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.14,
+                "peakMemoryGB": 0.21,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.09,
+                "peakMemoryGB": 0.34,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.17
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.03,
+                "peakMemoryGB": 0.14,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.01
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 0.01,
+                "peakMemoryGB": 0.1,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.01
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.2
+              }
+            ],
             "repos": [
               {
                 "repository": "source-build-assets",
                 "cpuMinutes": 20.56,
                 "machineBusyPct": 58.8,
                 "otherCores": 1.01,
+                "peakMemoryGB": 5.76,
+                "readGB": 0,
+                "writeGB": 0.46,
                 "psiCpuSomePct": 28.3,
                 "contenders": {
                   "_compiler-server": 0.92
@@ -730358,6 +734243,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.03,
                 "machineBusyPct": 35,
                 "otherCores": 2.75,
+                "peakMemoryGB": 0.14,
+                "writeGB": 0,
                 "psiCpuSomePct": 9.5,
                 "contenders": {
                   "_vmr": 1.9,
@@ -730369,6 +734256,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.15,
                 "machineBusyPct": 70.6,
                 "otherCores": 5.34,
+                "peakMemoryGB": 0.35,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 36.6,
                 "contenders": {
                   "_vmr": 1.47,
@@ -730381,6 +734270,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.14,
                 "machineBusyPct": 71,
                 "otherCores": 5.26,
+                "peakMemoryGB": 0.22,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 44.4,
                 "contenders": {
                   "_compiler-server": 1.12,
@@ -730393,6 +734284,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 21.02,
                 "machineBusyPct": 66.4,
                 "otherCores": 2.8,
+                "peakMemoryGB": 3.97,
+                "writeGB": 1.44,
                 "psiCpuSomePct": 23.5,
                 "contenders": {
                   "runtime": 2.11,
@@ -730404,6 +734297,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.14,
                 "machineBusyPct": 70.8,
                 "otherCores": 5.34,
+                "peakMemoryGB": 0.34,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 38.6,
                 "contenders": {
                   "_vmr": 1.25,
@@ -730416,6 +734311,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.17,
                 "machineBusyPct": 70.9,
                 "otherCores": 5.25,
+                "peakMemoryGB": 0.38,
+                "writeGB": 0.16,
                 "psiCpuSomePct": 40,
                 "contenders": {
                   "_vmr": 1.09,
@@ -730428,6 +734325,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.16,
                 "machineBusyPct": 70.8,
                 "otherCores": 5.32,
+                "peakMemoryGB": 0.23,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 37.9,
                 "contenders": {
                   "_vmr": 1.33,
@@ -730440,6 +734339,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.14,
                 "machineBusyPct": 70.8,
                 "otherCores": 5.37,
+                "peakMemoryGB": 0.21,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 37.8,
                 "contenders": {
                   "_vmr": 1.34,
@@ -730452,6 +734353,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.14,
                 "machineBusyPct": 70.9,
                 "otherCores": 5.36,
+                "peakMemoryGB": 0.33,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 38.7,
                 "contenders": {
                   "_vmr": 1.25,
@@ -730464,6 +734367,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.09,
                 "machineBusyPct": 77.6,
                 "otherCores": 6.04,
+                "peakMemoryGB": 0.34,
+                "writeGB": 0.1,
                 "psiCpuSomePct": 25.2,
                 "contenders": {
                   "runtime": 2.17,
@@ -730476,6 +734381,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 119.37,
                 "machineBusyPct": 62.3,
                 "otherCores": 1.09,
+                "peakMemoryGB": 7.07,
+                "readGB": 0,
+                "writeGB": 8.45,
                 "psiCpuSomePct": 10,
                 "contenders": {
                   "fsharp": 0.67,
@@ -730487,6 +734395,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.01,
                 "machineBusyPct": 79.5,
                 "otherCores": 6.35,
+                "peakMemoryGB": 0.1,
+                "writeGB": 0,
                 "psiCpuSomePct": 23.4,
                 "contenders": {
                   "runtime": 3.7,
@@ -730499,6 +734409,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 3.33,
                 "machineBusyPct": 79.6,
                 "otherCores": 4.56,
+                "peakMemoryGB": 2.57,
+                "writeGB": 0.31,
                 "psiCpuSomePct": 47.4,
                 "contenders": {
                   "_compiler-server": 3.42,
@@ -730511,6 +734423,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.89,
                 "machineBusyPct": 81.7,
                 "otherCores": 5.27,
+                "peakMemoryGB": 0.74,
+                "writeGB": 0.16,
                 "psiCpuSomePct": 47.1,
                 "contenders": {
                   "roslyn": 2.78,
@@ -730523,6 +734437,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.58,
                 "machineBusyPct": 77.4,
                 "otherCores": 4.92,
+                "peakMemoryGB": 0.32,
+                "writeGB": 0.09,
                 "psiCpuSomePct": 48.4,
                 "contenders": {
                   "roslyn": 2.36,
@@ -730535,6 +734451,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.7,
                 "machineBusyPct": 51,
                 "otherCores": 2.9,
+                "peakMemoryGB": 0.78,
+                "writeGB": 0.49,
                 "psiCpuSomePct": 17.5,
                 "contenders": {
                   "_compiler-server": 2.64
@@ -730545,6 +734463,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.61,
                 "machineBusyPct": 37.4,
                 "otherCores": 2.14,
+                "peakMemoryGB": 0.97,
+                "writeGB": 0.22,
                 "psiCpuSomePct": 7.8,
                 "contenders": {
                   "_compiler-server": 1.45,
@@ -730556,6 +734476,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 11.36,
                 "machineBusyPct": 58.7,
                 "otherCores": 0.83,
+                "peakMemoryGB": 4.57,
+                "writeGB": 2.96,
                 "psiCpuSomePct": 22,
                 "contenders": {
                   "_compiler-server": 0.71
@@ -730566,6 +734488,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 22.54,
                 "machineBusyPct": 46.4,
                 "otherCores": 0.1,
+                "peakMemoryGB": 2.45,
+                "readGB": 0,
+                "writeGB": 6.14,
                 "psiCpuSomePct": 13.4,
                 "contenders": {}
               }
@@ -731116,27 +735041,247 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "CentOS Stream 10 (Coughlan)",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 166,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.5,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 18.9,
+            "runnablePeak": 33,
+            "blockedPeak": 1,
+            "memDirtyPeakGB": 1.39,
+            "diskQueuePeak": 25.6,
+            "psiCpuSomePeakPct": 87.4,
+            "psiMemorySomePeakPct": 0.1,
+            "psiMemoryFullPeakPct": 0.1,
+            "psiIoSomePeakPct": 26.5,
+            "psiIoFullPeakPct": 19.1,
+            "cgroupMemoryPeakGB": 19.69,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 41.35,
             "cpuBusyAvgPct": 57,
             "cpuSaturatedPct": 18.1,
+            "cpuOversubscribedPct": 41.1,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 9.9,
+            "memAvailableMinGB": 21.46,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 5717,
+            "diskReadGB": 0,
+            "diskWriteGB": 30.38,
             "diskBusyPeakPct": 28.1,
-            "psiMemoryFullPeakPct": 0.1,
-            "psiIoFullPeakPct": 19.1,
+            "diskFreeMinGB": 43.71,
             "unattributedCpuMinutes": 2.22,
             "compilerServerCpuMinutes": 27.11,
             "otherProcessesCpuMinutes": 3.21,
+            "samplerCpuMinutes": 0.08,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 76.03,
+                "peakMemoryGB": 7.2,
+                "activeMinutes": 23.75,
+                "readGB": 0,
+                "writeGB": 8.55
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 27.11,
+                "peakMemoryGB": 3.1,
+                "activeMinutes": 41.35,
+                "readGB": 0,
+                "writeGB": 0.64
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 21.25,
+                "peakMemoryGB": 3.12,
+                "activeMinutes": 6.5,
+                "readGB": 0,
+                "writeGB": 7.37
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 20.07,
+                "peakMemoryGB": 4.58,
+                "activeMinutes": 7.75,
+                "readGB": 0,
+                "writeGB": 0.84
+              },
+              {
+                "name": "source-build-assets",
+                "cpuMinutes": 19.25,
+                "peakMemoryGB": 5.6,
+                "activeMinutes": 4,
+                "readGB": 0,
+                "writeGB": 0.48
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 9.44,
+                "peakMemoryGB": 4.46,
+                "activeMinutes": 3.25,
+                "readGB": 0,
+                "writeGB": 1.81
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 4.99,
+                "peakMemoryGB": 1.48,
+                "activeMinutes": 41.35,
+                "readGB": 0,
+                "writeGB": 6.1
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 3.21,
+                "peakMemoryGB": 0.23,
+                "activeMinutes": 41.35,
+                "readGB": 0,
+                "writeGB": 2.64
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 2.93,
+                "peakMemoryGB": 2.29,
+                "activeMinutes": 1.5,
+                "readGB": 0,
+                "writeGB": 0.23
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 0.65,
+                "peakMemoryGB": 0.93,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.08
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 0.64,
+                "peakMemoryGB": 0.94,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.18
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 0.4,
+                "peakMemoryGB": 0.84,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.25
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.19,
+                "peakMemoryGB": 0.41,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.04
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 0.04,
+                "peakMemoryGB": 0.16,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.01
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.04,
+                "peakMemoryGB": 0.15,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.01
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.01,
+                "peakMemoryGB": 0.08,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.01,
+                "peakMemoryGB": 0.07,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.01,
+                "peakMemoryGB": 0.07,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0,
+                "peakMemoryGB": 0.06,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0,
+                "peakMemoryGB": 0.04,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0,
+                "peakMemoryGB": 0.01,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0,
+                "peakMemoryGB": 0.01,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "MSBuild",
+                "peakCores": 0.71
+              },
+              {
+                "name": "dotnet",
+                "peakCores": 0.38
+              },
+              {
+                "name": "rm",
+                "peakCores": 0.23
+              }
+            ],
             "repos": [
               {
                 "repository": "source-build-assets",
                 "cpuMinutes": 19.25,
                 "machineBusyPct": 82.5,
                 "otherCores": 1.83,
+                "peakMemoryGB": 5.6,
+                "readGB": 0,
+                "writeGB": 0.48,
                 "psiCpuSomePct": 49.1,
                 "contenders": {
                   "_compiler-server": 1.39,
@@ -731160,6 +735305,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.01,
                 "machineBusyPct": 96.3,
                 "otherCores": 7.7,
+                "peakMemoryGB": 0.08,
+                "writeGB": 0,
                 "psiCpuSomePct": 66,
                 "contenders": {
                   "_vmr": 4.48,
@@ -731172,6 +735319,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.01,
                 "machineBusyPct": 96.7,
                 "otherCores": 7.74,
+                "peakMemoryGB": 0.07,
+                "writeGB": 0,
                 "psiCpuSomePct": 66.5,
                 "contenders": {
                   "_vmr": 4.49,
@@ -731184,6 +735333,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0,
                 "machineBusyPct": 96.9,
                 "otherCores": 7.75,
+                "peakMemoryGB": 0.06,
+                "writeGB": 0,
                 "psiCpuSomePct": 66.7,
                 "contenders": {
                   "_vmr": 4.5,
@@ -731196,6 +735347,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.01,
                 "machineBusyPct": 96.3,
                 "otherCores": 7.7,
+                "peakMemoryGB": 0.07,
+                "writeGB": 0,
                 "psiCpuSomePct": 66,
                 "contenders": {
                   "_vmr": 4.47,
@@ -731208,6 +735361,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0,
                 "machineBusyPct": 96.7,
                 "otherCores": 7.74,
+                "peakMemoryGB": 0.04,
+                "writeGB": 0,
                 "psiCpuSomePct": 66.5,
                 "contenders": {
                   "_vmr": 4.49,
@@ -731220,6 +735375,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 20.07,
                 "machineBusyPct": 66.5,
                 "otherCores": 2.68,
+                "peakMemoryGB": 4.58,
+                "writeGB": 0.84,
                 "psiCpuSomePct": 21.4,
                 "contenders": {
                   "runtime": 1.98,
@@ -731231,6 +735388,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0,
                 "machineBusyPct": 97.6,
                 "otherCores": 7.81,
+                "peakMemoryGB": 0.01,
                 "psiCpuSomePct": 67.8,
                 "contenders": {
                   "_vmr": 4.53,
@@ -731243,6 +735401,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0,
                 "machineBusyPct": 97.9,
                 "otherCores": 7.83,
+                "peakMemoryGB": 0.01,
                 "psiCpuSomePct": 68,
                 "contenders": {
                   "_vmr": 4.54,
@@ -731255,6 +735414,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.04,
                 "machineBusyPct": 91.3,
                 "otherCores": 7.28,
+                "peakMemoryGB": 0.15,
+                "writeGB": 0,
                 "psiCpuSomePct": 45.6,
                 "contenders": {
                   "runtime": 2.91,
@@ -731267,6 +735428,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 76.03,
                 "machineBusyPct": 57,
                 "otherCores": 1.37,
+                "peakMemoryGB": 7.2,
+                "readGB": 0,
+                "writeGB": 8.55,
                 "psiCpuSomePct": 11,
                 "contenders": {
                   "fsharp": 0.83,
@@ -731278,6 +735442,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.04,
                 "machineBusyPct": 76.5,
                 "otherCores": 6.06,
+                "peakMemoryGB": 0.16,
+                "writeGB": 0,
                 "psiCpuSomePct": 28.6,
                 "contenders": {
                   "runtime": 3.54,
@@ -731290,6 +735456,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.19,
                 "machineBusyPct": 85.2,
                 "otherCores": 6.4,
+                "peakMemoryGB": 0.41,
+                "readGB": 0,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 46.9,
                 "contenders": {
                   "roslyn": 2.22,
@@ -731302,6 +735471,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.93,
                 "machineBusyPct": 84.3,
                 "otherCores": 5.03,
+                "peakMemoryGB": 2.29,
+                "readGB": 0,
+                "writeGB": 0.22,
                 "psiCpuSomePct": 49.2,
                 "contenders": {
                   "_compiler-server": 3.69,
@@ -731314,6 +735486,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.65,
                 "machineBusyPct": 89.1,
                 "otherCores": 5.94,
+                "peakMemoryGB": 0.93,
+                "readGB": 0,
+                "writeGB": 0.06,
                 "psiCpuSomePct": 52.9,
                 "contenders": {
                   "roslyn": 2.68,
@@ -731326,6 +735501,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.4,
                 "machineBusyPct": 64.7,
                 "otherCores": 4.16,
+                "peakMemoryGB": 0.84,
+                "writeGB": 0.24,
                 "psiCpuSomePct": 27.2,
                 "contenders": {
                   "_compiler-server": 3.42,
@@ -731337,6 +735514,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.64,
                 "machineBusyPct": 57.9,
                 "otherCores": 3.56,
+                "peakMemoryGB": 0.94,
+                "writeGB": 0.15,
                 "psiCpuSomePct": 16.3,
                 "contenders": {
                   "_compiler-server": 2.47,
@@ -731349,6 +735528,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 9.44,
                 "machineBusyPct": 45.5,
                 "otherCores": 0.91,
+                "peakMemoryGB": 4.46,
+                "readGB": 0,
+                "writeGB": 1.8,
                 "psiCpuSomePct": 16.5,
                 "contenders": {
                   "_compiler-server": 0.61
@@ -731359,6 +735541,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 21.25,
                 "machineBusyPct": 43,
                 "otherCores": 0.08,
+                "peakMemoryGB": 3.12,
+                "readGB": 0,
+                "writeGB": 7.36,
                 "psiCpuSomePct": 11.7,
                 "contenders": {}
               }
@@ -731895,27 +736080,195 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "CentOS Stream 10 (Coughlan)",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 167,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.4,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 21.5,
+            "runnablePeak": 52,
+            "blockedPeak": 0,
+            "memDirtyPeakGB": 1.24,
+            "diskQueuePeak": 37.2,
+            "psiCpuSomePeakPct": 80.7,
+            "psiMemorySomePeakPct": 0.1,
+            "psiMemoryFullPeakPct": 0.1,
+            "psiIoSomePeakPct": 21.7,
+            "psiIoFullPeakPct": 21.7,
+            "cgroupMemoryPeakGB": 19.03,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 41.73,
             "cpuBusyAvgPct": 56,
             "cpuSaturatedPct": 17.4,
+            "cpuOversubscribedPct": 37.7,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 9.6,
+            "memAvailableMinGB": 21.75,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 5717,
+            "diskReadGB": 0.08,
+            "diskWriteGB": 35.18,
             "diskBusyPeakPct": 36.3,
-            "psiMemoryFullPeakPct": 0.1,
-            "psiIoFullPeakPct": 21.7,
+            "diskFreeMinGB": 41.92,
             "unattributedCpuMinutes": 2.18,
             "compilerServerCpuMinutes": 26.68,
             "otherProcessesCpuMinutes": 0.44,
+            "samplerCpuMinutes": 0.06,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 74.63,
+                "peakMemoryGB": 7.45,
+                "activeMinutes": 37.48,
+                "readGB": 0,
+                "writeGB": 8.32
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 26.68,
+                "peakMemoryGB": 4.15,
+                "activeMinutes": 41.73,
+                "readGB": 0,
+                "writeGB": 0.64
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 22.3,
+                "peakMemoryGB": 3.25,
+                "activeMinutes": 6.75,
+                "readGB": 0.08,
+                "writeGB": 7.89
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 19.42,
+                "peakMemoryGB": 4.28,
+                "activeMinutes": 7.25,
+                "readGB": 0,
+                "writeGB": 0.89
+              },
+              {
+                "name": "source-build-assets",
+                "cpuMinutes": 18.61,
+                "peakMemoryGB": 6.07,
+                "activeMinutes": 3.75,
+                "readGB": 0,
+                "writeGB": 0.47
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 9.34,
+                "peakMemoryGB": 4.8,
+                "activeMinutes": 2.5,
+                "readGB": 0,
+                "writeGB": 2.54
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 8.71,
+                "peakMemoryGB": 2.28,
+                "activeMinutes": 41.73,
+                "readGB": 0,
+                "writeGB": 13.55
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 3.12,
+                "peakMemoryGB": 2.54,
+                "activeMinutes": 1.75,
+                "readGB": 0,
+                "writeGB": 0.31
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 0.47,
+                "peakMemoryGB": 0.84,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.09
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.44,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 41.73,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 0.42,
+                "peakMemoryGB": 0.91,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.15
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 0.31,
+                "peakMemoryGB": 0.73,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.3
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.22,
+                "peakMemoryGB": 0.59,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 0.06,
+                "peakMemoryGB": 0.21,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.03,
+                "peakMemoryGB": 0.16,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.01
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.03,
+                "peakMemoryGB": 0.15,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.01
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.15
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.11
+              }
+            ],
             "repos": [
               {
                 "repository": "source-build-assets",
                 "cpuMinutes": 18.61,
                 "machineBusyPct": 80.4,
                 "otherCores": 1.53,
+                "peakMemoryGB": 6.07,
+                "readGB": 0,
+                "writeGB": 0.46,
                 "psiCpuSomePct": 45.7,
                 "contenders": {
                   "_compiler-server": 1.35
@@ -731937,6 +736290,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 19.42,
                 "machineBusyPct": 67,
                 "otherCores": 2.65,
+                "peakMemoryGB": 4.28,
+                "readGB": 0,
+                "writeGB": 0.89,
                 "psiCpuSomePct": 21.6,
                 "contenders": {
                   "runtime": 1.91,
@@ -731948,6 +736304,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.22,
                 "machineBusyPct": 98.7,
                 "otherCores": 7.05,
+                "peakMemoryGB": 0.59,
+                "writeGB": 0.03,
                 "psiCpuSomePct": 69.2,
                 "contenders": {
                   "_vmr": 3.95,
@@ -732032,6 +736390,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.03,
                 "machineBusyPct": 91.2,
                 "otherCores": 7.26,
+                "peakMemoryGB": 0.16,
+                "writeGB": 0,
                 "psiCpuSomePct": 44.7,
                 "contenders": {
                   "runtime": 2.85,
@@ -732044,6 +736404,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 74.63,
                 "machineBusyPct": 57,
                 "otherCores": 1.38,
+                "peakMemoryGB": 7.45,
+                "readGB": 0,
+                "writeGB": 8.32,
                 "psiCpuSomePct": 10.9,
                 "contenders": {
                   "fsharp": 0.82,
@@ -732055,6 +736418,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.06,
                 "machineBusyPct": 80.2,
                 "otherCores": 6.29,
+                "peakMemoryGB": 0.21,
+                "writeGB": 0,
                 "psiCpuSomePct": 29.5,
                 "contenders": {
                   "runtime": 3.67,
@@ -732067,6 +736432,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 3.12,
                 "machineBusyPct": 85.3,
                 "otherCores": 4.89,
+                "peakMemoryGB": 2.54,
+                "readGB": 0,
+                "writeGB": 0.31,
                 "psiCpuSomePct": 51.9,
                 "contenders": {
                   "_compiler-server": 3.9,
@@ -732079,6 +736447,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.03,
                 "machineBusyPct": 90.3,
                 "otherCores": 7.21,
+                "peakMemoryGB": 0.15,
+                "readGB": 0,
+                "writeGB": 0,
                 "psiCpuSomePct": 60.5,
                 "contenders": {
                   "roslyn": 2.73,
@@ -732091,6 +736462,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.47,
                 "machineBusyPct": 87.7,
                 "otherCores": 6.01,
+                "peakMemoryGB": 0.84,
+                "writeGB": 0.09,
                 "psiCpuSomePct": 53.4,
                 "contenders": {
                   "roslyn": 3.14,
@@ -732103,6 +736476,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.31,
                 "machineBusyPct": 65.9,
                 "otherCores": 4.73,
+                "peakMemoryGB": 0.73,
+                "writeGB": 0.2,
                 "psiCpuSomePct": 24.8,
                 "contenders": {
                   "_compiler-server": 3.29,
@@ -732114,6 +736489,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.42,
                 "machineBusyPct": 50.5,
                 "otherCores": 3.19,
+                "peakMemoryGB": 0.91,
+                "writeGB": 0.15,
                 "psiCpuSomePct": 12.5,
                 "contenders": {
                   "_compiler-server": 2.13,
@@ -732125,6 +736502,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 9.34,
                 "machineBusyPct": 61.1,
                 "otherCores": 1.17,
+                "peakMemoryGB": 4.8,
+                "readGB": 0,
+                "writeGB": 2.51,
                 "psiCpuSomePct": 23.2,
                 "contenders": {
                   "_compiler-server": 0.84,
@@ -732136,6 +736516,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 22.3,
                 "machineBusyPct": 43.3,
                 "otherCores": 0.09,
+                "peakMemoryGB": 3.25,
+                "readGB": 0.08,
+                "writeGB": 7.88,
                 "psiCpuSomePct": 10.2,
                 "contenders": {}
               }
@@ -732693,27 +737076,247 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "CentOS Stream 10 (Coughlan)",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 169,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.6,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 19.5,
+            "runnablePeak": 44,
+            "blockedPeak": 10,
+            "memDirtyPeakGB": 1.93,
+            "diskQueuePeak": 40.6,
+            "psiCpuSomePeakPct": 83.2,
+            "psiMemorySomePeakPct": 1.2,
+            "psiMemoryFullPeakPct": 1.2,
+            "psiIoSomePeakPct": 37.9,
+            "psiIoFullPeakPct": 37.7,
+            "cgroupMemoryPeakGB": 20.45,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 42.02,
             "cpuBusyAvgPct": 56.1,
             "cpuSaturatedPct": 18.4,
+            "cpuOversubscribedPct": 41.6,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 9.74,
+            "memAvailableMinGB": 21.61,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 5795,
+            "diskReadGB": 0.01,
+            "diskWriteGB": 34.5,
             "diskBusyPeakPct": 97.7,
-            "psiMemoryFullPeakPct": 1.2,
-            "psiIoFullPeakPct": 37.7,
+            "diskFreeMinGB": 41.89,
             "unattributedCpuMinutes": 2.1,
             "compilerServerCpuMinutes": 27.93,
             "otherProcessesCpuMinutes": 3.1,
+            "samplerCpuMinutes": 0.08,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 77,
+                "peakMemoryGB": 7.37,
+                "activeMinutes": 23.5,
+                "readGB": 0,
+                "writeGB": 8.59
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 27.93,
+                "peakMemoryGB": 3.64,
+                "activeMinutes": 42.02,
+                "readGB": 0,
+                "writeGB": 0.64
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 20.32,
+                "peakMemoryGB": 4.39,
+                "activeMinutes": 7.75,
+                "readGB": 0,
+                "writeGB": 0.88
+              },
+              {
+                "name": "source-build-assets",
+                "cpuMinutes": 19.41,
+                "peakMemoryGB": 6.1,
+                "activeMinutes": 4,
+                "readGB": 0,
+                "writeGB": 0.49
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 15.74,
+                "peakMemoryGB": 3.04,
+                "activeMinutes": 4.25,
+                "readGB": 0,
+                "writeGB": 5.25
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 9.13,
+                "peakMemoryGB": 1.86,
+                "activeMinutes": 42.02,
+                "readGB": 0,
+                "writeGB": 14.47
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 8.71,
+                "peakMemoryGB": 5.1,
+                "activeMinutes": 2.25,
+                "readGB": 0,
+                "writeGB": 2.93
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 3.37,
+                "peakMemoryGB": 2.31,
+                "activeMinutes": 1.75,
+                "readGB": 0,
+                "writeGB": 0.32
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 3.1,
+                "peakMemoryGB": 0.23,
+                "activeMinutes": 42.02,
+                "readGB": 0,
+                "writeGB": 1.66
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 0.54,
+                "peakMemoryGB": 0.76,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.09
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 0.45,
+                "peakMemoryGB": 0.79,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.14
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 0.34,
+                "peakMemoryGB": 0.75,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.3
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.22,
+                "peakMemoryGB": 0.54,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.17,
+                "peakMemoryGB": 0.35,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.1,
+                "peakMemoryGB": 0.22,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.01,
+                "peakMemoryGB": 0.02,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.01
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.01,
+                "peakMemoryGB": 0.1,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 0.01,
+                "peakMemoryGB": 0.1,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.01,
+                "peakMemoryGB": 0.08,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0,
+                "peakMemoryGB": 0.01,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0,
+                "peakMemoryGB": 0.01,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0,
+                "peakMemoryGB": 0.01,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "MSBuild",
+                "peakCores": 0.52
+              },
+              {
+                "name": "dotnet",
+                "peakCores": 0.32
+              },
+              {
+                "name": "rm",
+                "peakCores": 0.24
+              }
+            ],
             "repos": [
               {
                 "repository": "source-build-assets",
                 "cpuMinutes": 19.41,
                 "machineBusyPct": 81.8,
                 "otherCores": 1.74,
+                "peakMemoryGB": 6.1,
+                "readGB": 0,
+                "writeGB": 0.48,
                 "psiCpuSomePct": 49.1,
                 "contenders": {
                   "_compiler-server": 1.41
@@ -732736,6 +737339,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.01,
                 "machineBusyPct": 97.4,
                 "otherCores": 7.79,
+                "peakMemoryGB": 0.1,
+                "writeGB": 0,
                 "psiCpuSomePct": 70.5,
                 "contenders": {
                   "_vmr": 3.33,
@@ -732748,6 +737353,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.01,
                 "machineBusyPct": 97,
                 "otherCores": 7.76,
+                "peakMemoryGB": 0.08,
+                "writeGB": 0,
                 "psiCpuSomePct": 70,
                 "contenders": {
                   "_vmr": 3.32,
@@ -732760,6 +737367,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.22,
                 "machineBusyPct": 97.6,
                 "otherCores": 7.01,
+                "peakMemoryGB": 0.54,
+                "writeGB": 0.03,
                 "psiCpuSomePct": 70,
                 "contenders": {
                   "_vmr": 3.26,
@@ -732772,6 +737381,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.17,
                 "machineBusyPct": 97.9,
                 "otherCores": 7.2,
+                "peakMemoryGB": 0.35,
+                "writeGB": 0.03,
                 "psiCpuSomePct": 70.9,
                 "contenders": {
                   "_vmr": 3.31,
@@ -732784,6 +737395,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 20.32,
                 "machineBusyPct": 68.1,
                 "otherCores": 2.8,
+                "peakMemoryGB": 4.39,
+                "writeGB": 0.88,
                 "psiCpuSomePct": 23.1,
                 "contenders": {
                   "runtime": 2.05,
@@ -732795,6 +737408,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0,
                 "machineBusyPct": 98.7,
                 "otherCores": 7.9,
+                "peakMemoryGB": 0.01,
                 "psiCpuSomePct": 72.2,
                 "contenders": {
                   "_vmr": 3.35,
@@ -732807,6 +737421,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0,
                 "machineBusyPct": 98.7,
                 "otherCores": 7.9,
+                "peakMemoryGB": 0.01,
                 "psiCpuSomePct": 72.1,
                 "contenders": {
                   "_vmr": 3.35,
@@ -732819,6 +737434,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0,
                 "machineBusyPct": 98.8,
                 "otherCores": 7.9,
+                "peakMemoryGB": 0.01,
                 "psiCpuSomePct": 72.2,
                 "contenders": {
                   "_vmr": 3.35,
@@ -732831,6 +737447,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.01,
                 "machineBusyPct": 90.4,
                 "otherCores": 7.23,
+                "peakMemoryGB": 0.02,
+                "writeGB": 0,
                 "psiCpuSomePct": 43,
                 "contenders": {
                   "runtime": 2.88,
@@ -732843,6 +737461,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 77,
                 "machineBusyPct": 58.4,
                 "otherCores": 1.42,
+                "peakMemoryGB": 7.37,
+                "readGB": 0,
+                "writeGB": 8.59,
                 "psiCpuSomePct": 11.8,
                 "contenders": {
                   "fsharp": 0.85,
@@ -732854,6 +737475,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.01,
                 "machineBusyPct": 76.5,
                 "otherCores": 6.12,
+                "peakMemoryGB": 0.1,
+                "writeGB": 0,
                 "psiCpuSomePct": 26.9,
                 "contenders": {
                   "runtime": 3.66,
@@ -732866,6 +737489,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 3.37,
                 "machineBusyPct": 87.5,
                 "otherCores": 4.99,
+                "peakMemoryGB": 2.31,
+                "readGB": 0,
+                "writeGB": 0.3,
                 "psiCpuSomePct": 47.9,
                 "contenders": {
                   "_compiler-server": 3.92,
@@ -732878,6 +737504,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.54,
                 "machineBusyPct": 89.1,
                 "otherCores": 6.18,
+                "peakMemoryGB": 0.76,
+                "readGB": 0,
+                "writeGB": 0.08,
                 "psiCpuSomePct": 55.6,
                 "contenders": {
                   "roslyn": 3.04,
@@ -732890,6 +737519,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.1,
                 "machineBusyPct": 89.3,
                 "otherCores": 7.03,
+                "peakMemoryGB": 0.22,
+                "writeGB": 0,
                 "psiCpuSomePct": 60.1,
                 "contenders": {
                   "roslyn": 2.61,
@@ -732902,6 +737533,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.34,
                 "machineBusyPct": 68.6,
                 "otherCores": 4.89,
+                "peakMemoryGB": 0.75,
+                "writeGB": 0.21,
                 "psiCpuSomePct": 26.2,
                 "contenders": {
                   "_compiler-server": 3.45,
@@ -732914,6 +737547,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.45,
                 "machineBusyPct": 51,
                 "otherCores": 3.19,
+                "peakMemoryGB": 0.79,
+                "writeGB": 0.13,
                 "psiCpuSomePct": 12.8,
                 "contenders": {
                   "_compiler-server": 2.05,
@@ -732926,6 +737561,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 8.71,
                 "machineBusyPct": 66.9,
                 "otherCores": 1.25,
+                "peakMemoryGB": 5.1,
+                "readGB": 0,
+                "writeGB": 2.93,
                 "psiCpuSomePct": 29.4,
                 "contenders": {
                   "_compiler-server": 1.03
@@ -732936,6 +737574,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 15.74,
                 "machineBusyPct": 46.7,
                 "otherCores": 0.21,
+                "peakMemoryGB": 3.04,
+                "readGB": 0,
+                "writeGB": 4.76,
                 "psiCpuSomePct": 16.9,
                 "contenders": {}
               }
@@ -733451,27 +738092,239 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "CentOS Stream 10 (Coughlan)",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 165,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.8,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 16.6,
+            "runnablePeak": 57,
+            "blockedPeak": 3,
+            "memDirtyPeakGB": 1.44,
+            "diskQueuePeak": 28.3,
+            "psiCpuSomePeakPct": 76,
+            "psiMemorySomePeakPct": 0.2,
+            "psiMemoryFullPeakPct": 0.2,
+            "psiIoSomePeakPct": 19.4,
+            "psiIoFullPeakPct": 18.7,
+            "cgroupMemoryPeakGB": 19,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 41.08,
             "cpuBusyAvgPct": 59,
             "cpuSaturatedPct": 20.1,
+            "cpuOversubscribedPct": 45.6,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 10.83,
+            "memAvailableMinGB": 20.52,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 6023,
+            "diskReadGB": 0.91,
+            "diskWriteGB": 31.07,
             "diskBusyPeakPct": 45.6,
-            "psiMemoryFullPeakPct": 0.2,
-            "psiIoFullPeakPct": 18.7,
+            "diskFreeMinGB": 42.75,
             "unattributedCpuMinutes": 8.39,
             "compilerServerCpuMinutes": 25.48,
             "otherProcessesCpuMinutes": 0.15,
+            "samplerCpuMinutes": 0.05,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 75.65,
+                "peakMemoryGB": 7.51,
+                "activeMinutes": 24,
+                "readGB": 0,
+                "writeGB": 8.64
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 25.48,
+                "peakMemoryGB": 3.16,
+                "activeMinutes": 41.08,
+                "readGB": 0,
+                "writeGB": 0.64
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 23.45,
+                "peakMemoryGB": 3.19,
+                "activeMinutes": 6.75,
+                "readGB": 0.01,
+                "writeGB": 6.36
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 19.4,
+                "peakMemoryGB": 4.12,
+                "activeMinutes": 7.25,
+                "readGB": 0,
+                "writeGB": 0.89
+              },
+              {
+                "name": "source-build-assets",
+                "cpuMinutes": 19.29,
+                "peakMemoryGB": 5.94,
+                "activeMinutes": 3.75,
+                "readGB": 0,
+                "writeGB": 0.47
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 9.88,
+                "peakMemoryGB": 4.79,
+                "activeMinutes": 2.5,
+                "readGB": 0,
+                "writeGB": 2.89
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 5.77,
+                "peakMemoryGB": 1.58,
+                "activeMinutes": 41.08,
+                "readGB": 0.14,
+                "writeGB": 8.53
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 3.26,
+                "peakMemoryGB": 2.54,
+                "activeMinutes": 1.75,
+                "readGB": 0,
+                "writeGB": 0.3
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 0.88,
+                "peakMemoryGB": 1.27,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.25
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 0.59,
+                "peakMemoryGB": 1.11,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.46
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 0.53,
+                "peakMemoryGB": 0.87,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.09
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.23,
+                "peakMemoryGB": 0.53,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.18
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.15,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 41.08,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.13,
+                "peakMemoryGB": 0.3,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.12,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.11,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.11,
+                "peakMemoryGB": 0.36,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.11,
+                "peakMemoryGB": 0.29,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.1,
+                "peakMemoryGB": 0.24,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.1,
+                "peakMemoryGB": 0.35,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.1,
+                "peakMemoryGB": 0.24,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.09,
+                "peakMemoryGB": 0.24,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.22
+              }
+            ],
             "repos": [
               {
                 "repository": "source-build-assets",
                 "cpuMinutes": 19.29,
                 "machineBusyPct": 77.9,
                 "otherCores": 1.27,
+                "peakMemoryGB": 5.94,
+                "readGB": 0,
+                "writeGB": 0.46,
                 "psiCpuSomePct": 43,
                 "contenders": {
                   "_compiler-server": 1.07
@@ -733482,6 +738335,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.13,
                 "machineBusyPct": 61.7,
                 "otherCores": 4.74,
+                "peakMemoryGB": 0.3,
+                "writeGB": 0,
                 "psiCpuSomePct": 29.6,
                 "contenders": {
                   "_vmr": 1.96,
@@ -733494,6 +738349,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.11,
                 "machineBusyPct": 84.7,
                 "otherCores": 6.48,
+                "peakMemoryGB": 0.29,
+                "writeGB": 0.09,
                 "psiCpuSomePct": 45.6,
                 "contenders": {
                   "_vmr": 2.39,
@@ -733506,6 +738363,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.11,
                 "machineBusyPct": 85.8,
                 "otherCores": 6.64,
+                "peakMemoryGB": 0.25,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 46.1,
                 "contenders": {
                   "_vmr": 2.37,
@@ -733518,6 +738377,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.11,
                 "machineBusyPct": 85.5,
                 "otherCores": 6.6,
+                "peakMemoryGB": 0.36,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 45.9,
                 "contenders": {
                   "_vmr": 2.37,
@@ -733530,6 +738391,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.09,
                 "machineBusyPct": 84.8,
                 "otherCores": 6.54,
+                "peakMemoryGB": 0.24,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 45.6,
                 "contenders": {
                   "_vmr": 2.39,
@@ -733542,6 +738405,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.12,
                 "machineBusyPct": 85.8,
                 "otherCores": 6.63,
+                "peakMemoryGB": 0.25,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 46.1,
                 "contenders": {
                   "_vmr": 2.37,
@@ -733554,6 +738419,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 19.4,
                 "machineBusyPct": 67,
                 "otherCores": 2.72,
+                "peakMemoryGB": 4.12,
+                "readGB": 0,
+                "writeGB": 0.87,
                 "psiCpuSomePct": 30.3,
                 "contenders": {
                   "runtime": 1.87,
@@ -733565,6 +738433,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.1,
                 "machineBusyPct": 85.7,
                 "otherCores": 6.66,
+                "peakMemoryGB": 0.24,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 46,
                 "contenders": {
                   "_vmr": 2.37,
@@ -733577,6 +738447,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.1,
                 "machineBusyPct": 85.5,
                 "otherCores": 6.62,
+                "peakMemoryGB": 0.35,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 45.9,
                 "contenders": {
                   "_vmr": 2.37,
@@ -733589,6 +738461,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.23,
                 "machineBusyPct": 89.4,
                 "otherCores": 6.44,
+                "peakMemoryGB": 0.53,
+                "writeGB": 0.12,
                 "psiCpuSomePct": 46,
                 "contenders": {
                   "_vmr": 2,
@@ -733601,6 +738475,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 75.65,
                 "machineBusyPct": 58.2,
                 "otherCores": 1.51,
+                "peakMemoryGB": 7.51,
+                "readGB": 0,
+                "writeGB": 8.63,
                 "psiCpuSomePct": 26,
                 "contenders": {
                   "fsharp": 0.8,
@@ -733624,6 +738501,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.1,
                 "machineBusyPct": 85.2,
                 "otherCores": 6.69,
+                "peakMemoryGB": 0.24,
+                "readGB": 0,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 59.2,
                 "contenders": {
                   "roslyn": 2.47,
@@ -733636,6 +738516,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 3.26,
                 "machineBusyPct": 84.8,
                 "otherCores": 4.86,
+                "peakMemoryGB": 2.54,
+                "readGB": 0,
+                "writeGB": 0.29,
                 "psiCpuSomePct": 49.9,
                 "contenders": {
                   "_compiler-server": 3.68,
@@ -733648,6 +738531,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.53,
                 "machineBusyPct": 84.3,
                 "otherCores": 5.81,
+                "peakMemoryGB": 0.87,
+                "readGB": 0,
+                "writeGB": 0.08,
                 "psiCpuSomePct": 54.7,
                 "contenders": {
                   "roslyn": 3,
@@ -733660,6 +738546,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.59,
                 "machineBusyPct": 69.2,
                 "otherCores": 4.36,
+                "peakMemoryGB": 1.11,
+                "readGB": 0,
+                "writeGB": 0.36,
                 "psiCpuSomePct": 32.6,
                 "contenders": {
                   "_compiler-server": 3.42,
@@ -733671,6 +738560,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.88,
                 "machineBusyPct": 51.3,
                 "otherCores": 2.42,
+                "peakMemoryGB": 1.27,
+                "writeGB": 0.24,
                 "psiCpuSomePct": 23.8,
                 "contenders": {
                   "_compiler-server": 1.87
@@ -733681,6 +738572,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 9.88,
                 "machineBusyPct": 61.6,
                 "otherCores": 1.22,
+                "peakMemoryGB": 4.79,
+                "readGB": 0,
+                "writeGB": 2.89,
                 "psiCpuSomePct": 34.5,
                 "contenders": {
                   "_compiler-server": 0.8
@@ -733691,6 +738585,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 23.45,
                 "machineBusyPct": 47.6,
                 "otherCores": 0.27,
+                "peakMemoryGB": 3.19,
+                "readGB": 0.01,
+                "writeGB": 6.34,
                 "psiCpuSomePct": 26.4,
                 "contenders": {}
               }
@@ -734213,27 +739110,247 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "CentOS Stream 10 (Coughlan)",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 163,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.4,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 20.8,
+            "runnablePeak": 45,
+            "blockedPeak": 1,
+            "memDirtyPeakGB": 1.38,
+            "diskQueuePeak": 27.4,
+            "psiCpuSomePeakPct": 82.9,
+            "psiMemorySomePeakPct": 0.2,
+            "psiMemoryFullPeakPct": 0.2,
+            "psiIoSomePeakPct": 22.9,
+            "psiIoFullPeakPct": 22.9,
+            "cgroupMemoryPeakGB": 20.16,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 40.6,
             "cpuBusyAvgPct": 58.8,
             "cpuSaturatedPct": 18.5,
+            "cpuOversubscribedPct": 37.6,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 9.4,
+            "memAvailableMinGB": 21.95,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 5785,
+            "diskReadGB": 0.01,
+            "diskWriteGB": 31.31,
             "diskBusyPeakPct": 31.4,
-            "psiMemoryFullPeakPct": 0.2,
-            "psiIoFullPeakPct": 22.9,
+            "diskFreeMinGB": 41.36,
             "unattributedCpuMinutes": 2,
             "compilerServerCpuMinutes": 26.32,
             "otherProcessesCpuMinutes": 2.96,
+            "samplerCpuMinutes": 0.08,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 77.59,
+                "peakMemoryGB": 7.26,
+                "activeMinutes": 36.35,
+                "readGB": 0,
+                "writeGB": 8.59
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 26.32,
+                "peakMemoryGB": 3.53,
+                "activeMinutes": 40.6,
+                "readGB": 0,
+                "writeGB": 0.64
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 22.05,
+                "peakMemoryGB": 3.48,
+                "activeMinutes": 6.25,
+                "readGB": 0,
+                "writeGB": 8.57
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 20.71,
+                "peakMemoryGB": 4.25,
+                "activeMinutes": 7.75,
+                "readGB": 0,
+                "writeGB": 0.83
+              },
+              {
+                "name": "source-build-assets",
+                "cpuMinutes": 19.48,
+                "peakMemoryGB": 5.85,
+                "activeMinutes": 3.75,
+                "readGB": 0,
+                "writeGB": 0.49
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 9.04,
+                "peakMemoryGB": 4.8,
+                "activeMinutes": 2.25,
+                "readGB": 0,
+                "writeGB": 3.04
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 4.92,
+                "peakMemoryGB": 1.53,
+                "activeMinutes": 40.6,
+                "readGB": 0,
+                "writeGB": 5.52
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 3.12,
+                "peakMemoryGB": 2.25,
+                "activeMinutes": 1.75,
+                "readGB": 0,
+                "writeGB": 0.29
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 2.96,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 40.6,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 0.71,
+                "peakMemoryGB": 0.99,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.23
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 0.52,
+                "peakMemoryGB": 0.79,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.09
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 0.51,
+                "peakMemoryGB": 0.81,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.31
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.23,
+                "peakMemoryGB": 0.48,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.18
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.14,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.13,
+                "peakMemoryGB": 0.34,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.11,
+                "peakMemoryGB": 0.33,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.1,
+                "peakMemoryGB": 0.22,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.1,
+                "peakMemoryGB": 0.32,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.09,
+                "peakMemoryGB": 0.21,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.09,
+                "peakMemoryGB": 0.21,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.08,
+                "peakMemoryGB": 0.21,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.07,
+                "peakMemoryGB": 0.21,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "MSBuild",
+                "peakCores": 0.7
+              },
+              {
+                "name": "dotnet",
+                "peakCores": 0.32
+              },
+              {
+                "name": "rm",
+                "peakCores": 0.16
+              }
+            ],
             "repos": [
               {
                 "repository": "source-build-assets",
                 "cpuMinutes": 19.48,
                 "machineBusyPct": 81.6,
                 "otherCores": 1.51,
+                "peakMemoryGB": 5.85,
+                "readGB": 0,
+                "writeGB": 0.48,
                 "psiCpuSomePct": 47.4,
                 "contenders": {
                   "_compiler-server": 1.15
@@ -734244,6 +739361,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.14,
                 "machineBusyPct": 70.6,
                 "otherCores": 5.47,
+                "peakMemoryGB": 0.26,
+                "writeGB": 0,
                 "psiCpuSomePct": 31.8,
                 "contenders": {
                   "_vmr": 2.15,
@@ -734256,6 +739375,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.11,
                 "machineBusyPct": 88.5,
                 "otherCores": 6.83,
+                "peakMemoryGB": 0.33,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 47.2,
                 "contenders": {
                   "_vmr": 2.06,
@@ -734268,6 +739389,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.13,
                 "machineBusyPct": 88.6,
                 "otherCores": 6.85,
+                "peakMemoryGB": 0.34,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 47.5,
                 "contenders": {
                   "_vmr": 2.01,
@@ -734280,6 +739403,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 20.71,
                 "machineBusyPct": 67.7,
                 "otherCores": 2.78,
+                "peakMemoryGB": 4.25,
+                "writeGB": 0.76,
                 "psiCpuSomePct": 21.9,
                 "contenders": {
                   "runtime": 2.02,
@@ -734291,6 +739416,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.1,
                 "machineBusyPct": 88.5,
                 "otherCores": 6.82,
+                "peakMemoryGB": 0.22,
+                "writeGB": 0.08,
                 "psiCpuSomePct": 47,
                 "contenders": {
                   "_vmr": 2.09,
@@ -734303,6 +739430,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.08,
                 "machineBusyPct": 88.5,
                 "otherCores": 6.84,
+                "peakMemoryGB": 0.21,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 46.7,
                 "contenders": {
                   "_vmr": 2.12,
@@ -734315,6 +739444,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.09,
                 "machineBusyPct": 88.6,
                 "otherCores": 6.92,
+                "peakMemoryGB": 0.21,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 47.5,
                 "contenders": {
                   "_vmr": 2.01,
@@ -734327,6 +739458,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.1,
                 "machineBusyPct": 88.6,
                 "otherCores": 6.87,
+                "peakMemoryGB": 0.32,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 47.3,
                 "contenders": {
                   "_vmr": 2.04,
@@ -734339,6 +739472,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.09,
                 "machineBusyPct": 88.6,
                 "otherCores": 6.92,
+                "peakMemoryGB": 0.21,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 47.6,
                 "contenders": {
                   "_vmr": 2,
@@ -734351,6 +739486,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.23,
                 "machineBusyPct": 90.9,
                 "otherCores": 6.64,
+                "peakMemoryGB": 0.48,
+                "writeGB": 0.11,
                 "psiCpuSomePct": 49.7,
                 "contenders": {
                   "runtime": 1.95,
@@ -734363,6 +739500,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 77.59,
                 "machineBusyPct": 57.6,
                 "otherCores": 1.41,
+                "peakMemoryGB": 7.26,
+                "readGB": 0,
+                "writeGB": 8.58,
                 "psiCpuSomePct": 11.5,
                 "contenders": {
                   "fsharp": 0.84,
@@ -734386,6 +739526,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.07,
                 "machineBusyPct": 89.6,
                 "otherCores": 7.11,
+                "peakMemoryGB": 0.21,
+                "readGB": 0,
+                "writeGB": 0,
                 "psiCpuSomePct": 59.1,
                 "contenders": {
                   "roslyn": 2.52,
@@ -734398,6 +739541,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.52,
                 "machineBusyPct": 86.2,
                 "otherCores": 5.92,
+                "peakMemoryGB": 0.79,
+                "writeGB": 0.07,
                 "psiCpuSomePct": 51.3,
                 "contenders": {
                   "roslyn": 2.95,
@@ -734410,6 +739555,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 3.12,
                 "machineBusyPct": 81.6,
                 "otherCores": 4.73,
+                "peakMemoryGB": 2.25,
+                "readGB": 0,
+                "writeGB": 0.27,
                 "psiCpuSomePct": 41.7,
                 "contenders": {
                   "_compiler-server": 3.52,
@@ -734422,6 +739570,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.51,
                 "machineBusyPct": 70.4,
                 "otherCores": 4.72,
+                "peakMemoryGB": 0.81,
+                "writeGB": 0.15,
                 "psiCpuSomePct": 28.8,
                 "contenders": {
                   "_compiler-server": 3.76,
@@ -734434,6 +739584,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.71,
                 "machineBusyPct": 54.3,
                 "otherCores": 3.18,
+                "peakMemoryGB": 0.99,
+                "writeGB": 0.19,
                 "psiCpuSomePct": 13.2,
                 "contenders": {
                   "_compiler-server": 2.15,
@@ -734446,6 +739598,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 9.04,
                 "machineBusyPct": 64.7,
                 "otherCores": 1.18,
+                "peakMemoryGB": 4.8,
+                "readGB": 0,
+                "writeGB": 3.01,
                 "psiCpuSomePct": 27.4,
                 "contenders": {
                   "_compiler-server": 0.95
@@ -734456,6 +739611,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 22.05,
                 "machineBusyPct": 45.3,
                 "otherCores": 0.09,
+                "peakMemoryGB": 3.48,
+                "readGB": 0,
+                "writeGB": 8.56,
                 "psiCpuSomePct": 11.8,
                 "contenders": {}
               }
@@ -735006,27 +740164,223 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Fedora Linux 43 (Container Image)",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 171,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.3,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 20,
+            "runnablePeak": 35,
+            "blockedPeak": 1,
+            "memDirtyPeakGB": 1.28,
+            "diskQueuePeak": 24.9,
+            "psiCpuSomePeakPct": 74.5,
+            "psiMemorySomePeakPct": 0.1,
+            "psiMemoryFullPeakPct": 0.1,
+            "psiIoSomePeakPct": 12.8,
+            "psiIoFullPeakPct": 11.6,
+            "cgroupMemoryPeakGB": 19.31,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 42.63,
             "cpuBusyAvgPct": 58.6,
             "cpuSaturatedPct": 20.5,
+            "cpuOversubscribedPct": 42.8,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 9.95,
+            "memAvailableMinGB": 21.4,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 3724,
+            "diskReadGB": 0,
+            "diskWriteGB": 27.79,
             "diskBusyPeakPct": 23.5,
-            "psiMemoryFullPeakPct": 0.1,
-            "psiIoFullPeakPct": 11.6,
+            "diskFreeMinGB": 43.97,
             "unattributedCpuMinutes": 2.4,
             "compilerServerCpuMinutes": 28.05,
             "otherProcessesCpuMinutes": 2.92,
+            "samplerCpuMinutes": 0.08,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 82.29,
+                "peakMemoryGB": 7.2,
+                "activeMinutes": 24.75,
+                "readGB": 0,
+                "writeGB": 8.25
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 28.05,
+                "peakMemoryGB": 3.59,
+                "activeMinutes": 42.63,
+                "readGB": 0,
+                "writeGB": 0.64
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 22.79,
+                "peakMemoryGB": 3.09,
+                "activeMinutes": 6.25,
+                "readGB": 0,
+                "writeGB": 7.24
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 20.89,
+                "peakMemoryGB": 4.5,
+                "activeMinutes": 7.75,
+                "readGB": 0,
+                "writeGB": 0.83
+              },
+              {
+                "name": "source-build-assets",
+                "cpuMinutes": 20.01,
+                "peakMemoryGB": 5.8,
+                "activeMinutes": 4,
+                "readGB": 0,
+                "writeGB": 0.49
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 10.48,
+                "peakMemoryGB": 4.66,
+                "activeMinutes": 3.75,
+                "readGB": 0,
+                "writeGB": 2.24
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 4.88,
+                "peakMemoryGB": 1.48,
+                "activeMinutes": 42.63,
+                "readGB": 0,
+                "writeGB": 5.75
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 3.35,
+                "peakMemoryGB": 2.33,
+                "activeMinutes": 1.75,
+                "readGB": 0,
+                "writeGB": 0.26
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 2.92,
+                "peakMemoryGB": 0.23,
+                "activeMinutes": 42.63,
+                "readGB": 0,
+                "writeGB": 2.58
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 0.56,
+                "peakMemoryGB": 0.88,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.05
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 0.44,
+                "peakMemoryGB": 0.69,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.08
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 0.28,
+                "peakMemoryGB": 0.6,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.19
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.18,
+                "peakMemoryGB": 0.42,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.17,
+                "peakMemoryGB": 0.38,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.16,
+                "peakMemoryGB": 0.28,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.12,
+                "peakMemoryGB": 0.24,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.02,
+                "peakMemoryGB": 0.1,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 0.02,
+                "peakMemoryGB": 0.1,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0,
+                "peakMemoryGB": 0,
+                "activeMinutes": 38.63,
+                "readGB": 0,
+                "writeGB": 0
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "MSBuild",
+                "peakCores": 0.87
+              },
+              {
+                "name": "dotnet",
+                "peakCores": 0.32
+              },
+              {
+                "name": "rm",
+                "peakCores": 0.14
+              }
+            ],
             "repos": [
               {
                 "repository": "source-build-assets",
                 "cpuMinutes": 20.01,
                 "machineBusyPct": 83.1,
                 "otherCores": 1.7,
+                "peakMemoryGB": 5.8,
+                "readGB": 0,
+                "writeGB": 0.48,
                 "psiCpuSomePct": 47.9,
                 "contenders": {
                   "_compiler-server": 1.41
@@ -735037,6 +740391,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0,
                 "machineBusyPct": 47.2,
                 "otherCores": 3.77,
+                "peakMemoryGB": 0,
                 "psiCpuSomePct": 12.4,
                 "contenders": {
                   "_vmr": 2.65,
@@ -735049,6 +740404,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.18,
                 "machineBusyPct": 98.5,
                 "otherCores": 7.26,
+                "peakMemoryGB": 0.42,
+                "writeGB": 0.03,
                 "psiCpuSomePct": 69.5,
                 "contenders": {
                   "_vmr": 2.85,
@@ -735109,6 +740466,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 20.89,
                 "machineBusyPct": 68.4,
                 "otherCores": 2.82,
+                "peakMemoryGB": 4.5,
+                "readGB": 0,
+                "writeGB": 0.82,
                 "psiCpuSomePct": 22.8,
                 "contenders": {
                   "runtime": 2.07,
@@ -735120,6 +740480,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.16,
                 "machineBusyPct": 98.7,
                 "otherCores": 7.31,
+                "peakMemoryGB": 0.28,
+                "writeGB": 0.03,
                 "psiCpuSomePct": 70.1,
                 "contenders": {
                   "_vmr": 2.88,
@@ -735132,6 +740494,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.17,
                 "machineBusyPct": 99.6,
                 "otherCores": 7.31,
+                "peakMemoryGB": 0.38,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 73.6,
                 "contenders": {
                   "_vmr": 3,
@@ -735144,6 +740508,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.02,
                 "machineBusyPct": 91.3,
                 "otherCores": 7.29,
+                "peakMemoryGB": 0.1,
+                "writeGB": 0,
                 "psiCpuSomePct": 41.6,
                 "contenders": {
                   "runtime": 2.28,
@@ -735156,6 +740522,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 82.29,
                 "machineBusyPct": 58.6,
                 "otherCores": 1.38,
+                "peakMemoryGB": 7.2,
+                "readGB": 0,
+                "writeGB": 8.24,
                 "psiCpuSomePct": 11.2,
                 "contenders": {
                   "fsharp": 0.83,
@@ -735167,6 +740536,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.02,
                 "machineBusyPct": 82,
                 "otherCores": 6.55,
+                "peakMemoryGB": 0.1,
+                "writeGB": 0,
                 "psiCpuSomePct": 29.4,
                 "contenders": {
                   "runtime": 3.91,
@@ -735179,6 +740550,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.56,
                 "machineBusyPct": 88.6,
                 "otherCores": 6.1,
+                "peakMemoryGB": 0.88,
+                "writeGB": 0.03,
                 "psiCpuSomePct": 53.3,
                 "contenders": {
                   "roslyn": 2.99,
@@ -735191,6 +740564,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 3.35,
                 "machineBusyPct": 87.1,
                 "otherCores": 4.99,
+                "peakMemoryGB": 2.33,
+                "writeGB": 0.24,
                 "psiCpuSomePct": 48.1,
                 "contenders": {
                   "_compiler-server": 3.9,
@@ -735203,6 +740578,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.12,
                 "machineBusyPct": 87.8,
                 "otherCores": 6.88,
+                "peakMemoryGB": 0.24,
+                "readGB": 0,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 54,
                 "contenders": {
                   "roslyn": 2.46,
@@ -735215,6 +740593,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.28,
                 "machineBusyPct": 69.7,
                 "otherCores": 5.1,
+                "peakMemoryGB": 0.6,
+                "writeGB": 0.13,
                 "psiCpuSomePct": 25.2,
                 "contenders": {
                   "_compiler-server": 3.4,
@@ -735227,6 +740607,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.44,
                 "machineBusyPct": 50.8,
                 "otherCores": 3.2,
+                "peakMemoryGB": 0.69,
+                "writeGB": 0.07,
                 "psiCpuSomePct": 13.3,
                 "contenders": {
                   "_compiler-server": 1.97,
@@ -735239,6 +740621,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 10.48,
                 "machineBusyPct": 45.8,
                 "otherCores": 0.72,
+                "peakMemoryGB": 4.66,
+                "writeGB": 2.24,
                 "psiCpuSomePct": 16.8,
                 "contenders": {
                   "_compiler-server": 0.61
@@ -735249,6 +740633,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 22.79,
                 "machineBusyPct": 46.6,
                 "otherCores": 0.1,
+                "peakMemoryGB": 3.09,
+                "readGB": 0,
+                "writeGB": 6.79,
                 "psiCpuSomePct": 12.9,
                 "contenders": {}
               }
@@ -735785,27 +741172,235 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Fedora Linux 43 (Container Image)",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 166,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.4,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 15.7,
+            "runnablePeak": 38,
+            "blockedPeak": 5,
+            "memDirtyPeakGB": 1.51,
+            "diskQueuePeak": 65.1,
+            "psiCpuSomePeakPct": 84.3,
+            "psiMemorySomePeakPct": 0.3,
+            "psiMemoryFullPeakPct": 0.3,
+            "psiIoSomePeakPct": 30.9,
+            "psiIoFullPeakPct": 30.8,
+            "cgroupMemoryPeakGB": 21.41,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 41.28,
             "cpuBusyAvgPct": 57.2,
             "cpuSaturatedPct": 18.2,
+            "cpuOversubscribedPct": 43,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 9.87,
+            "memAvailableMinGB": 21.49,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 3851,
+            "diskReadGB": 0.31,
+            "diskWriteGB": 32.83,
             "diskBusyPeakPct": 65.4,
-            "psiMemoryFullPeakPct": 0.3,
-            "psiIoFullPeakPct": 30.8,
+            "diskFreeMinGB": 40.33,
             "unattributedCpuMinutes": 2.08,
             "compilerServerCpuMinutes": 26.6,
             "otherProcessesCpuMinutes": 0.16,
+            "samplerCpuMinutes": 0.06,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 76.56,
+                "peakMemoryGB": 7.5,
+                "activeMinutes": 24,
+                "readGB": 0,
+                "writeGB": 8.33
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 26.6,
+                "peakMemoryGB": 3.84,
+                "activeMinutes": 41.28,
+                "readGB": 0.17,
+                "writeGB": 0.64
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 22.65,
+                "peakMemoryGB": 3.63,
+                "activeMinutes": 8.03,
+                "readGB": 0.02,
+                "writeGB": 6.25
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 19.9,
+                "peakMemoryGB": 3.93,
+                "activeMinutes": 7.25,
+                "readGB": 0,
+                "writeGB": 1
+              },
+              {
+                "name": "source-build-assets",
+                "cpuMinutes": 18.95,
+                "peakMemoryGB": 5.71,
+                "activeMinutes": 3.75,
+                "readGB": 0,
+                "writeGB": 0.47
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 9.7,
+                "peakMemoryGB": 5.06,
+                "activeMinutes": 2.5,
+                "readGB": 0.05,
+                "writeGB": 2.82
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 6.75,
+                "peakMemoryGB": 1.72,
+                "activeMinutes": 41.28,
+                "readGB": 0,
+                "writeGB": 12
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 2.98,
+                "peakMemoryGB": 2.24,
+                "activeMinutes": 1.5,
+                "readGB": 0.04,
+                "writeGB": 0.28
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 0.57,
+                "peakMemoryGB": 1.01,
+                "activeMinutes": 0.5,
+                "readGB": 0.01,
+                "writeGB": 0.22
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 0.56,
+                "peakMemoryGB": 0.96,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.1
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 0.41,
+                "peakMemoryGB": 0.89,
+                "activeMinutes": 0.5,
+                "readGB": 0.01,
+                "writeGB": 0.31
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.2,
+                "peakMemoryGB": 0.36,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.15
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.19,
+                "peakMemoryGB": 0.44,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.08
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.16,
+                "peakMemoryGB": 0.1,
+                "activeMinutes": 41.28,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.13,
+                "peakMemoryGB": 0.38,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.13,
+                "peakMemoryGB": 0.26,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.12,
+                "peakMemoryGB": 0.41,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.11,
+                "peakMemoryGB": 0.37,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.11,
+                "peakMemoryGB": 0.24,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.11,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.1,
+                "peakMemoryGB": 0.36,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.03
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.23
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.08
+              }
+            ],
             "repos": [
               {
                 "repository": "source-build-assets",
                 "cpuMinutes": 18.95,
                 "machineBusyPct": 79.7,
                 "otherCores": 1.49,
+                "peakMemoryGB": 5.71,
+                "readGB": 0,
+                "writeGB": 0.46,
                 "psiCpuSomePct": 45.3,
                 "contenders": {
                   "_compiler-server": 1.27
@@ -735816,6 +741411,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.2,
                 "machineBusyPct": 60.8,
                 "otherCores": 4.47,
+                "peakMemoryGB": 0.36,
+                "writeGB": 0.04,
                 "psiCpuSomePct": 31.7,
                 "contenders": {
                   "_vmr": 1.5,
@@ -735828,6 +741425,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.13,
                 "machineBusyPct": 91.4,
                 "otherCores": 6.92,
+                "peakMemoryGB": 0.26,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 54.8,
                 "contenders": {
                   "_vmr": 1.95,
@@ -735840,6 +741439,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.13,
                 "machineBusyPct": 91.2,
                 "otherCores": 6.94,
+                "peakMemoryGB": 0.38,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 53.7,
                 "contenders": {
                   "_vmr": 2,
@@ -735852,6 +741453,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 19.9,
                 "machineBusyPct": 68,
                 "otherCores": 2.69,
+                "peakMemoryGB": 3.93,
+                "readGB": 0,
+                "writeGB": 0.91,
                 "psiCpuSomePct": 22.1,
                 "contenders": {
                   "runtime": 1.99,
@@ -735863,6 +741467,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.11,
                 "machineBusyPct": 91.2,
                 "otherCores": 7,
+                "peakMemoryGB": 0.24,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 53.7,
                 "contenders": {
                   "_vmr": 2,
@@ -735875,6 +741481,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.11,
                 "machineBusyPct": 92,
                 "otherCores": 6.94,
+                "peakMemoryGB": 0.25,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 58,
                 "contenders": {
                   "_vmr": 1.81,
@@ -735887,6 +741495,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.11,
                 "machineBusyPct": 91.5,
                 "otherCores": 6.97,
+                "peakMemoryGB": 0.37,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 55.4,
                 "contenders": {
                   "_vmr": 1.93,
@@ -735899,6 +741509,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.12,
                 "machineBusyPct": 91.8,
                 "otherCores": 6.93,
+                "peakMemoryGB": 0.41,
+                "writeGB": 0.1,
                 "psiCpuSomePct": 56.7,
                 "contenders": {
                   "_vmr": 1.87,
@@ -735911,6 +741523,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.1,
                 "machineBusyPct": 91.3,
                 "otherCores": 7.01,
+                "peakMemoryGB": 0.36,
+                "writeGB": 0.01,
                 "psiCpuSomePct": 54.2,
                 "contenders": {
                   "_vmr": 1.98,
@@ -735935,6 +741549,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 76.56,
                 "machineBusyPct": 56.9,
                 "otherCores": 1.37,
+                "peakMemoryGB": 7.5,
+                "readGB": 0,
+                "writeGB": 8.32,
                 "psiCpuSomePct": 10.9,
                 "contenders": {
                   "fsharp": 0.82,
@@ -735958,6 +741575,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.19,
                 "machineBusyPct": 84.8,
                 "otherCores": 6.39,
+                "peakMemoryGB": 0.44,
+                "readGB": 0,
+                "writeGB": 0.04,
                 "psiCpuSomePct": 48.5,
                 "contenders": {
                   "roslyn": 2.39,
@@ -735970,6 +741590,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.56,
                 "machineBusyPct": 88.3,
                 "otherCores": 6.06,
+                "peakMemoryGB": 0.96,
+                "writeGB": 0.06,
                 "psiCpuSomePct": 53.1,
                 "contenders": {
                   "roslyn": 2.89,
@@ -735982,6 +741604,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.98,
                 "machineBusyPct": 85.8,
                 "otherCores": 5.08,
+                "peakMemoryGB": 2.24,
+                "readGB": 0.03,
+                "writeGB": 0.27,
                 "psiCpuSomePct": 46.5,
                 "contenders": {
                   "_compiler-server": 3.81,
@@ -735994,6 +741619,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.41,
                 "machineBusyPct": 65.6,
                 "otherCores": 4.31,
+                "peakMemoryGB": 0.89,
+                "readGB": 0.01,
+                "writeGB": 0.3,
                 "psiCpuSomePct": 27,
                 "contenders": {
                   "_compiler-server": 3.52,
@@ -736006,6 +741634,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.57,
                 "machineBusyPct": 54.3,
                 "otherCores": 3.43,
+                "peakMemoryGB": 1.01,
+                "readGB": 0.01,
+                "writeGB": 0.17,
                 "psiCpuSomePct": 13.7,
                 "contenders": {
                   "_compiler-server": 2.34,
@@ -736018,6 +741649,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 9.7,
                 "machineBusyPct": 61.1,
                 "otherCores": 1.12,
+                "peakMemoryGB": 5.06,
+                "readGB": 0.05,
+                "writeGB": 2.78,
                 "psiCpuSomePct": 25.1,
                 "contenders": {
                   "_compiler-server": 0.85
@@ -736028,6 +741662,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 22.65,
                 "machineBusyPct": 44.4,
                 "otherCores": 0.14,
+                "peakMemoryGB": 3.63,
+                "readGB": 0.02,
+                "writeGB": 5.93,
                 "psiCpuSomePct": 11.9,
                 "contenders": {}
               }
@@ -736557,27 +742194,235 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Ubuntu 24.04.5 LTS",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 181,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.4,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 19.6,
+            "runnablePeak": 47,
+            "blockedPeak": 6,
+            "memDirtyPeakGB": 1.38,
+            "diskQueuePeak": 37.5,
+            "psiCpuSomePeakPct": 80.8,
+            "psiMemorySomePeakPct": 0,
+            "psiMemoryFullPeakPct": 0,
+            "psiIoSomePeakPct": 15.4,
+            "psiIoFullPeakPct": 13.7,
+            "cgroupMemoryPeakGB": 19.55,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 45.2,
             "cpuBusyAvgPct": 59.1,
             "cpuSaturatedPct": 21,
+            "cpuOversubscribedPct": 41.5,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 9.7,
+            "memAvailableMinGB": 21.65,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 3699,
+            "diskReadGB": 0,
+            "diskWriteGB": 33.01,
             "diskBusyPeakPct": 39.3,
-            "psiMemoryFullPeakPct": 0,
-            "psiIoFullPeakPct": 13.7,
+            "diskFreeMinGB": 43.6,
             "unattributedCpuMinutes": 2.27,
             "compilerServerCpuMinutes": 28.12,
             "otherProcessesCpuMinutes": 0.2,
+            "samplerCpuMinutes": 0.06,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 97.59,
+                "peakMemoryGB": 7.62,
+                "activeMinutes": 27,
+                "readGB": 0,
+                "writeGB": 8.81
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 28.12,
+                "peakMemoryGB": 3.77,
+                "activeMinutes": 45.2,
+                "readGB": 0,
+                "writeGB": 0.64
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 22.69,
+                "peakMemoryGB": 3.46,
+                "activeMinutes": 7.25,
+                "readGB": 0,
+                "writeGB": 6.97
+              },
+              {
+                "name": "source-build-assets",
+                "cpuMinutes": 20.13,
+                "peakMemoryGB": 5.68,
+                "activeMinutes": 4,
+                "readGB": 0,
+                "writeGB": 0.47
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 20.08,
+                "peakMemoryGB": 4.03,
+                "activeMinutes": 40.95,
+                "readGB": 0,
+                "writeGB": 0.84
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 10.04,
+                "peakMemoryGB": 4.61,
+                "activeMinutes": 2.5,
+                "readGB": 0,
+                "writeGB": 2.8
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 6.36,
+                "peakMemoryGB": 1.75,
+                "activeMinutes": 45.2,
+                "readGB": 0,
+                "writeGB": 10.78
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 3.09,
+                "peakMemoryGB": 2.41,
+                "activeMinutes": 1.5,
+                "readGB": 0,
+                "writeGB": 0.29
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 0.76,
+                "peakMemoryGB": 1.17,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.24
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 0.48,
+                "peakMemoryGB": 0.86,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.34
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.4,
+                "peakMemoryGB": 1.06,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.09
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 0.4,
+                "peakMemoryGB": 0.61,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.08
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.29,
+                "peakMemoryGB": 0.4,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.24,
+                "peakMemoryGB": 0.55,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.18
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.2,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 45.2,
+                "readGB": 0,
+                "writeGB": 0.01
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.13,
+                "peakMemoryGB": 0.38,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.13,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.12,
+                "peakMemoryGB": 0.34,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.12,
+                "peakMemoryGB": 0.36,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.12,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.11,
+                "peakMemoryGB": 0.37,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.23
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.08
+              }
+            ],
             "repos": [
               {
                 "repository": "source-build-assets",
                 "cpuMinutes": 20.13,
                 "machineBusyPct": 81,
                 "otherCores": 1.57,
+                "peakMemoryGB": 5.68,
+                "readGB": 0,
+                "writeGB": 0.46,
                 "psiCpuSomePct": 46,
                 "contenders": {
                   "_compiler-server": 1.38
@@ -736588,6 +742433,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.29,
                 "machineBusyPct": 55.7,
                 "otherCores": 3.75,
+                "peakMemoryGB": 0.4,
+                "writeGB": 0.06,
                 "psiCpuSomePct": 27.3,
                 "contenders": {
                   "_vmr": 1.42,
@@ -736611,6 +742458,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.12,
                 "machineBusyPct": 92.4,
                 "otherCores": 7.04,
+                "peakMemoryGB": 0.25,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 57.4,
                 "contenders": {
                   "_vmr": 1.93,
@@ -736623,6 +742472,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.13,
                 "machineBusyPct": 92.2,
                 "otherCores": 7,
+                "peakMemoryGB": 0.38,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 56.6,
                 "contenders": {
                   "_vmr": 1.91,
@@ -736635,6 +742486,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.13,
                 "machineBusyPct": 92.3,
                 "otherCores": 7.02,
+                "peakMemoryGB": 0.25,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 57,
                 "contenders": {
                   "_vmr": 1.92,
@@ -736647,6 +742500,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.12,
                 "machineBusyPct": 92.7,
                 "otherCores": 7.03,
+                "peakMemoryGB": 0.36,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 58.4,
                 "contenders": {
                   "_vmr": 1.96,
@@ -736659,6 +742514,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 20.08,
                 "machineBusyPct": 68.6,
                 "otherCores": 2.87,
+                "peakMemoryGB": 4.03,
+                "writeGB": 0.77,
                 "psiCpuSomePct": 23.8,
                 "contenders": {
                   "runtime": 2.12,
@@ -736670,6 +742527,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.12,
                 "machineBusyPct": 92.9,
                 "otherCores": 7.01,
+                "peakMemoryGB": 0.34,
+                "writeGB": 0.11,
                 "psiCpuSomePct": 59.1,
                 "contenders": {
                   "_vmr": 1.98,
@@ -736682,6 +742541,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.11,
                 "machineBusyPct": 92.7,
                 "otherCores": 7.05,
+                "peakMemoryGB": 0.37,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 58.4,
                 "contenders": {
                   "_vmr": 1.96,
@@ -736694,6 +742555,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.24,
                 "machineBusyPct": 89,
                 "otherCores": 6.23,
+                "peakMemoryGB": 0.55,
+                "writeGB": 0.15,
                 "psiCpuSomePct": 44.1,
                 "contenders": {
                   "runtime": 2.07,
@@ -736706,6 +742569,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 97.59,
                 "machineBusyPct": 60.8,
                 "otherCores": 1.25,
+                "peakMemoryGB": 7.62,
+                "readGB": 0,
+                "writeGB": 8.81,
                 "psiCpuSomePct": 10.8,
                 "contenders": {
                   "fsharp": 0.74,
@@ -736729,6 +742595,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 3.09,
                 "machineBusyPct": 87.3,
                 "otherCores": 5.1,
+                "peakMemoryGB": 2.41,
+                "writeGB": 0.29,
                 "psiCpuSomePct": 52.3,
                 "contenders": {
                   "_compiler-server": 3.95,
@@ -736740,6 +742608,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.4,
                 "machineBusyPct": 84.9,
                 "otherCores": 5.4,
+                "peakMemoryGB": 1.06,
+                "writeGB": 0.08,
                 "psiCpuSomePct": 53.9,
                 "contenders": {
                   "roslyn": 2.51,
@@ -736752,6 +742622,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.4,
                 "machineBusyPct": 88.6,
                 "otherCores": 6.36,
+                "peakMemoryGB": 0.61,
+                "readGB": 0,
+                "writeGB": 0.07,
                 "psiCpuSomePct": 54.6,
                 "contenders": {
                   "roslyn": 2.97,
@@ -736764,6 +742637,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.48,
                 "machineBusyPct": 70.7,
                 "otherCores": 4.78,
+                "peakMemoryGB": 0.86,
+                "writeGB": 0.21,
                 "psiCpuSomePct": 31.8,
                 "contenders": {
                   "_compiler-server": 3.94,
@@ -736775,6 +742650,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.76,
                 "machineBusyPct": 51,
                 "otherCores": 2.7,
+                "peakMemoryGB": 1.17,
+                "writeGB": 0.22,
                 "psiCpuSomePct": 13.5,
                 "contenders": {
                   "_compiler-server": 1.99,
@@ -736787,6 +742664,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 10.04,
                 "machineBusyPct": 61.1,
                 "otherCores": 1.12,
+                "peakMemoryGB": 4.61,
+                "writeGB": 2.79,
                 "psiCpuSomePct": 23,
                 "contenders": {
                   "_compiler-server": 0.82
@@ -736797,6 +742676,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 22.69,
                 "machineBusyPct": 40.5,
                 "otherCores": 0.12,
+                "peakMemoryGB": 3.46,
+                "readGB": 0,
+                "writeGB": 6.96,
                 "psiCpuSomePct": 9.6,
                 "contenders": {}
               }
@@ -737056,27 +742938,247 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Ubuntu 24.04.5 LTS",
+            "arch": "arm64",
             "cpuCount": 2,
             "samples": 411,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.8,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 14.3,
+            "runnablePeak": 42,
+            "blockedPeak": 3,
+            "memDirtyPeakGB": 1.3,
+            "diskQueuePeak": 87.8,
+            "psiCpuSomePeakPct": 100,
+            "psiMemorySomePeakPct": 11.6,
+            "psiMemoryFullPeakPct": 10.2,
+            "psiIoSomePeakPct": 68.7,
+            "psiIoFullPeakPct": 65,
+            "cgroupMemoryPeakGB": 11.61,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 102.57,
             "cpuBusyAvgPct": 89.6,
             "cpuSaturatedPct": 65.3,
+            "cpuOversubscribedPct": 89.5,
             "memTotalGB": 15.59,
             "memUsedPeakGB": 7.51,
+            "memAvailableMinGB": 8.08,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 6853,
+            "diskReadGB": 2.35,
+            "diskWriteGB": 34.37,
             "diskBusyPeakPct": 90.5,
-            "psiMemoryFullPeakPct": 10.2,
-            "psiIoFullPeakPct": 65,
+            "diskFreeMinGB": 52.93,
             "unattributedCpuMinutes": 2.8,
             "compilerServerCpuMinutes": 25.1,
             "otherProcessesCpuMinutes": 0.07,
+            "samplerCpuMinutes": 0.07,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 80.71,
+                "peakMemoryGB": 4.37,
+                "activeMinutes": 63,
+                "readGB": 1.03,
+                "writeGB": 8.67
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 25.1,
+                "peakMemoryGB": 1.71,
+                "activeMinutes": 102.57,
+                "readGB": 0.23,
+                "writeGB": 0.64
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 22.36,
+                "peakMemoryGB": 2.51,
+                "activeMinutes": 13.5,
+                "readGB": 0.1,
+                "writeGB": 7.02
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 20.12,
+                "peakMemoryGB": 3.58,
+                "activeMinutes": 18,
+                "readGB": 0.07,
+                "writeGB": 0.9
+              },
+              {
+                "name": "source-build-assets",
+                "cpuMinutes": 13.9,
+                "peakMemoryGB": 3.63,
+                "activeMinutes": 9.5,
+                "readGB": 0.01,
+                "writeGB": 0.47
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 8.16,
+                "peakMemoryGB": 3.56,
+                "activeMinutes": 5.75,
+                "readGB": 0.06,
+                "writeGB": 2.85
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 4.37,
+                "peakMemoryGB": 1.13,
+                "activeMinutes": 102.57,
+                "readGB": 0.74,
+                "writeGB": 10.73
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 2.09,
+                "peakMemoryGB": 1.64,
+                "activeMinutes": 5,
+                "readGB": 0.06,
+                "writeGB": 0.37
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 0.84,
+                "peakMemoryGB": 0.67,
+                "activeMinutes": 1,
+                "readGB": 0.01,
+                "writeGB": 0.24
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 0.83,
+                "peakMemoryGB": 0.63,
+                "activeMinutes": 1.75,
+                "readGB": 0,
+                "writeGB": 0.14
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 0.54,
+                "peakMemoryGB": 0.54,
+                "activeMinutes": 1,
+                "readGB": 0.01,
+                "writeGB": 0.32
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 0.41,
+                "peakMemoryGB": 0.53,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 0.09
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 0.29,
+                "peakMemoryGB": 0.35,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.15
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.25,
+                "peakMemoryGB": 0.54,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.18
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.16,
+                "peakMemoryGB": 0.32,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.12,
+                "peakMemoryGB": 0.31,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.12,
+                "peakMemoryGB": 0.38,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.03
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.12,
+                "peakMemoryGB": 0.41,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.16
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.12,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.12,
+                "peakMemoryGB": 0.37,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.1,
+                "peakMemoryGB": 0.32,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.02
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.07,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 102.57,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 0.02,
+                "peakMemoryGB": 0.14,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.01
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.09
+              }
+            ],
             "repos": [
               {
                 "repository": "source-build-assets",
                 "cpuMinutes": 13.9,
                 "machineBusyPct": 95.2,
                 "otherCores": 0.43,
+                "peakMemoryGB": 3.63,
+                "readGB": 0.01,
+                "writeGB": 0.46,
                 "psiCpuSomePct": 68.7,
                 "contenders": {
                   "_compiler-server": 0.36
@@ -737087,6 +743189,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.29,
                 "machineBusyPct": 92.1,
                 "otherCores": 1.33,
+                "peakMemoryGB": 0.35,
+                "readGB": 0,
+                "writeGB": 0.11,
                 "psiCpuSomePct": 57,
                 "contenders": {
                   "_vmr": 1.02,
@@ -737098,6 +743203,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.12,
                 "machineBusyPct": 100,
                 "otherCores": 1.75,
+                "peakMemoryGB": 0.31,
+                "readGB": 0,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 97.2,
                 "contenders": {
                   "_vmr": 0.56,
@@ -737109,6 +743217,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.12,
                 "machineBusyPct": 100,
                 "otherCores": 1.7,
+                "peakMemoryGB": 0.25,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 97.3,
                 "contenders": {
                   "_vmr": 0.46,
@@ -737121,6 +743231,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.12,
                 "machineBusyPct": 100,
                 "otherCores": 1.66,
+                "peakMemoryGB": 0.37,
+                "readGB": 0,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 97.3,
                 "contenders": {
                   "_vmr": 0.39,
@@ -737133,6 +743246,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 20.12,
                 "machineBusyPct": 99.4,
                 "otherCores": 0.87,
+                "peakMemoryGB": 3.58,
+                "readGB": 0.07,
+                "writeGB": 0.89,
                 "psiCpuSomePct": 83.1,
                 "contenders": {
                   "runtime": 0.64
@@ -737143,6 +743259,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.16,
                 "machineBusyPct": 100,
                 "otherCores": 1.69,
+                "peakMemoryGB": 0.32,
+                "readGB": 0,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 98.6,
                 "contenders": {
                   "fsharp": 0.54,
@@ -737155,6 +743274,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.12,
                 "machineBusyPct": 100,
                 "otherCores": 1.63,
+                "peakMemoryGB": 0.38,
+                "readGB": 0,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 98.8,
                 "contenders": {
                   "fsharp": 0.6,
@@ -737167,6 +743289,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.1,
                 "machineBusyPct": 100,
                 "otherCores": 1.65,
+                "peakMemoryGB": 0.32,
+                "readGB": 0,
+                "writeGB": 0.02,
                 "psiCpuSomePct": 97,
                 "contenders": {
                   "fsharp": 0.75,
@@ -737179,6 +743304,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.12,
                 "machineBusyPct": 100,
                 "otherCores": 1.6,
+                "peakMemoryGB": 0.41,
+                "writeGB": 0.13,
                 "psiCpuSomePct": 97.1,
                 "contenders": {
                   "fsharp": 0.75,
@@ -737191,6 +743318,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 80.71,
                 "machineBusyPct": 90.3,
                 "otherCores": 0.52,
+                "peakMemoryGB": 4.37,
+                "readGB": 1.03,
+                "writeGB": 8.67,
                 "psiCpuSomePct": 39,
                 "contenders": {
                   "fsharp": 0.31
@@ -737201,6 +743331,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.25,
                 "machineBusyPct": 100,
                 "otherCores": 1.65,
+                "peakMemoryGB": 0.54,
+                "writeGB": 0.14,
                 "psiCpuSomePct": 98.5,
                 "contenders": {
                   "runtime": 0.69,
@@ -737212,6 +743344,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.02,
                 "machineBusyPct": 99.9,
                 "otherCores": 1.98,
+                "peakMemoryGB": 0.14,
+                "writeGB": 0,
                 "psiCpuSomePct": 97.7,
                 "contenders": {
                   "runtime": 0.93,
@@ -737224,6 +743358,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.09,
                 "machineBusyPct": 94.8,
                 "otherCores": 1.48,
+                "peakMemoryGB": 1.64,
+                "readGB": 0.06,
+                "writeGB": 0.37,
                 "psiCpuSomePct": 75,
                 "contenders": {
                   "_compiler-server": 1.16
@@ -737234,6 +743371,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.83,
                 "machineBusyPct": 98.3,
                 "otherCores": 1.52,
+                "peakMemoryGB": 0.63,
+                "readGB": 0,
+                "writeGB": 0.14,
                 "psiCpuSomePct": 95.7,
                 "contenders": {
                   "roslyn": 0.62,
@@ -737245,6 +743385,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.41,
                 "machineBusyPct": 96.4,
                 "otherCores": 1.48,
+                "peakMemoryGB": 0.53,
+                "readGB": 0,
+                "writeGB": 0.08,
                 "psiCpuSomePct": 94,
                 "contenders": {
                   "roslyn": 0.58,
@@ -737256,6 +743399,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.54,
                 "machineBusyPct": 95.5,
                 "otherCores": 1.49,
+                "peakMemoryGB": 0.54,
+                "readGB": 0.01,
+                "writeGB": 0.28,
                 "psiCpuSomePct": 41.5,
                 "contenders": {
                   "_compiler-server": 1.33
@@ -737266,6 +743412,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.84,
                 "machineBusyPct": 91.2,
                 "otherCores": 1.04,
+                "peakMemoryGB": 0.67,
+                "readGB": 0.01,
+                "writeGB": 0.24,
                 "psiCpuSomePct": 53.6,
                 "contenders": {
                   "_compiler-server": 0.91
@@ -737276,6 +743425,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 8.16,
                 "machineBusyPct": 90.3,
                 "otherCores": 0.43,
+                "peakMemoryGB": 3.56,
+                "readGB": 0.06,
+                "writeGB": 2.83,
                 "psiCpuSomePct": 49.4,
                 "contenders": {
                   "_compiler-server": 0.34
@@ -737286,6 +743438,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 22.36,
                 "machineBusyPct": 84.9,
                 "otherCores": 0.05,
+                "peakMemoryGB": 2.51,
+                "readGB": 0.1,
+                "writeGB": 7.01,
                 "psiCpuSomePct": 35.9,
                 "contenders": {}
               }
@@ -737757,24 +743912,114 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "macOS 15.7.9",
+            "arch": "x64",
             "cpuCount": 4,
             "samples": 250,
             "intervalSeconds": 15,
             "complete": true,
+            "load1mPeak": 21,
+            "durationMinutes": 62.36,
             "cpuBusyAvgPct": 89.6,
             "cpuSaturatedPct": 67.4,
             "memTotalGB": 14,
             "memUsedPeakGB": 8.92,
+            "memAvailableMinGB": 5.08,
             "swapUsedPeakGB": 0.84,
+            "swapInGB": 0.48,
+            "swapOutGB": 1.02,
+            "majorFaults": 3246079,
+            "diskFreeMinGB": 169.73,
             "unattributedCpuMinutes": 28.76,
             "compilerServerCpuMinutes": 17.55,
             "otherProcessesCpuMinutes": 70.48,
+            "samplerCpuMinutes": 0.14,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 100.7,
+                "peakMemoryGB": 7.65,
+                "activeMinutes": 57.61
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 70.48,
+                "peakMemoryGB": 5.2,
+                "activeMinutes": 62.36
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 17.55,
+                "peakMemoryGB": 1.7,
+                "activeMinutes": 47
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 2.84,
+                "peakMemoryGB": 0.84,
+                "activeMinutes": 2.5
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 2.42,
+                "peakMemoryGB": 0.52,
+                "activeMinutes": 62.36
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.6,
+                "peakMemoryGB": 0.22,
+                "activeMinutes": 0.75
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.35,
+                "peakMemoryGB": 0.2,
+                "activeMinutes": 0.75
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "mds_stores",
+                "peakCores": 1.05
+              },
+              {
+                "name": "provjobd2593227800",
+                "peakCores": 0.49
+              },
+              {
+                "name": "WeatherWidget",
+                "peakCores": 0.25
+              },
+              {
+                "name": "mds",
+                "peakCores": 0.21
+              },
+              {
+                "name": "mdworker_shared",
+                "peakCores": 0.17
+              },
+              {
+                "name": "STExtractionService.privileged",
+                "peakCores": 0.15
+              },
+              {
+                "name": "Agent.Worker",
+                "peakCores": 0.14
+              },
+              {
+                "name": "fseventsd",
+                "peakCores": 0.12
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 2.84,
                 "machineBusyPct": 97.3,
                 "otherCores": 2.66,
+                "peakMemoryGB": 0.84,
                 "contenders": {
                   "_other": 1.14,
                   "_compiler-server": 0.76,
@@ -737786,6 +744031,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.6,
                 "machineBusyPct": 98.4,
                 "otherCores": 3.12,
+                "peakMemoryGB": 0.22,
                 "contenders": {
                   "_other": 0.9,
                   "_compiler-server": 0.71,
@@ -737797,6 +744043,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.35,
                 "machineBusyPct": 98.5,
                 "otherCores": 3.44,
+                "peakMemoryGB": 0.2,
                 "contenders": {
                   "command-line-api": 0.88,
                   "_other": 0.87,
@@ -737808,6 +744055,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 100.7,
                 "machineBusyPct": 90.7,
                 "otherCores": 1.87,
+                "peakMemoryGB": 7.65,
                 "contenders": {
                   "_other": 1.15,
                   "_unattributed": 0.45,
@@ -738012,24 +744260,114 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "macOS 15.7.9",
+            "arch": "x64",
             "cpuCount": 4,
             "samples": 204,
             "intervalSeconds": 15,
             "complete": true,
+            "load1mPeak": 18.2,
+            "durationMinutes": 51,
             "cpuBusyAvgPct": 88.5,
             "cpuSaturatedPct": 62.7,
             "memTotalGB": 14,
             "memUsedPeakGB": 8.86,
+            "memAvailableMinGB": 5.14,
             "swapUsedPeakGB": 0.78,
+            "swapInGB": 0.47,
+            "swapOutGB": 0.9,
+            "majorFaults": 3276362,
+            "diskFreeMinGB": 169.59,
             "unattributedCpuMinutes": 22.45,
             "compilerServerCpuMinutes": 14.95,
             "otherProcessesCpuMinutes": 55.86,
+            "samplerCpuMinutes": 0.1,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 82.68,
+                "peakMemoryGB": 7.92,
+                "activeMinutes": 47.5
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 55.86,
+                "peakMemoryGB": 5.08,
+                "activeMinutes": 51
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 14.95,
+                "peakMemoryGB": 1.75,
+                "activeMinutes": 44.25
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 2.02,
+                "peakMemoryGB": 0.8,
+                "activeMinutes": 1.5
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 1.85,
+                "peakMemoryGB": 0.51,
+                "activeMinutes": 51
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.44,
+                "peakMemoryGB": 0.28,
+                "activeMinutes": 0.5
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.26,
+                "peakMemoryGB": 0.28,
+                "activeMinutes": 0.5
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "mds_stores",
+                "peakCores": 0.84
+              },
+              {
+                "name": "provjobd1389423674",
+                "peakCores": 0.65
+              },
+              {
+                "name": "mds",
+                "peakCores": 0.24
+              },
+              {
+                "name": "mdworker_shared",
+                "peakCores": 0.16
+              },
+              {
+                "name": "WeatherWidget",
+                "peakCores": 0.16
+              },
+              {
+                "name": "fseventsd",
+                "peakCores": 0.09
+              },
+              {
+                "name": "trustd",
+                "peakCores": 0.08
+              },
+              {
+                "name": "launchd",
+                "peakCores": 0.07
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 2.02,
                 "machineBusyPct": 94.9,
                 "otherCores": 2.34,
+                "peakMemoryGB": 0.8,
                 "contenders": {
                   "_other": 0.87,
                   "_compiler-server": 0.79,
@@ -738041,6 +744379,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.44,
                 "machineBusyPct": 96.6,
                 "otherCores": 3.05,
+                "peakMemoryGB": 0.28,
                 "contenders": {
                   "_compiler-server": 0.77,
                   "_other": 0.77,
@@ -738052,6 +744391,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.26,
                 "machineBusyPct": 97.4,
                 "otherCores": 3.37,
+                "peakMemoryGB": 0.28,
                 "contenders": {
                   "command-line-api": 0.93,
                   "_compiler-server": 0.8,
@@ -738063,6 +744403,7 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 82.68,
                 "machineBusyPct": 89.7,
                 "otherCores": 1.85,
+                "peakMemoryGB": 7.92,
                 "contenders": {
                   "_other": 1.13,
                   "_unattributed": 0.43,
@@ -738343,27 +744684,251 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Ubuntu 24.04.5 LTS",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 244,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 0.9,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 59.1,
+            "runnablePeak": 94,
+            "blockedPeak": 14,
+            "memDirtyPeakGB": 1.09,
+            "diskQueuePeak": 66.4,
+            "psiCpuSomePeakPct": 99.8,
+            "psiMemorySomePeakPct": 2.5,
+            "psiMemoryFullPeakPct": 1.4,
+            "psiIoSomePeakPct": 42.1,
+            "psiIoFullPeakPct": 30.5,
+            "cgroupMemoryPeakGB": 27.9,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 60.95,
             "cpuBusyAvgPct": 67.4,
             "cpuSaturatedPct": 39.8,
+            "cpuOversubscribedPct": 55.8,
             "memTotalGB": 31.35,
             "memUsedPeakGB": 21.75,
+            "memAvailableMinGB": 9.6,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 14603,
+            "diskReadGB": 5.55,
+            "diskWriteGB": 115.99,
             "diskBusyPeakPct": 63.1,
-            "psiMemoryFullPeakPct": 1.4,
-            "psiIoFullPeakPct": 30.5,
+            "diskFreeMinGB": 32.68,
             "unattributedCpuMinutes": 5.59,
             "compilerServerCpuMinutes": 85.02,
             "otherProcessesCpuMinutes": 0.55,
+            "samplerCpuMinutes": 0.1,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 126.03,
+                "peakMemoryGB": 17.02,
+                "activeMinutes": 45.25,
+                "readGB": 1.96,
+                "writeGB": 22.26
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 85.02,
+                "peakMemoryGB": 6.67,
+                "activeMinutes": 60.95,
+                "readGB": 0.96,
+                "writeGB": 2.42
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 39.62,
+                "peakMemoryGB": 8.37,
+                "activeMinutes": 59.2,
+                "readGB": 0.4,
+                "writeGB": 15.98
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 21.8,
+                "peakMemoryGB": 4.05,
+                "activeMinutes": 59.95,
+                "readGB": 0.1,
+                "writeGB": 6.77
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 16.01,
+                "peakMemoryGB": 5.64,
+                "activeMinutes": 6.5,
+                "readGB": 0.52,
+                "writeGB": 18.82
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 15.18,
+                "peakMemoryGB": 5.29,
+                "activeMinutes": 5.75,
+                "readGB": 0.12,
+                "writeGB": 5.85
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 4.14,
+                "peakMemoryGB": 1.3,
+                "activeMinutes": 60.95,
+                "readGB": 0.05,
+                "writeGB": 6.12
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 2.87,
+                "peakMemoryGB": 1.76,
+                "activeMinutes": 59.45,
+                "readGB": 0.01,
+                "writeGB": 4.25
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 2.79,
+                "peakMemoryGB": 1.9,
+                "activeMinutes": 59.95,
+                "readGB": 0.21,
+                "writeGB": 6.46
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 2.17,
+                "peakMemoryGB": 1.54,
+                "activeMinutes": 1,
+                "readGB": 0,
+                "writeGB": 8.93
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 1.75,
+                "peakMemoryGB": 1.37,
+                "activeMinutes": 1.5,
+                "readGB": 0.01,
+                "writeGB": 5.35
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 1.72,
+                "peakMemoryGB": 1.41,
+                "activeMinutes": 4.25,
+                "readGB": 0.01,
+                "writeGB": 0.81
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 1.11,
+                "peakMemoryGB": 1.27,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 1.74
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.57,
+                "peakMemoryGB": 0.64,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 1.77
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.55,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 60.95,
+                "readGB": 0,
+                "writeGB": 0
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 0.46,
+                "peakMemoryGB": 0.72,
+                "activeMinutes": 1,
+                "readGB": 0,
+                "writeGB": 0.48
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.27,
+                "peakMemoryGB": 0.28,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.52
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 0.25,
+                "peakMemoryGB": 0.42,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.39
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.25,
+                "peakMemoryGB": 0.29,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.34
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.22,
+                "peakMemoryGB": 0.39,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.24
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.15,
+                "peakMemoryGB": 0.25,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.24
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.14,
+                "peakMemoryGB": 0.35,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.19
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 0.1,
+                "peakMemoryGB": 0.22,
+                "activeMinutes": 0.5,
+                "readGB": 0,
+                "writeGB": 0.09
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.58
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.32
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 2.17,
                 "machineBusyPct": 55.9,
                 "otherCores": 1.84,
+                "peakMemoryGB": 1.54,
+                "readGB": 0,
+                "writeGB": 8.89,
                 "psiCpuSomePct": 19,
                 "contenders": {
                   "_compiler-server": 1.47
@@ -738374,6 +744939,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.72,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.59,
+                "peakMemoryGB": 1.41,
+                "readGB": 0.01,
+                "writeGB": 0.8,
                 "psiCpuSomePct": 93.3,
                 "contenders": {
                   "_compiler-server": 3.31,
@@ -738386,6 +744954,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.14,
                 "machineBusyPct": 99.2,
                 "otherCores": 7.57,
+                "peakMemoryGB": 0.35,
+                "writeGB": 0.18,
                 "psiCpuSomePct": 85.1,
                 "contenders": {
                   "msbuild": 0.97,
@@ -738398,6 +744968,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.57,
                 "machineBusyPct": 99.6,
                 "otherCores": 7.28,
+                "peakMemoryGB": 0.64,
+                "writeGB": 1.73,
                 "psiCpuSomePct": 87.2,
                 "contenders": {
                   "_compiler-server": 1.41,
@@ -738410,6 +744982,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.15,
                 "machineBusyPct": 99.4,
                 "otherCores": 7.65,
+                "peakMemoryGB": 0.25,
+                "writeGB": 0.23,
                 "psiCpuSomePct": 86.7,
                 "contenders": {
                   "_compiler-server": 1.11,
@@ -738422,6 +744996,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.22,
                 "machineBusyPct": 99.5,
                 "otherCores": 7.58,
+                "peakMemoryGB": 0.39,
+                "writeGB": 0.23,
                 "psiCpuSomePct": 86.9,
                 "contenders": {
                   "msbuild": 1.21,
@@ -738434,6 +745010,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.79,
                 "machineBusyPct": 99.7,
                 "otherCores": 7.49,
+                "peakMemoryGB": 1.9,
+                "readGB": 0.21,
+                "writeGB": 6.45,
                 "psiCpuSomePct": 91.7,
                 "contenders": {
                   "_compiler-server": 3.79,
@@ -738446,6 +745025,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 21.8,
                 "machineBusyPct": 92.1,
                 "otherCores": 6.19,
+                "peakMemoryGB": 4.05,
+                "readGB": 0.1,
+                "writeGB": 6.74,
                 "psiCpuSomePct": 74,
                 "contenders": {
                   "_compiler-server": 2.27,
@@ -738458,6 +745040,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.27,
                 "machineBusyPct": 99.5,
                 "otherCores": 7.57,
+                "peakMemoryGB": 0.28,
+                "writeGB": 0.5,
                 "psiCpuSomePct": 86.8,
                 "contenders": {
                   "msbuild": 1.32,
@@ -738470,6 +745054,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.25,
                 "machineBusyPct": 99.4,
                 "otherCores": 7.51,
+                "peakMemoryGB": 0.42,
+                "writeGB": 0.37,
                 "psiCpuSomePct": 86.9,
                 "contenders": {
                   "_compiler-server": 1.18,
@@ -738482,6 +745068,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.25,
                 "machineBusyPct": 99.5,
                 "otherCores": 7.6,
+                "peakMemoryGB": 0.29,
+                "writeGB": 0.33,
                 "psiCpuSomePct": 86.8,
                 "contenders": {
                   "msbuild": 1.31,
@@ -738494,6 +745082,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.87,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.24,
+                "peakMemoryGB": 1.76,
+                "readGB": 0.01,
+                "writeGB": 4.25,
                 "psiCpuSomePct": 94.1,
                 "contenders": {
                   "_compiler-server": 3.59,
@@ -738506,6 +745097,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.46,
                 "machineBusyPct": 100,
                 "otherCores": 7.52,
+                "peakMemoryGB": 0.72,
+                "writeGB": 0.44,
                 "psiCpuSomePct": 92.6,
                 "contenders": {
                   "_compiler-server": 3.18,
@@ -738518,6 +745111,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 126.03,
                 "machineBusyPct": 72.8,
                 "otherCores": 3.04,
+                "peakMemoryGB": 17.02,
+                "readGB": 1.96,
+                "writeGB": 22.25,
                 "psiCpuSomePct": 36.1,
                 "contenders": {
                   "_compiler-server": 1.45,
@@ -738530,6 +745126,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 39.62,
                 "machineBusyPct": 98.2,
                 "otherCores": 5.14,
+                "peakMemoryGB": 8.37,
+                "readGB": 0.4,
+                "writeGB": 15.9,
                 "psiCpuSomePct": 84.8,
                 "contenders": {
                   "_compiler-server": 2.73,
@@ -738542,6 +745141,8 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.1,
                 "machineBusyPct": 100,
                 "otherCores": 7.86,
+                "peakMemoryGB": 0.22,
+                "writeGB": 0.09,
                 "psiCpuSomePct": 98.4,
                 "contenders": {
                   "_compiler-server": 3.19,
@@ -738554,6 +745155,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.75,
                 "machineBusyPct": 78.3,
                 "otherCores": 5.25,
+                "peakMemoryGB": 1.37,
+                "readGB": 0.01,
+                "writeGB": 5.24,
                 "psiCpuSomePct": 44,
                 "contenders": {
                   "_compiler-server": 4.13,
@@ -738566,6 +745170,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.11,
                 "machineBusyPct": 78.6,
                 "otherCores": 4.09,
+                "peakMemoryGB": 1.27,
+                "readGB": 0,
+                "writeGB": 1.33,
                 "psiCpuSomePct": 43.5,
                 "contenders": {
                   "efcore": 2.38,
@@ -738577,6 +745184,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 15.18,
                 "machineBusyPct": 43.3,
                 "otherCores": 0.81,
+                "peakMemoryGB": 5.29,
+                "readGB": 0.12,
+                "writeGB": 5.82,
                 "psiCpuSomePct": 15.7,
                 "contenders": {
                   "_compiler-server": 0.66
@@ -738587,6 +745197,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 16.01,
                 "machineBusyPct": 46.8,
                 "otherCores": 1.26,
+                "peakMemoryGB": 5.64,
+                "readGB": 0.52,
+                "writeGB": 18.75,
                 "psiCpuSomePct": 31.8,
                 "contenders": {
                   "_compiler-server": 0.98
@@ -738783,27 +745396,123 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Azure Linux 4.0 (Container Image)",
+            "arch": "x64",
             "cpuCount": 4,
             "samples": 94,
             "intervalSeconds": 15,
             "complete": true,
+            "cpuIowaitAvgPct": 1.4,
+            "cpuStealAvgPct": 0,
+            "load1mPeak": 8.3,
+            "runnablePeak": 26,
+            "blockedPeak": 5,
+            "memDirtyPeakGB": 0.63,
+            "diskQueuePeak": 69.8,
+            "psiCpuSomePeakPct": 75.4,
+            "psiMemorySomePeakPct": 2,
+            "psiMemoryFullPeakPct": 1.8,
+            "psiIoSomePeakPct": 54.1,
+            "psiIoFullPeakPct": 43.2,
+            "cgroupMemoryPeakGB": 13.28,
+            "cgroupCpuThrottledPeakPct": 0,
+            "durationMinutes": 23.3,
             "cpuBusyAvgPct": 70.1,
             "cpuSaturatedPct": 25.8,
+            "cpuOversubscribedPct": 65.4,
             "memTotalGB": 15.63,
             "memUsedPeakGB": 10.94,
+            "memAvailableMinGB": 4.68,
             "swapUsedPeakGB": 0,
+            "swapInGB": 0,
+            "swapOutGB": 0,
+            "majorFaults": 5533,
+            "diskReadGB": 0.7,
+            "diskWriteGB": 15.83,
             "diskBusyPeakPct": 59.6,
-            "psiMemoryFullPeakPct": 1.8,
-            "psiIoFullPeakPct": 43.2,
+            "diskFreeMinGB": 78.73,
             "unattributedCpuMinutes": 1.27,
             "compilerServerCpuMinutes": 12.28,
             "otherProcessesCpuMinutes": 0.1,
+            "samplerCpuMinutes": 0.04,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 48.73,
+                "peakMemoryGB": 8.98,
+                "activeMinutes": 22.05,
+                "readGB": 0.36,
+                "writeGB": 9.32
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 12.28,
+                "peakMemoryGB": 1.86,
+                "activeMinutes": 23.3,
+                "readGB": 0.2,
+                "writeGB": 0.31
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 1.45,
+                "peakMemoryGB": 1.07,
+                "activeMinutes": 0.75,
+                "readGB": 0,
+                "writeGB": 2.1
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 0.95,
+                "peakMemoryGB": 0.8,
+                "activeMinutes": 23.3,
+                "readGB": 0.07,
+                "writeGB": 1.06
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.33,
+                "peakMemoryGB": 0.27,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 1.41
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.21,
+                "peakMemoryGB": 0.27,
+                "activeMinutes": 0.25,
+                "readGB": 0,
+                "writeGB": 0.23
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.1,
+                "peakMemoryGB": 0.05,
+                "activeMinutes": 23.3,
+                "readGB": 0,
+                "writeGB": 0
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "rm",
+                "peakCores": 0.09
+              },
+              {
+                "name": "MSBuild",
+                "peakCores": 0.08
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 1.45,
                 "machineBusyPct": 88.1,
                 "otherCores": 1.61,
+                "peakMemoryGB": 1.07,
+                "readGB": 0,
+                "writeGB": 2.04,
                 "psiCpuSomePct": 51,
                 "contenders": {
                   "_compiler-server": 1.33
@@ -738814,6 +745523,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.33,
                 "machineBusyPct": 85.2,
                 "otherCores": 2.54,
+                "peakMemoryGB": 0.27,
+                "readGB": 0,
+                "writeGB": 1.29,
                 "psiCpuSomePct": 40.2,
                 "contenders": {
                   "_compiler-server": 1.1,
@@ -738826,6 +745538,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.21,
                 "machineBusyPct": 85.4,
                 "otherCores": 2.85,
+                "peakMemoryGB": 0.27,
+                "readGB": 0,
+                "writeGB": 0.21,
                 "psiCpuSomePct": 40.3,
                 "contenders": {
                   "_compiler-server": 1.09,
@@ -738838,6 +745553,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 48.73,
                 "machineBusyPct": 69.4,
                 "otherCores": 0.55,
+                "peakMemoryGB": 8.98,
+                "readGB": 0.36,
+                "writeGB": 9.16,
                 "psiCpuSomePct": 16.8,
                 "contenders": {
                   "_compiler-server": 0.49
@@ -739117,24 +745835,259 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Microsoft Windows 10.0.26100",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 366,
             "intervalSeconds": 15,
             "complete": true,
+            "runnablePeak": 128,
+            "durationMinutes": 91.42,
             "cpuBusyAvgPct": 70.6,
             "cpuSaturatedPct": 46.2,
+            "cpuOversubscribedPct": 55.8,
             "memTotalGB": 32,
             "memUsedPeakGB": 15.66,
+            "memAvailableMinGB": 16.34,
+            "majorFaults": 448835,
+            "diskReadGB": 6.33,
+            "diskWriteGB": 117.98,
             "diskBusyPeakPct": 62.5,
+            "diskFreeMinGB": 30.61,
             "unattributedCpuMinutes": 145.26,
             "compilerServerCpuMinutes": 87.66,
             "otherProcessesCpuMinutes": 38.71,
+            "samplerCpuMinutes": 0.07,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 134.5,
+                "peakMemoryGB": 10.51,
+                "activeMinutes": 61,
+                "readGB": 15.86,
+                "writeGB": 8.37
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 87.66,
+                "peakMemoryGB": 4.02,
+                "activeMinutes": 89.42,
+                "readGB": 10.38,
+                "writeGB": 1.45
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 38.71,
+                "peakMemoryGB": 4.39,
+                "activeMinutes": 91.42,
+                "readGB": 2.06,
+                "writeGB": 1.31
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 24.89,
+                "peakMemoryGB": 5.39,
+                "activeMinutes": 14.5,
+                "readGB": 13.3,
+                "writeGB": 9.34
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 21.75,
+                "peakMemoryGB": 3.87,
+                "activeMinutes": 14.25,
+                "readGB": 16.4,
+                "writeGB": 11.38
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 20.04,
+                "peakMemoryGB": 3.7,
+                "activeMinutes": 17,
+                "readGB": 7.05,
+                "writeGB": 5.92
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 16.68,
+                "peakMemoryGB": 4.1,
+                "activeMinutes": 12.17,
+                "readGB": 22.46,
+                "writeGB": 13.49
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 6.96,
+                "peakMemoryGB": 2.82,
+                "activeMinutes": 6,
+                "readGB": 3.52,
+                "writeGB": 4.14
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 3.18,
+                "peakMemoryGB": 1.42,
+                "activeMinutes": 3.25,
+                "readGB": 4.91,
+                "writeGB": 2.53
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 2.66,
+                "peakMemoryGB": 1.24,
+                "activeMinutes": 6,
+                "readGB": 2.56,
+                "writeGB": 1.66
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 2.42,
+                "peakMemoryGB": 1.72,
+                "activeMinutes": 5.75,
+                "readGB": 2.92,
+                "writeGB": 2.75
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 2.08,
+                "peakMemoryGB": 1.06,
+                "activeMinutes": 5.5,
+                "readGB": 1.22,
+                "writeGB": 0.7
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 1.83,
+                "peakMemoryGB": 1.35,
+                "activeMinutes": 2.75,
+                "readGB": 1.72,
+                "writeGB": 0.96
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 1.72,
+                "peakMemoryGB": 1.39,
+                "activeMinutes": 91.42,
+                "readGB": 0.89,
+                "writeGB": 0.48
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 1.44,
+                "peakMemoryGB": 1.01,
+                "activeMinutes": 2.25,
+                "readGB": 3.06,
+                "writeGB": 1.54
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 1.39,
+                "peakMemoryGB": 1.26,
+                "activeMinutes": 0.75,
+                "readGB": 1.93,
+                "writeGB": 0.83
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 1.12,
+                "peakMemoryGB": 0.9,
+                "activeMinutes": 1.5,
+                "readGB": 1.69,
+                "writeGB": 0.8
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.78,
+                "peakMemoryGB": 0.64,
+                "activeMinutes": 1.25,
+                "readGB": 2.1,
+                "writeGB": 1.02
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.3,
+                "peakMemoryGB": 0.37,
+                "activeMinutes": 0.5,
+                "readGB": 0.81,
+                "writeGB": 0.37
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.29,
+                "peakMemoryGB": 0.41,
+                "activeMinutes": 0.5,
+                "readGB": 0.42,
+                "writeGB": 0.13
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.28,
+                "peakMemoryGB": 0.32,
+                "activeMinutes": 0.5,
+                "readGB": 0.42,
+                "writeGB": 0.11
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.23,
+                "peakMemoryGB": 0.41,
+                "activeMinutes": 0.5,
+                "readGB": 0.31,
+                "writeGB": 0.09
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.22,
+                "peakMemoryGB": 0.32,
+                "activeMinutes": 0.5,
+                "readGB": 0.33,
+                "writeGB": 0.09
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "MsMpEng",
+                "peakCores": 1.97
+              },
+              {
+                "name": "CompatTelRunner",
+                "peakCores": 1.73
+              },
+              {
+                "name": "mscorsvw",
+                "peakCores": 0.7
+              },
+              {
+                "name": "svchost",
+                "peakCores": 0.69
+              },
+              {
+                "name": "TiWorker",
+                "peakCores": 0.59
+              },
+              {
+                "name": "System",
+                "peakCores": 0.49
+              },
+              {
+                "name": "AzQualysScanCommandV2-preview",
+                "peakCores": 0.38
+              },
+              {
+                "name": "mspdbsrv",
+                "peakCores": 0.32
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 1.39,
                 "machineBusyPct": 77.7,
                 "otherCores": 4.16,
+                "peakMemoryGB": 1.26,
+                "readGB": 1.78,
+                "writeGB": 0.77,
                 "contenders": {
                   "_compiler-server": 2.88,
                   "_vmr": 0.49,
@@ -739146,6 +746099,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 20.04,
                 "machineBusyPct": 97.1,
                 "otherCores": 6.58,
+                "peakMemoryGB": 3.7,
+                "readGB": 7.05,
+                "writeGB": 5.92,
                 "contenders": {
                   "_unattributed": 2.18,
                   "_compiler-server": 1.44,
@@ -739157,6 +746113,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.28,
                 "machineBusyPct": 98.2,
                 "otherCores": 7.37,
+                "peakMemoryGB": 0.32,
+                "readGB": 0.35,
+                "writeGB": 0.1,
                 "contenders": {
                   "_compiler-server": 1.58,
                   "_unattributed": 1,
@@ -739168,6 +746127,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.29,
                 "machineBusyPct": 98.1,
                 "otherCores": 7.29,
+                "peakMemoryGB": 0.41,
+                "readGB": 0.33,
+                "writeGB": 0.1,
                 "contenders": {
                   "_compiler-server": 1.53,
                   "command-line-api": 1.01,
@@ -739179,6 +746141,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.3,
                 "machineBusyPct": 98.2,
                 "otherCores": 7.35,
+                "peakMemoryGB": 0.37,
+                "readGB": 0.74,
+                "writeGB": 0.36,
                 "contenders": {
                   "_compiler-server": 1.61,
                   "_unattributed": 1.02,
@@ -739190,6 +746155,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.78,
                 "machineBusyPct": 98.6,
                 "otherCores": 7.27,
+                "peakMemoryGB": 0.64,
+                "readGB": 2.02,
+                "writeGB": 1,
                 "contenders": {
                   "_compiler-server": 2.35,
                   "vstest": 0.98,
@@ -739201,6 +746169,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.23,
                 "machineBusyPct": 98.2,
                 "otherCores": 7.43,
+                "peakMemoryGB": 0.41,
+                "readGB": 0.23,
+                "writeGB": 0.07,
                 "contenders": {
                   "_compiler-server": 1.57,
                   "command-line-api": 0.99,
@@ -739212,6 +746183,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.42,
                 "machineBusyPct": 99.7,
                 "otherCores": 7.55,
+                "peakMemoryGB": 1.72,
+                "readGB": 2.92,
+                "writeGB": 2.75,
                 "contenders": {
                   "_compiler-server": 2.87,
                   "fsharp": 1.11,
@@ -739223,6 +746197,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.08,
                 "machineBusyPct": 99.7,
                 "otherCores": 7.6,
+                "peakMemoryGB": 1.06,
+                "readGB": 1.22,
+                "writeGB": 0.7,
                 "contenders": {
                   "_compiler-server": 2.86,
                   "fsharp": 1.1,
@@ -739234,6 +746211,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.22,
                 "machineBusyPct": 98.4,
                 "otherCores": 7.44,
+                "peakMemoryGB": 0.32,
+                "readGB": 0.33,
+                "writeGB": 0.09,
                 "contenders": {
                   "_compiler-server": 1.64,
                   "command-line-api": 1.02,
@@ -739245,6 +746225,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.66,
                 "machineBusyPct": 99.8,
                 "otherCores": 7.55,
+                "peakMemoryGB": 1.24,
+                "readGB": 2.47,
+                "writeGB": 1.64,
                 "contenders": {
                   "_compiler-server": 3.1,
                   "fsharp": 1.25,
@@ -739256,6 +746239,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 134.5,
                 "machineBusyPct": 74.1,
                 "otherCores": 3.71,
+                "peakMemoryGB": 10.51,
+                "readGB": 15.86,
+                "writeGB": 8.37,
                 "contenders": {
                   "_unattributed": 1.85,
                   "_compiler-server": 0.63,
@@ -739267,6 +746253,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 21.75,
                 "machineBusyPct": 99,
                 "otherCores": 6.37,
+                "peakMemoryGB": 3.87,
+                "readGB": 16.4,
+                "writeGB": 11.38,
                 "contenders": {
                   "_unattributed": 2.35,
                   "_compiler-server": 1.52,
@@ -739278,6 +746267,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.83,
                 "machineBusyPct": 95.3,
                 "otherCores": 6.95,
+                "peakMemoryGB": 1.35,
+                "readGB": 1.72,
+                "writeGB": 0.96,
                 "contenders": {
                   "_compiler-server": 4.75,
                   "efcore": 0.51,
@@ -739289,6 +746281,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.44,
                 "machineBusyPct": 95.6,
                 "otherCores": 6.96,
+                "peakMemoryGB": 1.01,
+                "readGB": 3,
+                "writeGB": 1.49,
                 "contenders": {
                   "_compiler-server": 4.57,
                   "winforms": 0.82,
@@ -739300,6 +746295,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.12,
                 "machineBusyPct": 95.2,
                 "otherCores": 6.73,
+                "peakMemoryGB": 0.9,
+                "readGB": 1.63,
+                "writeGB": 0.77,
                 "contenders": {
                   "_compiler-server": 3.56,
                   "efcore": 1.11,
@@ -739311,6 +746309,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 24.89,
                 "machineBusyPct": 73.4,
                 "otherCores": 4.17,
+                "peakMemoryGB": 5.39,
+                "readGB": 13.3,
+                "writeGB": 9.34,
                 "contenders": {
                   "_compiler-server": 1.52,
                   "_unattributed": 1.45,
@@ -739322,6 +746323,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 6.96,
                 "machineBusyPct": 87.3,
                 "otherCores": 5.82,
+                "peakMemoryGB": 2.82,
+                "readGB": 3.52,
+                "writeGB": 4,
                 "contenders": {
                   "_compiler-server": 1.81,
                   "aspnetcore": 1.69,
@@ -739333,6 +746337,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 3.18,
                 "machineBusyPct": 52,
                 "otherCores": 3.24,
+                "peakMemoryGB": 1.42,
+                "readGB": 4.54,
+                "writeGB": 2.37,
                 "contenders": {
                   "_unattributed": 2.1,
                   "aspnetcore": 0.76,
@@ -739344,6 +746351,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 16.68,
                 "machineBusyPct": 41.8,
                 "otherCores": 1.97,
+                "peakMemoryGB": 4.1,
+                "readGB": 22.32,
+                "writeGB": 13.46,
                 "contenders": {
                   "_compiler-server": 1.02,
                   "_unattributed": 0.81
@@ -739551,24 +746561,99 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Microsoft Windows 10.0.26100",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 9,
             "intervalSeconds": 15,
             "complete": true,
+            "runnablePeak": 4,
+            "durationMinutes": 2.15,
             "cpuBusyAvgPct": 27.2,
             "cpuSaturatedPct": 0,
+            "cpuOversubscribedPct": 0,
             "memTotalGB": 32,
             "memUsedPeakGB": 7.68,
+            "memAvailableMinGB": 24.32,
+            "majorFaults": 24472,
+            "diskReadGB": 0,
+            "diskWriteGB": 5.53,
             "diskBusyPeakPct": 18.2,
+            "diskFreeMinGB": 39.17,
             "unattributedCpuMinutes": 0.56,
             "compilerServerCpuMinutes": 0.8,
             "otherProcessesCpuMinutes": 0.67,
+            "samplerCpuMinutes": 0.01,
+            "groups": [
+              {
+                "name": "sdk",
+                "cpuMinutes": 1.9,
+                "peakMemoryGB": 0.8,
+                "activeMinutes": 2.15,
+                "readGB": 5.07,
+                "writeGB": 2.89
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 0.8,
+                "peakMemoryGB": 0.38,
+                "activeMinutes": 2.15,
+                "readGB": 0.05,
+                "writeGB": 0.01
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 0.75,
+                "peakMemoryGB": 1.31,
+                "activeMinutes": 2.15,
+                "readGB": 0.87,
+                "writeGB": 0.46
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 0.67,
+                "peakMemoryGB": 4.03,
+                "activeMinutes": 2.15,
+                "readGB": 0.02,
+                "writeGB": 0.04
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "WmiPrvSE",
+                "peakCores": 0.86
+              },
+              {
+                "name": "CompatTelRunner",
+                "peakCores": 0.2
+              },
+              {
+                "name": "MsMpEng",
+                "peakCores": 0.15
+              },
+              {
+                "name": "System",
+                "peakCores": 0.11
+              },
+              {
+                "name": "lsass",
+                "peakCores": 0.06
+              },
+              {
+                "name": "ETWEventCollector",
+                "peakCores": 0.05
+              }
+            ],
             "repos": [
               {
                 "repository": "sdk",
                 "cpuMinutes": 1.9,
                 "machineBusyPct": 25,
                 "otherCores": 1.06,
+                "peakMemoryGB": 0.8,
+                "readGB": 5.07,
+                "writeGB": 2.89,
                 "contenders": {
                   "_compiler-server": 0.32,
                   "_other": 0.32,
@@ -739849,24 +746934,259 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Microsoft Windows 10.0.26100",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 340,
             "intervalSeconds": 15,
             "complete": true,
+            "runnablePeak": 131,
+            "durationMinutes": 84.83,
             "cpuBusyAvgPct": 73.3,
             "cpuSaturatedPct": 48.6,
+            "cpuOversubscribedPct": 60.4,
             "memTotalGB": 32,
             "memUsedPeakGB": 18.64,
+            "memAvailableMinGB": 13.36,
+            "majorFaults": 508642,
+            "diskReadGB": 9.29,
+            "diskWriteGB": 143.94,
             "diskBusyPeakPct": 62.4,
+            "diskFreeMinGB": 25.47,
             "unattributedCpuMinutes": 131.8,
             "compilerServerCpuMinutes": 108.66,
             "otherProcessesCpuMinutes": 35.3,
+            "samplerCpuMinutes": 0.05,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 109.99,
+                "peakMemoryGB": 12.93,
+                "activeMinutes": 58.5,
+                "readGB": 18.03,
+                "writeGB": 12.65
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 108.66,
+                "peakMemoryGB": 5.32,
+                "activeMinutes": 84.83,
+                "readGB": 17.52,
+                "writeGB": 2.81
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 35.3,
+                "peakMemoryGB": 4.42,
+                "activeMinutes": 84.83,
+                "readGB": 1.45,
+                "writeGB": 0.96
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 27.1,
+                "peakMemoryGB": 7.49,
+                "activeMinutes": 13.5,
+                "readGB": 12.19,
+                "writeGB": 9.17
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 23.1,
+                "peakMemoryGB": 5.25,
+                "activeMinutes": 17.25,
+                "readGB": 12.64,
+                "writeGB": 8.34
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 19.73,
+                "peakMemoryGB": 3.86,
+                "activeMinutes": 16.75,
+                "readGB": 7.14,
+                "writeGB": 6.07
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 13.45,
+                "peakMemoryGB": 4.45,
+                "activeMinutes": 8.08,
+                "readGB": 21.2,
+                "writeGB": 15.95
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 6.65,
+                "peakMemoryGB": 3.13,
+                "activeMinutes": 6.25,
+                "readGB": 4.16,
+                "writeGB": 4.53
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 3.19,
+                "peakMemoryGB": 1.82,
+                "activeMinutes": 7.5,
+                "readGB": 5.69,
+                "writeGB": 5.12
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 3.11,
+                "peakMemoryGB": 1.34,
+                "activeMinutes": 8.75,
+                "readGB": 3.55,
+                "writeGB": 2.55
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 2.49,
+                "peakMemoryGB": 1.58,
+                "activeMinutes": 3.5,
+                "readGB": 3.09,
+                "writeGB": 2.25
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 2.29,
+                "peakMemoryGB": 1.22,
+                "activeMinutes": 3.25,
+                "readGB": 8.5,
+                "writeGB": 6.59
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 2.03,
+                "peakMemoryGB": 1.17,
+                "activeMinutes": 1.25,
+                "readGB": 7.14,
+                "writeGB": 4.44
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 1.97,
+                "peakMemoryGB": 0.92,
+                "activeMinutes": 2,
+                "readGB": 2.59,
+                "writeGB": 1.48
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 1.9,
+                "peakMemoryGB": 0.98,
+                "activeMinutes": 7.51,
+                "readGB": 0.93,
+                "writeGB": 0.6
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 1.64,
+                "peakMemoryGB": 1.41,
+                "activeMinutes": 84.83,
+                "readGB": 0.89,
+                "writeGB": 0.48
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 1.34,
+                "peakMemoryGB": 1.01,
+                "activeMinutes": 1.25,
+                "readGB": 1.88,
+                "writeGB": 1.07
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.71,
+                "peakMemoryGB": 0.62,
+                "activeMinutes": 0.75,
+                "readGB": 2.14,
+                "writeGB": 1.08
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.31,
+                "peakMemoryGB": 0.43,
+                "activeMinutes": 0.5,
+                "readGB": 0.72,
+                "writeGB": 0.34
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.29,
+                "peakMemoryGB": 0.33,
+                "activeMinutes": 0.75,
+                "readGB": 0.36,
+                "writeGB": 0.1
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.25,
+                "peakMemoryGB": 0.31,
+                "activeMinutes": 0.75,
+                "readGB": 0.3,
+                "writeGB": 0.09
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.23,
+                "peakMemoryGB": 0.42,
+                "activeMinutes": 0.5,
+                "readGB": 0.2,
+                "writeGB": 0.07
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.17,
+                "peakMemoryGB": 0.29,
+                "activeMinutes": 0.25,
+                "readGB": 0.22,
+                "writeGB": 0.09
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "MsMpEng",
+                "peakCores": 1.94
+              },
+              {
+                "name": "CompatTelRunner",
+                "peakCores": 1.76
+              },
+              {
+                "name": "svchost",
+                "peakCores": 0.66
+              },
+              {
+                "name": "mscorsvw",
+                "peakCores": 0.66
+              },
+              {
+                "name": "TiWorker",
+                "peakCores": 0.51
+              },
+              {
+                "name": "System",
+                "peakCores": 0.37
+              },
+              {
+                "name": "AzQualysScanCommandV2-preview",
+                "peakCores": 0.35
+              },
+              {
+                "name": "WmiPrvSE",
+                "peakCores": 0.3
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 2.03,
                 "machineBusyPct": 60.7,
                 "otherCores": 3.11,
+                "peakMemoryGB": 1.17,
+                "readGB": 7.1,
+                "writeGB": 4.43,
                 "contenders": {
                   "_compiler-server": 2.05,
                   "_unattributed": 0.56,
@@ -739878,6 +747198,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.71,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.26,
+                "peakMemoryGB": 0.62,
+                "readGB": 2.14,
+                "writeGB": 1.07,
                 "contenders": {
                   "_compiler-server": 1.35,
                   "_unattributed": 1.32,
@@ -739889,6 +747212,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.31,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.56,
+                "peakMemoryGB": 0.43,
+                "readGB": 0.72,
+                "writeGB": 0.34,
                 "contenders": {
                   "_compiler-server": 1.37,
                   "_unattributed": 1.29,
@@ -739900,6 +747226,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 19.73,
                 "machineBusyPct": 99.2,
                 "otherCores": 6.77,
+                "peakMemoryGB": 3.86,
+                "readGB": 7.14,
+                "writeGB": 6.07,
                 "contenders": {
                   "_compiler-server": 2.07,
                   "_unattributed": 1.95,
@@ -739911,6 +747240,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.17,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.63,
+                "peakMemoryGB": 0.29,
+                "readGB": 0.22,
+                "writeGB": 0.09,
                 "contenders": {
                   "command-line-api": 1.09,
                   "_compiler-server": 1.03,
@@ -739922,6 +747254,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 3.19,
                 "machineBusyPct": 100,
                 "otherCores": 7.57,
+                "peakMemoryGB": 1.82,
+                "readGB": 5.69,
+                "writeGB": 5.12,
                 "contenders": {
                   "_compiler-server": 2.76,
                   "_unattributed": 1.17,
@@ -739933,6 +747268,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.9,
                 "machineBusyPct": 100,
                 "otherCores": 7.75,
+                "peakMemoryGB": 0.98,
+                "readGB": 0.93,
+                "writeGB": 0.6,
                 "contenders": {
                   "_compiler-server": 2.65,
                   "_unattributed": 1.36,
@@ -739944,6 +747282,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.25,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.61,
+                "peakMemoryGB": 0.31,
+                "readGB": 0.29,
+                "writeGB": 0.09,
                 "contenders": {
                   "_compiler-server": 1.33,
                   "_unattributed": 1.17,
@@ -739955,6 +747296,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.29,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.57,
+                "peakMemoryGB": 0.33,
+                "readGB": 0.34,
+                "writeGB": 0.1,
                 "contenders": {
                   "_compiler-server": 1.38,
                   "_unattributed": 1.23,
@@ -739966,6 +747310,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.23,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.65,
+                "peakMemoryGB": 0.42,
+                "readGB": 0.18,
+                "writeGB": 0.06,
                 "contenders": {
                   "_compiler-server": 1.33,
                   "_unattributed": 1.17,
@@ -739977,6 +747324,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 3.11,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.63,
+                "peakMemoryGB": 1.34,
+                "readGB": 3.54,
+                "writeGB": 2.54,
                 "contenders": {
                   "_compiler-server": 3.09,
                   "_unattributed": 1.24,
@@ -739988,6 +747338,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 109.99,
                 "machineBusyPct": 74.7,
                 "otherCores": 4.07,
+                "peakMemoryGB": 12.93,
+                "readGB": 18.03,
+                "writeGB": 12.65,
                 "contenders": {
                   "_unattributed": 1.75,
                   "_compiler-server": 1.07,
@@ -739999,6 +747352,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 23.1,
                 "machineBusyPct": 98,
                 "otherCores": 6.47,
+                "peakMemoryGB": 5.25,
+                "readGB": 12.64,
+                "writeGB": 8.34,
                 "contenders": {
                   "_unattributed": 2.08,
                   "_compiler-server": 2.02,
@@ -740010,6 +747366,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.49,
                 "machineBusyPct": 95.4,
                 "otherCores": 6.93,
+                "peakMemoryGB": 1.58,
+                "readGB": 3.09,
+                "writeGB": 2.25,
                 "contenders": {
                   "_compiler-server": 4.87,
                   "efcore": 0.63,
@@ -740021,6 +747380,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.29,
                 "machineBusyPct": 96.5,
                 "otherCores": 6.99,
+                "peakMemoryGB": 1.22,
+                "readGB": 8.46,
+                "writeGB": 6.58,
                 "contenders": {
                   "_compiler-server": 4.8,
                   "winforms": 0.8,
@@ -740032,6 +747394,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.34,
                 "machineBusyPct": 95.3,
                 "otherCores": 6.66,
+                "peakMemoryGB": 1.01,
+                "readGB": 1.83,
+                "writeGB": 1.05,
                 "contenders": {
                   "_compiler-server": 2.77,
                   "efcore": 1.32,
@@ -740043,6 +747408,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 27.1,
                 "machineBusyPct": 78,
                 "otherCores": 4.26,
+                "peakMemoryGB": 7.49,
+                "readGB": 12.2,
+                "writeGB": 9.17,
                 "contenders": {
                   "_compiler-server": 1.6,
                   "_unattributed": 1.5,
@@ -740054,6 +747422,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 6.65,
                 "machineBusyPct": 87.7,
                 "otherCores": 5.94,
+                "peakMemoryGB": 3.13,
+                "readGB": 4.16,
+                "writeGB": 4.37,
                 "contenders": {
                   "_compiler-server": 1.89,
                   "aspnetcore": 1.74,
@@ -740065,6 +747436,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.97,
                 "machineBusyPct": 52.2,
                 "otherCores": 3.19,
+                "peakMemoryGB": 0.92,
+                "readGB": 2.42,
+                "writeGB": 1.4,
                 "contenders": {
                   "_unattributed": 2.1,
                   "_other": 0.57,
@@ -740076,6 +747450,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 13.45,
                 "machineBusyPct": 45.1,
                 "otherCores": 1.92,
+                "peakMemoryGB": 4.45,
+                "readGB": 21.19,
+                "writeGB": 15.95,
                 "contenders": {
                   "_unattributed": 0.89,
                   "_compiler-server": 0.82
@@ -740355,24 +747732,259 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Microsoft Windows 10.0.26100",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 337,
             "intervalSeconds": 15,
             "complete": true,
+            "runnablePeak": 113,
+            "durationMinutes": 84.22,
             "cpuBusyAvgPct": 72.7,
             "cpuSaturatedPct": 48.4,
+            "cpuOversubscribedPct": 60,
             "memTotalGB": 32,
             "memUsedPeakGB": 16.07,
+            "memAvailableMinGB": 15.93,
+            "majorFaults": 425805,
+            "diskReadGB": 5.13,
+            "diskWriteGB": 102.62,
             "diskBusyPeakPct": 36.4,
+            "diskFreeMinGB": 32.03,
             "unattributedCpuMinutes": 141.02,
             "compilerServerCpuMinutes": 87.26,
             "otherProcessesCpuMinutes": 36.58,
+            "samplerCpuMinutes": 0.05,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 124.81,
+                "peakMemoryGB": 9.09,
+                "activeMinutes": 59,
+                "readGB": 12.49,
+                "writeGB": 6.32
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 87.26,
+                "peakMemoryGB": 3.87,
+                "activeMinutes": 82.97,
+                "readGB": 11.06,
+                "writeGB": 1.45
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 36.58,
+                "peakMemoryGB": 4.47,
+                "activeMinutes": 84.22,
+                "readGB": 1.91,
+                "writeGB": 1.22
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 23.22,
+                "peakMemoryGB": 5.22,
+                "activeMinutes": 14,
+                "readGB": 11.23,
+                "writeGB": 8.48
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 22.49,
+                "peakMemoryGB": 4.4,
+                "activeMinutes": 14.5,
+                "readGB": 12.54,
+                "writeGB": 7.7
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 19.76,
+                "peakMemoryGB": 3.96,
+                "activeMinutes": 16.5,
+                "readGB": 6.91,
+                "writeGB": 5.9
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 9.61,
+                "peakMemoryGB": 4.29,
+                "activeMinutes": 7.97,
+                "readGB": 10.26,
+                "writeGB": 7.91
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 7.13,
+                "peakMemoryGB": 2.8,
+                "activeMinutes": 5.75,
+                "readGB": 3.52,
+                "writeGB": 4.04
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 2.58,
+                "peakMemoryGB": 0.93,
+                "activeMinutes": 2.25,
+                "readGB": 2.55,
+                "writeGB": 1.39
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 2.32,
+                "peakMemoryGB": 1.55,
+                "activeMinutes": 5.75,
+                "readGB": 2.71,
+                "writeGB": 1.97
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 2.25,
+                "peakMemoryGB": 1.12,
+                "activeMinutes": 7,
+                "readGB": 2.17,
+                "writeGB": 1.52
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 1.95,
+                "peakMemoryGB": 1.01,
+                "activeMinutes": 7,
+                "readGB": 0.93,
+                "writeGB": 0.6
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 1.77,
+                "peakMemoryGB": 1.3,
+                "activeMinutes": 2.5,
+                "readGB": 1.53,
+                "writeGB": 0.92
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 1.67,
+                "peakMemoryGB": 1.4,
+                "activeMinutes": 84.22,
+                "readGB": 0.89,
+                "writeGB": 0.48
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 1.43,
+                "peakMemoryGB": 1.02,
+                "activeMinutes": 1.75,
+                "readGB": 2.86,
+                "writeGB": 1.45
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 1.19,
+                "peakMemoryGB": 1.1,
+                "activeMinutes": 0.75,
+                "readGB": 1.58,
+                "writeGB": 0.64
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 1.13,
+                "peakMemoryGB": 1.03,
+                "activeMinutes": 1,
+                "readGB": 1.5,
+                "writeGB": 0.77
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.45,
+                "peakMemoryGB": 0.41,
+                "activeMinutes": 0.75,
+                "readGB": 1.89,
+                "writeGB": 0.97
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.25,
+                "peakMemoryGB": 0.3,
+                "activeMinutes": 0.5,
+                "readGB": 0.61,
+                "writeGB": 0.32
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.24,
+                "peakMemoryGB": 0.32,
+                "activeMinutes": 0.5,
+                "readGB": 0.22,
+                "writeGB": 0.07
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.21,
+                "peakMemoryGB": 0.29,
+                "activeMinutes": 0.5,
+                "readGB": 0.22,
+                "writeGB": 0.09
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.19,
+                "peakMemoryGB": 0.39,
+                "activeMinutes": 0.5,
+                "readGB": 0.11,
+                "writeGB": 0.05
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.05,
+                "peakMemoryGB": 0.23,
+                "activeMinutes": 0.25,
+                "readGB": 0.03,
+                "writeGB": 0.03
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "MsMpEng",
+                "peakCores": 2.15
+              },
+              {
+                "name": "CompatTelRunner",
+                "peakCores": 1.57
+              },
+              {
+                "name": "svchost",
+                "peakCores": 0.77
+              },
+              {
+                "name": "System",
+                "peakCores": 0.6
+              },
+              {
+                "name": "mscorsvw",
+                "peakCores": 0.55
+              },
+              {
+                "name": "TiWorker",
+                "peakCores": 0.49
+              },
+              {
+                "name": "AzQualysScanCommandV2-preview",
+                "peakCores": 0.37
+              },
+              {
+                "name": "mspdbsrv",
+                "peakCores": 0.35
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 1.19,
                 "machineBusyPct": 68.5,
                 "otherCores": 3.81,
+                "peakMemoryGB": 1.1,
+                "readGB": 1.57,
+                "writeGB": 0.64,
                 "contenders": {
                   "_compiler-server": 2.36,
                   "_unattributed": 0.51,
@@ -740384,6 +747996,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.24,
                 "machineBusyPct": 97.6,
                 "otherCores": 7.38,
+                "peakMemoryGB": 0.32,
+                "readGB": 0.2,
+                "writeGB": 0.05,
                 "contenders": {
                   "_unattributed": 1.77,
                   "_compiler-server": 1.65,
@@ -740395,6 +748010,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.19,
                 "machineBusyPct": 97.4,
                 "otherCores": 7.43,
+                "peakMemoryGB": 0.39,
+                "readGB": 0.11,
+                "writeGB": 0.05,
                 "contenders": {
                   "_unattributed": 1.69,
                   "_compiler-server": 1.54,
@@ -740406,6 +748024,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.95,
                 "machineBusyPct": 99.7,
                 "otherCores": 7.7,
+                "peakMemoryGB": 1.01,
+                "readGB": 0.93,
+                "writeGB": 0.6,
                 "contenders": {
                   "_compiler-server": 2.6,
                   "_unattributed": 1.53,
@@ -740417,6 +748038,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 19.76,
                 "machineBusyPct": 98.2,
                 "otherCores": 6.66,
+                "peakMemoryGB": 3.96,
+                "readGB": 6.91,
+                "writeGB": 5.9,
                 "contenders": {
                   "_unattributed": 2.33,
                   "_compiler-server": 1.43,
@@ -740428,6 +748052,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.05,
                 "machineBusyPct": 96.7,
                 "otherCores": 7.67,
+                "peakMemoryGB": 0.23,
+                "readGB": 0.01,
+                "writeGB": 0.01,
                 "contenders": {
                   "_unattributed": 1.42,
                   "_compiler-server": 1.15,
@@ -740439,6 +748066,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.45,
                 "machineBusyPct": 97.8,
                 "otherCores": 7.06,
+                "peakMemoryGB": 0.41,
+                "readGB": 1.89,
+                "writeGB": 0.97,
                 "contenders": {
                   "_unattributed": 1.83,
                   "_compiler-server": 1.76,
@@ -740450,6 +748080,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.21,
                 "machineBusyPct": 97.9,
                 "otherCores": 7.4,
+                "peakMemoryGB": 0.29,
+                "readGB": 0.22,
+                "writeGB": 0.09,
                 "contenders": {
                   "_unattributed": 1.63,
                   "_compiler-server": 1.57,
@@ -740461,6 +748094,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.32,
                 "machineBusyPct": 99.7,
                 "otherCores": 7.58,
+                "peakMemoryGB": 1.55,
+                "readGB": 2.71,
+                "writeGB": 1.97,
                 "contenders": {
                   "_compiler-server": 2.94,
                   "fsharp": 1.12,
@@ -740472,6 +748108,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.25,
                 "machineBusyPct": 98.3,
                 "otherCores": 7.4,
+                "peakMemoryGB": 0.3,
+                "readGB": 0.61,
+                "writeGB": 0.32,
                 "contenders": {
                   "_unattributed": 1.76,
                   "_compiler-server": 1.76,
@@ -740483,6 +748122,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.25,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.66,
+                "peakMemoryGB": 1.12,
+                "readGB": 2.16,
+                "writeGB": 1.52,
                 "contenders": {
                   "_compiler-server": 2.69,
                   "_unattributed": 1.59,
@@ -740494,6 +748136,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 22.49,
                 "machineBusyPct": 99.5,
                 "otherCores": 6.4,
+                "peakMemoryGB": 4.4,
+                "readGB": 12.54,
+                "writeGB": 7.7,
                 "contenders": {
                   "_unattributed": 2.41,
                   "_compiler-server": 1.55,
@@ -740505,6 +748150,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 124.81,
                 "machineBusyPct": 74.3,
                 "otherCores": 3.82,
+                "peakMemoryGB": 9.09,
+                "readGB": 12.49,
+                "writeGB": 6.32,
                 "contenders": {
                   "_unattributed": 1.86,
                   "_compiler-server": 0.67,
@@ -740516,6 +748164,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.77,
                 "machineBusyPct": 94.9,
                 "otherCores": 6.92,
+                "peakMemoryGB": 1.3,
+                "readGB": 1.53,
+                "writeGB": 0.92,
                 "contenders": {
                   "_compiler-server": 4.76,
                   "efcore": 0.54,
@@ -740527,6 +748178,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.13,
                 "machineBusyPct": 97.2,
                 "otherCores": 6.71,
+                "peakMemoryGB": 1.03,
+                "readGB": 1.5,
+                "writeGB": 0.77,
                 "contenders": {
                   "_compiler-server": 3.42,
                   "efcore": 1.2,
@@ -740538,6 +748192,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.43,
                 "machineBusyPct": 96.6,
                 "otherCores": 7,
+                "peakMemoryGB": 1.02,
+                "readGB": 2.83,
+                "writeGB": 1.43,
                 "contenders": {
                   "_compiler-server": 4.6,
                   "winforms": 0.85,
@@ -740549,6 +748206,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 23.22,
                 "machineBusyPct": 72.4,
                 "otherCores": 4.14,
+                "peakMemoryGB": 5.22,
+                "readGB": 11.23,
+                "writeGB": 8.48,
                 "contenders": {
                   "_compiler-server": 1.53,
                   "_unattributed": 1.42,
@@ -740560,6 +748220,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 7.13,
                 "machineBusyPct": 89.4,
                 "otherCores": 5.9,
+                "peakMemoryGB": 2.8,
+                "readGB": 3.52,
+                "writeGB": 3.94,
                 "contenders": {
                   "_compiler-server": 1.9,
                   "aspnetcore": 1.74,
@@ -740571,6 +748234,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.58,
                 "machineBusyPct": 58.2,
                 "otherCores": 3.56,
+                "peakMemoryGB": 0.93,
+                "readGB": 2.29,
+                "writeGB": 1.26,
                 "contenders": {
                   "_unattributed": 2.29,
                   "_other": 0.63,
@@ -740582,6 +748248,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 9.61,
                 "machineBusyPct": 53.4,
                 "otherCores": 3.05,
+                "peakMemoryGB": 4.29,
+                "readGB": 10.23,
+                "writeGB": 7.9,
                 "contenders": {
                   "_compiler-server": 1.73,
                   "_unattributed": 1.16
@@ -740861,24 +748530,259 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Microsoft Windows 10.0.26100",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 299,
             "intervalSeconds": 15,
             "complete": true,
+            "runnablePeak": 123,
+            "durationMinutes": 74.52,
             "cpuBusyAvgPct": 72.7,
             "cpuSaturatedPct": 46.3,
+            "cpuOversubscribedPct": 59.1,
             "memTotalGB": 32,
             "memUsedPeakGB": 16.3,
+            "memAvailableMinGB": 15.7,
+            "majorFaults": 438269,
+            "diskReadGB": 5.97,
+            "diskWriteGB": 100.49,
             "diskBusyPeakPct": 60.1,
+            "diskFreeMinGB": 33.86,
             "unattributedCpuMinutes": 130.36,
             "compilerServerCpuMinutes": 81.88,
             "otherProcessesCpuMinutes": 30.96,
+            "samplerCpuMinutes": 0.04,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 92.71,
+                "peakMemoryGB": 9.2,
+                "activeMinutes": 51,
+                "readGB": 11.35,
+                "writeGB": 6.04
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 81.88,
+                "peakMemoryGB": 5.08,
+                "activeMinutes": 74.52,
+                "readGB": 10.91,
+                "writeGB": 1.44
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 30.96,
+                "peakMemoryGB": 4.35,
+                "activeMinutes": 74.52,
+                "readGB": 1.46,
+                "writeGB": 0.98
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 25.64,
+                "peakMemoryGB": 7.54,
+                "activeMinutes": 14,
+                "readGB": 12.37,
+                "writeGB": 9.67
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 20.48,
+                "peakMemoryGB": 4.28,
+                "activeMinutes": 14.5,
+                "readGB": 11.77,
+                "writeGB": 7.57
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 18.97,
+                "peakMemoryGB": 4.12,
+                "activeMinutes": 15.5,
+                "readGB": 6.93,
+                "writeGB": 5.93
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 7.47,
+                "peakMemoryGB": 4.11,
+                "activeMinutes": 6.77,
+                "readGB": 9.25,
+                "writeGB": 6.54
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 6.67,
+                "peakMemoryGB": 3.1,
+                "activeMinutes": 5.5,
+                "readGB": 3.49,
+                "writeGB": 4.04
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 2.66,
+                "peakMemoryGB": 1.59,
+                "activeMinutes": 6.25,
+                "readGB": 4.65,
+                "writeGB": 3.33
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 2.59,
+                "peakMemoryGB": 1.24,
+                "activeMinutes": 6.75,
+                "readGB": 2.37,
+                "writeGB": 1.63
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 2.21,
+                "peakMemoryGB": 0.95,
+                "activeMinutes": 2,
+                "readGB": 2.54,
+                "writeGB": 1.41
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 1.92,
+                "peakMemoryGB": 1.01,
+                "activeMinutes": 6.5,
+                "readGB": 0.91,
+                "writeGB": 0.59
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 1.84,
+                "peakMemoryGB": 1.43,
+                "activeMinutes": 2.5,
+                "readGB": 1.74,
+                "writeGB": 1.09
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 1.68,
+                "peakMemoryGB": 1.43,
+                "activeMinutes": 74.52,
+                "readGB": 0.99,
+                "writeGB": 0.5
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 1.39,
+                "peakMemoryGB": 1.01,
+                "activeMinutes": 2,
+                "readGB": 2.81,
+                "writeGB": 1.4
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 1.36,
+                "peakMemoryGB": 1.29,
+                "activeMinutes": 0.75,
+                "readGB": 1.76,
+                "writeGB": 0.77
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 1.04,
+                "peakMemoryGB": 0.97,
+                "activeMinutes": 1,
+                "readGB": 1.5,
+                "writeGB": 0.77
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.47,
+                "peakMemoryGB": 0.44,
+                "activeMinutes": 0.5,
+                "readGB": 1.9,
+                "writeGB": 0.98
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.3,
+                "peakMemoryGB": 0.43,
+                "activeMinutes": 0.5,
+                "readGB": 0.61,
+                "writeGB": 0.32
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.27,
+                "peakMemoryGB": 0.37,
+                "activeMinutes": 0.5,
+                "readGB": 0.22,
+                "writeGB": 0.07
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.21,
+                "peakMemoryGB": 0.4,
+                "activeMinutes": 0.5,
+                "readGB": 0.11,
+                "writeGB": 0.05
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.2,
+                "peakMemoryGB": 0.35,
+                "activeMinutes": 0.5,
+                "readGB": 0.14,
+                "writeGB": 0.05
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.14,
+                "peakMemoryGB": 0.27,
+                "activeMinutes": 0.25,
+                "readGB": 0.22,
+                "writeGB": 0.09
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "MsMpEng",
+                "peakCores": 2.23
+              },
+              {
+                "name": "CompatTelRunner",
+                "peakCores": 1.62
+              },
+              {
+                "name": "svchost",
+                "peakCores": 0.63
+              },
+              {
+                "name": "TiWorker",
+                "peakCores": 0.55
+              },
+              {
+                "name": "System",
+                "peakCores": 0.53
+              },
+              {
+                "name": "mscorsvw",
+                "peakCores": 0.51
+              },
+              {
+                "name": "WmiPrvSE",
+                "peakCores": 0.31
+              },
+              {
+                "name": "mspdbsrv",
+                "peakCores": 0.27
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 1.36,
                 "machineBusyPct": 69.6,
                 "otherCores": 3.64,
+                "peakMemoryGB": 1.29,
+                "readGB": 1.72,
+                "writeGB": 0.75,
                 "contenders": {
                   "_compiler-server": 2.64,
                   "_vmr": 0.47
@@ -740889,6 +748793,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.66,
                 "machineBusyPct": 99.7,
                 "otherCores": 7.55,
+                "peakMemoryGB": 1.59,
+                "readGB": 4.65,
+                "writeGB": 3.33,
                 "contenders": {
                   "_compiler-server": 2.82,
                   "fsharp": 1.1,
@@ -740900,6 +748807,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.14,
                 "machineBusyPct": 97.4,
                 "otherCores": 7.53,
+                "peakMemoryGB": 0.27,
+                "readGB": 0.17,
+                "writeGB": 0.07,
                 "contenders": {
                   "_compiler-server": 1.49,
                   "_unattributed": 1.05,
@@ -740911,6 +748821,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.47,
                 "machineBusyPct": 98.3,
                 "otherCores": 7.22,
+                "peakMemoryGB": 0.44,
+                "readGB": 1.77,
+                "writeGB": 0.87,
                 "contenders": {
                   "_compiler-server": 1.65,
                   "_unattributed": 1.36,
@@ -740922,6 +748835,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.27,
                 "machineBusyPct": 97.7,
                 "otherCores": 7.28,
+                "peakMemoryGB": 0.37,
+                "readGB": 0.21,
+                "writeGB": 0.07,
                 "contenders": {
                   "_compiler-server": 1.55,
                   "_unattributed": 1.05,
@@ -740933,6 +748849,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.3,
                 "machineBusyPct": 98.2,
                 "otherCores": 7.39,
+                "peakMemoryGB": 0.43,
+                "readGB": 0.59,
+                "writeGB": 0.31,
                 "contenders": {
                   "_compiler-server": 1.63,
                   "_unattributed": 1.28,
@@ -740944,6 +748863,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 18.97,
                 "machineBusyPct": 97.2,
                 "otherCores": 6.56,
+                "peakMemoryGB": 4.12,
+                "readGB": 6.93,
+                "writeGB": 5.93,
                 "contenders": {
                   "_unattributed": 2.28,
                   "_compiler-server": 1.53,
@@ -740955,6 +748877,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.2,
                 "machineBusyPct": 97.9,
                 "otherCores": 7.44,
+                "peakMemoryGB": 0.35,
+                "readGB": 0.11,
+                "writeGB": 0.04,
                 "contenders": {
                   "_compiler-server": 1.61,
                   "_unattributed": 1.02,
@@ -740966,6 +748891,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.21,
                 "machineBusyPct": 98,
                 "otherCores": 7.47,
+                "peakMemoryGB": 0.4,
+                "readGB": 0.08,
+                "writeGB": 0.04,
                 "contenders": {
                   "_compiler-server": 1.64,
                   "_unattributed": 1.12,
@@ -740977,6 +748905,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.92,
                 "machineBusyPct": 99.8,
                 "otherCores": 7.7,
+                "peakMemoryGB": 1.01,
+                "readGB": 0.88,
+                "writeGB": 0.58,
                 "contenders": {
                   "_compiler-server": 2.58,
                   "_unattributed": 1.4,
@@ -740988,6 +748919,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.59,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.61,
+                "peakMemoryGB": 1.24,
+                "readGB": 2.35,
+                "writeGB": 1.63,
                 "contenders": {
                   "_compiler-server": 2.68,
                   "_unattributed": 1.48,
@@ -740999,6 +748933,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 20.48,
                 "machineBusyPct": 98.3,
                 "otherCores": 6.43,
+                "peakMemoryGB": 4.28,
+                "readGB": 11.75,
+                "writeGB": 7.56,
                 "contenders": {
                   "_unattributed": 2.38,
                   "_compiler-server": 1.58,
@@ -741010,6 +748947,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 92.71,
                 "machineBusyPct": 72.9,
                 "otherCores": 4,
+                "peakMemoryGB": 9.2,
+                "readGB": 11.35,
+                "writeGB": 6.04,
                 "contenders": {
                   "_unattributed": 1.96,
                   "_compiler-server": 0.72,
@@ -741021,6 +748961,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.39,
                 "machineBusyPct": 94.9,
                 "otherCores": 6.83,
+                "peakMemoryGB": 1.01,
+                "readGB": 2.81,
+                "writeGB": 1.4,
                 "contenders": {
                   "_compiler-server": 4.48,
                   "winforms": 0.83,
@@ -741032,6 +748975,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.04,
                 "machineBusyPct": 94.7,
                 "otherCores": 6.46,
+                "peakMemoryGB": 0.97,
+                "readGB": 1.5,
+                "writeGB": 0.77,
                 "contenders": {
                   "_compiler-server": 2.76,
                   "efcore": 1.38,
@@ -741043,6 +748989,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.84,
                 "machineBusyPct": 94.1,
                 "otherCores": 6.72,
+                "peakMemoryGB": 1.43,
+                "readGB": 1.73,
+                "writeGB": 1.09,
                 "contenders": {
                   "_compiler-server": 4.7,
                   "efcore": 0.6,
@@ -741054,6 +749003,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 25.64,
                 "machineBusyPct": 75.4,
                 "otherCores": 4.18,
+                "peakMemoryGB": 7.54,
+                "readGB": 12.37,
+                "writeGB": 9.67,
                 "contenders": {
                   "_unattributed": 1.55,
                   "_compiler-server": 1.45,
@@ -741065,6 +749017,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 6.67,
                 "machineBusyPct": 89.2,
                 "otherCores": 5.94,
+                "peakMemoryGB": 3.1,
+                "readGB": 3.46,
+                "writeGB": 3.94,
                 "contenders": {
                   "_compiler-server": 1.89,
                   "aspnetcore": 1.77,
@@ -741076,6 +749031,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.21,
                 "machineBusyPct": 59,
                 "otherCores": 3.67,
+                "peakMemoryGB": 0.95,
+                "readGB": 2.26,
+                "writeGB": 1.27,
                 "contenders": {
                   "_unattributed": 2.47,
                   "_other": 0.72,
@@ -741087,6 +749045,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 7.47,
                 "machineBusyPct": 57,
                 "otherCores": 3.42,
+                "peakMemoryGB": 4.11,
+                "readGB": 9.25,
+                "writeGB": 6.54,
                 "contenders": {
                   "_compiler-server": 2.09,
                   "_unattributed": 1.17
@@ -741315,24 +749276,179 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Microsoft Windows 10.0.26100",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 222,
             "intervalSeconds": 15,
             "complete": true,
+            "runnablePeak": 80,
+            "durationMinutes": 55.38,
             "cpuBusyAvgPct": 61.5,
             "cpuSaturatedPct": 28.4,
+            "cpuOversubscribedPct": 40.2,
             "memTotalGB": 32,
             "memUsedPeakGB": 15.41,
+            "memAvailableMinGB": 16.59,
+            "majorFaults": 259547,
+            "diskReadGB": 1.76,
+            "diskWriteGB": 52.52,
             "diskBusyPeakPct": 27.9,
+            "diskFreeMinGB": 37.5,
             "unattributedCpuMinutes": 99.66,
             "compilerServerCpuMinutes": 48.98,
             "otherProcessesCpuMinutes": 29.29,
+            "samplerCpuMinutes": 0.04,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 56.9,
+                "peakMemoryGB": 9.66,
+                "activeMinutes": 38.5,
+                "readGB": 13.25,
+                "writeGB": 7.07
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 48.98,
+                "peakMemoryGB": 4.12,
+                "activeMinutes": 55.38,
+                "readGB": 5.14,
+                "writeGB": 0.8
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 29.29,
+                "peakMemoryGB": 4.61,
+                "activeMinutes": 55.38,
+                "readGB": 1.71,
+                "writeGB": 1.21
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 22.85,
+                "peakMemoryGB": 4.77,
+                "activeMinutes": 13.88,
+                "readGB": 11.14,
+                "writeGB": 8.36
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 6.03,
+                "peakMemoryGB": 2.9,
+                "activeMinutes": 5.75,
+                "readGB": 3.43,
+                "writeGB": 4.04
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 2.56,
+                "peakMemoryGB": 0.93,
+                "activeMinutes": 2.25,
+                "readGB": 2.48,
+                "writeGB": 1.33
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 1.74,
+                "peakMemoryGB": 1.33,
+                "activeMinutes": 2.25,
+                "readGB": 1.5,
+                "writeGB": 0.89
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 1.59,
+                "peakMemoryGB": 1.21,
+                "activeMinutes": 2.25,
+                "readGB": 3.06,
+                "writeGB": 1.77
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 1.22,
+                "peakMemoryGB": 1.17,
+                "activeMinutes": 0.75,
+                "readGB": 1.6,
+                "writeGB": 0.67
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 1.14,
+                "peakMemoryGB": 1.07,
+                "activeMinutes": 55.38,
+                "readGB": 0.86,
+                "writeGB": 0.47
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.36,
+                "peakMemoryGB": 0.29,
+                "activeMinutes": 0.25,
+                "readGB": 1.89,
+                "writeGB": 0.97
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.17,
+                "peakMemoryGB": 0.3,
+                "activeMinutes": 0.25,
+                "readGB": 0.22,
+                "writeGB": 0.07
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.13,
+                "peakMemoryGB": 0.38,
+                "activeMinutes": 0.25,
+                "readGB": 0.11,
+                "writeGB": 0.05
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "MsMpEng",
+                "peakCores": 1.53
+              },
+              {
+                "name": "CompatTelRunner",
+                "peakCores": 1.41
+              },
+              {
+                "name": "svchost",
+                "peakCores": 0.75
+              },
+              {
+                "name": "WmiPrvSE",
+                "peakCores": 0.63
+              },
+              {
+                "name": "mscorsvw",
+                "peakCores": 0.54
+              },
+              {
+                "name": "TiWorker",
+                "peakCores": 0.5
+              },
+              {
+                "name": "System",
+                "peakCores": 0.33
+              },
+              {
+                "name": "mspdbsrv",
+                "peakCores": 0.3
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 1.22,
                 "machineBusyPct": 73.7,
                 "otherCores": 4.08,
+                "peakMemoryGB": 1.17,
+                "readGB": 1.6,
+                "writeGB": 0.67,
                 "contenders": {
                   "_compiler-server": 2.83,
                   "_vmr": 0.38,
@@ -741344,6 +749460,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.13,
                 "machineBusyPct": 76.3,
                 "otherCores": 5.65,
+                "peakMemoryGB": 0.38,
+                "readGB": 0.07,
+                "writeGB": 0.03,
                 "contenders": {
                   "_unattributed": 1.86,
                   "command-line-api": 1.22,
@@ -741355,6 +749474,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.17,
                 "machineBusyPct": 71.5,
                 "otherCores": 5.24,
+                "peakMemoryGB": 0.3,
+                "readGB": 0.13,
+                "writeGB": 0.04,
                 "contenders": {
                   "_unattributed": 1.74,
                   "_compiler-server": 1.27,
@@ -741366,6 +749488,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.36,
                 "machineBusyPct": 68.3,
                 "otherCores": 4.59,
+                "peakMemoryGB": 0.29,
+                "readGB": 1.16,
+                "writeGB": 0.6,
                 "contenders": {
                   "_unattributed": 1.66,
                   "_compiler-server": 1.34,
@@ -741377,6 +749502,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 56.9,
                 "machineBusyPct": 56.3,
                 "otherCores": 3.02,
+                "peakMemoryGB": 9.66,
+                "readGB": 13.1,
+                "writeGB": 6.97,
                 "contenders": {
                   "_unattributed": 2.03,
                   "_other": 0.54,
@@ -741388,6 +749516,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.74,
                 "machineBusyPct": 87.9,
                 "otherCores": 6.3,
+                "peakMemoryGB": 1.33,
+                "readGB": 1.49,
+                "writeGB": 0.89,
                 "contenders": {
                   "_compiler-server": 4.82,
                   "efcore": 0.63,
@@ -741399,6 +749530,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.59,
                 "machineBusyPct": 88.5,
                 "otherCores": 6.41,
+                "peakMemoryGB": 1.21,
+                "readGB": 3.01,
+                "writeGB": 1.72,
                 "contenders": {
                   "_compiler-server": 4.93,
                   "winforms": 0.78,
@@ -741410,6 +749544,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 22.85,
                 "machineBusyPct": 71.2,
                 "otherCores": 4.04,
+                "peakMemoryGB": 4.77,
+                "readGB": 11.14,
+                "writeGB": 8.36,
                 "contenders": {
                   "_unattributed": 1.5,
                   "_compiler-server": 1.38,
@@ -741421,6 +749558,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 6.03,
                 "machineBusyPct": 88.8,
                 "otherCores": 6.03,
+                "peakMemoryGB": 2.9,
+                "readGB": 3.43,
+                "writeGB": 3.97,
                 "contenders": {
                   "_compiler-server": 1.92,
                   "aspnetcore": 1.76,
@@ -741432,6 +749572,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.56,
                 "machineBusyPct": 60.9,
                 "otherCores": 3.77,
+                "peakMemoryGB": 0.93,
+                "readGB": 2.21,
+                "writeGB": 1.2,
                 "contenders": {
                   "_unattributed": 2.35,
                   "_other": 0.73,
@@ -741710,24 +749853,107 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Microsoft Windows 10.0.26100",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 76,
             "intervalSeconds": 15,
             "complete": true,
+            "runnablePeak": 101,
+            "durationMinutes": 18.85,
             "cpuBusyAvgPct": 63.8,
             "cpuSaturatedPct": 37.1,
+            "cpuOversubscribedPct": 47.7,
             "memTotalGB": 32,
             "memUsedPeakGB": 9.25,
+            "memAvailableMinGB": 22.75,
+            "majorFaults": 91467,
+            "diskReadGB": 5.16,
+            "diskWriteGB": 37.12,
             "diskBusyPeakPct": 59.8,
+            "diskFreeMinGB": 18.64,
             "unattributedCpuMinutes": 16.1,
             "compilerServerCpuMinutes": 0.32,
             "otherProcessesCpuMinutes": 10.92,
+            "samplerCpuMinutes": 0.03,
+            "groups": [
+              {
+                "name": "sdk",
+                "cpuMinutes": 68.03,
+                "peakMemoryGB": 3.86,
+                "activeMinutes": 18.85,
+                "readGB": 54.72,
+                "writeGB": 33.53
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 10.92,
+                "peakMemoryGB": 4.29,
+                "activeMinutes": 18.85,
+                "readGB": 0.31,
+                "writeGB": 0.28
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 0.86,
+                "peakMemoryGB": 1.33,
+                "activeMinutes": 18.85,
+                "readGB": 0.87,
+                "writeGB": 0.46
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 0.32,
+                "peakMemoryGB": 0.28,
+                "activeMinutes": 10,
+                "readGB": 0.04,
+                "writeGB": 0
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "svchost",
+                "peakCores": 0.99
+              },
+              {
+                "name": "CompatTelRunner",
+                "peakCores": 0.69
+              },
+              {
+                "name": "MsMpEng",
+                "peakCores": 0.58
+              },
+              {
+                "name": "TiWorker",
+                "peakCores": 0.55
+              },
+              {
+                "name": "WmiPrvSE",
+                "peakCores": 0.48
+              },
+              {
+                "name": "AzQualysScanCommandV2-preview",
+                "peakCores": 0.36
+              },
+              {
+                "name": "mscorsvw",
+                "peakCores": 0.35
+              },
+              {
+                "name": "AzQualysScanCommand",
+                "peakCores": 0.27
+              }
+            ],
             "repos": [
               {
                 "repository": "sdk",
                 "cpuMinutes": 68.03,
                 "machineBusyPct": 63.8,
                 "otherCores": 1.47,
+                "peakMemoryGB": 3.86,
+                "readGB": 54.71,
+                "writeGB": 33.53,
                 "contenders": {
                   "_unattributed": 0.86,
                   "_other": 0.58
@@ -742007,24 +750233,259 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Microsoft Windows 10.0.26100",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 355,
             "intervalSeconds": 15,
             "complete": true,
+            "runnablePeak": 140,
+            "durationMinutes": 88.58,
             "cpuBusyAvgPct": 68.8,
             "cpuSaturatedPct": 43.7,
+            "cpuOversubscribedPct": 53.6,
             "memTotalGB": 32,
             "memUsedPeakGB": 17.01,
+            "memAvailableMinGB": 14.98,
+            "majorFaults": 461125,
+            "diskReadGB": 7.91,
+            "diskWriteGB": 120.54,
             "diskBusyPeakPct": 63.5,
+            "diskFreeMinGB": 30.13,
             "unattributedCpuMinutes": 137.35,
             "compilerServerCpuMinutes": 86.78,
             "otherProcessesCpuMinutes": 37.09,
+            "samplerCpuMinutes": 0.06,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 107.1,
+                "peakMemoryGB": 9.99,
+                "activeMinutes": 57.75,
+                "readGB": 15.55,
+                "writeGB": 8.21
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 86.78,
+                "peakMemoryGB": 4.79,
+                "activeMinutes": 88.58,
+                "readGB": 10.62,
+                "writeGB": 1.44
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 37.09,
+                "peakMemoryGB": 4.25,
+                "activeMinutes": 88.58,
+                "readGB": 1.66,
+                "writeGB": 0.95
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 28.95,
+                "peakMemoryGB": 8.02,
+                "activeMinutes": 15.25,
+                "readGB": 14.34,
+                "writeGB": 10.33
+              },
+              {
+                "name": "roslyn",
+                "cpuMinutes": 25.24,
+                "peakMemoryGB": 5.08,
+                "activeMinutes": 16.75,
+                "readGB": 25.4,
+                "writeGB": 13.39
+              },
+              {
+                "name": "fsharp",
+                "cpuMinutes": 19.81,
+                "peakMemoryGB": 3.96,
+                "activeMinutes": 17,
+                "readGB": 8.5,
+                "writeGB": 6.58
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 17.61,
+                "peakMemoryGB": 4.28,
+                "activeMinutes": 12.08,
+                "readGB": 24.16,
+                "writeGB": 14.15
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 6.94,
+                "peakMemoryGB": 3.04,
+                "activeMinutes": 6,
+                "readGB": 3.69,
+                "writeGB": 4.09
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 3.82,
+                "peakMemoryGB": 1.36,
+                "activeMinutes": 3.25,
+                "readGB": 5.23,
+                "writeGB": 2.75
+              },
+              {
+                "name": "msbuild",
+                "cpuMinutes": 2.99,
+                "peakMemoryGB": 1.84,
+                "activeMinutes": 6.5,
+                "readGB": 4.57,
+                "writeGB": 3.22
+              },
+              {
+                "name": "vstest",
+                "cpuMinutes": 2.53,
+                "peakMemoryGB": 1.21,
+                "activeMinutes": 6.25,
+                "readGB": 2.48,
+                "writeGB": 1.63
+              },
+              {
+                "name": "nuget-client",
+                "cpuMinutes": 2.01,
+                "peakMemoryGB": 1.03,
+                "activeMinutes": 6.25,
+                "readGB": 1.11,
+                "writeGB": 0.63
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 1.85,
+                "peakMemoryGB": 1.23,
+                "activeMinutes": 2.5,
+                "readGB": 1.67,
+                "writeGB": 0.9
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 1.82,
+                "peakMemoryGB": 1.22,
+                "activeMinutes": 2.25,
+                "readGB": 3.27,
+                "writeGB": 1.62
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 1.78,
+                "peakMemoryGB": 1.41,
+                "activeMinutes": 88.58,
+                "readGB": 0.89,
+                "writeGB": 0.48
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 1.31,
+                "peakMemoryGB": 1.1,
+                "activeMinutes": 0.75,
+                "readGB": 1.7,
+                "writeGB": 0.66
+              },
+              {
+                "name": "sourcelink",
+                "cpuMinutes": 1,
+                "peakMemoryGB": 0.89,
+                "activeMinutes": 0.75,
+                "readGB": 1.69,
+                "writeGB": 0.84
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.49,
+                "peakMemoryGB": 0.42,
+                "activeMinutes": 0.5,
+                "readGB": 2.09,
+                "writeGB": 1.02
+              },
+              {
+                "name": "deployment-tools",
+                "cpuMinutes": 0.32,
+                "peakMemoryGB": 0.42,
+                "activeMinutes": 0.5,
+                "readGB": 0.81,
+                "writeGB": 0.36
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.26,
+                "peakMemoryGB": 0.32,
+                "activeMinutes": 0.5,
+                "readGB": 0.42,
+                "writeGB": 0.11
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.21,
+                "peakMemoryGB": 0.39,
+                "activeMinutes": 0.5,
+                "readGB": 0.31,
+                "writeGB": 0.09
+              },
+              {
+                "name": "symreader",
+                "cpuMinutes": 0.2,
+                "peakMemoryGB": 0.29,
+                "activeMinutes": 0.5,
+                "readGB": 0.33,
+                "writeGB": 0.09
+              },
+              {
+                "name": "diagnostics",
+                "cpuMinutes": 0.19,
+                "peakMemoryGB": 0.28,
+                "activeMinutes": 0.5,
+                "readGB": 0.42,
+                "writeGB": 0.13
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "MsMpEng",
+                "peakCores": 1.94
+              },
+              {
+                "name": "CompatTelRunner",
+                "peakCores": 1.48
+              },
+              {
+                "name": "svchost",
+                "peakCores": 0.87
+              },
+              {
+                "name": "TiWorker",
+                "peakCores": 0.62
+              },
+              {
+                "name": "System",
+                "peakCores": 0.4
+              },
+              {
+                "name": "WmiPrvSE",
+                "peakCores": 0.28
+              },
+              {
+                "name": "mspdbsrv",
+                "peakCores": 0.28
+              },
+              {
+                "name": "AzQualysScanCommand",
+                "peakCores": 0.23
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 1.31,
                 "machineBusyPct": 75.8,
                 "otherCores": 4.17,
+                "peakMemoryGB": 1.1,
+                "readGB": 1.7,
+                "writeGB": 0.66,
                 "contenders": {
                   "_compiler-server": 2.75,
                   "_vmr": 0.52,
@@ -742036,6 +750497,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.49,
                 "machineBusyPct": 96.7,
                 "otherCores": 7,
+                "peakMemoryGB": 0.42,
+                "readGB": 2.03,
+                "writeGB": 0.98,
                 "contenders": {
                   "_unattributed": 2.12,
                   "_compiler-server": 1.37,
@@ -742047,6 +750511,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.32,
                 "machineBusyPct": 96.4,
                 "otherCores": 7.22,
+                "peakMemoryGB": 0.42,
+                "readGB": 0.74,
+                "writeGB": 0.32,
                 "contenders": {
                   "_unattributed": 1.98,
                   "_compiler-server": 1.34,
@@ -742058,6 +750525,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 19.81,
                 "machineBusyPct": 96.8,
                 "otherCores": 6.57,
+                "peakMemoryGB": 3.96,
+                "readGB": 8.5,
+                "writeGB": 6.58,
                 "contenders": {
                   "_unattributed": 2.16,
                   "_compiler-server": 1.49,
@@ -742069,6 +750539,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.26,
                 "machineBusyPct": 96.2,
                 "otherCores": 7.29,
+                "peakMemoryGB": 0.32,
+                "readGB": 0.36,
+                "writeGB": 0.08,
                 "contenders": {
                   "_unattributed": 1.88,
                   "_compiler-server": 1.32,
@@ -742080,6 +750553,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.01,
                 "machineBusyPct": 99.7,
                 "otherCores": 7.64,
+                "peakMemoryGB": 1.03,
+                "readGB": 1.11,
+                "writeGB": 0.63,
                 "contenders": {
                   "_compiler-server": 2.82,
                   "fsharp": 1.13,
@@ -742091,6 +750567,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.99,
                 "machineBusyPct": 99.7,
                 "otherCores": 7.5,
+                "peakMemoryGB": 1.84,
+                "readGB": 4.57,
+                "writeGB": 3.22,
                 "contenders": {
                   "_compiler-server": 2.86,
                   "fsharp": 1.11,
@@ -742102,6 +750581,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.21,
                 "machineBusyPct": 97,
                 "otherCores": 7.39,
+                "peakMemoryGB": 0.39,
+                "readGB": 0.31,
+                "writeGB": 0.09,
                 "contenders": {
                   "_unattributed": 1.91,
                   "_compiler-server": 1.36,
@@ -742113,6 +750595,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.2,
                 "machineBusyPct": 96.5,
                 "otherCores": 7.3,
+                "peakMemoryGB": 0.29,
+                "readGB": 0.33,
+                "writeGB": 0.09,
                 "contenders": {
                   "_unattributed": 1.58,
                   "_compiler-server": 1.29,
@@ -742124,6 +750609,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.19,
                 "machineBusyPct": 97.9,
                 "otherCores": 7.43,
+                "peakMemoryGB": 0.28,
+                "readGB": 0.42,
+                "writeGB": 0.13,
                 "contenders": {
                   "_unattributed": 1.68,
                   "_compiler-server": 1.37,
@@ -742135,6 +750623,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 2.53,
                 "machineBusyPct": 99.9,
                 "otherCores": 7.59,
+                "peakMemoryGB": 1.21,
+                "readGB": 2.48,
+                "writeGB": 1.63,
                 "contenders": {
                   "_compiler-server": 2.98,
                   "fsharp": 1.23,
@@ -742146,6 +750637,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 25.24,
                 "machineBusyPct": 96.3,
                 "otherCores": 6.18,
+                "peakMemoryGB": 5.08,
+                "readGB": 25.39,
+                "writeGB": 13.38,
                 "contenders": {
                   "_unattributed": 2.18,
                   "_compiler-server": 1.47,
@@ -742157,6 +750651,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 107.1,
                 "machineBusyPct": 71.7,
                 "otherCores": 3.87,
+                "peakMemoryGB": 9.99,
+                "readGB": 15.55,
+                "writeGB": 8.2,
                 "contenders": {
                   "_unattributed": 1.83,
                   "_compiler-server": 0.67,
@@ -742168,6 +750665,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1,
                 "machineBusyPct": 91.7,
                 "otherCores": 6.27,
+                "peakMemoryGB": 0.89,
+                "readGB": 1.56,
+                "writeGB": 0.8,
                 "contenders": {
                   "_compiler-server": 2.1,
                   "efcore": 1.36,
@@ -742179,6 +750679,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.82,
                 "machineBusyPct": 95.2,
                 "otherCores": 6.85,
+                "peakMemoryGB": 1.22,
+                "readGB": 3.14,
+                "writeGB": 1.58,
                 "contenders": {
                   "_compiler-server": 4.64,
                   "winforms": 0.8,
@@ -742190,6 +750693,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.85,
                 "machineBusyPct": 93.6,
                 "otherCores": 6.76,
+                "peakMemoryGB": 1.23,
+                "readGB": 1.67,
+                "writeGB": 0.9,
                 "contenders": {
                   "_compiler-server": 4.51,
                   "efcore": 0.67,
@@ -742201,6 +750707,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 28.95,
                 "machineBusyPct": 73.2,
                 "otherCores": 3.97,
+                "peakMemoryGB": 8.02,
+                "readGB": 14.33,
+                "writeGB": 10.33,
                 "contenders": {
                   "_unattributed": 1.45,
                   "_compiler-server": 1.32,
@@ -742212,6 +750721,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 6.94,
                 "machineBusyPct": 89.8,
                 "otherCores": 6,
+                "peakMemoryGB": 3.04,
+                "readGB": 3.62,
+                "writeGB": 3.87,
                 "contenders": {
                   "_compiler-server": 1.87,
                   "aspnetcore": 1.71,
@@ -742223,6 +750735,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 3.82,
                 "machineBusyPct": 48.7,
                 "otherCores": 2.74,
+                "peakMemoryGB": 1.36,
+                "readGB": 4.96,
+                "writeGB": 2.64,
                 "contenders": {
                   "_unattributed": 1.69,
                   "aspnetcore": 0.56,
@@ -742234,6 +750749,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 17.61,
                 "machineBusyPct": 43.2,
                 "otherCores": 2,
+                "peakMemoryGB": 4.28,
+                "readGB": 24.13,
+                "writeGB": 14.14,
                 "contenders": {
                   "_compiler-server": 1.19,
                   "_unattributed": 0.63
@@ -742440,24 +750958,115 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Microsoft Windows 10.0.26100",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 26,
             "intervalSeconds": 15,
             "complete": true,
+            "runnablePeak": 38,
+            "durationMinutes": 6.35,
             "cpuBusyAvgPct": 52.8,
             "cpuSaturatedPct": 3.9,
+            "cpuOversubscribedPct": 23.6,
             "memTotalGB": 32,
             "memUsedPeakGB": 8.6,
+            "memAvailableMinGB": 23.4,
+            "majorFaults": 48536,
+            "diskReadGB": 0,
+            "diskWriteGB": 8.4,
             "diskBusyPeakPct": 8.2,
+            "diskFreeMinGB": 41.09,
             "unattributedCpuMinutes": 13.88,
             "compilerServerCpuMinutes": 1.18,
             "otherProcessesCpuMinutes": 4.99,
+            "samplerCpuMinutes": 0.01,
+            "groups": [
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 5.35,
+                "peakMemoryGB": 2.73,
+                "activeMinutes": 5.75,
+                "readGB": 5.06,
+                "writeGB": 2.97
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 4.99,
+                "peakMemoryGB": 4.46,
+                "activeMinutes": 6.35,
+                "readGB": 0.32,
+                "writeGB": 0.19
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 1.18,
+                "peakMemoryGB": 0.61,
+                "activeMinutes": 6.35,
+                "readGB": 0.09,
+                "writeGB": 0.02
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 0.88,
+                "peakMemoryGB": 1.21,
+                "activeMinutes": 6.35,
+                "readGB": 0.87,
+                "writeGB": 0.46
+              },
+              {
+                "name": "sdk",
+                "cpuMinutes": 0.54,
+                "peakMemoryGB": 0.78,
+                "activeMinutes": 0.6,
+                "readGB": 0.97,
+                "writeGB": 0.45
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "svchost",
+                "peakCores": 0.58
+              },
+              {
+                "name": "TiWorker",
+                "peakCores": 0.55
+              },
+              {
+                "name": "CompatTelRunner",
+                "peakCores": 0.52
+              },
+              {
+                "name": "MsMpEng",
+                "peakCores": 0.46
+              },
+              {
+                "name": "WmiPrvSE",
+                "peakCores": 0.31
+              },
+              {
+                "name": "AzQualysScanCommand",
+                "peakCores": 0.3
+              },
+              {
+                "name": "AzureProfilerExtension",
+                "peakCores": 0.22
+              },
+              {
+                "name": "System",
+                "peakCores": 0.17
+              }
+            ],
             "repos": [
               {
                 "repository": "aspnetcore",
                 "cpuMinutes": 5.35,
                 "machineBusyPct": 52.4,
                 "otherCores": 3.26,
+                "peakMemoryGB": 2.73,
+                "readGB": 5.06,
+                "writeGB": 2.97,
                 "contenders": {
                   "_unattributed": 2.32,
                   "_other": 0.8
@@ -742468,6 +751077,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.54,
                 "machineBusyPct": 61.7,
                 "otherCores": 3.88,
+                "peakMemoryGB": 0.78,
+                "readGB": 0.96,
+                "writeGB": 0.45,
                 "contenders": {
                   "_compiler-server": 1.64,
                   "_unattributed": 1.56,
@@ -742676,24 +751288,107 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Microsoft Windows 10.0.26100",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 10,
             "intervalSeconds": 15,
             "complete": true,
+            "runnablePeak": 13,
+            "durationMinutes": 2.32,
             "cpuBusyAvgPct": 31.9,
             "cpuSaturatedPct": 0,
+            "cpuOversubscribedPct": 10.8,
             "memTotalGB": 32,
             "memUsedPeakGB": 7.62,
+            "memAvailableMinGB": 24.38,
+            "majorFaults": 27165,
+            "diskReadGB": 0,
+            "diskWriteGB": 5.52,
             "diskBusyPeakPct": 20.1,
+            "diskFreeMinGB": 39.13,
             "unattributedCpuMinutes": 0.83,
             "compilerServerCpuMinutes": 0.83,
             "otherProcessesCpuMinutes": 1.5,
+            "samplerCpuMinutes": 0.01,
+            "groups": [
+              {
+                "name": "sdk",
+                "cpuMinutes": 2,
+                "peakMemoryGB": 0.79,
+                "activeMinutes": 2.32,
+                "readGB": 5.62,
+                "writeGB": 3.34
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 1.5,
+                "peakMemoryGB": 4.36,
+                "activeMinutes": 2.32,
+                "readGB": 0.13,
+                "writeGB": 0.08
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 0.83,
+                "peakMemoryGB": 0.39,
+                "activeMinutes": 2.32,
+                "readGB": 0.05,
+                "writeGB": 0.01
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 0.76,
+                "peakMemoryGB": 1.33,
+                "activeMinutes": 2.32,
+                "readGB": 0.87,
+                "writeGB": 0.46
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "MsMpEng",
+                "peakCores": 1.4
+              },
+              {
+                "name": "svchost",
+                "peakCores": 1.08
+              },
+              {
+                "name": "WmiPrvSE",
+                "peakCores": 0.59
+              },
+              {
+                "name": "ngen",
+                "peakCores": 0.35
+              },
+              {
+                "name": "CompatTelRunner",
+                "peakCores": 0.33
+              },
+              {
+                "name": "System",
+                "peakCores": 0.22
+              },
+              {
+                "name": "TiWorker",
+                "peakCores": 0.2
+              },
+              {
+                "name": "WaAppAgent",
+                "peakCores": 0.19
+              }
+            ],
             "repos": [
               {
                 "repository": "sdk",
                 "cpuMinutes": 2,
                 "machineBusyPct": 30.7,
                 "otherCores": 1.56,
+                "peakMemoryGB": 0.79,
+                "readGB": 5.61,
+                "writeGB": 3.34,
                 "contenders": {
                   "_other": 0.72,
                   "_unattributed": 0.38,
@@ -742923,24 +751618,179 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Microsoft Windows 10.0.26100",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 225,
             "intervalSeconds": 15,
             "complete": true,
+            "runnablePeak": 76,
+            "durationMinutes": 56.15,
             "cpuBusyAvgPct": 62.2,
             "cpuSaturatedPct": 25.4,
+            "cpuOversubscribedPct": 45.4,
             "memTotalGB": 32,
             "memUsedPeakGB": 15.76,
+            "memAvailableMinGB": 16.24,
+            "majorFaults": 260097,
+            "diskReadGB": 1.78,
+            "diskWriteGB": 56.8,
             "diskBusyPeakPct": 29.1,
+            "diskFreeMinGB": 36.62,
             "unattributedCpuMinutes": 102.7,
             "compilerServerCpuMinutes": 49.33,
             "otherProcessesCpuMinutes": 28.77,
+            "samplerCpuMinutes": 0.04,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 60.83,
+                "peakMemoryGB": 10.57,
+                "activeMinutes": 39,
+                "readGB": 14.73,
+                "writeGB": 8.05
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 49.33,
+                "peakMemoryGB": 4.02,
+                "activeMinutes": 56.15,
+                "readGB": 5.17,
+                "writeGB": 0.8
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 28.77,
+                "peakMemoryGB": 4.36,
+                "activeMinutes": 56.15,
+                "readGB": 1.51,
+                "writeGB": 0.96
+              },
+              {
+                "name": "aspnetcore",
+                "cpuMinutes": 22.66,
+                "peakMemoryGB": 5.19,
+                "activeMinutes": 14.4,
+                "readGB": 12.59,
+                "writeGB": 9
+              },
+              {
+                "name": "wpf",
+                "cpuMinutes": 5.88,
+                "peakMemoryGB": 2.95,
+                "activeMinutes": 6,
+                "readGB": 3.48,
+                "writeGB": 3.99
+              },
+              {
+                "name": "windowsdesktop",
+                "cpuMinutes": 3.23,
+                "peakMemoryGB": 1.31,
+                "activeMinutes": 3.25,
+                "readGB": 4.89,
+                "writeGB": 2.57
+              },
+              {
+                "name": "winforms",
+                "cpuMinutes": 1.77,
+                "peakMemoryGB": 1.36,
+                "activeMinutes": 2.25,
+                "readGB": 1.72,
+                "writeGB": 0.96
+              },
+              {
+                "name": "efcore",
+                "cpuMinutes": 1.45,
+                "peakMemoryGB": 0.96,
+                "activeMinutes": 2,
+                "readGB": 3.11,
+                "writeGB": 1.77
+              },
+              {
+                "name": "arcade",
+                "cpuMinutes": 1.26,
+                "peakMemoryGB": 1.07,
+                "activeMinutes": 0.75,
+                "readGB": 1.69,
+                "writeGB": 0.66
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 1.12,
+                "peakMemoryGB": 1.01,
+                "activeMinutes": 56.15,
+                "readGB": 0.86,
+                "writeGB": 0.47
+              },
+              {
+                "name": "command-line-api",
+                "cpuMinutes": 0.21,
+                "peakMemoryGB": 0.29,
+                "activeMinutes": 0.25,
+                "readGB": 0.67,
+                "writeGB": 0.42
+              },
+              {
+                "name": "xdt",
+                "cpuMinutes": 0.13,
+                "peakMemoryGB": 0.28,
+                "activeMinutes": 0.25,
+                "readGB": 0.3,
+                "writeGB": 0.09
+              },
+              {
+                "name": "cecil",
+                "cpuMinutes": 0.12,
+                "peakMemoryGB": 0.27,
+                "activeMinutes": 0.25,
+                "readGB": 0.28,
+                "writeGB": 0.07
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "MsMpEng",
+                "peakCores": 1.83
+              },
+              {
+                "name": "CompatTelRunner",
+                "peakCores": 1.32
+              },
+              {
+                "name": "svchost",
+                "peakCores": 0.77
+              },
+              {
+                "name": "TiWorker",
+                "peakCores": 0.68
+              },
+              {
+                "name": "WmiPrvSE",
+                "peakCores": 0.67
+              },
+              {
+                "name": "mscorsvw",
+                "peakCores": 0.58
+              },
+              {
+                "name": "AzQualysScanCommandV2-preview",
+                "peakCores": 0.37
+              },
+              {
+                "name": "AzQualysScanCommand",
+                "peakCores": 0.3
+              }
+            ],
             "repos": [
               {
                 "repository": "arcade",
                 "cpuMinutes": 1.26,
                 "machineBusyPct": 70.6,
                 "otherCores": 3.95,
+                "peakMemoryGB": 1.07,
+                "readGB": 1.52,
+                "writeGB": 0.59,
                 "contenders": {
                   "_compiler-server": 2.65,
                   "_unattributed": 0.42,
@@ -742952,6 +751802,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.12,
                 "machineBusyPct": 71,
                 "otherCores": 5.44,
+                "peakMemoryGB": 0.27,
+                "readGB": 0.13,
+                "writeGB": 0.03,
                 "contenders": {
                   "_unattributed": 2.39,
                   "_compiler-server": 1.59,
@@ -742963,6 +751816,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.13,
                 "machineBusyPct": 72.4,
                 "otherCores": 5.48,
+                "peakMemoryGB": 0.28,
+                "readGB": 0.14,
+                "writeGB": 0.04,
                 "contenders": {
                   "_unattributed": 2.36,
                   "_compiler-server": 1.52,
@@ -742974,6 +751830,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 0.21,
                 "machineBusyPct": 70.3,
                 "otherCores": 5.27,
+                "peakMemoryGB": 0.29,
+                "readGB": 0.31,
+                "writeGB": 0.19,
                 "contenders": {
                   "_unattributed": 2.41,
                   "_compiler-server": 1.63,
@@ -742985,6 +751844,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 60.83,
                 "machineBusyPct": 57.2,
                 "otherCores": 3.01,
+                "peakMemoryGB": 10.57,
+                "readGB": 14.69,
+                "writeGB": 8,
                 "contenders": {
                   "_unattributed": 2.04,
                   "_other": 0.53,
@@ -742996,6 +751858,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.77,
                 "machineBusyPct": 91.6,
                 "otherCores": 6.57,
+                "peakMemoryGB": 1.36,
+                "readGB": 1.72,
+                "writeGB": 0.96,
                 "contenders": {
                   "_compiler-server": 4.99,
                   "efcore": 0.56,
@@ -743007,6 +751872,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 1.45,
                 "machineBusyPct": 93,
                 "otherCores": 6.73,
+                "peakMemoryGB": 0.96,
+                "readGB": 2.66,
+                "writeGB": 1.47,
                 "contenders": {
                   "_compiler-server": 5.03,
                   "winforms": 0.92,
@@ -743018,6 +751886,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 22.66,
                 "machineBusyPct": 70.9,
                 "otherCores": 4.1,
+                "peakMemoryGB": 5.19,
+                "readGB": 12.59,
+                "writeGB": 9,
                 "contenders": {
                   "_unattributed": 1.53,
                   "_compiler-server": 1.42,
@@ -743029,6 +751900,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 5.88,
                 "machineBusyPct": 85.5,
                 "otherCores": 5.87,
+                "peakMemoryGB": 2.95,
+                "readGB": 3.48,
+                "writeGB": 3.84,
                 "contenders": {
                   "_compiler-server": 1.81,
                   "aspnetcore": 1.73,
@@ -743040,6 +751914,9 @@ globalThis.vmrBuildTimeData = {
                 "cpuMinutes": 3.23,
                 "machineBusyPct": 58.3,
                 "otherCores": 3.61,
+                "peakMemoryGB": 1.31,
+                "readGB": 4.89,
+                "writeGB": 2.57,
                 "contenders": {
                   "_unattributed": 2.3,
                   "aspnetcore": 0.66,
@@ -743262,24 +752139,107 @@ globalThis.vmrBuildTimeData = {
             ]
           },
           "resourceUsage": {
+            "schemaVersion": 2,
+            "os": "Microsoft Windows 10.0.26100",
+            "arch": "x64",
             "cpuCount": 8,
             "samples": 33,
             "intervalSeconds": 15,
             "complete": true,
+            "runnablePeak": 45,
+            "durationMinutes": 8.13,
             "cpuBusyAvgPct": 70.4,
             "cpuSaturatedPct": 49.2,
+            "cpuOversubscribedPct": 58.4,
             "memTotalGB": 32,
             "memUsedPeakGB": 7.79,
+            "memAvailableMinGB": 24.21,
+            "majorFaults": 25565,
+            "diskReadGB": 0,
+            "diskWriteGB": 12.35,
             "diskBusyPeakPct": 9.6,
+            "diskFreeMinGB": 37.16,
             "unattributedCpuMinutes": 26.45,
             "compilerServerCpuMinutes": 0.65,
             "otherProcessesCpuMinutes": 9.03,
+            "samplerCpuMinutes": 0.02,
+            "groups": [
+              {
+                "name": "runtime",
+                "cpuMinutes": 9.11,
+                "peakMemoryGB": 1.31,
+                "activeMinutes": 8.13,
+                "readGB": 1.71,
+                "writeGB": 0.75
+              },
+              {
+                "name": "_other",
+                "cpuMinutes": 9.03,
+                "peakMemoryGB": 4.48,
+                "activeMinutes": 8.13,
+                "readGB": 0.61,
+                "writeGB": 0.57
+              },
+              {
+                "name": "_compiler-server",
+                "cpuMinutes": 0.65,
+                "peakMemoryGB": 0.32,
+                "activeMinutes": 8.13,
+                "readGB": 0.04,
+                "writeGB": 0
+              },
+              {
+                "name": "_vmr",
+                "cpuMinutes": 0.55,
+                "peakMemoryGB": 1.03,
+                "activeMinutes": 8.13,
+                "readGB": 0.83,
+                "writeGB": 0.45
+              }
+            ],
+            "externalProcesses": [
+              {
+                "name": "MsMpEng",
+                "peakCores": 1.71
+              },
+              {
+                "name": "WmiPrvSE",
+                "peakCores": 0.68
+              },
+              {
+                "name": "svchost",
+                "peakCores": 0.68
+              },
+              {
+                "name": "TiWorker",
+                "peakCores": 0.49
+              },
+              {
+                "name": "mspdbsrv",
+                "peakCores": 0.35
+              },
+              {
+                "name": "AzQualysScanCommand",
+                "peakCores": 0.33
+              },
+              {
+                "name": "CompatTelRunner",
+                "peakCores": 0.2
+              },
+              {
+                "name": "System",
+                "peakCores": 0.13
+              }
+            ],
             "repos": [
               {
                 "repository": "runtime",
                 "cpuMinutes": 9.11,
                 "machineBusyPct": 70.6,
                 "otherCores": 4.53,
+                "peakMemoryGB": 1.31,
+                "readGB": 1.54,
+                "writeGB": 0.64,
                 "contenders": {
                   "_unattributed": 3.31,
                   "_other": 1.12

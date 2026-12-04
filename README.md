@@ -41,12 +41,15 @@ Each passing job also records `agentName` and, while the BuildLogs artifact is r
 
 Jobs built with the VMR resource monitor (`eng/resource-monitor`, enabled in CI with `resourceMonitor`) also publish `artifacts/log/Release/resource-usage.jsonl`, sampled every 15 seconds. The collector downloads it alongside the binlog. `tools/RepoTimeline.cs` summarizes it into the job's `resourceUsage`:
 
-- Job-level fields: `cpuCount`, `cpuBusyAvgPct`, `cpuSaturatedPct`, `memTotalGB`, `memUsedPeakGB`, `swapUsedPeakGB`, `diskBusyPeakPct`, the Linux PSI peaks, and the CPU minutes of the shared compiler server, unattributed processes, and other processes.
-- `repos`: one entry per repository, covering its `RepoBuild` window: its own `cpuMinutes`, the average `machineBusyPct`, `otherCores` (the cores used by everything else on the agent), Linux `psiCpuSomePct`, and the top `contenders` by cores.
+- Job-level fields cover CPU utilization, saturation, oversubscription, I/O wait and steal; memory, swap traffic and major faults; disk throughput, queueing and free space; Linux PSI and cgroup throttling; and the CPU minutes of the shared compiler server, unattributed processes, and other processes.
+- `groups` retains aggregate CPU minutes, peak memory, active time, and I/O totals for repositories and shared process groups. `externalProcesses` captures the highest-CPU processes that the monitor could not associate with a repository.
+- `repos` has one entry per repository covering its `RepoBuild` window: CPU minutes, peak memory and I/O, average machine utilization, `otherCores` used by concurrent work, Linux CPU PSI, and the top `contenders` by cores.
 
 `resourceUsage` is `null` for jobs whose artifact has no samples, such as builds from before the monitor existed. Binlog timestamps use the agent's local clock (UTC on Linux and Windows, Pacific time on macOS). The extractor aligns them to the UTC samples by rounding the difference to 15 minutes.
 
 Per-repository CPU excludes the shared compiler server (`_compiler-server`), which runs most C# compilation. On Windows it also misses short-lived processes, which land in `_unattributed`. Compare a repository's CPU only with the same job in other runs.
+
+The dashboard's **Resource pressure** section shows range coverage, the latest pressure state for every monitored job, history for the selected job, and process-group attribution. Repository critical-path tooltips include resource use and concurrent contenders. The raw 15-second samples are not embedded in `data.js`; the extractor reads the complete JSONL and retains the aggregates useful for cross-run comparison and causality analysis.
 
 ## Updating the data
 

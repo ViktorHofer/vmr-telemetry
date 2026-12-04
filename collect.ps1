@@ -557,7 +557,8 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
     # from each job's BuildLogs pipeline artifact. It extracts RepoBuild intervals, the
     # RepositoryReference critical path and per-repository resource usage. A job's repoTimeline or
     # resourceUsage is set to $null when the data is permanently unavailable; it stays absent after
-    # transient failures so that a later run retries.
+    # transient failures so that a later run retries. Older resource schemas are refreshed while
+    # their artifacts are still retained.
     $work = [Collections.Generic.List[object]]::new()
     $tempRoot = Join-Path ([IO.Path]::GetTempPath()) "vmr-telemetry-$([Guid]::NewGuid().ToString('N'))"
     foreach ($build in $Builds) {
@@ -568,7 +569,9 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
         $pending = @($build.jobs | Where-Object {
             (Test-PassingJob $_) -and $null -ne $_.buildMinutes -and (
                 -not $_.Contains('repoTimeline') -or
-                ($null -ne $_.repoTimeline -and -not $_.Contains('resourceUsage')))
+                ($null -ne $_.repoTimeline -and (
+                    -not $_.Contains('resourceUsage') -or
+                    ($null -ne $_.resourceUsage -and [int]($_.resourceUsage.schemaVersion ?? 0) -lt 2))))
         })
         if ($pending.Count -eq 0) {
             continue

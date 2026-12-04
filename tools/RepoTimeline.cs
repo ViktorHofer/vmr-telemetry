@@ -201,12 +201,29 @@ static JsonObject AnalyzeResources(
                 summary = record;
                 break;
             case "sample":
-                var groups = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
+                var groups = new Dictionary<string, GroupSample>(StringComparer.OrdinalIgnoreCase);
                 if (record["groups"] is JsonObject groupObject)
                 {
                     foreach (var (name, value) in groupObject)
                     {
-                        groups[name] = Number(value?["cpu_cores"]) ?? 0;
+                        groups[name] = new GroupSample(
+                            Number(value?["cpu_cores"]) ?? 0,
+                            Number(value?["rss_bytes"]),
+                            Number(value?["io_read_bytes_per_s"]),
+                            Number(value?["io_write_bytes_per_s"]));
+                    }
+                }
+                var topOther = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
+                if (record["top_other"] is JsonArray topOtherArray)
+                {
+                    foreach (var process in topOtherArray)
+                    {
+                        var name = (string?)process?["name"];
+                        var cores = Number(process?["cpu_cores"]);
+                        if (!string.IsNullOrWhiteSpace(name) && cores is double value)
+                        {
+                            topOther[name] = Math.Max(topOther.GetValueOrDefault(name), value);
+                        }
                     }
                 }
                 samples.Add(new Sample(
@@ -214,7 +231,21 @@ static JsonObject AnalyzeResources(
                     Number(record["interval_s"]) ?? 0,
                     Number(record["cpu_busy_pct"]),
                     Number(record["psi_cpu_some_pct"]),
-                    groups));
+                    groups,
+                    topOther,
+                    Number(record["cpu_iowait_pct"]),
+                    Number(record["cpu_steal_pct"]),
+                    Number(record["load_1m"]),
+                    Number(record["runnable"]),
+                    Number(record["blocked"]),
+                    Number(record["mem_dirty_bytes"]),
+                    Number(record["disk_avg_queue"]),
+                    Number(record["psi_memory_some_pct"]),
+                    Number(record["psi_memory_full_pct"]),
+                    Number(record["psi_io_some_pct"]),
+                    Number(record["psi_io_full_pct"]),
+                    Number(record["cgroup_memory_bytes"]),
+                    Number(record["cgroup_cpu_throttled_pct"])));
                 break;
         }
     }
@@ -244,6 +275,7 @@ static JsonObject AnalyzeResources(
         var windowStart = DateTime.SpecifyKind(interval.Start, DateTimeKind.Unspecified) - zoneOffset;
         var windowEnd = DateTime.SpecifyKind(interval.End, DateTimeKind.Unspecified) - zoneOffset;
         double weight = 0, busy = 0, busyWeight = 0, own = 0, psi = 0, psiWeight = 0;
+        double ownReadBytes = 0, ownWriteBytes = 0, ownPeakMemoryBytes = 0;
         var others = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
         foreach (var sample in samples)
         {
@@ -258,20 +290,24 @@ static JsonObject AnalyzeResources(
 
             var w = overlap / sample.IntervalSeconds;
             weight += w;
-            var ownCores = sample.Groups.GetValueOrDefault(repository);
+            var ownGroup = sample.Groups.GetValueOrDefault(repository);
+            var ownCores = ownGroup?.CpuCores ?? 0;
             own += w * ownCores;
-            foreach (var (name, cores) in sample.Groups)
+            ownPeakMemoryBytes = Math.Max(ownPeakMemoryBytes, ownGroup?.RssBytes ?? 0);
+            ownReadBytes += (ownGroup?.ReadBytesPerSecond ?? 0) * overlap;
+            ownWriteBytes += (ownGroup?.WriteBytesPerSecond ?? 0) * overlap;
+            foreach (var (name, group) in sample.Groups)
             {
                 if (!name.Equals(repository, StringComparison.OrdinalIgnoreCase))
                 {
-                    others[name] = others.GetValueOrDefault(name) + w * cores;
+                    others[name] = others.GetValueOrDefault(name) + w * group.CpuCores;
                 }
             }
             if (sample.CpuBusyPct is double busyPct)
             {
                 busy += w * busyPct;
                 busyWeight += w;
-                var unattributed = busyPct / 100 * cpuCount - sample.Groups.Values.Sum();
+                var unattributed = busyPct / 100 * cpuCount - sample.Groups.Values.Sum(group => group.CpuCores);
                 if (unattributed > 0)
                 {
                     others["_unattributed"] = others.GetValueOrDefault("_unattributed") + w * unattributed;
@@ -299,6 +335,9 @@ static JsonObject AnalyzeResources(
             ["cpuMinutes"] = Round(cpuSeconds / 60),
             ["machineBusyPct"] = busyAverage is double b ? Round(b, 1) : null,
             ["otherCores"] = busyAverage is double b2 ? Round(Math.Max(0, b2 / 100 * cpuCount - ownAverage)) : null,
+            ["peakMemoryGB"] = ownPeakMemoryBytes > 0 ? Gigabytes(ownPeakMemoryBytes) : null,
+            ["readGB"] = ownReadBytes > 0 ? Gigabytes(ownReadBytes) : null,
+            ["writeGB"] = ownWriteBytes > 0 ? Gigabytes(ownWriteBytes) : null,
         };
         if (psiWeight > 0)
         {
@@ -322,25 +361,90 @@ static JsonObject AnalyzeResources(
 
     var usage = new JsonObject
     {
+        ["schemaVersion"] = 2,
+        ["os"] = (string?)start["os"],
+        ["arch"] = (string?)start["arch"],
         ["cpuCount"] = cpuCount,
         ["samples"] = samples.Count,
         ["intervalSeconds"] = Number(start["interval_s"]),
         ["complete"] = summary != null,
+        ["cpuIowaitAvgPct"] = WeightedAverage(samples, sample => sample.CpuIowaitPct),
+        ["cpuStealAvgPct"] = WeightedAverage(samples, sample => sample.CpuStealPct),
+        ["load1mPeak"] = Peak(samples, sample => sample.Load1m),
+        ["runnablePeak"] = Peak(samples, sample => sample.Runnable),
+        ["blockedPeak"] = Peak(samples, sample => sample.Blocked),
+        ["memDirtyPeakGB"] = Gigabytes(Peak(samples, sample => sample.MemDirtyBytes)),
+        ["diskQueuePeak"] = Peak(samples, sample => sample.DiskAverageQueue),
+        ["psiCpuSomePeakPct"] = Peak(samples, sample => sample.PsiCpuSomePct),
+        ["psiMemorySomePeakPct"] = Peak(samples, sample => sample.PsiMemorySomePct),
+        ["psiMemoryFullPeakPct"] = Peak(samples, sample => sample.PsiMemoryFullPct),
+        ["psiIoSomePeakPct"] = Peak(samples, sample => sample.PsiIoSomePct),
+        ["psiIoFullPeakPct"] = Peak(samples, sample => sample.PsiIoFullPct),
+        ["cgroupMemoryPeakGB"] = Gigabytes(Peak(samples, sample => sample.CgroupMemoryBytes)),
+        ["cgroupCpuThrottledPeakPct"] = Peak(samples, sample => sample.CgroupCpuThrottledPct),
     };
     if (summary != null)
     {
+        usage["durationMinutes"] = Round(Number(summary["duration_s"]) / 60);
         usage["cpuBusyAvgPct"] = Round(Number(summary["cpu_busy_avg_pct"]), 1);
         usage["cpuSaturatedPct"] = Round(Number(summary["cpu_saturated_pct"]), 1);
+        usage["cpuOversubscribedPct"] = Round(Number(summary["cpu_oversubscribed_pct"]), 1);
         usage["memTotalGB"] = Gigabytes(Number(summary["mem_total_bytes"]));
         usage["memUsedPeakGB"] = Gigabytes(Number(summary["mem_used_peak_bytes"]));
+        usage["memAvailableMinGB"] = Gigabytes(Number(summary["mem_available_min_bytes"]));
         usage["swapUsedPeakGB"] = Gigabytes(Number(summary["swap_used_peak_bytes"]));
+        usage["swapInGB"] = Gigabytes(Number(summary["swap_in_bytes"]));
+        usage["swapOutGB"] = Gigabytes(Number(summary["swap_out_bytes"]));
+        usage["majorFaults"] = Round(Number(summary["major_faults"]), 0);
+        usage["diskReadGB"] = Gigabytes(Number(summary["disk_read_bytes"]));
+        usage["diskWriteGB"] = Gigabytes(Number(summary["disk_write_bytes"]));
         usage["diskBusyPeakPct"] = Round(Number(summary["disk_busy_peak_pct"]), 1);
-        usage["psiMemoryFullPeakPct"] = Round(Number(summary["psi_memory_full_peak_pct"]), 1);
-        usage["psiIoFullPeakPct"] = Round(Number(summary["psi_io_full_peak_pct"]), 1);
+        usage["diskFreeMinGB"] = Gigabytes(Number(summary["disk_free_min_bytes"]));
+        usage["psiMemoryFullPeakPct"] = Round(Number(summary["psi_memory_full_peak_pct"]), 1) ?? usage["psiMemoryFullPeakPct"];
+        usage["psiIoFullPeakPct"] = Round(Number(summary["psi_io_full_peak_pct"]), 1) ?? usage["psiIoFullPeakPct"];
         usage["unattributedCpuMinutes"] = Round(Number(summary["unaccounted_cpu_s"]) / 60);
         usage["compilerServerCpuMinutes"] = Round(Number(summary["groups"]?["_compiler-server"]?["cpu_s"]) / 60);
         usage["otherProcessesCpuMinutes"] = Round(Number(summary["groups"]?["_other"]?["cpu_s"]) / 60);
+        usage["samplerCpuMinutes"] = Round(Number(summary["sampler_cpu_s"]) / 60);
+
+        var groups = new JsonArray();
+        if (summary["groups"] is JsonObject summaryGroups)
+        {
+            foreach (var (name, group) in summaryGroups
+                .OrderByDescending(pair => Number(pair.Value?["cpu_s"]) ?? 0)
+                .ThenBy(pair => pair.Key))
+            {
+                var entry = new JsonObject
+                {
+                    ["name"] = name,
+                    ["cpuMinutes"] = Round(Number(group?["cpu_s"]) / 60),
+                    ["peakMemoryGB"] = Gigabytes(Number(group?["rss_peak_bytes"])),
+                    ["activeMinutes"] = Round(Number(group?["active_s"]) / 60),
+                    ["readGB"] = Gigabytes(Number(group?["io_read_bytes"])),
+                    ["writeGB"] = Gigabytes(Number(group?["io_write_bytes"])),
+                };
+                RemoveNulls(entry);
+                groups.Add(entry);
+            }
+        }
+        usage["groups"] = groups;
     }
+    var externalProcesses = new JsonArray();
+    foreach (var (name, cores) in samples
+        .SelectMany(sample => sample.TopOther)
+        .GroupBy(pair => pair.Key, StringComparer.OrdinalIgnoreCase)
+        .Select(group => (Name: group.Key, Cores: group.Max(pair => pair.Value)))
+        .OrderByDescending(entry => entry.Cores)
+        .ThenBy(entry => entry.Name)
+        .Take(8))
+    {
+        externalProcesses.Add(new JsonObject
+        {
+            ["name"] = name,
+            ["peakCores"] = Round(cores),
+        });
+    }
+    usage["externalProcesses"] = externalProcesses;
     usage["repos"] = repos;
 
     // Omit figures the platform does not report (for example PSI outside Linux).
@@ -366,6 +470,27 @@ static double? Round(double? value, int digits = 2) => value is double number ? 
 
 static double? Gigabytes(double? bytes) => bytes is double value ? Math.Round(value / (1L << 30), 2) : null;
 
+static double? WeightedAverage(IEnumerable<Sample> samples, Func<Sample, double?> selector)
+{
+    double total = 0, weight = 0;
+    foreach (var sample in samples)
+    {
+        if (selector(sample) is not double value || sample.IntervalSeconds <= 0)
+        {
+            continue;
+        }
+        total += value * sample.IntervalSeconds;
+        weight += sample.IntervalSeconds;
+    }
+    return weight > 0 ? Round(total / weight, 1) : null;
+}
+
+static double? Peak(IEnumerable<Sample> samples, Func<Sample, double?> selector)
+{
+    var values = samples.Select(selector).OfType<double>().ToArray();
+    return values.Length > 0 ? Round(values.Max(), 1) : null;
+}
+
 static DateTime Min(DateTime left, DateTime right) => left < right ? left : right;
 
 static DateTime Max(DateTime left, DateTime right) => left > right ? left : right;
@@ -381,4 +506,24 @@ record Sample(
     double IntervalSeconds,
     double? CpuBusyPct,
     double? PsiCpuSomePct,
-    Dictionary<string, double> Groups);
+    Dictionary<string, GroupSample> Groups,
+    Dictionary<string, double> TopOther,
+    double? CpuIowaitPct,
+    double? CpuStealPct,
+    double? Load1m,
+    double? Runnable,
+    double? Blocked,
+    double? MemDirtyBytes,
+    double? DiskAverageQueue,
+    double? PsiMemorySomePct,
+    double? PsiMemoryFullPct,
+    double? PsiIoSomePct,
+    double? PsiIoFullPct,
+    double? CgroupMemoryBytes,
+    double? CgroupCpuThrottledPct);
+
+record GroupSample(
+    double CpuCores,
+    double? RssBytes,
+    double? ReadBytesPerSecond,
+    double? WriteBytesPerSecond);

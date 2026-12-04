@@ -428,6 +428,83 @@ h3 {
   font-size: 0.76rem;
 }
 
+.resource-detail-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(420px, 0.85fr);
+  gap: 24px;
+  align-items: start;
+}
+
+.resource-history {
+  overflow-x: auto;
+}
+
+.resource-history-grid {
+  display: grid;
+  grid-template-columns: minmax(105px, 0.9fr) repeat(7, minmax(88px, 1fr));
+  min-width: 850px;
+  border-top: 1px solid var(--border);
+  border-left: 1px solid var(--border);
+  font-size: 0.76rem;
+}
+
+.resource-history-grid > span {
+  min-width: 0;
+  border-right: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+  padding: 7px 8px;
+}
+
+.resource-history-grid .resource-header {
+  background: var(--panel-strong);
+  color: var(--muted);
+  font-size: 0.7rem;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pressure-cell {
+  --pressure: 0%;
+  display: block;
+  padding: 2px 4px;
+  background:
+    linear-gradient(90deg, rgba(103, 183, 255, 0.2) var(--pressure), transparent var(--pressure));
+  white-space: nowrap;
+}
+
+.pressure-cell.warn {
+  background:
+    linear-gradient(90deg, rgba(243, 201, 105, 0.22) var(--pressure), transparent var(--pressure));
+}
+
+.pressure-cell.hot {
+  background:
+    linear-gradient(90deg, rgba(255, 107, 120, 0.23) var(--pressure), transparent var(--pressure));
+}
+
+.resource-external {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 7px;
+  margin-top: 12px;
+}
+
+.resource-external .badge {
+  white-space: normal;
+}
+
+.resource-platform {
+  display: block;
+  margin-top: 3px;
+}
+
+.resource-metric-detail {
+  display: block;
+  margin-top: 3px;
+  white-space: nowrap;
+}
+
 .table-wrap {
   width: 100%;
   overflow-x: auto;
@@ -511,6 +588,21 @@ td .muted {
   color: var(--success);
 }
 
+.badge-hot {
+  background: rgba(255, 107, 120, 0.15);
+  color: var(--signal);
+}
+
+.badge-warn {
+  background: rgba(243, 201, 105, 0.14);
+  color: var(--warning);
+}
+
+.badge-external {
+  background: rgba(103, 183, 255, 0.12);
+  color: var(--accent);
+}
+
 .chart-tooltip .tooltip-signal {
   color: var(--signal);
 }
@@ -523,6 +615,10 @@ td .muted {
   .path-row {
     grid-template-columns: 1fr;
     gap: 6px;
+  }
+
+  .resource-detail-grid {
+    grid-template-columns: 1fr;
   }
 
   .hero,

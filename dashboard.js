@@ -199,6 +199,178 @@
     enablePointTooltips();
   }
 
+  function renderResources() {
+    const passingJobs = view.builds.flatMap((build) =>
+      build.jobs.filter(isPassing).map((job) => ({ build, job })),
+    );
+    const monitored = passingJobs.filter(({ job }) => job.resourceUsage);
+    const latestByJob = new Map();
+    for (const entry of monitored) {
+      latestByJob.set(entry.job.jobName, entry);
+    }
+    const latestRuns = [...latestByJob.values()];
+    const passingJobNames = new Set(passingJobs.map(({ job }) => job.jobName));
+    const peakSaturation = [...latestRuns]
+      .filter(({ job }) => job.resourceUsage.cpuSaturatedPct != null)
+      .sort((left, right) => right.job.resourceUsage.cpuSaturatedPct - left.job.resourceUsage.cpuSaturatedPct)[0];
+    const swapping = latestRuns.filter(({ job }) => (job.resourceUsage.swapUsedPeakGB ?? 0) > 0.05);
+    const memoryPressure = latestRuns.filter(({ job }) => memoryUtilization(job.resourceUsage) >= 85);
+    const ioPressure = latestRuns.filter(({ job }) =>
+      (job.resourceUsage.psiIoFullPeakPct ?? 0) >= 10 ||
+      (job.resourceUsage.diskBusyPeakPct ?? 0) >= 80);
+
+    document.querySelector("#resource-eyebrow").textContent = view.label;
+    document.querySelector("#resource-coverage").textContent =
+      `${latestRuns.length}/${passingJobNames.size} jobs monitored`;
+    document.querySelector("#resource-summary").innerHTML = [
+      stat("Monitored runs", `${monitored.length}/${passingJobs.length}`),
+      stat("Highest CPU saturation", peakSaturation
+        ? `${escapeHtml(peakSaturation.job.jobName)} ${formatPercent(peakSaturation.job.resourceUsage.cpuSaturatedPct)}`
+        : "n/a"),
+      stat("Memory pressure", `${memoryPressure.length} latest runs at 85%+`),
+      stat("Swap active", `${swapping.length} latest runs`),
+      stat("I/O pressure", `${ioPressure.length} latest runs`),
+    ].join("");
+
+    const selectedRuns = monitored.filter(({ job }) => job.jobName === jobSelect.value);
+    const latest = selectedRuns.at(-1);
+    document.querySelector("#resource-job-title").textContent = `${jobSelect.value} resource history`;
+    if (!latest) {
+      document.querySelector("#resource-job-summary").innerHTML =
+        '<span class="muted small">No resource-monitor data for this job in the selected range.</span>';
+      document.querySelector("#resource-history").innerHTML = "";
+      document.querySelector("#resource-attribution").innerHTML =
+        '<p class="muted small">No attribution data for the selected job.</p>';
+      document.querySelector("#resource-external").innerHTML = "";
+    } else {
+      renderSelectedResourceJob(selectedRuns, latest);
+    }
+
+    document.querySelector("#resource-jobs").innerHTML = table(
+      ["Job", "Run", "Pressure", "CPU", "Memory", "Swap", "I/O", "Agent"],
+      latestRuns
+        .sort((left, right) => resourcePressureScore(right.job.resourceUsage) - resourcePressureScore(left.job.resourceUsage))
+        .map(({ build, job }) => {
+          const usage = job.resourceUsage;
+          const memoryPct = memoryUtilization(usage);
+          const ioValues = [usage.diskBusyPeakPct, usage.psiIoFullPeakPct]
+            .filter((value) => value != null && Number.isFinite(value));
+          const ioValue = ioValues.length === 0 ? null : Math.max(...ioValues);
+          return [
+            `${jobButton(job.jobName)}<span class="muted resource-platform">${escapeHtml(usage.os ?? "")}${usage.arch ? ` / ${escapeHtml(usage.arch)}` : ""}</span>`,
+            `${formatDate(build.finishTime)}<br><span class="muted">${build.buildId}</span>`,
+            resourcePressureBadges(usage),
+            `${pressureCell(usage.cpuBusyAvgPct)}<span class="muted resource-metric-detail">sat ${formatPercent(usage.cpuSaturatedPct)}, over ${formatPercent(usage.cpuOversubscribedPct)}</span>`,
+            `${pressureCell(memoryPct, 75, 90)}<span class="muted resource-metric-detail">${formatGB(usage.memUsedPeakGB)} / ${formatGB(usage.memTotalGB)}</span>`,
+            pressureCell(usage.swapUsedPeakGB == null ? null : Math.min(100, usage.swapUsedPeakGB * 25), 1, 10, formatGB(usage.swapUsedPeakGB)),
+            `${pressureCell(ioValue, 50, 80)}<span class="muted resource-metric-detail">disk ${formatPercent(usage.diskBusyPeakPct)}, PSI ${formatPercent(usage.psiIoFullPeakPct)}</span>`,
+            escapeHtml(job.agentName ?? "n/a"),
+          ];
+        }),
+    );
+    wireJobButtons(document.querySelector("#resource-jobs"));
+  }
+
+  function renderSelectedResourceJob(selectedRuns, latest) {
+    const { build, job } = latest;
+    const usage = job.resourceUsage;
+    document.querySelector("#resource-job-summary").innerHTML = [
+      stat("Latest monitored run", `${formatDate(build.finishTime)} / ${build.buildId}`),
+      stat("Agent", escapeHtml(job.agentName ?? "n/a")),
+      stat("CPU", `${formatPercent(usage.cpuBusyAvgPct)} busy / ${formatPercent(usage.cpuSaturatedPct)} saturated / ${formatPercent(usage.cpuOversubscribedPct)} oversubscribed`),
+      stat("Scheduler", `${usage.cpuCount ?? "n/a"} cores / load ${formatNumber(usage.load1mPeak)} / runnable ${formatNumber(usage.runnablePeak)} / blocked ${formatNumber(usage.blockedPeak)}`),
+      stat("CPU waits", `${formatPercent(usage.cpuIowaitAvgPct)} I/O wait / ${formatPercent(usage.cpuStealAvgPct)} steal / ${formatPercent(usage.cgroupCpuThrottledPeakPct)} throttled`),
+      stat("Memory", `${formatGB(usage.memUsedPeakGB)} / ${formatGB(usage.memTotalGB)} peak / ${formatGB(usage.memAvailableMinGB)} minimum available`),
+      stat("Memory details", `${formatGB(usage.memDirtyPeakGB)} dirty / ${formatGB(usage.cgroupMemoryPeakGB)} cgroup peak`),
+      stat("Swap", `${formatGB(usage.swapUsedPeakGB)} peak / ${formatGB(usage.swapInGB)} in / ${formatGB(usage.swapOutGB)} out`),
+      stat("Disk", `${formatGB(usage.diskReadGB)} read / ${formatGB(usage.diskWriteGB)} write / ${formatPercent(usage.diskBusyPeakPct)} busy / queue ${formatNumber(usage.diskQueuePeak)}`),
+      stat("Disk headroom", `${formatGB(usage.diskFreeMinGB)} minimum free`),
+      stat("PSI some", `CPU ${formatPercent(usage.psiCpuSomePeakPct)} / memory ${formatPercent(usage.psiMemorySomePeakPct)} / I/O ${formatPercent(usage.psiIoSomePeakPct)}`),
+      stat("PSI full", `memory ${formatPercent(usage.psiMemoryFullPeakPct)} / I/O ${formatPercent(usage.psiIoFullPeakPct)}`),
+      stat("Faults", formatInteger(usage.majorFaults)),
+      stat("CPU attribution", `${minutesOrNA(usage.compilerServerCpuMinutes)} compiler / ${minutesOrNA(usage.unattributedCpuMinutes)} unattributed / ${minutesOrNA(usage.otherProcessesCpuMinutes)} other`),
+    ].join("");
+
+    const history = selectedRuns.slice(-12).reverse();
+    document.querySelector("#resource-history").innerHTML =
+      `<div class="resource-history-grid">
+        ${["Run", "CPU busy", "Saturated", "Oversubscribed", "Memory", "Swap", "I/O PSI", "I/O wait"].map((header) =>
+          `<span class="resource-header">${header}</span>`).join("")}
+        ${history.map(({ build: runBuild, job: runJob }) => {
+          const run = runJob.resourceUsage;
+          return [
+            `<span>${formatDate(runBuild.finishTime)}<br><span class="muted">${runBuild.buildId}</span></span>`,
+            pressureCell(run.cpuBusyAvgPct),
+            pressureCell(run.cpuSaturatedPct),
+            pressureCell(run.cpuOversubscribedPct),
+            pressureCell(memoryUtilization(run), 75, 90, `${formatPercent(memoryUtilization(run))}<br><span class="muted">${formatGB(run.memUsedPeakGB)}</span>`),
+            pressureCell(run.swapUsedPeakGB == null ? null : Math.min(100, run.swapUsedPeakGB * 25), 1, 10, formatGB(run.swapUsedPeakGB)),
+            pressureCell(run.psiIoFullPeakPct, 10, 30),
+            pressureCell(run.cpuIowaitAvgPct, 5, 15),
+          ].join("");
+        }).join("")}
+      </div>`;
+
+    const groups = usage.groups ?? [];
+    document.querySelector("#resource-attribution").innerHTML = table(
+      ["Group", "CPU", "Peak memory", "Active", "Read", "Write"],
+      groups.slice(0, 14).map((group) => [
+        `<strong>${escapeHtml(group.name)}</strong>`,
+        minutesOrNA(group.cpuMinutes),
+        formatGB(group.peakMemoryGB),
+        minutesOrNA(group.activeMinutes),
+        formatGB(group.readGB),
+        formatGB(group.writeGB),
+      ]),
+    );
+    const external = usage.externalProcesses ?? [];
+    document.querySelector("#resource-external").innerHTML = external.length === 0
+      ? ""
+      : `<span class="muted small">Peak external processes:</span>${external
+        .map((process) => badge("external", `${process.name} ${process.peakCores.toFixed(2)} cores`))
+        .join("")}`;
+  }
+
+  function resourcePressureBadges(usage) {
+    const labels = [];
+    if ((usage.cpuSaturatedPct ?? 0) >= 50) labels.push(["hot", "CPU saturated"]);
+    if ((usage.cpuOversubscribedPct ?? 0) >= 25) labels.push(["warn", "Oversubscribed"]);
+    if (memoryUtilization(usage) >= 85) labels.push(["hot", "Memory"]);
+    if ((usage.swapUsedPeakGB ?? 0) > 0.05) labels.push(["warn", "Swap"]);
+    if ((usage.psiIoFullPeakPct ?? 0) >= 10 || (usage.diskBusyPeakPct ?? 0) >= 80) labels.push(["warn", "I/O"]);
+    if ((usage.cgroupCpuThrottledPeakPct ?? 0) >= 5) labels.push(["hot", "Throttled"]);
+    return labels.length === 0
+      ? badge("transient", "Low")
+      : labels.map(([kind, label]) => badge(kind, label)).join(" ");
+  }
+
+  function resourcePressureScore(usage) {
+    return Math.max(
+      usage.cpuSaturatedPct ?? 0,
+      usage.cpuOversubscribedPct ?? 0,
+      memoryUtilization(usage),
+      (usage.swapUsedPeakGB ?? 0) > 0.05 ? 70 : 0,
+      usage.diskBusyPeakPct ?? 0,
+      (usage.psiIoFullPeakPct ?? 0) * 3,
+      (usage.cgroupCpuThrottledPeakPct ?? 0) * 3,
+    );
+  }
+
+  function memoryUtilization(usage) {
+    return usage.memUsedPeakGB != null && usage.memTotalGB
+      ? 100 * usage.memUsedPeakGB / usage.memTotalGB
+      : null;
+  }
+
+  function pressureCell(value, warning = 50, hot = 75, content = null) {
+    if (value == null || !Number.isFinite(value)) {
+      return '<span class="muted">n/a</span>';
+    }
+    const level = value >= hot ? "hot" : value >= warning ? "warn" : "";
+    const pressure = Math.max(0, Math.min(100, value));
+    return `<span class="pressure-cell ${level}" style="--pressure: ${pressure.toFixed(1)}%">${content ?? formatPercent(value)}</span>`;
+  }
+
   function renderInvestigations() {
     const signalLookup = new Map(
       data.signals.map((signal) => [`${signal.buildId}|${signal.jobName}`, signal]),
@@ -309,36 +481,49 @@
 
     const pathRows = [];
     for (const [jobName, runs] of runsByJob) {
-      const timelines = runs.map((job) => job.repoTimeline).filter(Boolean);
-      if (timelines.length === 0) continue;
+      const timelineRuns = runs.filter((job) => job.repoTimeline);
+      if (timelineRuns.length === 0) continue;
 
       const pathCounts = new Map();
-      for (const timeline of timelines) {
+      for (const { repoTimeline: timeline } of timelineRuns) {
         const key = timeline.criticalPath.join(">");
         pathCounts.set(key, (pathCounts.get(key) ?? 0) + 1);
       }
       const [pathKey, pathRuns] = [...pathCounts.entries()].sort((left, right) => right[1] - left[1])[0];
       const path = pathKey ? pathKey.split(">") : [];
-      const matching = timelines.filter((timeline) => timeline.criticalPath.join(">") === pathKey);
-      const wall = median(timelines.map((timeline) => timeline.wallMinutes));
+      const matching = timelineRuns.filter((job) => job.repoTimeline.criticalPath.join(">") === pathKey);
+      const wall = median(timelineRuns.map((job) => job.repoTimeline.wallMinutes));
       const segments = path.map((repository) => {
         const entries = matching
-          .map((timeline) => timeline.repos.find((repo) => repo.repository === repository))
+          .map((job) => {
+            const interval = job.repoTimeline.repos.find((repo) => repo.repository === repository);
+            const resources = job.resourceUsage?.repos?.find((repo) => repo.repository === repository);
+            return interval ? { interval, resources } : null;
+          })
           .filter(Boolean);
+        const resourceEntries = entries.map((entry) => entry.resources).filter(Boolean);
+        const latestResources = resourceEntries.at(-1);
         return {
           repository,
-          start: median(entries.map((repo) => repo.startMinute ?? 0)),
-          duration: median(entries.map((repo) => repo.durationMinutes)),
+          start: median(entries.map((entry) => entry.interval.startMinute ?? 0)),
+          duration: median(entries.map((entry) => entry.interval.durationMinutes)),
+          cpuMinutes: medianOrNull(resourceEntries.map((entry) => entry.cpuMinutes)),
+          peakMemoryGB: medianOrNull(resourceEntries.map((entry) => entry.peakMemoryGB)),
+          readGB: medianOrNull(resourceEntries.map((entry) => entry.readGB)),
+          writeGB: medianOrNull(resourceEntries.map((entry) => entry.writeGB)),
+          machineBusyPct: medianOrNull(resourceEntries.map((entry) => entry.machineBusyPct)),
+          otherCores: medianOrNull(resourceEntries.map((entry) => entry.otherCores)),
+          contenders: latestResources?.contenders ?? {},
         };
       });
-      const repoTotal = median(timelines.map((timeline) =>
-        timeline.repos.reduce((sum, repo) => sum + repo.durationMinutes, 0)));
+      const repoTotal = median(timelineRuns.map((job) =>
+        job.repoTimeline.repos.reduce((sum, repo) => sum + repo.durationMinutes, 0)));
       pathRows.push({
         jobName,
         wall,
         repoTotal,
-        repoCount: timelines.at(-1).repos.length,
-        runs: timelines.length,
+        repoCount: timelineRuns.at(-1).repoTimeline.repos.length,
+        runs: timelineRuns.length,
         pathRuns,
         segments,
         dominant: segments.reduce((best, segment) =>
@@ -389,8 +574,19 @@
       const left = (segment.start / scale) * 100;
       const width = Math.max((segment.duration / scale) * 100, 0.4);
       const label = width >= 9 ? escapeHtml(segment.repository) : "";
+      const resourceDetails = [
+        segment.cpuMinutes == null ? "" : `CPU ${segment.cpuMinutes.toFixed(1)} min`,
+        segment.machineBusyPct == null ? "" : `machine ${segment.machineBusyPct.toFixed(1)}% busy`,
+        segment.otherCores == null ? "" : `other work ${segment.otherCores.toFixed(2)} cores`,
+        segment.peakMemoryGB == null ? "" : `peak memory ${segment.peakMemoryGB.toFixed(2)} GB`,
+        segment.readGB == null ? "" : `read ${segment.readGB.toFixed(2)} GB`,
+        segment.writeGB == null ? "" : `write ${segment.writeGB.toFixed(2)} GB`,
+        Object.keys(segment.contenders).length === 0
+          ? ""
+          : `contenders ${Object.entries(segment.contenders).map(([name, cores]) => `${name} ${cores.toFixed(2)}`).join(", ")}`,
+      ].filter(Boolean).join("; ");
       return `<span class="path-segment" style="left: ${left.toFixed(2)}%; width: ${width.toFixed(2)}%; --repo-color: ${repoColor(segment.repository)}"
-        title="${escapeHtml(segment.repository)}: starts ${segment.start.toFixed(1)} min, runs ${segment.duration.toFixed(1)} min">${label}</span>`;
+        title="${escapeHtml(segment.repository)}: starts ${segment.start.toFixed(1)} min, runs ${segment.duration.toFixed(1)} min${resourceDetails ? `; ${escapeHtml(resourceDetails)}` : ""}">${label}</span>`;
     }).join("");
     const text = row.segments
       .map((segment) => `${escapeHtml(segment.repository)} ${segment.duration.toFixed(1)}`)
@@ -492,6 +688,7 @@
       button.addEventListener("click", () => {
         jobSelect.value = button.dataset.job;
         renderChart();
+        renderResources();
         document.querySelector(".chart-panel").scrollIntoView({ behavior: "smooth" });
       });
     });
@@ -559,6 +756,26 @@
     return `${value.toFixed(1)} min`;
   }
 
+  function minutesOrNA(value) {
+    return value == null ? "n/a" : minutes(value);
+  }
+
+  function formatPercent(value) {
+    return value == null || !Number.isFinite(value) ? "n/a" : `${value.toFixed(1)}%`;
+  }
+
+  function formatGB(value) {
+    return value == null || !Number.isFinite(value) ? "n/a" : `${value.toFixed(2)} GB`;
+  }
+
+  function formatInteger(value) {
+    return value == null || !Number.isFinite(value) ? "n/a" : Math.round(value).toLocaleString();
+  }
+
+  function formatNumber(value) {
+    return value == null || !Number.isFinite(value) ? "n/a" : value.toFixed(1);
+  }
+
   function ratio(value) {
     return value == null ? "n/a" : `${value.toFixed(2)}x`;
   }
@@ -577,6 +794,11 @@
     return sorted.length % 2 === 1
       ? sorted[middle]
       : (sorted[middle - 1] + sorted[middle]) / 2;
+  }
+
+  function medianOrNull(values) {
+    const available = values.filter((value) => value != null && Number.isFinite(value));
+    return available.length === 0 ? null : median(available);
   }
 
   function signed(value) {
@@ -613,6 +835,7 @@
     applyRange();
     renderSummary();
     renderChart();
+    renderResources();
     renderOpportunities();
     renderSignalTriage();
     renderInvestigations();
@@ -621,7 +844,10 @@
     wireJobButtons(document.querySelector("#signals"));
   }
 
-  jobSelect.addEventListener("change", renderChart);
+  jobSelect.addEventListener("change", () => {
+    renderChart();
+    renderResources();
+  });
   metricSelect.addEventListener("change", renderChart);
   rangeSelect.addEventListener("change", () => {
     const url = new URL(globalThis.location.href);
