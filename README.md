@@ -49,7 +49,7 @@ Jobs built with the VMR resource monitor (`eng/resource-monitor`, enabled in CI 
 
 Per-repository CPU excludes the shared compiler server (`_compiler-server`), which runs most C# compilation. On Windows it also misses short-lived processes, which land in `_unattributed`. Compare a repository's CPU only with the same job in other runs.
 
-The dashboard's **Resource pressure** section shows range coverage, the latest pressure state for every monitored job, history for the selected job, and process-group attribution. Repository critical-path tooltips include resource use and concurrent contenders. The raw 15-second samples are not embedded in `data.js`; the extractor reads the complete JSONL and retains the aggregates useful for cross-run comparison and causality analysis.
+The trend panel shows resource history and process-group attribution for its selected job. The separate **Resource pressure across jobs** section shows range coverage and the latest pressure state for every monitored job. Repository critical-path tooltips include resource use and concurrent contenders. The raw 15-second samples are not embedded in `data.js`; the extractor reads the complete JSONL and retains the aggregates useful for cross-run comparison and causality analysis.
 
 ## Updating the data
 

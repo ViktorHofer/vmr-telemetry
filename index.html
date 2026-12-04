@@ -65,33 +65,40 @@
         <span><i class="dot signal"></i> Variance signal</span>
         <span><i class="line median"></i> 28-run median</span>
       </div>
+
+      <div class="selected-resource-section">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Selected job resources</p>
+            <h2 id="resource-job-title">Selected job resource history</h2>
+          </div>
+        </div>
+        <p class="muted small">Resource-monitor diagnostics for the job selected above.</p>
+        <div id="resource-job-summary" class="job-stats"></div>
+        <div class="resource-detail-grid">
+          <div id="resource-history" class="resource-history"></div>
+          <div>
+            <h3>Latest run attribution</h3>
+            <div id="resource-attribution" class="table-wrap"></div>
+            <div id="resource-external" class="resource-external"></div>
+          </div>
+        </div>
+      </div>
     </section>
 
     <section class="panel resource-panel">
       <div class="panel-header">
         <div>
           <p id="resource-eyebrow" class="eyebrow">Selected range</p>
-          <h2>Resource pressure</h2>
+          <h2>Resource pressure across jobs</h2>
         </div>
         <span id="resource-coverage" class="pill"></span>
       </div>
       <p class="muted small">Aggregated from the complete resource-monitor JSONL. CPU, memory, swap, disk, PSI, process groups, and critical-path contention are retained without embedding every 15-second sample.</p>
       <div id="resource-summary" class="job-stats"></div>
 
-      <div class="resource-detail-grid">
-        <div>
-          <h3 id="resource-job-title">Selected job</h3>
-          <div id="resource-job-summary" class="job-stats"></div>
-          <div id="resource-history" class="resource-history"></div>
-        </div>
-        <div>
-          <h3>Latest run attribution</h3>
-          <div id="resource-attribution" class="table-wrap"></div>
-          <div id="resource-external" class="resource-external"></div>
-        </div>
-      </div>
-
-      <h3>Resource pressure by job</h3>
+      <div class="resource-section-divider"></div>
+      <h3>All monitored jobs</h3>
       <p class="muted small">Latest monitored passing run in the selected range. Color emphasizes pressure, not duration; compare repeated runs of the same job before assigning causality.</p>
       <div id="resource-jobs" class="table-wrap"></div>
     </section>
