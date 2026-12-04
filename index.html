@@ -36,7 +36,7 @@
 
     <nav class="dashboard-tabs" role="tablist" aria-label="Dashboard sections">
       <button id="tab-selected" type="button" role="tab" aria-controls="panel-selected" aria-selected="true" data-tab="selected">
-        Selected job
+        Job insights
       </button>
       <button id="tab-resources" type="button" role="tab" aria-controls="panel-resources" aria-selected="false" tabindex="-1" data-tab="resources">
         Resources
@@ -50,43 +50,46 @@
     </nav>
 
     <section id="panel-selected" class="tab-panel" role="tabpanel" aria-labelledby="tab-selected">
+      <div class="selected-job-picker">
+        <label>
+          Selected job
+          <select id="job-select"></select>
+        </label>
+      </div>
+
       <section class="panel chart-panel">
-      <div class="panel-header">
-        <div>
-          <p class="eyebrow">Trend explorer</p>
-          <h2 id="chart-title">Job duration</h2>
-        </div>
-        <div class="controls">
-          <label>
-            Job
-            <select id="job-select"></select>
-          </label>
-          <label>
-            Metric
-            <select id="metric-select">
-              <option value="durationMinutes">Whole job</option>
-              <option value="buildMinutes" selected>Build task</option>
-            </select>
-          </label>
-        </div>
-      </div>
-
-      <div id="job-stats" class="job-stats"></div>
-      <div class="chart-wrap">
-        <svg id="trend-chart" viewBox="0 0 1100 430" role="img" aria-labelledby="chart-title"></svg>
-        <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
-      </div>
-      <div class="legend">
-        <span><i class="dot normal"></i> Passing run</span>
-        <span><i class="dot signal"></i> Variance signal</span>
-        <span><i class="line median"></i> 28-run median</span>
-      </div>
-
-      <div class="selected-resource-section">
         <div class="panel-header">
           <div>
-            <p class="eyebrow">Selected job resources</p>
-            <h2 id="resource-job-title">Selected job resource history</h2>
+            <p class="eyebrow">Trend explorer</p>
+            <h2 id="chart-title">Job duration</h2>
+          </div>
+          <div class="controls">
+            <label>
+              Metric
+              <select id="metric-select">
+                <option value="durationMinutes">Whole job</option>
+                <option value="buildMinutes" selected>Build task</option>
+              </select>
+            </label>
+          </div>
+        </div>
+
+        <div id="job-stats" class="job-stats"></div>
+        <div class="chart-wrap">
+          <svg id="trend-chart" viewBox="0 0 1100 430" role="img" aria-labelledby="chart-title"></svg>
+          <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
+        </div>
+        <div class="legend">
+          <span><i class="dot normal"></i> Passing run</span>
+          <span><i class="dot signal"></i> Variance signal</span>
+          <span><i class="line median"></i> 28-run median</span>
+        </div>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Resource details</h2>
           </div>
         </div>
         <p class="muted small">Resource-monitor diagnostics for the job selected above.</p>
@@ -95,9 +98,16 @@
         <div id="resource-attribution" class="table-wrap"></div>
         <div id="resource-external" class="resource-external"></div>
         <div id="resource-compiler-servers" class="table-wrap"></div>
-        <h3>Resource history</h3>
+      </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <h2>Resource history</h2>
+          </div>
+        </div>
+        <p class="muted small">Recent resource-monitor measurements for the selected job.</p>
         <div id="resource-history" class="resource-history"></div>
-      </div>
       </section>
     </section>
 

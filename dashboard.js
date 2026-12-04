@@ -240,7 +240,6 @@
 
     const selectedRuns = monitored.filter(({ job }) => job.jobName === jobSelect.value);
     const latest = selectedRuns.at(-1);
-    document.querySelector("#resource-job-title").textContent = `${jobSelect.value} resource history`;
     if (!latest) {
       document.querySelector("#resource-job-summary").innerHTML =
         '<span class="muted small">No resource-monitor data for this job in the selected range.</span>';
