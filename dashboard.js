@@ -687,6 +687,7 @@
     root.querySelectorAll("button[data-job]").forEach((button) => {
       button.addEventListener("click", () => {
         jobSelect.value = button.dataset.job;
+        updateSelectedJobUrl();
         renderChart();
         renderResources();
         document.querySelector(".chart-panel").scrollIntoView({ behavior: "smooth" });
@@ -844,7 +845,14 @@
     wireJobButtons(document.querySelector("#signals"));
   }
 
+  function updateSelectedJobUrl() {
+    const url = new URL(globalThis.location.href);
+    url.searchParams.set("job", jobSelect.value);
+    globalThis.history.replaceState(null, "", url);
+  }
+
   jobSelect.addEventListener("change", () => {
+    updateSelectedJobUrl();
     renderChart();
     renderResources();
   });
