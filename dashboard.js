@@ -242,6 +242,7 @@
       document.querySelector("#resource-attribution").innerHTML =
         '<p class="muted small">No attribution data for the selected job.</p>';
       document.querySelector("#resource-external").innerHTML = "";
+      document.querySelector("#resource-compiler-servers").innerHTML = "";
     } else {
       renderSelectedResourceJob(selectedRuns, latest);
     }
@@ -287,8 +288,9 @@
       stat("Disk headroom", `${formatGB(usage.diskFreeMinGB)} minimum free`),
       stat("PSI some", `CPU ${formatPercent(usage.psiCpuSomePeakPct)} / memory ${formatPercent(usage.psiMemorySomePeakPct)} / I/O ${formatPercent(usage.psiIoSomePeakPct)}`),
       stat("PSI full", `memory ${formatPercent(usage.psiMemoryFullPeakPct)} / I/O ${formatPercent(usage.psiIoFullPeakPct)}`),
-      stat("Faults", formatInteger(usage.majorFaults)),
-      stat("CPU attribution", `${minutesOrNA(usage.compilerServerCpuMinutes)} compiler / ${minutesOrNA(usage.unattributedCpuMinutes)} unattributed / ${minutesOrNA(usage.otherProcessesCpuMinutes)} other`),
+      stat("Faults", faultsDescription(usage)),
+      stat("CPU attribution", `${minutesOrNA(usage.compilerServerCpuMinutes)} compiler / ${usage.buildUnattributedCpuMinutes == null ? "" : `${minutesOrNA(usage.buildUnattributedCpuMinutes)} build unattributed / `}${minutesOrNA(usage.unattributedCpuMinutes)} unattributed / ${minutesOrNA(usage.otherProcessesCpuMinutes)} other`),
+      ...optionalResourceStats(usage),
     ].join("");
 
     const history = selectedRuns.slice(-12).reverse();
@@ -313,22 +315,64 @@
 
     const groups = usage.groups ?? [];
     document.querySelector("#resource-attribution").innerHTML = table(
-      ["Group", "CPU", "Peak memory", "Active", "Read", "Write"],
+      ["Group", "CPU", "Job CPU", "Peak memory", "Active", "Starts", "Read", "Write"],
       groups.slice(0, 14).map((group) => [
         `<strong>${escapeHtml(group.name)}</strong>`,
         minutesOrNA(group.cpuMinutes),
+        minutesOrNA(group.jobCpuMinutes),
         formatGB(group.peakMemoryGB),
         minutesOrNA(group.activeMinutes),
+        formatInteger(group.processStarts),
         formatGB(group.readGB),
         formatGB(group.writeGB),
       ]),
     );
+    const servers = usage.compilerServers ?? [];
+    document.querySelector("#resource-compiler-servers").innerHTML = servers.length === 0
+      ? ""
+      : `<h3>Compiler servers</h3>${table(
+        ["Toolset", "CPU", "Peak memory", "Seen", "Largest users (estimated)"],
+        servers.slice(0, 8).map((server) => [
+          `<code>${escapeHtml(server.toolset ?? "unknown")}</code>${server.owner ? ` <span class="muted">(${escapeHtml(server.owner)})</span>` : ""}`,
+          minutesOrNA(server.cpuMinutes),
+          formatGB(server.peakMemoryGB),
+          server.firstMinute == null ? "n/a" : `${formatNumber(server.firstMinute)}-${formatNumber(server.lastMinute)} min`,
+          Object.entries(server.repos ?? {})
+            .map(([repository, cpu]) => `${escapeHtml(repository)} ${minutesOrNA(cpu)}`)
+            .join(", ") || '<span class="muted">n/a</span>',
+        ]),
+      )}`;
     const external = usage.externalProcesses ?? [];
     document.querySelector("#resource-external").innerHTML = external.length === 0
       ? ""
-      : `<span class="muted small">Peak external processes:</span>${external
-        .map((process) => badge("external", `${process.name} ${process.peakCores.toFixed(2)} cores`))
+      : `<span class="muted small">Top external processes:</span>${external
+        .map((process) => badge("external", [
+          process.name,
+          process.cpuMinutes == null ? null : `${process.cpuMinutes.toFixed(1)} min`,
+          process.peakCores == null ? null : `peak ${process.peakCores.toFixed(2)} cores`,
+        ].filter(Boolean).join(" ")))
         .join("")}`;
+  }
+
+  // Fields from resource monitor v2 that older runs or other platforms do not report.
+  function optionalResourceStats(usage) {
+    const stats = [];
+    const machine = machineDescription(usage);
+    if (machine) stats.push(stat("Machine", machine));
+    if (usage.commitPeakGB != null) {
+      stats.push(stat("Commit", `${formatGB(usage.commitPeakGB)} / ${formatGB(usage.commitLimitGB)} peak${usage.buildCommitPeakGB == null ? "" : ` / ${formatGB(usage.buildCommitPeakGB)} build peak`}`));
+    }
+    if (usage.memPressurePeakLevel != null || usage.memCompressedPeakGB != null) {
+      const levels = { 1: "normal", 2: "warning", 4: "critical" };
+      stats.push(stat("Memory pressure", `${levels[usage.memPressurePeakLevel] ?? "n/a"} peak / ${formatPercent(usage.memPressureWarnPct)} at warning+ / ${formatGB(usage.memCompressedPeakGB)} compressed`));
+    }
+    if (usage.buildCpuMinutes != null) {
+      stats.push(stat("Build job", `${minutesOrNA(usage.buildCpuMinutes)} CPU / ${formatInteger(usage.buildProcessStarts)} process starts / ${formatGB(usage.buildReadGB)} read / ${formatGB(usage.buildWriteGB)} write`));
+    }
+    if (usage.netRxGB != null || usage.processStarts != null) {
+      stats.push(stat("Network / processes", `${formatGB(usage.netRxGB)} received / ${formatGB(usage.netTxGB)} sent / ${formatInteger(usage.processStarts)} process starts`));
+    }
+    return stats;
   }
 
   function resourcePressureBadges(usage) {
@@ -336,6 +380,9 @@
     if ((usage.cpuSaturatedPct ?? 0) >= 50) labels.push(["hot", "CPU saturated"]);
     if ((usage.cpuOversubscribedPct ?? 0) >= 25) labels.push(["warn", "Oversubscribed"]);
     if (memoryUtilization(usage) >= 85) labels.push(["hot", "Memory"]);
+    if ((commitUtilization(usage) ?? 0) >= 90) labels.push(["hot", "Commit"]);
+    if ((usage.memPressurePeakLevel ?? 0) >= 4) labels.push(["hot", "Memory pressure"]);
+    else if ((usage.memPressurePeakLevel ?? 0) >= 2) labels.push(["warn", "Memory pressure"]);
     if ((usage.swapUsedPeakGB ?? 0) > 0.05) labels.push(["warn", "Swap"]);
     if ((usage.psiIoFullPeakPct ?? 0) >= 10 || (usage.diskBusyPeakPct ?? 0) >= 80) labels.push(["warn", "I/O"]);
     if ((usage.cgroupCpuThrottledPeakPct ?? 0) >= 5) labels.push(["hot", "Throttled"]);
@@ -349,6 +396,8 @@
       usage.cpuSaturatedPct ?? 0,
       usage.cpuOversubscribedPct ?? 0,
       memoryUtilization(usage),
+      commitUtilization(usage) ?? 0,
+      (usage.memPressurePeakLevel ?? 0) >= 4 ? 90 : (usage.memPressurePeakLevel ?? 0) >= 2 ? 70 : 0,
       (usage.swapUsedPeakGB ?? 0) > 0.05 ? 70 : 0,
       usage.diskBusyPeakPct ?? 0,
       (usage.psiIoFullPeakPct ?? 0) * 3,
@@ -360,6 +409,30 @@
     return usage.memUsedPeakGB != null && usage.memTotalGB
       ? 100 * usage.memUsedPeakGB / usage.memTotalGB
       : null;
+  }
+
+  function commitUtilization(usage) {
+    return usage.commitPeakGB != null && usage.commitLimitGB
+      ? 100 * usage.commitPeakGB / usage.commitLimitGB
+      : null;
+  }
+
+  function machineDescription(usage) {
+    return [
+      usage.cpuModel,
+      usage.processArch ? `${usage.processArch} process` : null,
+      usage.cpuLimitCores != null ? `${formatNumber(usage.cpuLimitCores)} core limit` : null,
+      usage.container ? "container" : null,
+      usage.filesystem,
+      usage.image,
+    ].filter(Boolean).map(escapeHtml).join(" / ");
+  }
+
+  function faultsDescription(usage) {
+    const kinds = { "hard-faults": "hard faults", "page-ins": "page-ins", "major-faults": "major faults" };
+    return usage.majorFaults == null
+      ? "n/a"
+      : `${formatInteger(usage.majorFaults)} ${kinds[usage.majorFaultsKind] ?? ""}`.trim();
   }
 
   function pressureCell(value, warning = 50, hot = 75, content = null) {
@@ -508,6 +581,9 @@
           start: median(entries.map((entry) => entry.interval.startMinute ?? 0)),
           duration: median(entries.map((entry) => entry.interval.durationMinutes)),
           cpuMinutes: medianOrNull(resourceEntries.map((entry) => entry.cpuMinutes)),
+          jobCpuMinutes: medianOrNull(resourceEntries.map((entry) => entry.jobCpuMinutes)),
+          compilerServerCpuMinutes: medianOrNull(resourceEntries.map((entry) => entry.compilerServerCpuMinutes)),
+          soloPct: medianOrNull(resourceEntries.map((entry) => entry.soloPct)),
           peakMemoryGB: medianOrNull(resourceEntries.map((entry) => entry.peakMemoryGB)),
           readGB: medianOrNull(resourceEntries.map((entry) => entry.readGB)),
           writeGB: medianOrNull(resourceEntries.map((entry) => entry.writeGB)),
@@ -576,6 +652,9 @@
       const label = width >= 9 ? escapeHtml(segment.repository) : "";
       const resourceDetails = [
         segment.cpuMinutes == null ? "" : `CPU ${segment.cpuMinutes.toFixed(1)} min`,
+        segment.jobCpuMinutes == null ? "" : `job CPU ${segment.jobCpuMinutes.toFixed(1)} min`,
+        segment.compilerServerCpuMinutes == null ? "" : `compiler share ${segment.compilerServerCpuMinutes.toFixed(1)} min`,
+        segment.soloPct == null ? "" : `building alone ${segment.soloPct.toFixed(0)}%`,
         segment.machineBusyPct == null ? "" : `machine ${segment.machineBusyPct.toFixed(1)}% busy`,
         segment.otherCores == null ? "" : `other work ${segment.otherCores.toFixed(2)} cores`,
         segment.peakMemoryGB == null ? "" : `peak memory ${segment.peakMemoryGB.toFixed(2)} GB`,
@@ -633,7 +712,7 @@
           : "n/a";
         const evidence = comparison.resourceEvidence;
         const resources = evidence && evidence.verdict !== "no-resource-data"
-          ? `<br><span class="muted">resources: ${escapeHtml(evidence.verdict)}${evidence.cpuRatio != null ? `, CPU ${ratio(evidence.cpuRatio)}` : ""}</span>`
+          ? `<br><span class="muted">resources: ${escapeHtml(evidence.verdict)}${evidence.cpuRatio != null ? `, ${evidence.cpuMeasure?.startsWith("job-cpu") ? "job CPU" : "CPU"} ${ratio(evidence.cpuRatio)}` : ""}</span>`
           : "";
         return [
           formatDate(signal.finishTime),

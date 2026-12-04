@@ -232,8 +232,27 @@ function Get-ResourceEvidence($Job, [object[]]$BaselineJobs, [string]$Repository
         return [ordered]@{ verdict = 'no-resource-data' }
     }
 
-    $baseline = @($BaselineJobs | ForEach-Object { Get-RepoResourceEntry $_ $Repository } | Where-Object { $null -ne $_ })
-    $baselineCpu = Get-Median ([double[]]@($baseline | ForEach-Object { [double]$_.cpuMinutes }))
+    # Schema 3 moved each repository's compiler server share out of otherCores, so only compare runs
+    # extracted with the same schema.
+    $schema = $Job.resourceUsage.schemaVersion
+    $baseline = @($BaselineJobs |
+        Where-Object { $null -ne $_.resourceUsage -and $_.resourceUsage.schemaVersion -eq $schema } |
+        ForEach-Object { Get-RepoResourceEntry $_ $Repository } |
+        Where-Object { $null -ne $_ })
+    # Windows per-repository Job Object CPU (monitor v2) also counts short-lived processes the sampler
+    # misses, so prefer it when the selected run and enough baseline runs have it. The repository's
+    # share of the shared compiler server is its own compile work, so it counts in both measures.
+    $withJobCpu = @($baseline | Where-Object { $null -ne $_.jobCpuMinutes })
+    $useJobCpu = $null -ne $selected.jobCpuMinutes -and $withJobCpu.Count -ge 3
+    if ($useJobCpu) {
+        $baseline = $withJobCpu
+    }
+    $work = {
+        param($Entry)
+        $own = if ($useJobCpu) { [double]$Entry.jobCpuMinutes } else { [double]$Entry.cpuMinutes }
+        $own + [double]($Entry.compilerServerCpuMinutes ?? 0)
+    }
+    $baselineCpu = Get-Median ([double[]]@($baseline | ForEach-Object { & $work $_ }))
     if ($baseline.Count -lt 3 -or $baselineCpu -le 0) {
         return [ordered]@{ verdict = 'insufficient-resource-baseline'; baselineCount = $baseline.Count }
     }
@@ -243,7 +262,8 @@ function Get-ResourceEvidence($Job, [object[]]$BaselineJobs, [string]$Repository
     $otherDelta = if ($null -eq $baselineOther -or $null -eq $selected.otherCores) { $null } else { [double]$selected.otherCores - $baselineOther }
     $withBusy = @($baseline | Where-Object { $null -ne $_.machineBusyPct })
     $baselineBusy = if ($withBusy.Count -eq 0) { $null } else { Get-Median ([double[]]@($withBusy | ForEach-Object { [double]$_.machineBusyPct })) }
-    $cpuRatio = [double]$selected.cpuMinutes / $baselineCpu
+    $selectedCpu = & $work $selected
+    $cpuRatio = $selectedCpu / $baselineCpu
     $cpuCount = [double]$Job.resourceUsage.cpuCount
 
     $increasedContenders = @(foreach ($name in @(if ($null -ne $selected.contenders) { $selected.contenders.Keys })) {
@@ -275,7 +295,8 @@ function Get-ResourceEvidence($Job, [object[]]$BaselineJobs, [string]$Repository
         verdict = $verdict
         repository = $Repository
         baselineCount = $baseline.Count
-        selectedCpuMinutes = [Math]::Round([double]$selected.cpuMinutes, 2)
+        cpuMeasure = if ($useJobCpu) { 'job-cpu+compiler-share' } else { 'sampled-cpu+compiler-share' }
+        selectedCpuMinutes = [Math]::Round($selectedCpu, 2)
         baselineCpuMinutes = [Math]::Round($baselineCpu, 2)
         cpuRatio = [Math]::Round($cpuRatio, 3)
         selectedOtherCores = $selected.otherCores
@@ -571,7 +592,7 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
                 -not $_.Contains('repoTimeline') -or
                 ($null -ne $_.repoTimeline -and (
                     -not $_.Contains('resourceUsage') -or
-                    ($null -ne $_.resourceUsage -and [int]($_.resourceUsage.schemaVersion ?? 0) -lt 2))))
+                    ($null -ne $_.resourceUsage -and [int]($_.resourceUsage.schemaVersion ?? 0) -lt 3))))
         })
         if ($pending.Count -eq 0) {
             continue

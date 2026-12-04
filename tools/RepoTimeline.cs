@@ -19,6 +19,8 @@ using System.Text.Json;
 using System.Text.Json.Nodes;
 using Microsoft.Build.Logging.StructuredLogger;
 
+const string CompilerServerGroup = "_compiler-server";
+
 if (args.Length != 2)
 {
     Console.Error.WriteLine("Usage: RepoTimeline <manifest.json> <output.json>");
@@ -210,7 +212,19 @@ static JsonObject AnalyzeResources(
                             Number(value?["cpu_cores"]) ?? 0,
                             Number(value?["rss_bytes"]),
                             Number(value?["io_read_bytes_per_s"]),
-                            Number(value?["io_write_bytes_per_s"]));
+                            Number(value?["io_write_bytes_per_s"]),
+                            Number(value?["job_cpu_cores"]));
+                    }
+                }
+                var compilerServers = new List<(int Pid, double Cores)>();
+                if (record["compiler_servers"] is JsonArray serverArray)
+                {
+                    foreach (var server in serverArray)
+                    {
+                        if (Number(server?["pid"]) is double pid && Number(server?["cpu_cores"]) is double serverCores)
+                        {
+                            compilerServers.Add(((int)pid, serverCores));
+                        }
                     }
                 }
                 var topOther = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
@@ -245,7 +259,11 @@ static JsonObject AnalyzeResources(
                     Number(record["psi_io_some_pct"]),
                     Number(record["psi_io_full_pct"]),
                     Number(record["cgroup_memory_bytes"]),
-                    Number(record["cgroup_cpu_throttled_pct"])));
+                    Number(record["cgroup_cpu_throttled_pct"]),
+                    Number(record["build_unattributed_cpu_cores"]),
+                    compilerServers,
+                    Number(record["net_rx_bytes_per_s"]),
+                    Number(record["net_tx_bytes_per_s"])));
                 break;
         }
     }
@@ -269,16 +287,25 @@ static JsonObject AnalyzeResources(
         throw new InvalidOperationException($"Cannot align binlog and resource sample clocks (offset {rawOffset}).");
     }
 
+    var windows = intervals.ToDictionary(
+        pair => pair.Key,
+        pair => (Start: DateTime.SpecifyKind(pair.Value.Start, DateTimeKind.Unspecified) - zoneOffset,
+                 End: DateTime.SpecifyKind(pair.Value.End, DateTimeKind.Unspecified) - zoneOffset),
+        StringComparer.OrdinalIgnoreCase);
+    var serverOwners = CompilerServerOwners(summary, (string?)start["repo_root"], intervals.Keys);
+    var compilerShares = samples.Select(sample => CompilerShares(sample, windows, serverOwners)).ToList();
+
     var repos = new JsonArray();
     foreach (var (repository, interval) in intervals.OrderBy(pair => pair.Value.Start).ThenBy(pair => pair.Key))
     {
-        var windowStart = DateTime.SpecifyKind(interval.Start, DateTimeKind.Unspecified) - zoneOffset;
-        var windowEnd = DateTime.SpecifyKind(interval.End, DateTimeKind.Unspecified) - zoneOffset;
-        double weight = 0, busy = 0, busyWeight = 0, own = 0, psi = 0, psiWeight = 0;
-        double ownReadBytes = 0, ownWriteBytes = 0, ownPeakMemoryBytes = 0;
+        var (windowStart, windowEnd) = windows[repository];
+        double weight = 0, busy = 0, busyWeight = 0, own = 0, psi = 0, psiWeight = 0, compiler = 0, soloWeight = 0;
+        double ownReadBytes = 0, ownWriteBytes = 0, ownPeakMemoryBytes = 0, netRxBytes = 0, netTxBytes = 0;
+        bool hasNetwork = false;
         var others = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
-        foreach (var sample in samples)
+        for (var index = 0; index < samples.Count; index++)
         {
+            var sample = samples[index];
             // A sample covers the interval_s seconds that end at its timestamp.
             var sampleEnd = DateTime.SpecifyKind(sample.Timestamp, DateTimeKind.Unspecified);
             var sampleStart = sampleEnd.AddSeconds(-sample.IntervalSeconds);
@@ -291,32 +318,61 @@ static JsonObject AnalyzeResources(
             var w = overlap / sample.IntervalSeconds;
             weight += w;
             var ownGroup = sample.Groups.GetValueOrDefault(repository);
-            var ownCores = ownGroup?.CpuCores ?? 0;
+            var ownCores = ownGroup?.EffectiveCores ?? 0;
             own += w * ownCores;
             ownPeakMemoryBytes = Math.Max(ownPeakMemoryBytes, ownGroup?.RssBytes ?? 0);
             ownReadBytes += (ownGroup?.ReadBytesPerSecond ?? 0) * overlap;
             ownWriteBytes += (ownGroup?.WriteBytesPerSecond ?? 0) * overlap;
+            var shares = compilerShares[index];
+            var compilerShare = shares.Shares.GetValueOrDefault(repository);
+            compiler += w * compilerShare;
+            if (shares.Active.Count == 1)
+            {
+                soloWeight += w;
+            }
             foreach (var (name, group) in sample.Groups)
             {
-                if (!name.Equals(repository, StringComparison.OrdinalIgnoreCase))
+                if (name.Equals(repository, StringComparison.OrdinalIgnoreCase))
                 {
-                    others[name] = others.GetValueOrDefault(name) + w * group.CpuCores;
+                    continue;
                 }
+
+                // The compiler server share that this repository caused is its own work, not contention.
+                var cores = name.Equals(CompilerServerGroup, StringComparison.OrdinalIgnoreCase)
+                    ? Math.Max(0, group.EffectiveCores - compilerShare)
+                    : group.EffectiveCores;
+                others[name] = others.GetValueOrDefault(name) + w * cores;
             }
             if (sample.CpuBusyPct is double busyPct)
             {
                 busy += w * busyPct;
                 busyWeight += w;
-                var unattributed = busyPct / 100 * cpuCount - sample.Groups.Values.Sum(group => group.CpuCores);
+                var unattributed = busyPct / 100 * cpuCount - sample.Groups.Values.Sum(group => group.EffectiveCores);
                 if (unattributed > 0)
                 {
-                    others["_unattributed"] = others.GetValueOrDefault("_unattributed") + w * unattributed;
+                    // On Windows, the build Job Object separates build processes the sampler missed from
+                    // CPU outside the build.
+                    var build = Math.Min(unattributed, Math.Max(0, sample.BuildUnattributedCores ?? 0));
+                    if (build > 0)
+                    {
+                        others["_build-unattributed"] = others.GetValueOrDefault("_build-unattributed") + w * build;
+                    }
+                    if (unattributed - build > 0)
+                    {
+                        others["_unattributed"] = others.GetValueOrDefault("_unattributed") + w * (unattributed - build);
+                    }
                 }
             }
             if (sample.PsiCpuSomePct is double psiValue)
             {
                 psi += w * psiValue;
                 psiWeight += w;
+            }
+            if (sample.NetRxBytesPerSecond is double rx)
+            {
+                hasNetwork = true;
+                netRxBytes += rx * overlap;
+                netTxBytes += (sample.NetTxBytesPerSecond ?? 0) * overlap;
             }
         }
 
@@ -326,18 +382,25 @@ static JsonObject AnalyzeResources(
         }
 
         var durationSeconds = (windowEnd - windowStart).TotalSeconds;
-        var cpuSeconds = Number(summary?["groups"]?[repository]?["cpu_s"]) ?? own * durationSeconds / weight;
+        var summaryGroup = summary?["groups"]?[repository];
+        var cpuSeconds = Number(summaryGroup?["cpu_s"]) ?? own * durationSeconds / weight;
         var busyAverage = busyWeight > 0 ? busy / busyWeight : (double?)null;
         var ownAverage = own / weight;
+        var compilerAverage = compiler / weight;
         var entry = new JsonObject
         {
             ["repository"] = repository,
             ["cpuMinutes"] = Round(cpuSeconds / 60),
+            ["jobCpuMinutes"] = Round(Number(summaryGroup?["job_cpu_s"]) / 60),
+            ["compilerServerCpuMinutes"] = compilerAverage > 0 ? Round(compilerAverage * durationSeconds / 60) : null,
+            ["soloPct"] = Round(100 * soloWeight / weight, 1),
             ["machineBusyPct"] = busyAverage is double b ? Round(b, 1) : null,
-            ["otherCores"] = busyAverage is double b2 ? Round(Math.Max(0, b2 / 100 * cpuCount - ownAverage)) : null,
+            ["otherCores"] = busyAverage is double b2 ? Round(Math.Max(0, b2 / 100 * cpuCount - ownAverage - compilerAverage)) : null,
             ["peakMemoryGB"] = ownPeakMemoryBytes > 0 ? Gigabytes(ownPeakMemoryBytes) : null,
             ["readGB"] = ownReadBytes > 0 ? Gigabytes(ownReadBytes) : null,
             ["writeGB"] = ownWriteBytes > 0 ? Gigabytes(ownWriteBytes) : null,
+            ["netRxGB"] = hasNetwork ? Gigabytes(netRxBytes) : null,
+            ["netTxGB"] = hasNetwork ? Gigabytes(netTxBytes) : null,
         };
         if (psiWeight > 0)
         {
@@ -359,12 +422,20 @@ static JsonObject AnalyzeResources(
         repos.Add(entry);
     }
 
+    var os = (string?)start["os"];
     var usage = new JsonObject
     {
-        ["schemaVersion"] = 2,
-        ["os"] = (string?)start["os"],
+        ["schemaVersion"] = 3,
+        ["monitorVersion"] = Number(start["version"]) ?? 1,
+        ["os"] = os,
         ["arch"] = (string?)start["arch"],
+        ["processArch"] = (string?)start["process_arch"],
         ["cpuCount"] = cpuCount,
+        ["cpuModel"] = (string?)start["cpu_model"],
+        ["cpuLimitCores"] = Round(Number(start["cpu_limit_cores"])),
+        ["container"] = start["container"] is JsonValue containerValue && containerValue.TryGetValue<bool>(out var isContainer) ? isContainer : null,
+        ["filesystem"] = (string?)start["filesystem"],
+        ["image"] = AgentImage(start["agent"]),
         ["samples"] = samples.Count,
         ["intervalSeconds"] = Number(start["interval_s"]),
         ["complete"] = summary != null,
@@ -392,34 +463,58 @@ static JsonObject AnalyzeResources(
         usage["memTotalGB"] = Gigabytes(Number(summary["mem_total_bytes"]));
         usage["memUsedPeakGB"] = Gigabytes(Number(summary["mem_used_peak_bytes"]));
         usage["memAvailableMinGB"] = Gigabytes(Number(summary["mem_available_min_bytes"]));
+        usage["commitPeakGB"] = Gigabytes(Number(summary["commit_peak_bytes"]));
+        usage["commitLimitGB"] = Gigabytes(Number(summary["commit_limit_bytes"]));
+        usage["memCompressedPeakGB"] = Gigabytes(Number(summary["mem_compressed_peak_bytes"]));
+        usage["memPressurePeakLevel"] = Number(summary["mem_pressure_peak_level"]);
+        usage["memPressureWarnPct"] = Round(Number(summary["mem_pressure_warn_pct"]), 1);
         usage["swapUsedPeakGB"] = Gigabytes(Number(summary["swap_used_peak_bytes"]));
         usage["swapInGB"] = Gigabytes(Number(summary["swap_in_bytes"]));
         usage["swapOutGB"] = Gigabytes(Number(summary["swap_out_bytes"]));
         usage["majorFaults"] = Round(Number(summary["major_faults"]), 0);
+        // Each OS counts a different event, so only compare faults between runs of the same job.
+        usage["majorFaultsKind"] = usage["majorFaults"] is null ? null
+            : os?.Contains("Windows", StringComparison.OrdinalIgnoreCase) == true ? "hard-faults"
+            : os?.StartsWith("Darwin", StringComparison.OrdinalIgnoreCase) == true ? "page-ins"
+            : "major-faults";
         usage["diskReadGB"] = Gigabytes(Number(summary["disk_read_bytes"]));
         usage["diskWriteGB"] = Gigabytes(Number(summary["disk_write_bytes"]));
         usage["diskBusyPeakPct"] = Round(Number(summary["disk_busy_peak_pct"]), 1);
+        usage["diskQueuePeak"] = Round(Number(summary["disk_avg_queue_peak"]), 1) ?? usage["diskQueuePeak"]?.DeepClone();
         usage["diskFreeMinGB"] = Gigabytes(Number(summary["disk_free_min_bytes"]));
-        usage["psiMemoryFullPeakPct"] = Round(Number(summary["psi_memory_full_peak_pct"]), 1) ?? usage["psiMemoryFullPeakPct"];
-        usage["psiIoFullPeakPct"] = Round(Number(summary["psi_io_full_peak_pct"]), 1) ?? usage["psiIoFullPeakPct"];
+        usage["netRxGB"] = Gigabytes(Number(summary["net_rx_bytes"]));
+        usage["netTxGB"] = Gigabytes(Number(summary["net_tx_bytes"]));
+        usage["processStarts"] = Number(summary["process_starts"]) is double starts ? Math.Round(starts) : null;
+        usage["psiMemoryFullPeakPct"] = Round(Number(summary["psi_memory_full_peak_pct"]), 1) ?? usage["psiMemoryFullPeakPct"]?.DeepClone();
+        usage["psiIoFullPeakPct"] = Round(Number(summary["psi_io_full_peak_pct"]), 1) ?? usage["psiIoFullPeakPct"]?.DeepClone();
         usage["unattributedCpuMinutes"] = Round(Number(summary["unaccounted_cpu_s"]) / 60);
-        usage["compilerServerCpuMinutes"] = Round(Number(summary["groups"]?["_compiler-server"]?["cpu_s"]) / 60);
+        usage["compilerServerCpuMinutes"] = Round(Number(summary["groups"]?[CompilerServerGroup]?["cpu_s"]) / 60);
         usage["otherProcessesCpuMinutes"] = Round(Number(summary["groups"]?["_other"]?["cpu_s"]) / 60);
         usage["samplerCpuMinutes"] = Round(Number(summary["sampler_cpu_s"]) / 60);
+        // Windows build Job Object accounting: the whole build process tree, including processes the
+        // sampler never saw.
+        usage["buildCpuMinutes"] = Round(Number(summary["build_cpu_s"]) / 60);
+        usage["buildUnattributedCpuMinutes"] = Round(Number(summary["build_unattributed_cpu_s"]) / 60);
+        usage["buildProcessStarts"] = Number(summary["build_process_starts"]);
+        usage["buildCommitPeakGB"] = Gigabytes(Number(summary["build_commit_peak_bytes"]));
+        usage["buildReadGB"] = Gigabytes(Number(summary["build_io_read_bytes"]));
+        usage["buildWriteGB"] = Gigabytes(Number(summary["build_io_write_bytes"]));
 
         var groups = new JsonArray();
         if (summary["groups"] is JsonObject summaryGroups)
         {
             foreach (var (name, group) in summaryGroups
-                .OrderByDescending(pair => Number(pair.Value?["cpu_s"]) ?? 0)
+                .OrderByDescending(pair => Math.Max(Number(pair.Value?["cpu_s"]) ?? 0, Number(pair.Value?["job_cpu_s"]) ?? 0))
                 .ThenBy(pair => pair.Key))
             {
                 var entry = new JsonObject
                 {
                     ["name"] = name,
                     ["cpuMinutes"] = Round(Number(group?["cpu_s"]) / 60),
+                    ["jobCpuMinutes"] = Round(Number(group?["job_cpu_s"]) / 60),
                     ["peakMemoryGB"] = Gigabytes(Number(group?["rss_peak_bytes"])),
                     ["activeMinutes"] = Round(Number(group?["active_s"]) / 60),
+                    ["processStarts"] = Number(group?["job_process_starts"]) ?? Number(group?["new_procs"]),
                     ["readGB"] = Gigabytes(Number(group?["io_read_bytes"])),
                     ["writeGB"] = Gigabytes(Number(group?["io_write_bytes"])),
                 };
@@ -428,21 +523,108 @@ static JsonObject AnalyzeResources(
             }
         }
         usage["groups"] = groups;
+
+        var compilerServers = new JsonArray();
+        if (summary["compiler_servers"] is JsonArray servers)
+        {
+            var serverRepositories = new Dictionary<int, Dictionary<string, double>>();
+            for (var index = 0; index < samples.Count; index++)
+            {
+                var sample = samples[index];
+                var groupCores = sample.Groups.GetValueOrDefault(CompilerServerGroup)?.EffectiveCores ?? 0;
+                if (groupCores <= 0)
+                {
+                    continue;
+                }
+
+                // Attributes each instance's CPU in proportion to the repositories' share of the
+                // compiler server group in the same sample.
+                foreach (var (pid, cores) in sample.CompilerServers)
+                {
+                    if (!serverRepositories.TryGetValue(pid, out var byRepository))
+                    {
+                        serverRepositories[pid] = byRepository = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
+                    }
+
+                    if (serverOwners.TryGetValue(pid, out var owner) && compilerShares[index].Active.Contains(owner))
+                    {
+                        byRepository[owner] = byRepository.GetValueOrDefault(owner) + cores * sample.IntervalSeconds;
+                        continue;
+                    }
+
+                    foreach (var (repository, portion) in compilerShares[index].PoolPortions)
+                    {
+                        byRepository[repository] = byRepository.GetValueOrDefault(repository) + cores * portion * sample.IntervalSeconds;
+                    }
+                }
+            }
+
+            foreach (var server in servers.OrderByDescending(server => Number(server?["cpu_s"]) ?? 0))
+            {
+                var pid = Number(server?["pid"]) is double pidValue ? (int)pidValue : -1;
+                var repositories = new JsonObject();
+                foreach (var (repository, seconds) in serverRepositories.GetValueOrDefault(pid, [])
+                    .OrderByDescending(pair => pair.Value)
+                    .Take(3))
+                {
+                    if (seconds >= 30)
+                    {
+                        repositories[repository] = Round(seconds / 60);
+                    }
+                }
+
+                var entry = new JsonObject
+                {
+                    ["toolset"] = CompilerServerToolset(server, (string?)start["repo_root"]),
+                    ["owner"] = serverOwners.GetValueOrDefault(pid),
+                    ["cpuMinutes"] = Round(Number(server?["cpu_s"]) / 60),
+                    ["peakMemoryGB"] = Gigabytes(Number(server?["rss_peak_bytes"])),
+                    ["firstMinute"] = Round(Number(server?["first_seen_s"]) / 60, 1),
+                    ["lastMinute"] = Round(Number(server?["last_seen_s"]) / 60, 1),
+                    ["repos"] = repositories,
+                };
+                RemoveNulls(entry);
+                compilerServers.Add(entry);
+            }
+        }
+        if (compilerServers.Count > 0)
+        {
+            usage["compilerServers"] = compilerServers;
+        }
     }
-    var externalProcesses = new JsonArray();
-    foreach (var (name, cores) in samples
+
+    // The summary's _other.top_processes has each external process's total CPU (monitor v2); the
+    // per-sample top_other has its peak cores.
+    var externalCpu = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
+    if (summary?["groups"]?["_other"]?["top_processes"] is JsonArray topProcesses)
+    {
+        foreach (var process in topProcesses)
+        {
+            if ((string?)process?["name"] is string name && Number(process?["cpu_s"]) is double cpu)
+            {
+                externalCpu[name] = externalCpu.GetValueOrDefault(name) + cpu;
+            }
+        }
+    }
+    var externalPeaks = samples
         .SelectMany(sample => sample.TopOther)
         .GroupBy(pair => pair.Key, StringComparer.OrdinalIgnoreCase)
-        .Select(group => (Name: group.Key, Cores: group.Max(pair => pair.Value)))
-        .OrderByDescending(entry => entry.Cores)
-        .ThenBy(entry => entry.Name)
-        .Take(8))
+        .ToDictionary(group => group.Key, group => group.Max(pair => pair.Value), StringComparer.OrdinalIgnoreCase);
+    var externalProcesses = new JsonArray();
+    foreach (var name in externalPeaks.Keys.Union(externalCpu.Keys, StringComparer.OrdinalIgnoreCase)
+        .OrderByDescending(name => externalCpu.GetValueOrDefault(name))
+        .ThenByDescending(name => externalPeaks.GetValueOrDefault(name))
+        .ThenBy(name => name, StringComparer.OrdinalIgnoreCase)
+        .Take(10))
     {
-        externalProcesses.Add(new JsonObject
+        var entry = new JsonObject
         {
             ["name"] = name,
-            ["peakCores"] = Round(cores),
-        });
+            ["cpuMinutes"] = externalCpu.TryGetValue(name, out var cpu) ? Round(cpu / 60) : null,
+            ["peakCores"] = externalPeaks.TryGetValue(name, out var peak) ? Round(peak) : null,
+        };
+        RemoveNulls(entry);
+        externalProcesses.Add(entry);
     }
     usage["externalProcesses"] = externalProcesses;
     usage["repos"] = repos;
@@ -450,6 +632,128 @@ static JsonObject AnalyzeResources(
     // Omit figures the platform does not report (for example PSI outside Linux).
     RemoveNulls(usage);
     return usage;
+}
+
+static string? AgentImage(JsonNode? agent)
+{
+    var image = (string?)agent?["ImageOS"];
+    var version = (string?)agent?["ImageVersion"];
+    return image == null && version == null ? null : string.Join(" ", new[] { image, version }.Where(value => value != null));
+}
+
+// Maps compiler server PIDs to the repository whose own toolset they run from (for example roslyn's
+// bootstrap compiler under src/roslyn/). Instances from a shared toolset map to no repository.
+static Dictionary<int, string> CompilerServerOwners(JsonObject? summary, string? repoRoot, IEnumerable<string> repositories)
+{
+    var owners = new Dictionary<int, string>();
+    if (summary?["compiler_servers"] is not JsonArray servers)
+    {
+        return owners;
+    }
+
+    foreach (var server in servers)
+    {
+        if (Number(server?["pid"]) is not double pid || CompilerServerToolset(server, repoRoot) is not string toolset)
+        {
+            continue;
+        }
+
+        var owner = repositories
+            .Where(repository => toolset.StartsWith($"src/{repository}/", StringComparison.OrdinalIgnoreCase))
+            .MaxBy(repository => repository.Length);
+        if (owner != null)
+        {
+            owners[(int)pid] = owner;
+        }
+    }
+
+    return owners;
+}
+
+// The compiler server's path relative to the VMR root, which identifies its toolset.
+static string? CompilerServerToolset(JsonNode? server, string? repoRoot)
+{
+    if ((string?)server?["command_line"] is not string commandLine)
+    {
+        return null;
+    }
+
+    var normalized = commandLine.Replace('\\', '/');
+    var marker = normalized.IndexOf("VBCSCompiler", StringComparison.OrdinalIgnoreCase);
+    if (marker < 0)
+    {
+        return null;
+    }
+
+    var pathStart = normalized.LastIndexOfAny(['"', ' '], marker) + 1;
+    var pathEnd = normalized.IndexOfAny(['"', ' '], marker);
+    var path = normalized[pathStart..(pathEnd < 0 ? normalized.Length : pathEnd)];
+    var root = repoRoot?.Replace('\\', '/').TrimEnd('/');
+    if (!string.IsNullOrEmpty(root) && path.StartsWith(root + "/", StringComparison.OrdinalIgnoreCase))
+    {
+        path = path[(root.Length + 1)..];
+    }
+
+    return path;
+}
+
+// Splits a sample's compiler server CPU across the repositories building during it. Instances that run
+// from a repository's own toolset go to that repository. The rest is split in proportion to each
+// repository's own CPU, which is exact while a single repository builds and an estimate otherwise.
+static CompilerShare CompilerShares(
+    Sample sample,
+    Dictionary<string, (DateTime Start, DateTime End)> windows,
+    Dictionary<int, string> serverOwners)
+{
+    var shares = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
+    var portions = new Dictionary<string, double>(StringComparer.OrdinalIgnoreCase);
+    var sampleEnd = DateTime.SpecifyKind(sample.Timestamp, DateTimeKind.Unspecified);
+    var sampleStart = sampleEnd.AddSeconds(-sample.IntervalSeconds);
+    var active = windows
+        .Where(pair => Min(sampleEnd, pair.Value.End) > Max(sampleStart, pair.Value.Start))
+        .Select(pair => pair.Key)
+        .ToHashSet(StringComparer.OrdinalIgnoreCase);
+    if (active.Count == 0)
+    {
+        return new CompilerShare(shares, portions, active);
+    }
+
+    var weights = active.ToDictionary(
+        repository => repository,
+        repository => sample.Groups.GetValueOrDefault(repository)?.EffectiveCores ?? 0,
+        StringComparer.OrdinalIgnoreCase);
+    var total = weights.Values.Sum();
+    foreach (var repository in active)
+    {
+        portions[repository] = total > 0 ? weights[repository] / total : 1.0 / active.Count;
+    }
+
+    var compilerCores = sample.Groups.GetValueOrDefault(CompilerServerGroup)?.EffectiveCores ?? 0;
+    if (compilerCores <= 0)
+    {
+        return new CompilerShare(shares, portions, active);
+    }
+
+    double assigned = 0;
+    foreach (var (pid, cores) in sample.CompilerServers)
+    {
+        if (serverOwners.TryGetValue(pid, out var owner) && active.Contains(owner))
+        {
+            shares[owner] = shares.GetValueOrDefault(owner) + cores;
+            assigned += cores;
+        }
+    }
+
+    var pool = Math.Max(0, compilerCores - assigned);
+    foreach (var (repository, portion) in portions)
+    {
+        if (pool * portion > 0)
+        {
+            shares[repository] = shares.GetValueOrDefault(repository) + pool * portion;
+        }
+    }
+
+    return new CompilerShare(shares, portions, active);
 }
 
 static void RemoveNulls(JsonObject value)
@@ -520,10 +824,26 @@ record Sample(
     double? PsiIoSomePct,
     double? PsiIoFullPct,
     double? CgroupMemoryBytes,
-    double? CgroupCpuThrottledPct);
+    double? CgroupCpuThrottledPct,
+    double? BuildUnattributedCores,
+    List<(int Pid, double Cores)> CompilerServers,
+    double? NetRxBytesPerSecond,
+    double? NetTxBytesPerSecond);
 
 record GroupSample(
     double CpuCores,
     double? RssBytes,
     double? ReadBytesPerSecond,
-    double? WriteBytesPerSecond);
+    double? WriteBytesPerSecond,
+    double? JobCpuCores)
+{
+    // Windows per-repository Job Object CPU also counts processes that started and exited between samples.
+    public double EffectiveCores => Math.Max(CpuCores, JobCpuCores ?? 0);
+}
+
+// A sample's compiler server cores per repository, the repositories building during it and each
+// repository's portion of the compiler server CPU that no repository's own toolset ran.
+record CompilerShare(
+    Dictionary<string, double> Shares,
+    Dictionary<string, double> PoolPortions,
+    HashSet<string> Active);
