@@ -347,20 +347,14 @@ static JsonObject AnalyzeResources(
             {
                 busy += w * busyPct;
                 busyWeight += w;
-                var unattributed = busyPct / 100 * cpuCount - sample.Groups.Values.Sum(group => group.EffectiveCores);
-                if (unattributed > 0)
+                var (build, other) = UnattributedCores(sample, busyPct, cpuCount);
+                if (build > 0)
                 {
-                    // On Windows, the build Job Object separates build processes the sampler missed from
-                    // CPU outside the build.
-                    var build = Math.Min(unattributed, Math.Max(0, sample.BuildUnattributedCores ?? 0));
-                    if (build > 0)
-                    {
-                        others["_build-unattributed"] = others.GetValueOrDefault("_build-unattributed") + w * build;
-                    }
-                    if (unattributed - build > 0)
-                    {
-                        others["_unattributed"] = others.GetValueOrDefault("_unattributed") + w * (unattributed - build);
-                    }
+                    others["_build-unattributed"] = others.GetValueOrDefault("_build-unattributed") + w * build;
+                }
+                if (other > 0)
+                {
+                    others["_unattributed"] = others.GetValueOrDefault("_unattributed") + w * other;
                 }
             }
             if (sample.PsiCpuSomePct is double psiValue)
@@ -487,7 +481,14 @@ static JsonObject AnalyzeResources(
         usage["processStarts"] = Number(summary["process_starts"]) is double starts ? Math.Round(starts) : null;
         usage["psiMemoryFullPeakPct"] = Round(Number(summary["psi_memory_full_peak_pct"]), 1) ?? usage["psiMemoryFullPeakPct"]?.DeepClone();
         usage["psiIoFullPeakPct"] = Round(Number(summary["psi_io_full_peak_pct"]), 1) ?? usage["psiIoFullPeakPct"]?.DeepClone();
-        usage["unattributedCpuMinutes"] = Round(Number(summary["unaccounted_cpu_s"]) / 60);
+        // The monitor's unaccounted CPU compares busy CPU with sampled processes only. With Windows Job
+        // Object accounting, exclude the job CPU of processes that exited between samples, which
+        // buildUnattributedCpuMinutes and the groups' jobCpuMinutes already count.
+        usage["unattributedCpuMinutes"] = Number(summary["build_cpu_s"]) is null
+            ? Round(Number(summary["unaccounted_cpu_s"]) / 60)
+            : Round(samples.Sum(sample => sample.CpuBusyPct is double busyPct
+                ? UnattributedCores(sample, busyPct, cpuCount).Other * sample.IntervalSeconds
+                : 0) / 60);
         usage["compilerServerCpuMinutes"] = Round(Number(summary["groups"]?[CompilerServerGroup]?["cpu_s"]) / 60);
         usage["otherProcessesCpuMinutes"] = Round(Number(summary["groups"]?["_other"]?["cpu_s"]) / 60);
         usage["samplerCpuMinutes"] = Round(Number(summary["sampler_cpu_s"]) / 60);
@@ -773,6 +774,19 @@ static DateTime Timestamp(JsonNode? node) =>
 static double? Round(double? value, int digits = 2) => value is double number ? Math.Round(number, digits) : null;
 
 static double? Gigabytes(double? bytes) => bytes is double value ? Math.Round(value / (1L << 30), 2) : null;
+
+// Busy cores not seen in any sampled process (Job Object CPU included). On Windows, the build Job Object
+// separates build processes that the sampler missed from CPU outside the build.
+static (double Build, double Other) UnattributedCores(Sample sample, double busyPct, double cpuCount)
+{
+    var unattributed = busyPct / 100 * cpuCount - sample.Groups.Values.Sum(group => group.EffectiveCores);
+    if (unattributed <= 0)
+    {
+        return (0, 0);
+    }
+    var build = Math.Min(unattributed, Math.Max(0, sample.BuildUnattributedCores ?? 0));
+    return (build, unattributed - build);
+}
 
 static double? WeightedAverage(IEnumerable<Sample> samples, Func<Sample, double?> selector)
 {
