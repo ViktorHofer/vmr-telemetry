@@ -434,6 +434,87 @@
       </div>`;
   }
 
+  function normalizeToolsetPath(path) {
+    const parts = [];
+    for (const part of String(path ?? "").replace(/\\/g, "/").split("/")) {
+      if (part === ".") {
+        continue;
+      }
+      if (part === ".." && parts.length > 0 && parts[parts.length - 1] !== "..") {
+        parts.pop();
+        continue;
+      }
+      parts.push(part);
+    }
+    return parts.join("/");
+  }
+
+  // Clients of one toolset path share a single server, so concurrent servers for the same normalized
+  // toolset mean some clients reached it through a different (non-normalized) path and got their own pipe.
+  function compilerServerFindings(servers) {
+    const items = servers.map((server, index) => {
+      const raw = String(server.toolset ?? "").replace(/\\/g, "/");
+      const normalized = normalizeToolsetPath(raw);
+      return {
+        server,
+        index,
+        raw,
+        key: normalized.toLowerCase(),
+        nonNormalized: raw !== "" && raw !== normalized,
+        duplicateOf: null,
+        restartOf: null,
+        alongside: [],
+      };
+    });
+    const known = (item) => item.server.firstMinute != null && item.server.lastMinute != null;
+    const overlaps = (left, right) => known(left) && known(right)
+      && left.server.firstMinute <= right.server.lastMinute && right.server.firstMinute <= left.server.lastMinute;
+    // Prefer the normalized path, then the earlier start, as the server that should have been shared.
+    const rank = (item) => [item.nonNormalized ? 1 : 0, item.server.firstMinute ?? Infinity, item.index];
+    const before = (left, right) => {
+      const [a, b] = [rank(left), rank(right)];
+      for (let position = 0; position < a.length; position++) {
+        if (a[position] !== b[position]) {
+          return a[position] < b[position];
+        }
+      }
+      return false;
+    };
+
+    for (const item of items) {
+      for (const other of items) {
+        if (other === item) {
+          continue;
+        }
+        if (overlaps(item, other)) {
+          if (item.key !== "" && other.key === item.key) {
+            if (before(other, item) && (!item.duplicateOf || before(other, item.duplicateOf))) {
+              item.duplicateOf = other;
+            }
+          } else {
+            item.alongside.push(other);
+          }
+        } else if (item.key !== "" && other.raw === item.raw && known(item) && known(other)
+          && other.server.lastMinute < item.server.firstMinute
+          && (!item.restartOf || other.server.lastMinute > item.restartOf.server.lastMinute)) {
+          item.restartOf = other;
+        }
+      }
+    }
+
+    const events = items.filter(known).flatMap((item) => [
+      [item.server.firstMinute, 1],
+      [item.server.lastMinute, -1],
+    ]).sort((left, right) => left[0] - right[0] || right[1] - left[1]);
+    let running = 0;
+    let peak = items.length > 0 ? 1 : 0;
+    for (const [, delta] of events) {
+      running += delta;
+      peak = Math.max(peak, running);
+    }
+    return { items, peak };
+  }
+
   function renderResourceAttribution(usage) {
     const groups = usage.groups ?? [];
     document.querySelector("#resource-attribution").innerHTML = table(
@@ -450,19 +531,54 @@
       ]),
     );
     const servers = usage.compilerServers ?? [];
+    const findings = compilerServerFindings(servers);
+    const serverNumber = (item) => findings.items.indexOf(item) + 1;
+    const span = (server) => server.firstMinute == null ? "" : ` (${formatNumber(server.firstMinute)}-${formatNumber(server.lastMinute)} min)`;
+    const flagged = findings.items.filter((item) => item.nonNormalized || item.duplicateOf);
+    const duplicates = findings.items.filter((item) => item.duplicateOf);
+    const nonNormalized = findings.items.filter((item) => item.nonNormalized);
+    const problems = [
+      duplicates.length > 0
+        ? `${duplicates.length} redundant ${duplicates.length === 1 ? "server" : "servers"} ran alongside a server of the same toolset (${minutesOrNA(duplicates.reduce((sum, item) => sum + (item.server.cpuMinutes ?? 0), 0))} CPU, ${formatGB(duplicates.reduce((sum, item) => sum + (item.server.peakMemoryGB ?? 0), 0))} peak memory, separate caches)`
+        : null,
+      nonNormalized.length > 0
+        ? `${nonNormalized.length} ${nonNormalized.length === 1 ? "server was" : "servers were"} started from a non-normalized toolset path, which gets its own pipe (dotnet/roslyn#86732)`
+        : null,
+    ].filter(Boolean);
+    const summary = problems.length > 0
+      ? `<p class="compiler-warning">⚠ ${problems.join("; ")}. Up to ${findings.peak} servers ran at once.</p>`
+      : `<p class="muted small">${findings.peak > 1 ? `Up to ${findings.peak} servers ran at once, each from a different toolset.` : "At most one server ran at a time."}</p>`;
     document.querySelector("#resource-compiler-servers").innerHTML = servers.length === 0
       ? ""
-      : `<h3>Compiler servers</h3>${table(
-        ["Toolset", "CPU", "Peak memory", "Seen", "Largest users (estimated)"],
-        servers.slice(0, 8).map((server) => [
-          `<code>${escapeHtml(server.toolset ?? "unknown")}</code>${server.owner ? ` <span class="muted">(${escapeHtml(server.owner)})</span>` : ""}`,
-          minutesOrNA(server.cpuMinutes),
-          formatGB(server.peakMemoryGB),
-          server.firstMinute == null ? "n/a" : `${formatNumber(server.firstMinute)}-${formatNumber(server.lastMinute)} min`,
-          Object.entries(server.repos ?? {})
-            .map(([repository, cpu]) => `${escapeHtml(repository)} ${minutesOrNA(cpu)}`)
-            .join(", ") || '<span class="muted">n/a</span>',
-        ]),
+      : `<h3>Compiler servers${flagged.length > 0 ? ` <span class="badge badge-warn">⚠ ${flagged.length}</span>` : ""}</h3>${summary}${table(
+        ["#", "Toolset", "CPU", "Peak memory", "Seen", "Largest users (estimated)", "Checks"],
+        findings.items.slice(0, 8).map((item) => {
+          const { server } = item;
+          const checks = [];
+          if (item.nonNormalized) {
+            checks.push(`<span class="badge badge-warn" title="The toolset path is not normalized. Roslyn derives the server's pipe name from the path as given, so clients using this path start their own server instead of sharing the one for the normalized path (dotnet/roslyn#86732).">⚠ non-normalized path</span>`);
+          }
+          if (item.duplicateOf) {
+            checks.push(`<span class="badge badge-warn" title="Server #${serverNumber(item.duplicateOf)}${escapeHtml(span(item.duplicateOf.server))} runs the same toolset and was already running. Clients of one toolset normally share a single server.">⚠ duplicates #${serverNumber(item.duplicateOf)}</span>`);
+          }
+          if (item.restartOf) {
+            checks.push(`<span class="badge" title="Same toolset path as server #${serverNumber(item.restartOf)}, which had already exited. This is usually a restart after the idle timeout.">restart of #${serverNumber(item.restartOf)}</span>`);
+          }
+          if (checks.length === 0 && item.alongside.length > 0) {
+            checks.push(`<span class="badge" title="Servers from a different toolset ran at the same time. That is expected for a repository's own toolset, such as roslyn's bootstrap compiler, but each server holds its own memory.">alongside ${item.alongside.map((other) => `#${serverNumber(other)}`).join(", ")}</span>`);
+          }
+          return [
+            serverNumber(item),
+            `<code>${escapeHtml(server.toolset ?? "unknown")}</code>${server.owner ? ` <span class="muted">(${escapeHtml(server.owner)})</span>` : ""}`,
+            minutesOrNA(server.cpuMinutes),
+            formatGB(server.peakMemoryGB),
+            server.firstMinute == null ? "n/a" : `${formatNumber(server.firstMinute)}-${formatNumber(server.lastMinute)} min`,
+            Object.entries(server.repos ?? {})
+              .map(([repository, cpu]) => `${escapeHtml(repository)} ${minutesOrNA(cpu)}`)
+              .join(", ") || '<span class="muted">n/a</span>',
+            checks.join(" ") || '<span class="muted">ok</span>',
+          ];
+        }),
       )}`;
     const external = usage.externalProcesses ?? [];
     document.querySelector("#resource-external").innerHTML = external.length === 0

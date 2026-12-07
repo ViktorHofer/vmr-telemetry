@@ -688,6 +688,18 @@ td .muted {
   color: var(--warning);
 }
 
+.compiler-warning {
+  border-left: 3px solid var(--warning);
+  padding: 4px 0 4px 12px;
+  color: var(--warning);
+  font-size: 0.9rem;
+}
+
+#resource-compiler-servers h3 .badge {
+  vertical-align: middle;
+  font-size: 0.75rem;
+}
+
 .badge-external {
   background: rgba(103, 183, 255, 0.12);
   color: var(--accent);
