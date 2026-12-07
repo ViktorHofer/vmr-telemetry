@@ -243,6 +243,9 @@
     const deltas = comparable.map((job) => job.duration.delta).filter(isNumber).sort((left, right) => left - right);
     return {
       generatedAt: new Date().toISOString(),
+      // Positions compare the selected build with its normal range, not with the baseline, so comparing a
+      // build with itself would still report it as slower or faster.
+      sameBuild: String(selected.buildId) === String(baseline.buildId),
       selected: buildInfo(selected),
       baseline: buildInfo(baseline),
       noise: {
@@ -271,6 +274,9 @@
   }
 
   const positionMarks = { above: "▲ slower", below: "▼ faster", within: "≈ noise", unknown: "? no band" };
+  // Markdown has no text colors, so PR comments mark positions with colored emoji.
+  const markdownMarks = { above: "🔴 slower", below: "🟢 faster", within: "⚪ noise", unknown: "❔ no band" };
+  const MAX_CHART_BARS = 15;
 
   function fixed(value, digits = 1) {
     return isNumber(value) ? value.toFixed(digits) : "n/a";
@@ -307,6 +313,45 @@
     ].join("\n");
   }
 
+  // The largest `{ label, value }` items for a delta chart, slowest first. Slower values matter most, so
+  // they keep up to half of the bars even when faster ones are bigger.
+  function chartBars(items, maximum = MAX_CHART_BARS) {
+    const byMagnitude = (left, right) => Math.abs(right.value) - Math.abs(left.value);
+    const slower = items.filter((item) => isNumber(item.value) && item.value > 0).sort(byMagnitude);
+    const faster = items.filter((item) => isNumber(item.value) && item.value < 0).sort(byMagnitude);
+    const slowerCount = Math.min(slower.length, Math.max(maximum - faster.length, Math.ceil(maximum / 2)));
+    return [...slower.slice(0, slowerCount), ...faster.slice(0, maximum - slowerCount)]
+      .sort((left, right) => right.value - left.value);
+  }
+
+  // A horizontal Mermaid bar chart of minutes slower (red) or faster (green) than normal. GitHub's Mermaid cannot
+  // color single bars or reliably draw negative ones, so slower and faster are two overlaid series of magnitudes.
+  function deltaChart(title, items) {
+    const bars = chartBars(items);
+    if (bars.length === 0) return [];
+    const maximum = Math.max(...bars.map((item) => Math.abs(item.value)));
+    // GitHub's Mermaid fails to render quoted text containing parentheses.
+    const label = (text) => `"${String(text).replaceAll('"', "'").replace(/[()]/g, "")}"`;
+    const series = (keep) => `[${bars.map((item) => (keep(item.value) ? Math.abs(item.value).toFixed(1) : "0")).join(", ")}]`;
+    // GitHub cannot render chart sizes set in front matter, so the configuration uses an init directive.
+    const init = {
+      xyChart: { width: 900, height: 100 + 32 * bars.length },
+      themeVariables: { xyChart: { plotColorPalette: "#d1242f, #1a7f37" } },
+    };
+    return [
+      "```mermaid",
+      `%%{init: ${JSON.stringify(init)}}%%`,
+      "xychart-beta horizontal",
+      `  title ${label(title)}`,
+      `  x-axis [${bars.map((item) => label(item.label)).join(", ")}]`,
+      `  y-axis "Minutes" 0 --> ${Math.max(1, Math.ceil(maximum))}`,
+      `  bar ${series((value) => value > 0)}`,
+      `  bar ${series((value) => value < 0)}`,
+      "```",
+      "",
+    ];
+  }
+
   function buildLabel(info) {
     const branch = info.sourceBranch.replace(/^refs\/heads\//, "").replace(/^refs\/pull\/(\d+)\/merge$/, "PR #$1");
     const target = info.targetBranch ? ` → ${info.targetBranch.replace(/^refs\/heads\//, "")}` : "";
@@ -318,6 +363,14 @@
   }
 
   function toMarkdown(comparison) {
+    if (comparison.sameBuild) {
+      return [
+        `### VMR build-time comparison: ${comparison.selected.buildNumber}`,
+        "",
+        `${buildLabel(comparison.selected)} is both the selected build and the baseline. Pick a different baseline to compare.`,
+        "",
+      ].join("\n");
+    }
     const { summary } = comparison;
     const comparable = comparison.jobs.filter((job) => job.comparable);
     const changed = comparable
@@ -326,11 +379,12 @@
     const lines = [
       `### VMR build-time comparison: ${comparison.selected.buildNumber} vs ${comparison.baseline.buildNumber}`,
       "",
+      `🔴 **${summary.above} slower** · 🟢 **${summary.below} faster** · ⚪ ${summary.within} normal${summary.unknown ? ` · ❔ ${summary.unknown} without enough history` : ""} — ${summary.comparable} of ${summary.jobs} jobs compared. Median job Δ vs baseline ${signedText(summary.medianDeltaMinutes)} min.`,
+      "",
       `- **Selected:** ${buildLabel(comparison.selected)}`,
       `- **Baseline:** ${buildLabel(comparison.baseline)}`,
-      `- **Summary:** ${summary.comparable} of ${summary.jobs} jobs compared; **${summary.above} slower** and **${summary.below} faster** than their noise band, ${summary.within} within it${summary.unknown ? `, ${summary.unknown} without enough history` : ""}. Median job delta ${signedText(summary.medianDeltaMinutes)} min.`,
       "",
-      `Times are minutes. The noise band is the p10–p90 range (median in parentheses) of each job's last ${comparison.noise.runs} passing scheduled \`main\` runs through the baseline. ▲/▼ mark a selected value above p90 or below p10 that also differs from the median by at least ${comparison.noise.minimumJobChangeMinutes} min (${comparison.noise.minimumSegmentChangeMinutes} min for repository segments); ≈ means it is inside the normal variation.`,
+      `Times are minutes. Each value is compared with its normal range: the p10–p90 of the job's last ${comparison.noise.runs} passing scheduled \`main\` runs through the baseline (median in parentheses). 🔴/🟢 mean outside that range and at least ${comparison.noise.minimumJobChangeMinutes} min (${comparison.noise.minimumSegmentChangeMinutes} min for repository segments) from the median; ⚪ means normal variation. Δ vs baseline compares only the two builds and can be noise.`,
       "",
     ];
 
@@ -341,19 +395,24 @@
     }
 
     if (changed.length > 0) {
-      lines.push("#### Jobs outside the noise band", "", markdownTable(
-        ["Job", "Baseline", "Selected", "Δ vs baseline", "Δ vs median", "Noise band", ""],
+      lines.push("#### Jobs outside their normal range", "", "Red bars are slower than the median, green bars faster.", "");
+      lines.push(...deltaChart(
+        changed.length > MAX_CHART_BARS
+          ? `Minutes vs median, top ${MAX_CHART_BARS}`
+          : "Minutes vs median",
+        changed.map((job) => ({ label: job.jobName, value: job.duration.vsMedian }))));
+      lines.push(markdownTable(
+        ["", "Job", "Δ vs median", "Normal range (median)", "Baseline → Selected", "Δ vs baseline"],
         changed.map((job) => [
+          markdownMarks[job.duration.position],
           job.jobName,
-          fixed(job.duration.baseline),
-          fixed(job.duration.selected),
-          deltaText(job.duration),
-          signedText(job.duration.vsMedian),
+          `**${signedText(job.duration.vsMedian)}**`,
           bandText(job.duration.noise),
-          positionMarks[job.duration.position],
+          `${fixed(job.duration.baseline)} → ${fixed(job.duration.selected)}`,
+          deltaText(job.duration),
         ])), "");
     } else {
-      lines.push("No job is outside its noise band.", "");
+      lines.push("⚪ No job is outside its normal range.", "");
     }
 
     const notes = [
@@ -372,7 +431,7 @@
     }
 
     lines.push(`<details><summary>All jobs (${comparable.length})</summary>`, "", markdownTable(
-      ["Job", "Baseline", "Selected", "Δ", "Noise band", "", "Build task Δ", "Build band", ""],
+      ["Job", "Baseline → Selected", "Δ vs baseline", "Normal range (median)", "", "Build task Δ", "Build task normal range", ""],
       [...comparable]
         .sort((left, right) => (right.duration.delta ?? 0) - (left.duration.delta ?? 0))
         .map((job) => {
@@ -380,14 +439,13 @@
           const hasBuild = job.build.selected != null || job.build.baseline != null;
           return [
             job.jobName,
-            fixed(job.duration.baseline),
-            fixed(job.duration.selected),
+            `${fixed(job.duration.baseline)} → ${fixed(job.duration.selected)}`,
             deltaText(job.duration),
             bandText(job.duration.noise),
-            positionMarks[job.duration.position],
+            markdownMarks[job.duration.position],
             hasBuild ? deltaText(job.build) : "–",
             hasBuild ? bandText(job.build.noise) : "–",
-            hasBuild ? positionMarks[job.build.position] : "",
+            hasBuild ? markdownMarks[job.build.position] : "",
           ];
         })), "", "</details>", "");
 
@@ -396,17 +454,16 @@
       .map((segment) => ({ job, segment })))
       .sort((left, right) => Math.abs(right.segment.delta ?? 0) - Math.abs(left.segment.delta ?? 0));
     const pathChanges = comparable.filter((job) => job.pathChanged);
-    lines.push(`<details><summary>Critical-path repository segments outside the noise band or changed by 2+ min (${segments.length})</summary>`, "");
+    lines.push(`<details><summary>Critical-path repository segments outside their normal range or changed by 2+ min (${segments.length})</summary>`, "");
     lines.push(segments.length === 0 ? "None." : markdownTable(
-      ["Job", "Repository", "Baseline", "Selected", "Δ", "Noise band", ""],
+      ["", "Job", "Repository", "Baseline → Selected", "Δ vs baseline", "Normal range (median)"],
       segments.map(({ job, segment }) => [
+        markdownMarks[segment.position],
         job.jobName,
         `${segment.repository}${segment.onSelectedPath && segment.onBaselinePath ? "" : segment.onSelectedPath ? " (selected path only)" : " (baseline path only)"}`,
-        fixed(segment.baseline),
-        fixed(segment.selected),
+        `${fixed(segment.baseline)} → ${fixed(segment.selected)}`,
         deltaText(segment),
         bandText(segment.noise),
-        positionMarks[segment.position],
       ])));
     if (pathChanges.length > 0) {
       lines.push("", `Critical path changed in: ${pathChanges.map((job) => job.jobName).join(", ")}.`);
@@ -474,6 +531,10 @@
 
     try {
       const comparison = compareBuilds(load(options.selected), load(options.baseline), data.builds);
+      if (comparison.sameBuild) {
+        console.error(`Build ${comparison.selected.buildId} is both the selected build and the baseline.`);
+        return 2;
+      }
       const markdown = toMarkdown(comparison);
       if (options.markdown) fs.writeFileSync(options.markdown, markdown);
       if (options.json) fs.writeFileSync(options.json, JSON.stringify(comparison, null, 2));
@@ -488,6 +549,8 @@
   return {
     NOISE_RUNS,
     MIN_NOISE_RUNS,
+    MAX_CHART_BARS,
+    chartBars,
     noiseBand: band,
     noiseBands,
     classify,

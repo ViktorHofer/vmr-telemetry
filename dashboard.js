@@ -912,12 +912,69 @@
     ];
   }
 
+  // A diverging bar chart of the jobs outside their noise band: minutes vs median, slower to the right.
+  function comparisonChart(jobs) {
+    const bars = comparisonApi.chartBars(jobs.map((job) => ({ label: job.jobName, value: job.duration.vsMedian, job })));
+    if (bars.length === 0) return "";
+    const rowHeight = 26;
+    const top = 34;
+    const plot = { labelRight: 420, left: 432, right: 1070, bottom: top + bars.length * rowHeight };
+    const values = bars.map((bar) => bar.value);
+    const rawMin = Math.min(0, ...values);
+    const rawMax = Math.max(0, ...values);
+    // Leave room for the value labels beyond the bar ends.
+    const padding = (rawMax - rawMin) * 0.06;
+    const step = [0.5, 1, 2, 5, 10, 20, 50].find((candidate) => (rawMax - rawMin + 2 * padding) / candidate <= 8) ?? 100;
+    const min = rawMin < 0 ? Math.floor((rawMin - padding) / step) * step : 0;
+    const max = rawMax > 0 ? Math.ceil((rawMax + padding) / step) * step : 0;
+    const x = (value) => plot.left + (value - min) / (max - min) * (plot.right - plot.left);
+    const ticks = [];
+    for (let value = min; value <= max + step / 2; value += step) {
+      ticks.push(
+        `<line class="grid-line" x1="${x(value)}" x2="${x(value)}" y1="${top - 6}" y2="${plot.bottom}"></line>`,
+        `<text class="tick-label" x="${x(value)}" y="${plot.bottom + 18}" text-anchor="middle">${comparisonApi.signedText(value, step < 1 ? 1 : 0)}</text>`,
+      );
+    }
+    const rows = bars.map((bar, index) => {
+      const { job, value } = bar;
+      const y = top + index * rowHeight;
+      const slower = value > 0;
+      const band = job.duration.noise;
+      const tooltip = `${job.jobName}: ${comparisonApi.signedText(value, 1, " min")} vs median ${band.median.toFixed(1)} `
+        + `(noise band ${band.p10.toFixed(1)}-${band.p90.toFixed(1)}); baseline ${job.duration.baseline?.toFixed(1) ?? "n/a"} → selected ${job.duration.selected?.toFixed(1) ?? "n/a"} min`;
+      return `<g class="compare-bar-row" data-job="${escapeHtml(job.jobName)}">
+        <title>${escapeHtml(tooltip)}</title>
+        <rect class="compare-bar-hit" x="0" y="${y}" width="${plot.right}" height="${rowHeight}"></rect>
+        <text class="compare-bar-label" x="${plot.labelRight}" y="${y + rowHeight / 2 + 4}" text-anchor="end">${escapeHtml(job.jobName)}</text>
+        <rect class="${slower ? "compare-bar-slower" : "compare-bar-faster"}" x="${x(Math.min(0, value))}" y="${y + 5}" width="${Math.max(1, Math.abs(x(value) - x(0)))}" height="${rowHeight - 10}" rx="2"></rect>
+        <text class="tick-label" x="${x(value) + (slower ? 6 : -6)}" y="${y + rowHeight / 2 + 4}" text-anchor="${slower ? "start" : "end"}">${comparisonApi.signedText(value)}</text>
+      </g>`;
+    }).join("");
+    const shown = bars.length < jobs.length ? ` · largest ${bars.length} of ${jobs.length}` : "";
+    return `<svg viewBox="0 0 1100 ${plot.bottom + 30}" role="img" aria-label="Minutes vs median of the jobs outside their noise band">
+      <text class="axis-label" x="${plot.left}" y="16">Minutes vs median · <tspan class="compare-legend-slower">■ slower</tspan> <tspan class="compare-legend-faster">■ faster</tspan>${shown}</text>
+      ${ticks.join("")}
+      ${rows}
+      <line class="zero-line" x1="${x(0)}" x2="${x(0)}" y1="${top - 6}" y2="${plot.bottom}"></line>
+    </svg>`;
+  }
+
   function renderComparison() {
     if (!comparisonApi || data.builds.length === 0) return;
     const selected = data.builds.find((build) => String(build.buildId) === compareSelected.value);
     const baseline = data.builds.find((build) => String(build.buildId) === compareBaseline.value);
     if (!selected || !baseline) return;
     const comparison = comparisonApi.compareBuilds(selected, baseline, data.builds);
+    const sections = ["#compare-chart", "#compare-changed", "#compare-jobs", "#compare-segments", "#compare-resources"];
+    compareCopy.disabled = comparison.sameBuild;
+    document.querySelector("#compare-results").hidden = comparison.sameBuild;
+    if (comparison.sameBuild) {
+      currentComparison = null;
+      document.querySelector("#compare-summary").innerHTML =
+        stat("Same build", "Selected and baseline are the same build. Pick a different baseline to compare.");
+      for (const id of sections) document.querySelector(id).innerHTML = "";
+      return;
+    }
     currentComparison = comparison;
     const { summary } = comparison;
     const comparable = comparison.jobs.filter((job) => job.comparable);
@@ -928,13 +985,13 @@
       stat("Within noise", summary.within),
       stat("Median job delta", summary.medianDeltaMinutes == null ? "n/a" : comparisonApi.signedText(summary.medianDeltaMinutes, 1, " min")),
       ...(summary.notPassing.length > 0 ? [stat("Not passing", escapeHtml(summary.notPassing.map((job) => job.jobName).join(", ")))] : []),
-      ...(selected.buildId === baseline.buildId ? [stat("Note", "selected and baseline are the same build")] : []),
     ].join("");
 
     const headers = ["Job", "Baseline", "Selected", "Delta", "Noise band (median)", ""];
     const changed = comparable
       .filter((job) => ["above", "below"].includes(job.duration.position))
       .sort((left, right) => (right.duration.vsMedian ?? 0) - (left.duration.vsMedian ?? 0));
+    document.querySelector("#compare-chart").innerHTML = comparisonChart(changed);
     document.querySelector("#compare-changed").innerHTML = changed.length === 0
       ? '<p class="muted small">No job is outside its noise band.</p>'
       : table(headers, changed.map((job) => comparisonRow(job, job.duration)));
@@ -995,7 +1052,7 @@
             ];
           }),
       );
-    for (const id of ["#compare-changed", "#compare-jobs", "#compare-segments", "#compare-resources"]) {
+    for (const id of sections) {
       wireJobButtons(document.querySelector(id));
     }
   }
@@ -1264,7 +1321,7 @@
   }
 
   function wireJobButtons(root) {
-    root.querySelectorAll("button[data-job]").forEach((button) => {
+    root.querySelectorAll("[data-job]").forEach((button) => {
       button.addEventListener("click", () => {
         jobSelect.value = button.dataset.job;
         activateTab("selected");

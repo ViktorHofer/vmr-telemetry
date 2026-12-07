@@ -33,7 +33,7 @@ For local use, serve this repository with a static web server and open `index.ht
 - Noise bands: each point's p10-p90 range over the job's 14 previous passing runs is shaded in the trend chart. The selected build's whole-job, Build-task, repository-wall and critical-path segment times are compared with their bands. The **Variance & investigations** tab lists every job's band.
 - Underused critical-path windows: stretches where only one critical-path repository was building and machine CPU stayed at or below 30%. They are hatched on the selected job's critical path and listed with the repository's binlog tasks that overlapped them most. The **Optimization** tab ranks jobs by underused time.
 - Expensive critical-path tasks: the binlog tasks that took the most wall time in critical-path repositories, with machine CPU, machine memory and the repository's memory while they ran
-- **Compare builds**: per-job wall-time, critical-path segment and resource deltas between two collected builds, marked against the noise bands, with a **Copy markdown** button
+- **Compare builds**: per-job wall-time, critical-path segment and resource deltas between two collected builds, marked against the noise bands, with a bar chart of the jobs outside their band (click a bar to open the job) and a **Copy markdown** button. Comparing a build with itself shows a notice instead, because the slower/faster marks compare the selected build with its noise band, not with the baseline
 - Agents with repeated variance signals
 - Retained investigations for explained regressions
 - Per-point build and agent details on hover
@@ -81,7 +81,7 @@ To compare any build of definition 278 with a baseline, for example a PR validat
 ./collect.ps1 -BuildId <buildId> [-BaselineBuildId <buildId>] [-OutputDirectory <path>]
 ```
 
-The build may be in `data.js` or not, and it may be a PR, manual or failed build. Without `-BaselineBuildId`, the baseline is the latest collected scheduled build that did not fail and finished before the selected build (the latest such build in `data.js` for a build that is not collected). The command extracts repository timelines, resource usage and underused windows for builds that are not in `data.js` (root binlogs only). It writes `comparison-<id>-vs-<baselineId>.md` and `.json` to `comparisons/` (ignored by git) and prints the markdown, which is sized for a PR comment: a summary, the jobs outside their noise band, and collapsible sections for all jobs, critical-path segments and resources. Noise bands come from `data.js` runs through the baseline. Comparison mode does not modify `data.js`.
+The build may be in `data.js` or not, and it may be a PR, manual or failed build. Without `-BaselineBuildId`, the baseline is the latest collected scheduled build that did not fail and finished before the selected build (the latest such build in `data.js` for a build that is not collected). The command extracts repository timelines, resource usage and underused windows for builds that are not in `data.js` (root binlogs only). It writes `comparison-<id>-vs-<baselineId>.md` and `.json` to `comparisons/` (ignored by git) and prints the markdown, which is sized for a PR comment: a summary with 🔴 slower / 🟢 faster / ⚪ normal counts, a Mermaid bar chart and table of the jobs outside their noise band, and collapsible sections for all jobs, critical-path segments and resources. Noise bands come from `data.js` runs through the baseline. Comparison mode does not modify `data.js`.
 
 Builds already in `data.js` can also be compared without the collector:
 

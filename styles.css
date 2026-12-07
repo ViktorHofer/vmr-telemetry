@@ -783,6 +783,56 @@ td .muted {
   color: var(--muted);
 }
 
+.compare-chart {
+  overflow-x: auto;
+  margin: 8px 0 12px;
+}
+
+.compare-chart:empty {
+  display: none;
+}
+
+.compare-chart svg {
+  width: 100%;
+  min-width: 760px;
+}
+
+.compare-bar-row {
+  cursor: pointer;
+}
+
+.compare-bar-hit {
+  fill: transparent;
+}
+
+.compare-bar-row:hover .compare-bar-hit {
+  fill: rgba(103, 183, 255, 0.07);
+}
+
+.compare-bar-label {
+  fill: var(--text);
+  font-size: 12px;
+}
+
+.compare-bar-row:hover .compare-bar-label {
+  fill: var(--accent);
+}
+
+.compare-bar-slower,
+.compare-legend-slower {
+  fill: var(--signal);
+}
+
+.compare-bar-faster,
+.compare-legend-faster {
+  fill: var(--success);
+}
+
+.zero-line {
+  stroke: var(--muted);
+  stroke-width: 1.5;
+}
+
 .repo-dot {
   display: inline-block;
   width: 9px;
