@@ -326,6 +326,11 @@ select {
   gap: 7px;
 }
 
+.legend[hidden],
+.legend span[hidden] {
+  display: none;
+}
+
 .dot {
   width: 10px;
   height: 10px;

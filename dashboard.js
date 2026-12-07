@@ -112,6 +112,15 @@
       .filter(Boolean);
   }
 
+  // Show only the legend entries for marks the trend chart actually draws.
+  function updateTrendLegend(shown) {
+    const legend = document.querySelector("#trend-legend");
+    for (const entry of legend.querySelectorAll("[data-legend]")) {
+      entry.hidden = !shown[entry.dataset.legend];
+    }
+    legend.hidden = !Object.values(shown).some(Boolean);
+  }
+
   function renderChart() {
     const jobName = jobSelect.value;
     const metric = metricSelect.value;
@@ -123,6 +132,7 @@
     if (series.length === 0) {
       chart.innerHTML = '<text x="550" y="215" text-anchor="middle" class="axis-label">No passing data for this metric in the selected range.</text>';
       stats.innerHTML = "";
+      updateTrendLegend({});
       return;
     }
 
@@ -225,6 +235,12 @@
     const delta = latest.value - medianValue;
     const signalCount = series.filter((point) => point.signal).length;
     const latestBand = bands.at(-1);
+    updateTrendLegend({
+      normal: signalCount < series.length,
+      signal: signalCount > 0,
+      median: true,
+      band: bandPaths.length > 0,
+    });
     stats.innerHTML = [
       stat("Latest", `${latest.value.toFixed(1)} min`),
       stat("Latest passing sample", formatDate(latest.finishTime)),

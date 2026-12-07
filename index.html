@@ -82,11 +82,11 @@
           <svg id="trend-chart" viewBox="0 0 1100 430" role="img" aria-labelledby="chart-title"></svg>
           <div id="chart-tooltip" class="chart-tooltip" role="tooltip" hidden></div>
         </div>
-        <div class="legend">
-          <span><i class="dot normal"></i> Passing run</span>
-          <span><i class="dot signal"></i> Variance signal</span>
-          <span><i class="line median"></i> 28-run median</span>
-          <span><i class="band"></i> Noise band (p10-p90 of the trailing 14 runs)</span>
+        <div id="trend-legend" class="legend">
+          <span data-legend="normal"><i class="dot normal"></i> Passing run</span>
+          <span data-legend="signal"><i class="dot signal"></i> Variance signal</span>
+          <span data-legend="median"><i class="line median"></i> 28-run median</span>
+          <span data-legend="band"><i class="band"></i> Noise band (p10-p90 of the trailing 14 runs)</span>
         </div>
       </section>
 
