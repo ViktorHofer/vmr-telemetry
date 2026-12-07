@@ -109,15 +109,9 @@
         </div>
         <p class="muted small">The selected build's dependency-constrained repository path, with exact start and duration plus resource details in each segment tooltip.</p>
         <div id="selected-parallelism"></div>
-        <h3>Critical-path segment noise</h3>
-        <p class="muted small">Each critical-path repository's duration in the selected build against its normal variation: median and p10-p90 of the job's 14 passing runs before this build.</p>
-        <div id="selected-noise" class="table-wrap"></div>
         <h3>Underused critical-path windows</h3>
         <p class="muted small">Stretches where only one critical-path repository was building and machine CPU stayed at or below 30% (hatched on the path above), longest first, with the repository's binlog tasks that overlapped them most.</p>
         <div id="selected-underused" class="table-wrap"></div>
-        <h3>Expensive critical-path tasks</h3>
-        <p class="muted small">The binlog tasks that occupied the most wall time in the critical-path repositories, with machine CPU, machine memory and the repository's resident memory while they ran.</p>
-        <div id="selected-expensive" class="table-wrap"></div>
         <h3>Selected run attribution</h3>
         <div id="resource-attribution" class="table-wrap"></div>
         <div id="resource-external" class="resource-external"></div>

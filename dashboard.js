@@ -684,7 +684,6 @@
       candidate.jobName === jobSelect.value && isPassing(candidate));
     const row = job ? getCriticalPathRunRow(jobSelect.value, job) : null;
     const container = document.querySelector("#selected-parallelism");
-    renderSelectedNoise(build, job);
     renderSelectedInsights(job);
     if (!row) {
       container.innerHTML = '<p class="muted small">No repository timeline is available for the selected job and build.</p>';
@@ -700,42 +699,6 @@
     </div>`;
   }
 
-  function renderSelectedNoise(build, job) {
-    const container = document.querySelector("#selected-noise");
-    if (!build || !job || !comparisonApi) {
-      container.innerHTML = '<p class="muted small">No passing run of the selected job in the selected build.</p>';
-      return;
-    }
-    const noise = comparisonApi.noiseBands(data.builds, job.jobName, {
-      before: build.finishTime,
-      excludeBuildId: build.buildId,
-    });
-    const rows = [
-      ["Whole job", job.durationMinutes, noise.durationMinutes, 1],
-      ["Build task", job.buildMinutes, noise.buildMinutes, 1],
-      ["Repository wall", job.repoTimeline?.wallMinutes, noise.wallMinutes, 1],
-      ...(job.repoTimeline?.criticalPath ?? []).map((repository) => [
-        repository,
-        job.repoTimeline.repos.find((repo) => repo.repository === repository)?.durationMinutes,
-        noise.segments[repository],
-        0.5,
-      ]),
-    ].filter(([, value]) => value != null);
-    container.innerHTML = table(
-      ["Segment", "Selected", "vs median", "Noise band (median)", ""],
-      rows.map(([label, value, band, minimumChange]) => {
-        const position = comparisonApi.classify(value, band, minimumChange);
-        return [
-          escapeHtml(label),
-          minutes(value),
-          band && !band.insufficient ? comparisonApi.signedText(value - band.median, 1, " min") : "n/a",
-          bandCell(band),
-          noiseBadge(position),
-        ];
-      }),
-    );
-  }
-
   function activityText(activity) {
     const target = activity.target ? ` <span class="muted">(${escapeHtml(activity.target)})</span>` : "";
     const project = activity.project
@@ -749,16 +712,15 @@
 
   function renderSelectedInsights(job) {
     const underused = document.querySelector("#selected-underused");
-    const expensive = document.querySelector("#selected-expensive");
     const insights = job?.criticalPathInsights;
     if (!insights) {
       const message = '<p class="muted small">Not available for this build. Critical-path insights are extracted from root binlogs collected since this feature was added.</p>';
       underused.innerHTML = message;
-      expensive.innerHTML = message;
       return;
     }
 
     const windows = insights.underusedWindows ?? [];
+    // expensiveTasks is only collected when inner repository binlogs were analyzed.
     const hasInner = insights.expensiveTasks != null;
     const innerNote = (insights.innerBinlogs ?? [])
       .map((binlog) => `${escapeHtml(binlog.repository)}${binlog.error ? " (failed)" : ""}`)
@@ -780,22 +742,6 @@
                 (window.untrackedMinutes > 0.1 ? `<span class="muted small">${window.untrackedMinutes.toFixed(1)} min without a task</span>` : ""),
           ]),
         );
-
-    expensive.innerHTML = !hasInner
-      ? '<p class="muted small">Inner repository binlogs were not analyzed for this build. The collector analyzes them for the latest builds only.</p>'
-      : table(
-        ["Task", "Repository", "Wall", "Runs", "Window", "CPU avg / peak", "Memory peak", "Repository RSS peak"],
-        insights.expensiveTasks.map((task) => [
-          activityText(task),
-          `<span class="repo-dot" style="--repo-color: ${repoColor(task.repository)}"></span>${escapeHtml(task.repository)}`,
-          minutes(task.minutes),
-          task.instances ?? "n/a",
-          `${task.startMinute?.toFixed(1) ?? "?"}-${task.endMinute?.toFixed(1) ?? "?"} min`,
-          `${formatPercent(task.cpuBusyAvgPct)} / ${formatPercent(task.cpuBusyPeakPct)}`,
-          formatGB(task.memUsedPeakGB),
-          formatGB(task.repoRssPeakGB),
-        ]),
-      );
   }
 
   function renderUnderusedJobs() {
