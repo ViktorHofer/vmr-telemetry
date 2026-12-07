@@ -47,6 +47,9 @@
       <button id="tab-variance" type="button" role="tab" aria-controls="panel-variance" aria-selected="false" tabindex="-1" data-tab="variance">
         Variance &amp; investigations
       </button>
+      <button id="tab-compare" type="button" role="tab" aria-controls="panel-compare" aria-selected="false" tabindex="-1" data-tab="compare">
+        Compare builds
+      </button>
     </nav>
 
     <section id="panel-selected" class="tab-panel" role="tabpanel" aria-labelledby="tab-selected">
@@ -83,6 +86,7 @@
           <span><i class="dot normal"></i> Passing run</span>
           <span><i class="dot signal"></i> Variance signal</span>
           <span><i class="line median"></i> 28-run median</span>
+          <span><i class="band"></i> Noise band (p10-p90 of the trailing 14 runs)</span>
         </div>
       </section>
 
@@ -105,6 +109,15 @@
         </div>
         <p class="muted small">The selected build's dependency-constrained repository path, with exact start and duration plus resource details in each segment tooltip.</p>
         <div id="selected-parallelism"></div>
+        <h3>Critical-path segment noise</h3>
+        <p class="muted small">Each critical-path repository's duration in the selected build against its normal variation: median and p10-p90 of the job's 14 passing runs before this build.</p>
+        <div id="selected-noise" class="table-wrap"></div>
+        <h3>Underused critical-path windows</h3>
+        <p class="muted small">Stretches where only one critical-path repository was building and machine CPU stayed at or below 30% (hatched on the path above), longest first, with the repository's binlog tasks that overlapped them most.</p>
+        <div id="selected-underused" class="table-wrap"></div>
+        <h3>Expensive critical-path tasks</h3>
+        <p class="muted small">The binlog tasks that occupied the most wall time in the critical-path repositories, with machine CPU, machine memory and the repository's resident memory while they ran.</p>
+        <div id="selected-expensive" class="table-wrap"></div>
         <h3>Selected run attribution</h3>
         <div id="resource-attribution" class="table-wrap"></div>
         <div id="resource-external" class="resource-external"></div>
@@ -158,6 +171,9 @@
         <p class="muted small">The dependency chain that controlled when each job's root orchestration build finished, from RepoBuild intervals and RepositoryReference edges. Bars show the most common path in the range at median start and duration, scaled to the repo wall time. Parallelism is total repository build minutes divided by repo wall time; a low value means one chain dominates.</p>
         <div id="critical-repos" class="bottlenecks"></div>
         <div id="parallelism" class="table-wrap"></div>
+        <h3>Underused critical-path time</h3>
+        <p class="muted small">Latest run of each job with underused-window data: minutes where only one critical-path repository was building and machine CPU stayed at or below 30%. These serial tails are candidates for more parallelism or for moving work off the critical path.</p>
+        <div id="underused-jobs" class="table-wrap"></div>
       </section>
     </section>
 
@@ -187,10 +203,59 @@
         </div>
         <div id="investigations" class="investigation-list"></div>
       </section>
+
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Run-to-run variation</p>
+            <h2>Noise bands</h2>
+          </div>
+          <span id="noise-count" class="pill"></span>
+        </div>
+        <p class="muted small">Each job's normal whole-job time variation over its last 14 passing runs: median and p10-p90. Comparisons treat a value inside this band as noise. The widest bands come first.</p>
+        <div id="noise-bands" class="table-wrap"></div>
+      </section>
+    </section>
+
+    <section id="panel-compare" class="tab-panel" role="tabpanel" aria-labelledby="tab-compare" hidden>
+      <section class="panel">
+        <div class="panel-header">
+          <div>
+            <p class="eyebrow">Build vs baseline</p>
+            <h2>Compare builds</h2>
+          </div>
+          <div class="controls">
+            <label>
+              Selected
+              <select id="compare-selected"></select>
+            </label>
+            <label>
+              Baseline
+              <select id="compare-baseline"></select>
+            </label>
+            <button id="compare-copy" type="button" class="action-button">Copy markdown</button>
+          </div>
+        </div>
+        <p class="muted small">Per-job wall-time, critical-path segment and resource deltas between two collected builds. A value outside the p10-p90 noise band of the job's last 14 passing runs through the baseline is marked slower or faster. To compare a build that is not collected here, such as a PR validation run, use <code>./collect.ps1 -BuildId &lt;id&gt;</code>.</p>
+        <div id="compare-summary" class="job-stats"></div>
+        <h3>Jobs outside the noise band</h3>
+        <div id="compare-changed" class="table-wrap"></div>
+        <details class="compare-details">
+          <summary>All jobs</summary>
+          <div id="compare-jobs" class="table-wrap"></div>
+        </details>
+        <h3>Critical-path segments</h3>
+        <p class="muted small">Critical-path repository segments outside their noise band or changed by 2 minutes or more.</p>
+        <div id="compare-segments" class="table-wrap"></div>
+        <h3>Resources</h3>
+        <p class="muted small">Repository CPU is each repository's own CPU time plus its share of the shared compiler server, summed for the job.</p>
+        <div id="compare-resources" class="table-wrap"></div>
+      </section>
     </section>
   </main>
 
   <script src="data.js"></script>
+  <script src="comparison.js"></script>
   <script src="dashboard.js"></script>
 </body>
 </html>

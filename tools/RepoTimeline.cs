@@ -9,17 +9,33 @@
 // machine-wide figures and, for each repository, its CPU time and what the rest of the machine
 // was doing during its RepoBuild interval.
 //
+// With resource samples, the timeline also gets "criticalPathInsights": the underused critical-path
+// windows (only one critical-path repository building while the machine CPU stays low). When an
+// entry has "innerBinlogs" (the critical-path repositories' own binlogs, listed in the output's
+// "innerBinlogCandidates"), the insights also attribute those windows to the tasks that ran then and
+// list the most expensive critical-path tasks with the machine's resource use during them.
+//
 // Usage: dotnet run tools/RepoTimeline.cs -- <manifest.json> <output.json>
-// The manifest is a JSON array of { "key": "...", "path": "...", "resourcePath": "..." } entries
-// (resourcePath is optional). The output is a JSON object keyed by manifest key containing either
-// a timeline or an error message.
+// The manifest is a JSON array of { "key": "...", "path": "...", "resourcePath": "...",
+// "innerBinlogs": [{ "repository": "...", "file": "...", "path": "..." }] } entries (resourcePath and
+// innerBinlogs are optional). The output is a JSON object keyed by manifest key containing either a
+// timeline or an error message.
 
 using System.Globalization;
 using System.Text.Json;
 using System.Text.Json.Nodes;
+using Microsoft.Build.Framework;
 using Microsoft.Build.Logging.StructuredLogger;
 
 const string CompilerServerGroup = "_compiler-server";
+// Machine CPU busy at or below which a stretch with only one critical-path repository building is underused.
+const double UnderusedCpuPct = 30;
+const double MinimumUnderusedWindowMinutes = 1;
+const int MaximumUnderusedWindows = 8;
+const int MaximumWindowActivities = 5;
+const int MaximumExpensiveTasks = 10;
+// Shorter critical-path repositories are not worth downloading their own binlogs for.
+const double MinimumInnerBinlogRepoMinutes = 2;
 
 if (args.Length != 2)
 {
@@ -28,7 +44,13 @@ if (args.Length != 2)
 }
 
 var manifest = JsonNode.Parse(File.ReadAllText(args[0]))!.AsArray()
-    .Select(entry => (Key: (string)entry!["key"]!, Path: (string)entry["path"]!, ResourcePath: (string?)entry["resourcePath"]))
+    .Select(entry => (
+        Key: (string)entry!["key"]!,
+        Path: (string)entry["path"]!,
+        ResourcePath: (string?)entry["resourcePath"],
+        InnerBinlogs: entry["innerBinlogs"] is JsonArray inner
+            ? inner.Select(binlog => new InnerBinlog((string)binlog!["repository"]!, (string)binlog["file"]!, (string)binlog["path"]!)).ToList()
+            : null))
     .ToList();
 var analyzed = new System.Collections.Concurrent.ConcurrentDictionary<string, JsonObject>();
 Parallel.ForEach(
@@ -38,7 +60,7 @@ Parallel.ForEach(
     {
         try
         {
-            analyzed[entry.Key] = Analyze(entry.Path, entry.ResourcePath);
+            analyzed[entry.Key] = Analyze(entry.Path, entry.ResourcePath, entry.InnerBinlogs);
         }
         catch (Exception exception)
         {
@@ -55,14 +77,28 @@ foreach (var entry in manifest)
 File.WriteAllText(args[1], results.ToJsonString(new JsonSerializerOptions { WriteIndented = false }));
 return 0;
 
-static JsonObject Analyze(string binlogPath, string? resourcePath)
+static JsonObject Analyze(string binlogPath, string? resourcePath, List<InnerBinlog>? innerBinlogs)
 {
     var build = BinaryLog.ReadBuild(binlogPath);
     var intervals = new Dictionary<string, (DateTime Start, DateTime End)>(StringComparer.OrdinalIgnoreCase);
     var dependencies = new Dictionary<string, HashSet<string>>(StringComparer.OrdinalIgnoreCase);
+    var logFiles = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
 
     build.VisitAllChildren<Target>(target =>
     {
+        // MoveDotNetBuildLogs moves each repository's logs into artifacts/log/<Configuration>/<repo>/.
+        if (target.Name == "MoveDotNetBuildLogs")
+        {
+            target.VisitAllChildren<Item>(item =>
+            {
+                if (item.Text.EndsWith(".binlog", StringComparison.OrdinalIgnoreCase))
+                {
+                    logFiles.Add(item.Text);
+                }
+            });
+            return;
+        }
+
         if (target.Name != "RepoBuild" || !IsRepoProject(target.Project?.ProjectFile))
         {
             return;
@@ -151,27 +187,425 @@ static JsonObject Analyze(string binlogPath, string? resourcePath)
         ["wallMinutes"] = Minutes(last.Value.End - origin),
         ["repos"] = repos,
         ["criticalPath"] = new JsonArray(criticalPath.Select(name => (JsonNode)JsonValue.Create(name)!).ToArray()),
+        ["innerBinlogCandidates"] = InnerBinlogCandidates(criticalPath, intervals, logFiles),
     };
 
     if (resourcePath != null && File.Exists(resourcePath))
     {
+        ResourceContext? resources = null;
         try
         {
-            result["resourceUsage"] = AnalyzeResources(resourcePath, build.StartTime, intervals);
+            result["resourceUsage"] = AnalyzeResources(resourcePath, build.StartTime, intervals, out resources);
         }
         catch (Exception exception)
         {
             result["resourceUsageError"] = exception.Message;
+        }
+
+        if (resources != null)
+        {
+            result["criticalPathInsights"] = CriticalPathInsights(resources, intervals, criticalPath, innerBinlogs);
         }
     }
 
     return result;
 }
 
+// The binlogs of the critical-path repositories long enough to be worth attributing, relative to
+// artifacts/log/<Configuration>/<repo>/ in the job's BuildLogs artifact.
+static JsonArray InnerBinlogCandidates(
+    List<string> criticalPath,
+    Dictionary<string, (DateTime Start, DateTime End)> intervals,
+    HashSet<string> logFiles)
+{
+    var filesByRepository = new Dictionary<string, SortedSet<string>>(StringComparer.OrdinalIgnoreCase);
+    foreach (var logFile in logFiles)
+    {
+        var match = System.Text.RegularExpressions.Regex.Match(
+            logFile.Replace('\\', '/'),
+            "/src/(?<repo>[^/]+)/artifacts/log/[^/]+/(?<file>.+\\.binlog)$",
+            System.Text.RegularExpressions.RegexOptions.IgnoreCase);
+        if (match.Success)
+        {
+            var repository = match.Groups["repo"].Value;
+            if (!filesByRepository.TryGetValue(repository, out var files))
+            {
+                filesByRepository[repository] = files = new SortedSet<string>(StringComparer.OrdinalIgnoreCase);
+            }
+            files.Add(match.Groups["file"].Value);
+        }
+    }
+
+    var candidates = new JsonArray();
+    foreach (var repository in criticalPath)
+    {
+        var (start, end) = intervals[repository];
+        if ((end - start).TotalMinutes < MinimumInnerBinlogRepoMinutes)
+        {
+            continue;
+        }
+
+        var files = filesByRepository.TryGetValue(repository, out var listed) ? listed : ["Build.binlog"];
+        foreach (var file in files)
+        {
+            candidates.Add(new JsonObject { ["repository"] = repository, ["file"] = file });
+        }
+    }
+
+    return candidates;
+}
+
+// Finds the underused critical-path windows and, with the repositories' own binlogs, the tasks that
+// ran in them and the most expensive critical-path tasks with the machine's resource use during them.
+static JsonObject CriticalPathInsights(
+    ResourceContext resources,
+    Dictionary<string, (DateTime Start, DateTime End)> intervals,
+    List<string> criticalPath,
+    List<InnerBinlog>? innerBinlogs)
+{
+    var windows = intervals.ToDictionary(
+        pair => pair.Key,
+        pair => (Start: Utc(pair.Value.Start) - resources.ZoneOffset, End: Utc(pair.Value.End) - resources.ZoneOffset),
+        StringComparer.OrdinalIgnoreCase);
+    var origin = windows.Values.Min(window => window.Start);
+    var critical = criticalPath.ToHashSet(StringComparer.OrdinalIgnoreCase);
+    var samples = resources.Samples
+        .Where(sample => sample.IntervalSeconds > 0 && sample.CpuBusyPct != null)
+        .OrderBy(sample => sample.Timestamp)
+        .ToList();
+
+    var tasksByRepository = new Dictionary<string, List<TaskRun>>(StringComparer.OrdinalIgnoreCase);
+    var analyzedBinlogs = new JsonArray();
+    foreach (var inner in innerBinlogs ?? [])
+    {
+        try
+        {
+            if (!windows.TryGetValue(inner.Repository, out var repoWindow))
+            {
+                throw new InvalidOperationException("The repository has no RepoBuild interval.");
+            }
+
+            var runs = ReadTaskRuns(inner.Path, inner.Repository, repoWindow, resources.ZoneOffset);
+            if (!tasksByRepository.TryGetValue(inner.Repository, out var list))
+            {
+                tasksByRepository[inner.Repository] = list = [];
+            }
+            list.AddRange(runs);
+            analyzedBinlogs.Add(new JsonObject { ["repository"] = inner.Repository, ["file"] = inner.File, ["tasks"] = runs.Count });
+        }
+        catch (Exception exception)
+        {
+            analyzedBinlogs.Add(new JsonObject { ["repository"] = inner.Repository, ["file"] = inner.File, ["error"] = exception.Message });
+        }
+    }
+
+    // Underused windows: consecutive samples in which the only repository building is on the critical
+    // path and the machine CPU stays at or below the threshold. A single busier sample of the same
+    // repository is bridged when the window's average stays at or below the threshold.
+    var found = new List<UnderusedWindow>();
+    UnderusedWindow? current = null;
+    Sample? bridge = null;
+    void Close()
+    {
+        if (current != null)
+        {
+            var (repoStart, repoEnd) = windows[current.Repository];
+            var start = Max(current.Start, repoStart);
+            var end = Min(current.End, repoEnd);
+            if ((end - start).TotalMinutes >= MinimumUnderusedWindowMinutes)
+            {
+                found.Add(current with { Start = start, End = end });
+            }
+        }
+        current = null;
+        bridge = null;
+    }
+
+    foreach (var sample in samples)
+    {
+        var sampleEnd = Utc(sample.Timestamp);
+        var sampleStart = sampleEnd.AddSeconds(-sample.IntervalSeconds);
+        var active = windows
+            .Where(pair => Overlap(sampleStart, sampleEnd, pair.Value.Start, pair.Value.End) > 2)
+            .Select(pair => pair.Key)
+            .ToList();
+        var solo = active.Count == 1 && critical.Contains(active[0]) ? active[0] : null;
+        var busy = sample.CpuBusyPct!.Value;
+        if (solo == null)
+        {
+            Close();
+            continue;
+        }
+
+        if (busy > UnderusedCpuPct)
+        {
+            if (current != null && bridge == null && current.Repository == solo)
+            {
+                bridge = sample;
+            }
+            else
+            {
+                Close();
+            }
+            continue;
+        }
+
+        var gapAllowance = 5 + (bridge?.IntervalSeconds ?? 0);
+        if (current != null && current.Repository == solo && (sampleStart - current.End).TotalSeconds <= gapAllowance)
+        {
+            var extended = bridge == null ? current : current.Add(bridge);
+            extended = extended.Add(sample);
+            if (extended.AverageBusy <= UnderusedCpuPct)
+            {
+                current = extended;
+                bridge = null;
+                continue;
+            }
+        }
+
+        Close();
+        current = new UnderusedWindow(solo, sampleStart, sampleEnd, 0, 0, 0).Add(sample);
+    }
+    Close();
+
+    var hasTasks = innerBinlogs != null;
+    var windowArray = new JsonArray();
+    foreach (var window in found.OrderByDescending(window => window.End - window.Start).Take(MaximumUnderusedWindows))
+    {
+        var entry = new JsonObject
+        {
+            ["repository"] = window.Repository,
+            ["startMinute"] = Minutes(window.Start - origin),
+            ["durationMinutes"] = Minutes(window.End - window.Start),
+            ["cpuBusyAvgPct"] = Round(window.AverageBusy, 1),
+            ["cpuBusyPeakPct"] = Round(window.PeakBusy, 1),
+        };
+        if (hasTasks && tasksByRepository.TryGetValue(window.Repository, out var runs))
+        {
+            var clipped = runs
+                .Select(run => run with { Start = Max(run.Start, window.Start), End = Min(run.End, window.End) })
+                .Where(run => run.End > run.Start)
+                .ToList();
+            entry["untrackedMinutes"] = Minutes((window.End - window.Start) - TimeSpan.FromSeconds(UnionSeconds(clipped)));
+            var activities = new JsonArray();
+            foreach (var group in GroupTaskRuns(clipped).Take(MaximumWindowActivities))
+            {
+                var activity = group.ToJson();
+                // The window already names the repository.
+                activity.Remove("repository");
+                activity["minutes"] = Round(group.UnionMinutes, 2);
+                activities.Add(activity);
+            }
+            entry["activities"] = activities;
+        }
+        windowArray.Add(entry);
+    }
+
+    var insights = new JsonObject
+    {
+        ["schemaVersion"] = 1,
+        ["cpuThresholdPct"] = UnderusedCpuPct,
+        ["underusedMinutes"] = Round(found.Sum(window => (window.End - window.Start).TotalMinutes), 2),
+        ["underusedWindows"] = windowArray,
+    };
+
+    if (hasTasks)
+    {
+        // The most expensive critical-path tasks by the wall time they occupied, with the machine's
+        // resource use during that time.
+        var expensive = new JsonArray();
+        foreach (var group in GroupTaskRuns(tasksByRepository.Values.SelectMany(runs => runs).ToList())
+            .Where(group => group.UnionMinutes >= 0.25)
+            .Take(MaximumExpensiveTasks))
+        {
+            var merged = MergeIntervals(group.Runs.Select(run => (run.Start, run.End)));
+            double busyTotal = 0, busyWeight = 0, busyPeak = 0, memoryPeak = 0, rssPeak = 0;
+            foreach (var sample in samples)
+            {
+                var sampleEnd = Utc(sample.Timestamp);
+                var sampleStart = sampleEnd.AddSeconds(-sample.IntervalSeconds);
+                var overlap = merged.Sum(interval => Overlap(sampleStart, sampleEnd, interval.Start, interval.End));
+                if (overlap <= 0)
+                {
+                    continue;
+                }
+
+                busyTotal += overlap * sample.CpuBusyPct!.Value;
+                busyWeight += overlap;
+                busyPeak = Math.Max(busyPeak, sample.CpuBusyPct.Value);
+                memoryPeak = Math.Max(memoryPeak, sample.MemUsedBytes ?? 0);
+                rssPeak = Math.Max(rssPeak, sample.Groups.GetValueOrDefault(group.Repository)?.RssBytes ?? 0);
+            }
+
+            var entry = group.ToJson();
+            entry["minutes"] = Round(group.UnionMinutes, 2);
+            entry["instances"] = group.Runs.Count;
+            entry["startMinute"] = Minutes(merged[0].Start - origin);
+            entry["endMinute"] = Minutes(merged[^1].End - origin);
+            entry["cpuBusyAvgPct"] = busyWeight > 0 ? Round(busyTotal / busyWeight, 1) : null;
+            entry["cpuBusyPeakPct"] = busyWeight > 0 ? Round(busyPeak, 1) : null;
+            entry["memUsedPeakGB"] = memoryPeak > 0 ? Gigabytes(memoryPeak) : null;
+            entry["repoRssPeakGB"] = rssPeak > 0 ? Gigabytes(rssPeak) : null;
+            RemoveNulls(entry);
+            expensive.Add(entry);
+        }
+        insights["expensiveTasks"] = expensive;
+        insights["innerBinlogs"] = analyzedBinlogs;
+    }
+
+    return insights;
+}
+
+// Groups task runs by repository, task and target, ordered by the wall time they occupied.
+static List<TaskGroup> GroupTaskRuns(List<TaskRun> runs) =>
+    runs
+        .GroupBy(run => (run.Repository, run.Task, run.Target))
+        .Select(group => new TaskGroup(group.Key.Repository, group.Key.Task, group.Key.Target, group.ToList()))
+        .OrderByDescending(group => group.UnionMinutes)
+        .ThenBy(group => group.Task, StringComparer.Ordinal)
+        .ToList();
+
+// Reads the task runs from a repository's own binlog, aligned to UTC. The binlog's timestamps use
+// the agent's clock like the root binlog's, so the root offset normally applies; a binlog written by
+// another toolset can differ by a time zone, so the offset is re-derived when it does not fit the
+// repository's RepoBuild interval.
+static List<TaskRun> ReadTaskRuns(string path, string repository, (DateTime Start, DateTime End) repoWindow, TimeSpan rootOffset)
+{
+    var targets = new Dictionary<(int, int, int), string>();
+    var started = new Dictionary<(int, int, int, int), (string Task, string Project, DateTime Start)>();
+    var commands = new Dictionary<(int, int, int, int), string>();
+    var raw = new List<(string Task, string Target, string Project, string? Command, DateTime Start, DateTime End)>();
+    DateTime? buildStart = null;
+    DateTime buildEnd = default;
+    foreach (var record in new BinLogReader().ReadRecords(path))
+    {
+        var args = record.Args;
+        if (args == null)
+        {
+            continue;
+        }
+
+        if (args.Timestamp > buildEnd)
+        {
+            buildEnd = args.Timestamp;
+        }
+        var context = args.BuildEventContext;
+        switch (args)
+        {
+            case BuildStartedEventArgs:
+                buildStart ??= args.Timestamp;
+                break;
+            case TargetStartedEventArgs target when context != null:
+                targets[(context.NodeId, context.ProjectContextId, context.TargetId)] = target.TargetName;
+                break;
+            case TaskStartedEventArgs task when context != null:
+                // MSBuild and CallTarget only wait for other targets, which are attributed themselves.
+                if (task.TaskName is not ("MSBuild" or "CallTarget"))
+                {
+                    started[(context.NodeId, context.ProjectContextId, context.TargetId, context.TaskId)] =
+                        (task.TaskName, Path.GetFileName(task.ProjectFile ?? ""), task.Timestamp);
+                }
+                break;
+            case TaskCommandLineEventArgs commandLine when context != null:
+                var commandKey = (context.NodeId, context.ProjectContextId, context.TargetId, context.TaskId);
+                if (started.TryGetValue(commandKey, out var owner) && owner.Task == "Exec" && commandLine.CommandLine is string command)
+                {
+                    commands[commandKey] = command;
+                }
+                break;
+            case TaskFinishedEventArgs when context != null:
+                var key = (context.NodeId, context.ProjectContextId, context.TargetId, context.TaskId);
+                if (started.Remove(key, out var run))
+                {
+                    raw.Add((
+                        run.Task,
+                        targets.GetValueOrDefault((context.NodeId, context.ProjectContextId, context.TargetId), ""),
+                        run.Project,
+                        commands.Remove(key, out var text) ? text : null,
+                        run.Start,
+                        args.Timestamp));
+                }
+                break;
+        }
+    }
+
+    if (buildStart is not DateTime start)
+    {
+        throw new InvalidOperationException("The binlog has no BuildStarted event.");
+    }
+
+    var tolerance = TimeSpan.FromMinutes(2);
+    var derived = TimeSpan.FromMinutes(Math.Round((Utc(start) - repoWindow.Start).TotalMinutes / 15) * 15);
+    TimeSpan? offset = null;
+    foreach (var candidate in new[] { rootOffset, derived })
+    {
+        if (Utc(start) - candidate >= repoWindow.Start - tolerance && Utc(buildEnd) - candidate <= repoWindow.End + tolerance)
+        {
+            offset = candidate;
+            break;
+        }
+    }
+    if (offset is not TimeSpan zone)
+    {
+        throw new InvalidOperationException("The binlog does not fall within the repository's RepoBuild interval.");
+    }
+
+    return raw
+        .Where(run => run.End > run.Start)
+        .Select(run => new TaskRun(
+            repository,
+            run.Task,
+            run.Target,
+            run.Project,
+            CommandSummary(run.Command),
+            Utc(run.Start) - zone,
+            Utc(run.End) - zone))
+        .ToList();
+}
+
+static string? CommandSummary(string? command)
+{
+    if (string.IsNullOrWhiteSpace(command))
+    {
+        return null;
+    }
+
+    var collapsed = System.Text.RegularExpressions.Regex.Replace(command.Trim(), "\\s+", " ");
+    return collapsed.Length <= 160 ? collapsed : collapsed[..157] + "...";
+}
+
+static List<(DateTime Start, DateTime End)> MergeIntervals(IEnumerable<(DateTime Start, DateTime End)> intervals)
+{
+    var merged = new List<(DateTime Start, DateTime End)>();
+    foreach (var (start, end) in intervals.OrderBy(interval => interval.Start))
+    {
+        if (merged.Count > 0 && start <= merged[^1].End)
+        {
+            merged[^1] = (merged[^1].Start, Max(merged[^1].End, end));
+        }
+        else
+        {
+            merged.Add((start, end));
+        }
+    }
+    return merged;
+}
+
+static double UnionSeconds(IEnumerable<TaskRun> runs) =>
+    MergeIntervals(runs.Select(run => (run.Start, run.End))).Sum(interval => (interval.End - interval.Start).TotalSeconds);
+
+static double Overlap(DateTime leftStart, DateTime leftEnd, DateTime rightStart, DateTime rightEnd) =>
+    Math.Max(0, (Min(leftEnd, rightEnd) - Max(leftStart, rightStart)).TotalSeconds);
+
+// Binlog timestamps are marked Local but hold the agent's clock (UTC on Linux and Windows), so they
+// are reinterpreted rather than converted.
+static DateTime Utc(DateTime value) => DateTime.SpecifyKind(value, DateTimeKind.Utc);
+
 static JsonObject AnalyzeResources(
     string path,
     DateTime binlogBuildStart,
-    Dictionary<string, (DateTime Start, DateTime End)> intervals)
+    Dictionary<string, (DateTime Start, DateTime End)> intervals,
+    out ResourceContext context)
 {
     JsonObject? start = null;
     JsonObject? summary = null;
@@ -263,7 +697,8 @@ static JsonObject AnalyzeResources(
                     Number(record["build_unattributed_cpu_cores"]),
                     compilerServers,
                     Number(record["net_rx_bytes_per_s"]),
-                    Number(record["net_tx_bytes_per_s"])));
+                    Number(record["net_tx_bytes_per_s"]),
+                    Number(record["mem_used_bytes"])));
                 break;
         }
     }
@@ -292,6 +727,8 @@ static JsonObject AnalyzeResources(
         pair => (Start: DateTime.SpecifyKind(pair.Value.Start, DateTimeKind.Unspecified) - zoneOffset,
                  End: DateTime.SpecifyKind(pair.Value.End, DateTimeKind.Unspecified) - zoneOffset),
         StringComparer.OrdinalIgnoreCase);
+    context = new ResourceContext(samples, zoneOffset);
+    context = new ResourceContext(samples, zoneOffset);
     var serverOwners = CompilerServerOwners(summary, (string?)start["repo_root"], intervals.Keys);
     var compilerShares = samples.Select(sample => CompilerShares(sample, windows, serverOwners)).ToList();
 
@@ -842,7 +1279,8 @@ record Sample(
     double? BuildUnattributedCores,
     List<(int Pid, double Cores)> CompilerServers,
     double? NetRxBytesPerSecond,
-    double? NetTxBytesPerSecond);
+    double? NetTxBytesPerSecond,
+    double? MemUsedBytes);
 
 record GroupSample(
     double CpuCores,
@@ -861,3 +1299,79 @@ record CompilerShare(
     Dictionary<string, double> Shares,
     Dictionary<string, double> PoolPortions,
     HashSet<string> Active);
+
+record ResourceContext(List<Sample> Samples, TimeSpan ZoneOffset);
+
+record InnerBinlog(string Repository, string File, string Path);
+
+record TaskRun(string Repository, string Task, string Target, string Project, string? Command, DateTime Start, DateTime End);
+
+record TaskGroup(string Repository, string Task, string Target, List<TaskRun> Runs)
+{
+    public double UnionMinutes { get; } = MergedMinutes(Runs);
+
+    static double MergedMinutes(List<TaskRun> runs)
+    {
+        double total = 0;
+        DateTime? start = null, end = null;
+        foreach (var run in runs.OrderBy(run => run.Start))
+        {
+            if (end is DateTime currentEnd && run.Start <= currentEnd)
+            {
+                end = run.End > currentEnd ? run.End : currentEnd;
+                continue;
+            }
+            if (start is DateTime currentStart)
+            {
+                total += (end!.Value - currentStart).TotalMinutes;
+            }
+            (start, end) = (run.Start, run.End);
+        }
+        return start is DateTime lastStart ? total + (end!.Value - lastStart).TotalMinutes : total;
+    }
+
+    // The project and Exec command that account for most of the group's time.
+    public JsonObject ToJson()
+    {
+        var projects = Runs.GroupBy(run => run.Project)
+            .Select(group => (Project: group.Key, Minutes: group.Sum(run => (run.End - run.Start).TotalMinutes)))
+            .OrderByDescending(pair => pair.Minutes)
+            .ToList();
+        var longest = Runs.MaxBy(run => run.End - run.Start);
+        var entry = new JsonObject
+        {
+            ["repository"] = Repository,
+            ["task"] = Task,
+            ["target"] = Target,
+            ["project"] = projects[0].Project,
+        };
+        if (projects.Count > 1)
+        {
+            entry["projects"] = projects.Count;
+        }
+        if (longest?.Command is string command)
+        {
+            entry["command"] = command;
+        }
+        return entry;
+    }
+}
+
+record UnderusedWindow(string Repository, DateTime Start, DateTime End, double BusyTotal, double Weight, double PeakBusy)
+{
+    public double AverageBusy => Weight > 0 ? BusyTotal / Weight : 0;
+
+    public UnderusedWindow Add(Sample sample)
+    {
+        var sampleEnd = DateTime.SpecifyKind(sample.Timestamp, DateTimeKind.Utc);
+        var sampleStart = sampleEnd.AddSeconds(-sample.IntervalSeconds);
+        return this with
+        {
+            Start = sampleStart < Start ? sampleStart : Start,
+            End = sampleEnd > End ? sampleEnd : End,
+            BusyTotal = BusyTotal + sample.IntervalSeconds * sample.CpuBusyPct!.Value,
+            Weight = Weight + sample.IntervalSeconds,
+            PeakBusy = Math.Max(PeakBusy, sample.CpuBusyPct.Value),
+        };
+    }
+}

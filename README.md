@@ -19,7 +19,8 @@ To open a specific view, pass a job and metric in the query string:
 
 - Whole-job duration: `?job=<job-name>&metric=durationMinutes`
 - Build-task duration: `?job=<job-name>&metric=buildMinutes`
-- Dashboard section: `?tab=resources`, `?tab=optimization`, or `?tab=variance` (`selected` is the default)
+- Dashboard section: `?tab=resources`, `?tab=optimization`, `?tab=variance`, or `?tab=compare` (`selected` is the default)
+- Build comparison: `?tab=compare&compare=<buildId>&base=<buildId>`
 
 For local use, serve this repository with a static web server and open `index.html`.
 
@@ -29,6 +30,10 @@ For local use, serve this repository with a static web server and open `index.ht
 - Variance signals against the rolling baseline, with automatic triage (persistence, repository pattern, recommended next step)
 - Optimization opportunities: longest jobs (Build versus other-task time), the repository that most often dominates the critical path, and per-job critical-path timelines with parallelism
 - A time-range selector (last 7, 14, 30, 60 or 90 days, or all data; default 14 days) that filters every section. The selection is stored in the URL as `?days=7` (or `?days=all`). The range ends at the newest build. Signal baselines and the chart's 28-run median always use the full history.
+- Noise bands: each point's p10-p90 range over the job's 14 previous passing runs is shaded in the trend chart. The selected build's whole-job, Build-task, repository-wall and critical-path segment times are compared with their bands. The **Variance & investigations** tab lists every job's band.
+- Underused critical-path windows: stretches where only one critical-path repository was building and machine CPU stayed at or below 30%. They are hatched on the selected job's critical path and listed with the repository's binlog tasks that overlapped them most. The **Optimization** tab ranks jobs by underused time.
+- Expensive critical-path tasks: the binlog tasks that took the most wall time in critical-path repositories, with machine CPU, machine memory and the repository's memory while they ran
+- **Compare builds**: per-job wall-time, critical-path segment and resource deltas between two collected builds, marked against the noise bands, with a **Copy markdown** button
 - Agents with repeated variance signals
 - Retained investigations for explained regressions
 - Per-point build and agent details on hover
@@ -54,10 +59,40 @@ Per-repository CPU excludes the shared compiler server (`_compiler-server`), whi
 
 The trend panel shows resource history, process-group attribution, compiler servers, and top external processes for its selected job. The separate **Resource pressure across jobs** section shows range coverage and the latest pressure state for every monitored job. Repository critical-path tooltips include resource use, the compiler share, and concurrent contenders. The raw 15-second samples are not embedded in `data.js`; the extractor reads the complete JSONL and retains the aggregates useful for cross-run comparison and causality analysis.
 
+### Critical-path insights
+
+Jobs with resource data also get `criticalPathInsights`, extracted by `tools/RepoTimeline.cs` from the same root binlog and samples (`schemaVersion` 1, separate from `resourceUsage.schemaVersion`):
+
+- `underusedWindows` (with `cpuThresholdPct` and their total `underusedMinutes`): the longest (up to 8) windows of at least one minute where exactly one repository was building, that repository is on the critical path, and machine CPU busy stayed at or below 30%. A single busier sample is bridged if the window's average stays below the threshold. `startMinute` uses the same origin as `repoTimeline.repos`. When inner binlogs were analyzed, each window lists up to 5 `activities`: the repository's tasks (task, target, top project, longest Exec command) with the most minutes of overlap, and `untrackedMinutes` not covered by any task.
+- `expensiveTasks`: the 10 task groups (task, target and repository; `MSBuild` and `CallTarget` excluded) with the most wall time, as a union of their intervals, across critical-path repositories that built for at least two minutes. Each has the average and peak machine CPU busy %, the peak machine memory used, and the repository's peak resident memory during the task's intervals (`cpuBusyAvgPct`, `cpuBusyPeakPct`, `memUsedPeakGB`, `repoRssPeakGB`).
+- `innerBinlogs`: the repository binlogs analyzed, with their task count or an error.
+
+The windows need only the root binlog and samples, so they are filled for every build whose timeline is extracted. Task attribution and `expensiveTasks` need each critical-path repository's own binlog (`artifacts/log/<config>/<repo>/*.binlog`, about 250 MB per job), so the collector downloads them only for the 3 newest builds; older builds have windows without `activities` and no `expensiveTasks`. Inner binlogs are processed six jobs at a time and deleted afterwards. Binlog timestamps are marked local but hold the agent's UTC clock on Linux and Windows, so the extractor treats them as UTC (`DateTime.SpecifyKind`) and applies the same 15-minute-rounded offset as the resource analysis.
+
+### Noise bands
+
+[`comparison.js`](comparison.js) computes a job's noise band from its last 14 passing scheduled runs (at least 5 are needed): median, p10 and p90 of the whole-job time, the Build task, the repository wall time and every repository segment. A value is slower or faster than normal only when it is outside p10-p90 and also at least 1 minute (0.5 minutes for a repository segment) from the median. The dashboard and the comparison command share this module.
+
+## Comparing builds
+
+To compare any build of definition 278 with a baseline, for example a PR validation run (`/azp run dotnet-unified-build` on a `dotnet/dotnet` PR), run:
+
+```powershell
+./collect.ps1 -BuildId <buildId> [-BaselineBuildId <buildId>] [-OutputDirectory <path>]
+```
+
+The build may be in `data.js` or not, and it may be a PR, manual or failed build. Without `-BaselineBuildId`, the baseline is the latest collected scheduled build that did not fail and finished before the selected build (the latest such build in `data.js` for a build that is not collected). The command extracts repository timelines, resource usage and underused windows for builds that are not in `data.js` (root binlogs only). It writes `comparison-<id>-vs-<baselineId>.md` and `.json` to `comparisons/` (ignored by git) and prints the markdown, which is sized for a PR comment: a summary, the jobs outside their noise band, and collapsible sections for all jobs, critical-path segments and resources. Noise bands come from `data.js` runs through the baseline. Comparison mode does not modify `data.js`.
+
+Builds already in `data.js` can also be compared without the collector:
+
+```powershell
+node comparison.js --data data.js --selected <buildId|build.json> --baseline <buildId|build.json> [--markdown out.md] [--json out.json]
+```
+
 ## Updating the data
 
 1. Start from the latest repository worktree so the existing `data.js` is present.
-2. Run `.\collect.ps1` incrementally, without `-RefreshAll`. Timelines are attached for new builds and builds from the last 7 days. Use `-BackfillRepoTimelines` once to fill every retained build. Use `-SkipRepoTimelines` to skip binlog and resource-usage downloads.
+2. Run `.\collect.ps1` incrementally, without `-RefreshAll`. Timelines are attached for new builds and builds from the last 7 days. Use `-BackfillRepoTimelines` once to fill every retained build. Use `-SkipRepoTimelines` to skip binlog and resource-usage downloads. Inner repository binlogs are analyzed for the 3 newest builds; use `-SkipInnerBinlogs` to skip them, or `-BackfillInnerBinlogs` to analyze every retained build (about 12 GB of downloads per build).
 3. Confirm that prior retained build history and investigations remain in `data.js`.
 4. Review the dashboard, then commit and push the data update to this repository.
 

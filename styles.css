@@ -746,3 +746,98 @@ td .muted {
     margin-inline: -4px;
   }
 }
+
+.noise-band {
+  fill: rgba(103, 183, 255, 0.13);
+  stroke: none;
+}
+
+.band {
+  width: 22px;
+  height: 10px;
+  border-radius: 2px;
+  background: rgba(103, 183, 255, 0.25);
+}
+
+.path-underused {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  background: repeating-linear-gradient(135deg, rgba(8, 11, 18, 0.75) 0 3px, transparent 3px 6px);
+  outline: 1px solid rgba(255, 107, 120, 0.9);
+  outline-offset: -1px;
+}
+
+.badge-noise-above {
+  background: rgba(255, 107, 120, 0.15);
+  color: var(--signal);
+}
+
+.badge-noise-below {
+  background: rgba(93, 211, 158, 0.15);
+  color: var(--success);
+}
+
+.badge-noise-within {
+  background: rgba(152, 166, 186, 0.14);
+  color: var(--muted);
+}
+
+.repo-dot {
+  display: inline-block;
+  width: 9px;
+  height: 9px;
+  margin-right: 6px;
+  border-radius: 50%;
+  background: var(--repo-color);
+}
+
+.activity-list {
+  margin: 0;
+  padding-left: 16px;
+}
+
+.activity-list li + li {
+  margin-top: 4px;
+}
+
+code.command {
+  display: inline-block;
+  max-width: 520px;
+  overflow: hidden;
+  color: var(--muted);
+  font-size: 0.72rem;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+  vertical-align: bottom;
+}
+
+.action-button {
+  align-self: flex-end;
+  border: 1px solid var(--border);
+  border-radius: 9px;
+  padding: 9px 14px;
+  background: var(--panel-strong);
+  color: var(--text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.action-button:hover {
+  border-color: var(--accent);
+}
+
+.action-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.5;
+}
+
+.compare-details {
+  margin: 12px 0;
+}
+
+.compare-details summary {
+  color: var(--accent);
+  cursor: pointer;
+  font-weight: 700;
+}

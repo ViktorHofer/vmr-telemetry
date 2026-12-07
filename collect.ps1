@@ -4,7 +4,20 @@ param(
     # Skip downloading root orchestration binlogs for repository timelines.
     [switch]$SkipRepoTimelines,
     # Attempt repository timelines for every retained build that lacks them, not just recent builds.
-    [switch]$BackfillRepoTimelines
+    [switch]$BackfillRepoTimelines,
+    # Skip downloading the critical-path repositories' own binlogs (about 250 MB per job) that
+    # attribute underused critical-path windows and expensive tasks.
+    [switch]$SkipInnerBinlogs,
+    # Analyze critical-path repository binlogs for every build that gets repository timelines in this
+    # run, not just the most recent builds.
+    [switch]$BackfillInnerBinlogs,
+    # Comparison mode: extract this build (any definition 278 build, including PR validation and
+    # manual runs) and compare it with a baseline instead of updating data.js.
+    [int]$BuildId,
+    # The comparison baseline. Defaults to the latest scheduled main build in data.js.
+    [int]$BaselineBuildId,
+    # Where comparison mode writes its markdown and JSON reports.
+    [string]$OutputDirectory = (Join-Path $PSScriptRoot 'comparisons')
 )
 
 $ErrorActionPreference = 'Stop'
@@ -15,6 +28,9 @@ $definitionId = 278
 $branch = 'refs/heads/main'
 # Jobs absent from this many consecutive fully succeeded builds are pruned with their history.
 $retiredJobWindow = 7
+# The most recent builds whose critical-path repository binlogs are analyzed by default. Older
+# builds keep the underused windows without task attribution unless -BackfillInnerBinlogs is used.
+$innerBinlogBuildCount = 3
 
 function Get-Median([double[]]$Values) {
     if ($Values.Count -eq 0) {
@@ -110,7 +126,7 @@ function Get-JobAncestorId($Record, [hashtable]$RecordsById) {
     return $null
 }
 
-function Get-BuildRecord($Build) {
+function Get-BuildRecord($Build, [switch]$AnyResult) {
     $timelineUrl = "$apiRoot/build/builds/$($Build.id)/timeline?api-version=7.1"
     $timeline = Invoke-RestMethod -Uri $timelineUrl
     $recordsById = @{}
@@ -125,7 +141,7 @@ function Get-BuildRecord($Build) {
         $_.result -in @('succeeded', 'succeededWithIssues')
     }).Count
     $passRate = if ($jobRecords.Count -eq 0) { 0 } else { $passedJobs / $jobRecords.Count }
-    $eligible = $Build.result -eq 'succeeded' -or (
+    $eligible = $AnyResult -or $Build.result -eq 'succeeded' -or (
         $Build.result -eq 'failed' -and $passRate -ge 0.95)
     if (-not $eligible) {
         Write-Host "Skipping build $($Build.id): result=$($Build.result), job pass rate=$([Math]::Round($passRate * 100, 1))%"
@@ -573,33 +589,76 @@ function Add-AgentNames($Builds) {
     }
 }
 
-function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
+function Get-ArtifactFile([string]$DownloadUrl, [string]$SubPath, [string]$OutFile) {
+    $url = $DownloadUrl -replace 'format=zip', "format=file&subPath=$([Uri]::EscapeDataString($SubPath))"
+    for ($attempt = 1; $attempt -le 3; $attempt++) {
+        try {
+            Invoke-WebRequest -Uri $url -OutFile $OutFile -ErrorAction Stop
+            return 'downloaded'
+        } catch {
+            $response = $_.Exception.Response
+            if ($null -ne $response -and [int]$response.StatusCode -eq 404) {
+                return 'missing'
+            }
+            Start-Sleep -Seconds (2 * $attempt)
+        }
+    }
+    return 'failed'
+}
+
+function Test-NeedsInnerBinlogs($Job) {
+    return $null -ne $Job.criticalPathInsights -and -not $Job.criticalPathInsights.Contains('innerBinlogs')
+}
+
+function Invoke-RepoTimelineExtractor([object[]]$Entries, [string]$WorkDirectory) {
+    $manifestPath = Join-Path $WorkDirectory 'manifest.json'
+    $outputPath = Join-Path $WorkDirectory 'timelines.json'
+    ConvertTo-Json -InputObject @($Entries) -Depth 5 | Set-Content -Path $manifestPath -Encoding utf8
+    & dotnet run (Join-Path $PSScriptRoot 'tools/RepoTimeline.cs') -- $manifestPath $outputPath | Out-Host
+    if ($LASTEXITCODE -ne 0) {
+        throw "RepoTimeline extraction failed with exit code $LASTEXITCODE."
+    }
+
+    return Get-Content -Raw $outputPath | ConvertFrom-Json -AsHashtable
+}
+
+function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds, [hashtable]$InnerBuildIds = @{}) {
     # Downloads only the root orchestration binlog and the resource monitor's resource-usage.jsonl
     # from each job's BuildLogs pipeline artifact. It extracts RepoBuild intervals, the
-    # RepositoryReference critical path and per-repository resource usage. A job's repoTimeline or
-    # resourceUsage is set to $null when the data is permanently unavailable; it stays absent after
-    # transient failures so that a later run retries. Older resource schemas are refreshed while
-    # their artifacts are still retained.
+    # RepositoryReference critical path, per-repository resource usage and the underused
+    # critical-path windows. A job's repoTimeline, resourceUsage or criticalPathInsights is set to
+    # $null when the data is permanently unavailable; it stays absent after transient failures so
+    # that a later run retries. Older resource schemas are refreshed while their artifacts are still
+    # retained.
+    #
+    # For builds in $InnerBuildIds, it also downloads the critical-path repositories' own binlogs
+    # (about 250 MB per job) to attribute the underused windows to tasks and to find the most
+    # expensive critical-path tasks. They are processed a few jobs at a time and deleted afterwards.
     $work = [Collections.Generic.List[object]]::new()
     $tempRoot = Join-Path ([IO.Path]::GetTempPath()) "vmr-telemetry-$([Guid]::NewGuid().ToString('N'))"
     foreach ($build in $Builds) {
-        if (-not $TargetBuildIds.ContainsKey([string]$build.buildId)) {
+        $buildId = [string]$build.buildId
+        if (-not $TargetBuildIds.ContainsKey($buildId)) {
             continue
         }
 
+        $wantsInner = $InnerBuildIds.ContainsKey($buildId)
         $pending = @($build.jobs | Where-Object {
             (Test-PassingJob $_) -and $null -ne $_.buildMinutes -and (
                 -not $_.Contains('repoTimeline') -or
                 ($null -ne $_.repoTimeline -and (
                     -not $_.Contains('resourceUsage') -or
-                    ($null -ne $_.resourceUsage -and [int]($_.resourceUsage.schemaVersion ?? 0) -lt 3))))
+                    ($null -ne $_.resourceUsage -and (
+                        [int]($_.resourceUsage.schemaVersion ?? 0) -lt 3 -or
+                        -not $_.Contains('criticalPathInsights') -or
+                        ($wantsInner -and (Test-NeedsInnerBinlogs $_)))))))
         })
         if ($pending.Count -eq 0) {
             continue
         }
 
         try {
-            $artifacts = @((Invoke-RestMethod -Uri "$apiRoot/build/builds/$($build.buildId)/artifacts?api-version=7.1").value)
+            $artifacts = @((Invoke-RestMethod -Uri "$apiRoot/build/builds/$buildId/artifacts?api-version=7.1").value)
         } catch {
             if ((Get-StatusCode $_) -eq 404) {
                 foreach ($job in $pending) {
@@ -607,9 +666,10 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
                         $job.repoTimeline = $null
                     }
                     $job.resourceUsage = $null
+                    $job.criticalPathInsights = $null
                 }
             } else {
-                Write-Warning "Unable to list artifacts for build $($build.buildId): $($_.Exception.Message)"
+                Write-Warning "Unable to list artifacts for build ${buildId}: $($_.Exception.Message)"
             }
             continue
         }
@@ -625,15 +685,17 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
                     $job.repoTimeline = $null
                 }
                 $job.resourceUsage = $null
+                $job.criticalPathInsights = $null
                 continue
             }
 
             $work.Add([pscustomobject]@{
-                key = "$($build.buildId)|$($job.jobName)"
+                key = "$buildId|$($job.jobName)"
                 downloadUrl = [string]$artifact.resource.downloadUrl
-                path = Join-Path $tempRoot "$($build.buildId)-$($work.Count).binlog"
-                resourcePath = Join-Path $tempRoot "$($build.buildId)-$($work.Count).jsonl"
+                path = Join-Path $tempRoot "$buildId-$($work.Count).binlog"
+                resourcePath = Join-Path $tempRoot "$buildId-$($work.Count).jsonl"
                 job = $job
+                inner = $wantsInner
             })
         }
     }
@@ -643,50 +705,40 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
     }
 
     New-Item -ItemType Directory -Force -Path $tempRoot | Out-Null
+    $getArtifactFile = ${function:Get-ArtifactFile}.ToString()
     # Chunk the work so a backfill does not hold every binlog on disk at once.
     $chunkSize = 150
+    $innerChunkSize = 6
     try {
         for ($offset = 0; $offset -lt $work.Count; $offset += $chunkSize) {
             $chunk = $work.GetRange($offset, [Math]::Min($chunkSize, $work.Count - $offset))
             Write-Host "Downloading root orchestration binlogs $($offset + 1)-$($offset + $chunk.Count) of $($work.Count)"
             $downloads = $chunk | ForEach-Object -ThrottleLimit 8 -Parallel {
+                ${function:Get-ArtifactFile} = $using:getArtifactFile
                 $item = $_
-                function Get-ArtifactFile([string]$SubPath, [string]$OutFile) {
-                    $url = $item.downloadUrl -replace 'format=zip', "format=file&subPath=$([Uri]::EscapeDataString($SubPath))"
-                    for ($attempt = 1; $attempt -le 3; $attempt++) {
-                        try {
-                            Invoke-WebRequest -Uri $url -OutFile $OutFile -ErrorAction Stop
-                            return 'downloaded'
-                        } catch {
-                            $response = $_.Exception.Response
-                            if ($null -ne $response -and [int]$response.StatusCode -eq 404) {
-                                return 'missing'
-                            }
-                            Start-Sleep -Seconds (2 * $attempt)
-                        }
-                    }
-                    return 'failed'
-                }
-
                 $status = 'missing'
                 $resourceStatus = 'missing'
+                $foundConfiguration = $null
                 foreach ($configuration in @('Release', 'Debug')) {
-                    $status = Get-ArtifactFile "/artifacts/log/$configuration/Build.binlog" $item.path
+                    $status = Get-ArtifactFile $item.downloadUrl "/artifacts/log/$configuration/Build.binlog" $item.path
                     if ($status -eq 'downloaded') {
-                        $resourceStatus = Get-ArtifactFile "/artifacts/log/$configuration/resource-usage.jsonl" $item.resourcePath
+                        $foundConfiguration = $configuration
+                        $resourceStatus = Get-ArtifactFile $item.downloadUrl "/artifacts/log/$configuration/resource-usage.jsonl" $item.resourcePath
                     }
                     if ($status -ne 'missing') {
                         break
                     }
                 }
-                [pscustomobject]@{ key = $item.key; status = $status; resourceStatus = $resourceStatus }
+                [pscustomobject]@{ key = $item.key; status = $status; resourceStatus = $resourceStatus; configuration = $foundConfiguration }
             }
 
             $statusByKey = @{}
             $resourceStatusByKey = @{}
+            $configurationByKey = @{}
             foreach ($download in $downloads) {
                 $statusByKey[$download.key] = $download.status
                 $resourceStatusByKey[$download.key] = $download.resourceStatus
+                $configurationByKey[$download.key] = $download.configuration
             }
 
             $downloaded = @($chunk | Where-Object { $statusByKey[$_.key] -eq 'downloaded' })
@@ -695,6 +747,7 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
                     $item.job.repoTimeline = $null
                 }
                 $item.job.resourceUsage = $null
+                $item.job.criticalPathInsights = $null
             }
             $failedCount = @($chunk | Where-Object {
                 $statusByKey[$_.key] -eq 'failed' -or $resourceStatusByKey[$_.key] -eq 'failed'
@@ -706,27 +759,22 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
                 continue
             }
 
-            $manifestPath = Join-Path $tempRoot 'manifest.json'
-            $outputPath = Join-Path $tempRoot 'timelines.json'
-            ConvertTo-Json -InputObject @($downloaded | ForEach-Object {
+            Write-Host "Extracting repository timelines and resource usage from $($downloaded.Count) binlogs"
+            $timelines = Invoke-RepoTimelineExtractor @($downloaded | ForEach-Object {
                 $entry = @{ key = $_.key; path = $_.path }
                 if ($resourceStatusByKey[$_.key] -eq 'downloaded') {
                     $entry.resourcePath = $_.resourcePath
                 }
                 $entry
-            }) | Set-Content -Path $manifestPath -Encoding utf8
-            Write-Host "Extracting repository timelines and resource usage from $($downloaded.Count) binlogs"
-            & dotnet run (Join-Path $PSScriptRoot 'tools/RepoTimeline.cs') -- $manifestPath $outputPath | Out-Host
-            if ($LASTEXITCODE -ne 0) {
-                throw "RepoTimeline extraction failed with exit code $LASTEXITCODE."
-            }
+            }) $tempRoot
 
-            $timelines = Get-Content -Raw $outputPath | ConvertFrom-Json -AsHashtable
+            $innerWork = [Collections.Generic.List[object]]::new()
             foreach ($item in $downloaded) {
                 $timeline = $timelines[$item.key]
                 if ($null -eq $timeline -or $timeline.ContainsKey('error')) {
                     $item.job.repoTimeline = $null
                     $item.job.resourceUsage = $null
+                    $item.job.criticalPathInsights = $null
                     continue
                 }
                 $item.job.repoTimeline = [ordered]@{
@@ -746,9 +794,90 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
                             Write-Warning "Unable to analyze resource usage for $($item.key): $($timeline.resourceUsageError)"
                         }
                         $item.job.resourceUsage = $timeline.resourceUsage
+                        # A job that already has inner-binlog insights keeps them; the root-only
+                        # extraction would only drop the task attribution.
+                        if (-not ($item.job.criticalPathInsights -is [Collections.IDictionary] -and
+                            $item.job.criticalPathInsights.Contains('innerBinlogs'))) {
+                            $item.job.criticalPathInsights = $timeline.criticalPathInsights
+                        }
                     }
                     # Jobs built before the resource monitor was enabled have no resource-usage.jsonl.
-                    'missing' { $item.job.resourceUsage = $null }
+                    'missing' {
+                        $item.job.resourceUsage = $null
+                        $item.job.criticalPathInsights = $null
+                    }
+                }
+
+                if ($item.inner -and (Test-NeedsInnerBinlogs $item.job)) {
+                    $candidates = @($timeline.innerBinlogCandidates)
+                    if ($candidates.Count -eq 0) {
+                        $item.job.criticalPathInsights.innerBinlogs = @()
+                        $item.job.criticalPathInsights.expensiveTasks = @()
+                        continue
+                    }
+                    $innerWork.Add([pscustomobject]@{
+                        item = $item
+                        files = @(for ($index = 0; $index -lt $candidates.Count; $index++) {
+                            [pscustomobject]@{
+                                repository = [string]$candidates[$index].repository
+                                file = [string]$candidates[$index].file
+                                subPath = "/artifacts/log/$($configurationByKey[$item.key])/$($candidates[$index].repository)/$(([string]$candidates[$index].file).Replace('\', '/'))"
+                                path = Join-Path $tempRoot "$([IO.Path]::GetFileNameWithoutExtension($item.path))-inner-$index.binlog"
+                                downloadUrl = $item.downloadUrl
+                            }
+                        })
+                    })
+                }
+            }
+
+            for ($innerOffset = 0; $innerOffset -lt $innerWork.Count; $innerOffset += $innerChunkSize) {
+                $innerChunk = $innerWork.GetRange($innerOffset, [Math]::Min($innerChunkSize, $innerWork.Count - $innerOffset))
+                $files = @($innerChunk | ForEach-Object { $_.files })
+                Write-Host "Downloading $($files.Count) critical-path repository binlogs for jobs $($innerOffset + 1)-$($innerOffset + $innerChunk.Count) of $($innerWork.Count)"
+                $fileStatus = @{}
+                $files | ForEach-Object -ThrottleLimit 8 -Parallel {
+                    ${function:Get-ArtifactFile} = $using:getArtifactFile
+                    [pscustomobject]@{ path = $_.path; status = Get-ArtifactFile $_.downloadUrl $_.subPath $_.path }
+                } | ForEach-Object { $fileStatus[$_.path] = $_.status }
+
+                $entries = [Collections.Generic.List[object]]::new()
+                foreach ($innerItem in $innerChunk) {
+                    $statuses = @($innerItem.files | ForEach-Object { $fileStatus[$_.path] })
+                    if ($statuses -contains 'failed') {
+                        Write-Warning "Critical-path repository binlog downloads for $($innerItem.item.key) failed transiently; they will be retried next run."
+                        continue
+                    }
+                    $entries.Add(@{
+                        key = $innerItem.item.key
+                        path = $innerItem.item.path
+                        resourcePath = $innerItem.item.resourcePath
+                        innerBinlogs = @($innerItem.files | Where-Object { $fileStatus[$_.path] -eq 'downloaded' } | ForEach-Object {
+                            @{ repository = $_.repository; file = $_.file; path = $_.path }
+                        })
+                    })
+                }
+
+                if ($entries.Count -gt 0) {
+                    Write-Host "Attributing underused critical-path windows for $($entries.Count) jobs"
+                    $insightResults = Invoke-RepoTimelineExtractor $entries.ToArray() $tempRoot
+                    foreach ($innerItem in $innerChunk) {
+                        $result = $insightResults[$innerItem.item.key]
+                        if ($null -eq $result -or $result.ContainsKey('error') -or $null -eq $result.criticalPathInsights) {
+                            continue
+                        }
+                        $insights = $result.criticalPathInsights
+                        foreach ($missing in @($innerItem.files | Where-Object { $fileStatus[$_.path] -eq 'missing' })) {
+                            $insights.innerBinlogs = @($insights.innerBinlogs) + @([ordered]@{
+                                repository = $missing.repository
+                                file = $missing.file
+                                error = 'Not found in the BuildLogs artifact.'
+                            })
+                        }
+                        $innerItem.item.job.criticalPathInsights = $insights
+                    }
+                }
+                foreach ($file in $files) {
+                    Remove-Item -Force -Path $file.path -ErrorAction SilentlyContinue
                 }
             }
             Get-ChildItem -Path $tempRoot -File | Remove-Item -Force -ErrorAction SilentlyContinue
@@ -758,10 +887,84 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds) {
     }
 }
 
+function Get-ComparisonBuild([int]$Id, [hashtable]$ExistingById) {
+    $existing = $ExistingById[[string]$Id]
+    if ($null -ne $existing) {
+        return $existing
+    }
+
+    $build = Invoke-RestMethod -Uri "$apiRoot/build/builds/${Id}?api-version=7.1"
+    if ([int]$build.definition.id -ne $definitionId) {
+        throw "Build $Id belongs to definition $($build.definition.id), not dotnet-unified-build ($definitionId)."
+    }
+    if ($build.status -ne 'completed') {
+        throw "Build $Id has not completed yet (status: $($build.status))."
+    }
+
+    Write-Host "Collecting build $Id ($($build.buildNumber), $($build.reason) on $($build.sourceBranch))"
+    $record = Get-BuildRecord $build -AnyResult
+    $record.reason = [string]$build.reason
+    $record.sourceBranch = [string]$build.sourceBranch
+    # A PR build's queue parameters name its target branch.
+    $targetBranch = $null
+    try {
+        $targetBranch = ($build.parameters | ConvertFrom-Json -AsHashtable)['system.pullRequest.targetBranch']
+    } catch {
+    }
+    if ($targetBranch) {
+        $record.targetBranch = [string]$targetBranch
+    }
+    # Comparisons only need the root binlogs; the inner binlogs would add about 250 MB per job.
+    Add-RepoTimelines @($record) @{ ([string]$Id) = $true }
+    return $record
+}
+
+function Invoke-BuildComparison($Data, [hashtable]$ExistingById) {
+    if (-not (Get-Command node -ErrorAction SilentlyContinue)) {
+        throw 'Comparison mode needs Node.js (node) on PATH to run comparison.js.'
+    }
+
+    $selected = Get-ComparisonBuild $BuildId $ExistingById
+    $baselineId = $BaselineBuildId
+    if (-not $baselineId) {
+        # The latest scheduled build that did not fail and finished before the compared one, or
+        # simply the latest such build for a build that is not in data.js.
+        $baselineBuild = @($Data.builds |
+            Where-Object { [int]$_.buildId -ne $BuildId -and $_.result -ne 'failed' -and ($_.finishTime -le $selected.finishTime -or -not $ExistingById.ContainsKey([string]$BuildId)) } |
+            Sort-Object { $_.finishTime } -Descending |
+            Select-Object -First 1)
+        if ($baselineBuild.Count -eq 0) {
+            throw 'No baseline build found in data.js; pass -BaselineBuildId.'
+        }
+        $baselineId = [int]$baselineBuild[0].buildId
+    }
+    $baseline = Get-ComparisonBuild $baselineId $ExistingById
+
+    New-Item -ItemType Directory -Force -Path $OutputDirectory | Out-Null
+    $selectedPath = Join-Path $OutputDirectory "build-$BuildId.json"
+    $baselinePath = Join-Path $OutputDirectory "build-$baselineId.json"
+    $selected | ConvertTo-Json -Depth 100 | Set-Content -Path $selectedPath -Encoding utf8
+    $baseline | ConvertTo-Json -Depth 100 | Set-Content -Path $baselinePath -Encoding utf8
+    $markdownPath = Join-Path $OutputDirectory "comparison-$BuildId-vs-$baselineId.md"
+    $jsonPath = Join-Path $OutputDirectory "comparison-$BuildId-vs-$baselineId.json"
+    & node (Join-Path $PSScriptRoot 'comparison.js') --data $dataPath --selected $selectedPath --baseline $baselinePath --markdown $markdownPath --json $jsonPath
+    if ($LASTEXITCODE -ne 0) {
+        throw "comparison.js failed with exit code $LASTEXITCODE."
+    }
+
+    Get-Content -Raw $markdownPath | Write-Host
+    Write-Host "Wrote $markdownPath and $jsonPath"
+}
+
 $data = Read-ExistingData
 $existingById = @{}
 foreach ($build in @($data.builds)) {
     $existingById[[string]$build.buildId] = $build
+}
+
+if ($BuildId) {
+    Invoke-BuildComparison $data $existingById
+    return
 }
 
 $buildsUrl = "$apiRoot/build/builds?definitions=$definitionId&branchName=$([Uri]::EscapeDataString($branch))&statusFilter=completed&reasonFilter=schedule&queryOrder=finishTimeDescending&%24top=500&api-version=7.1"
@@ -797,6 +1000,9 @@ foreach ($build in $queriedBuilds) {
                     $job.repoTimeline = $previousJob.repoTimeline
                     if ($previousJob.Contains('resourceUsage')) {
                         $job.resourceUsage = $previousJob.resourceUsage
+                    }
+                    if ($previousJob.Contains('criticalPathInsights')) {
+                        $job.criticalPathInsights = $previousJob.criticalPathInsights
                     }
                 }
                 if ($null -eq $job.agentName -and $previousJob.Contains('agentName')) {
@@ -848,7 +1054,20 @@ if (-not $SkipRepoTimelines) {
             $timelineBuildIds[$id] = $true
         }
     }
-    Add-RepoTimelines $mergedBuilds $timelineBuildIds
+    $innerBuildIds = @{}
+    if (-not $SkipInnerBinlogs) {
+        $innerCandidates = if ($BackfillInnerBinlogs) {
+            $mergedBuilds
+        } else {
+            @($mergedBuilds | Sort-Object { $_.finishTime } -Descending | Select-Object -First $innerBinlogBuildCount)
+        }
+        foreach ($innerBuild in $innerCandidates) {
+            if ($timelineBuildIds.ContainsKey([string]$innerBuild.buildId)) {
+                $innerBuildIds[[string]$innerBuild.buildId] = $true
+            }
+        }
+    }
+    Add-RepoTimelines $mergedBuilds $timelineBuildIds $innerBuildIds
 }
 
 $output = [ordered]@{

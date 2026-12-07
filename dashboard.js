@@ -1,5 +1,6 @@
 (() => {
   const data = globalThis.vmrBuildTimeData;
+  const comparisonApi = globalThis.vmrComparison;
   const jobSelect = document.querySelector("#job-select");
   const metricSelect = document.querySelector("#metric-select");
   const rangeSelect = document.querySelector("#range-select");
@@ -128,8 +129,13 @@
     const values = series.map((point) => point.value);
     // The median always uses the latest 28 passing runs, even when the visible range is shorter.
     const medianValue = median(allSeries.slice(-28).map((point) => point.value));
-    const min = Math.min(...values, medianValue);
-    const max = Math.max(...values, medianValue);
+    // Each point's noise band is the p10-p90 of the 14 passing runs before it. The visible series is
+    // a suffix of the full series, so earlier runs outside the range still contribute.
+    const offset = allSeries.length - series.length;
+    const bands = series.map((point, index) => trailingBand(allSeries, offset + index));
+    const bandValues = bands.filter(Boolean).flatMap((band) => [band.p10, band.p90]);
+    const min = Math.min(...values, medianValue, ...bandValues);
+    const max = Math.max(...values, medianValue, ...bandValues);
     const padding = Math.max(2, (max - min) * 0.14);
     const yMin = Math.max(0, min - padding);
     const yMax = max + padding;
@@ -182,8 +188,30 @@
       </circle>`;
     }).join("");
 
+    const bandPaths = [];
+    let run = [];
+    for (const [index, band] of [...bands, null].entries()) {
+      if (band) {
+        run.push({ index, band });
+        continue;
+      }
+      if (run.length > 0) {
+        const upper = run.map(({ index: pointIndex, band: pointBand }) => `${x(pointIndex).toFixed(2)} ${y(pointBand.p90).toFixed(2)}`);
+        const lower = run.slice().reverse().map(({ index: pointIndex, band: pointBand }) => `${x(pointIndex).toFixed(2)} ${y(pointBand.p10).toFixed(2)}`);
+        // A single point still gets a visible sliver.
+        if (run.length === 1) {
+          const { index: pointIndex, band: pointBand } = run[0];
+          bandPaths.push(`<rect class="noise-band" x="${(x(pointIndex) - 3).toFixed(2)}" width="6" y="${y(pointBand.p90).toFixed(2)}" height="${Math.max(1, y(pointBand.p10) - y(pointBand.p90)).toFixed(2)}"></rect>`);
+        } else {
+          bandPaths.push(`<path class="noise-band" d="M ${upper.join(" L ")} L ${lower.join(" L ")} Z"></path>`);
+        }
+        run = [];
+      }
+    }
+
     chart.innerHTML = [
       ...grid,
+      ...bandPaths,
       `<line class="median-line" x1="${plot.left}" x2="${plot.right}" y1="${y(medianValue)}" y2="${y(medianValue)}"></line>`,
       `<text class="tick-label" x="${plot.right}" y="${y(medianValue) - 8}" text-anchor="end">28-run median ${medianValue.toFixed(1)} min</text>`,
       `<path class="trend-line" d="${linePath}"></path>`,
@@ -196,16 +224,45 @@
     const latest = series.at(-1);
     const delta = latest.value - medianValue;
     const signalCount = series.filter((point) => point.signal).length;
+    const latestBand = bands.at(-1);
     stats.innerHTML = [
       stat("Latest", `${latest.value.toFixed(1)} min`),
       stat("Latest passing sample", formatDate(latest.finishTime)),
       stat("Dataset through", formatDate(data.builds.at(-1).finishTime)),
       stat("28-run median", `${medianValue.toFixed(1)} min`),
       stat("Latest vs median", `${delta >= 0 ? "+" : ""}${delta.toFixed(1)} min`),
+      stat("Noise band before latest", latestBand
+        ? `${latestBand.p10.toFixed(1)}-${latestBand.p90.toFixed(1)} min (${noisePosition(latest.value, latestBand)})`
+        : "n/a"),
       stat("Signals in range", signalCount),
       stat("Passing samples in range", series.length),
     ].join("");
     enablePointTooltips();
+  }
+
+  function trailingBand(points, index) {
+    if (!comparisonApi) return null;
+    const band = comparisonApi.noiseBand(points
+      .slice(Math.max(0, index - comparisonApi.NOISE_RUNS), index)
+      .map((point) => point.value));
+    return band.insufficient ? null : band;
+  }
+
+  const positionLabels = { above: "above band", below: "below band", within: "within band", unknown: "no band" };
+
+  function noisePosition(value, band, minimumChange) {
+    return positionLabels[comparisonApi?.classify(value, band, minimumChange) ?? "unknown"];
+  }
+
+  function noiseBadge(position) {
+    const label = { above: "slower", below: "faster", within: "noise", unknown: "no band" }[position ?? "unknown"];
+    return `<span class="badge badge-noise-${escapeHtml(position ?? "unknown")}">${label}</span>`;
+  }
+
+  function bandCell(band) {
+    return !band || band.insufficient
+      ? `<span class="muted">n/a (${band?.runs ?? 0} runs)</span>`
+      : `${band.p10.toFixed(1)}-${band.p90.toFixed(1)} <span class="muted">(${band.median.toFixed(1)})</span>`;
   }
 
   function renderResources() {
@@ -627,10 +684,13 @@
       candidate.jobName === jobSelect.value && isPassing(candidate));
     const row = job ? getCriticalPathRunRow(jobSelect.value, job) : null;
     const container = document.querySelector("#selected-parallelism");
+    renderSelectedNoise(build, job);
+    renderSelectedInsights(job);
     if (!row) {
       container.innerHTML = '<p class="muted small">No repository timeline is available for the selected job and build.</p>';
       return;
     }
+    row.windows = job.criticalPathInsights?.underusedWindows ?? [];
 
     container.innerHTML = `<div class="path-row selected-path-row">
       <div class="path-job">
@@ -638,6 +698,327 @@
       </div>
       <div>${criticalPathCell(row)}</div>
     </div>`;
+  }
+
+  function renderSelectedNoise(build, job) {
+    const container = document.querySelector("#selected-noise");
+    if (!build || !job || !comparisonApi) {
+      container.innerHTML = '<p class="muted small">No passing run of the selected job in the selected build.</p>';
+      return;
+    }
+    const noise = comparisonApi.noiseBands(data.builds, job.jobName, {
+      before: build.finishTime,
+      excludeBuildId: build.buildId,
+    });
+    const rows = [
+      ["Whole job", job.durationMinutes, noise.durationMinutes, 1],
+      ["Build task", job.buildMinutes, noise.buildMinutes, 1],
+      ["Repository wall", job.repoTimeline?.wallMinutes, noise.wallMinutes, 1],
+      ...(job.repoTimeline?.criticalPath ?? []).map((repository) => [
+        repository,
+        job.repoTimeline.repos.find((repo) => repo.repository === repository)?.durationMinutes,
+        noise.segments[repository],
+        0.5,
+      ]),
+    ].filter(([, value]) => value != null);
+    container.innerHTML = table(
+      ["Segment", "Selected", "vs median", "Noise band (median)", ""],
+      rows.map(([label, value, band, minimumChange]) => {
+        const position = comparisonApi.classify(value, band, minimumChange);
+        return [
+          escapeHtml(label),
+          minutes(value),
+          band && !band.insufficient ? comparisonApi.signedText(value - band.median, 1, " min") : "n/a",
+          bandCell(band),
+          noiseBadge(position),
+        ];
+      }),
+    );
+  }
+
+  function activityText(activity) {
+    const target = activity.target ? ` <span class="muted">(${escapeHtml(activity.target)})</span>` : "";
+    const project = activity.project
+      ? ` <span class="muted">in ${escapeHtml(activity.project)}${activity.projects ? ` +${activity.projects - 1} more` : ""}</span>`
+      : "";
+    const command = activity.command
+      ? `<br><code class="command" title="${escapeHtml(activity.command)}">${escapeHtml(activity.command)}</code>`
+      : "";
+    return `<strong>${escapeHtml(activity.task)}</strong>${target}${project}${command}`;
+  }
+
+  function renderSelectedInsights(job) {
+    const underused = document.querySelector("#selected-underused");
+    const expensive = document.querySelector("#selected-expensive");
+    const insights = job?.criticalPathInsights;
+    if (!insights) {
+      const message = '<p class="muted small">Not available for this build. Critical-path insights are extracted from root binlogs collected since this feature was added.</p>';
+      underused.innerHTML = message;
+      expensive.innerHTML = message;
+      return;
+    }
+
+    const windows = insights.underusedWindows ?? [];
+    const hasInner = insights.expensiveTasks != null;
+    const innerNote = (insights.innerBinlogs ?? [])
+      .map((binlog) => `${escapeHtml(binlog.repository)}${binlog.error ? " (failed)" : ""}`)
+      .join(", ");
+    underused.innerHTML = windows.length === 0
+      ? `<p class="muted small">No underused window of ${insights.cpuThresholdPct ?? 30}% CPU or less lasting a minute or more.</p>`
+      : `<p class="small">${minutes(insights.underusedMinutes ?? 0)} underused in ${windows.length} ${windows.length === 1 ? "window" : "windows"}${hasInner ? `; tasks from inner binlogs of ${innerNote || "no repository"}` : "; inner binlogs were not analyzed for this build, so tasks are not attributed"}.</p>` +
+        table(
+          ["Start", "Duration", "Repository", "CPU avg / peak", "Overlapping tasks (minutes of overlap)"],
+          windows.map((window) => [
+            `${window.startMinute.toFixed(1)} min`,
+            minutes(window.durationMinutes),
+            `<span class="repo-dot" style="--repo-color: ${repoColor(window.repository)}"></span>${escapeHtml(window.repository)}`,
+            `${formatPercent(window.cpuBusyAvgPct)} / ${formatPercent(window.cpuBusyPeakPct)}`,
+            (window.activities ?? []).length === 0
+              ? `<span class="muted">${hasInner ? "No task in the repository's binlog" : "Not attributed"}</span>`
+              : `<ul class="activity-list">${window.activities.map((activity) =>
+                `<li>${activityText(activity)} <span class="muted">${activity.minutes.toFixed(1)} min</span></li>`).join("")}</ul>` +
+                (window.untrackedMinutes > 0.1 ? `<span class="muted small">${window.untrackedMinutes.toFixed(1)} min without a task</span>` : ""),
+          ]),
+        );
+
+    expensive.innerHTML = !hasInner
+      ? '<p class="muted small">Inner repository binlogs were not analyzed for this build. The collector analyzes them for the latest builds only.</p>'
+      : table(
+        ["Task", "Repository", "Wall", "Runs", "Window", "CPU avg / peak", "Memory peak", "Repository RSS peak"],
+        insights.expensiveTasks.map((task) => [
+          activityText(task),
+          `<span class="repo-dot" style="--repo-color: ${repoColor(task.repository)}"></span>${escapeHtml(task.repository)}`,
+          minutes(task.minutes),
+          task.instances ?? "n/a",
+          `${task.startMinute?.toFixed(1) ?? "?"}-${task.endMinute?.toFixed(1) ?? "?"} min`,
+          `${formatPercent(task.cpuBusyAvgPct)} / ${formatPercent(task.cpuBusyPeakPct)}`,
+          formatGB(task.memUsedPeakGB),
+          formatGB(task.repoRssPeakGB),
+        ]),
+      );
+  }
+
+  function renderUnderusedJobs() {
+    const latestByJob = new Map();
+    for (const build of view.builds) {
+      for (const job of build.jobs) {
+        if (isPassing(job) && job.criticalPathInsights) latestByJob.set(job.jobName, { build, job });
+      }
+    }
+    const rows = [...latestByJob.values()]
+      .map(({ build, job }) => {
+        const insights = job.criticalPathInsights;
+        const windows = insights.underusedWindows ?? [];
+        const topActivity = windows
+          .flatMap((window) => window.activities ?? [])
+          .reduce((best, activity) => !best || activity.minutes > best.minutes ? activity : best, null);
+        return { build, job, insights, windows, topActivity };
+      })
+      .filter((row) => (row.insights.underusedMinutes ?? 0) > 0)
+      .sort((left, right) => right.insights.underusedMinutes - left.insights.underusedMinutes);
+    document.querySelector("#underused-jobs").innerHTML = latestByJob.size === 0
+      ? '<p class="muted small">No build in the selected range has critical-path insights yet.</p>'
+      : table(
+        ["Job", "Run", "Underused", "Share of repo wall", "Windows", "Longest window", "Largest overlapping task"],
+        rows.map(({ build, job, insights, windows, topActivity }) => {
+          const longest = windows.reduce((best, window) =>
+            !best || window.durationMinutes > best.durationMinutes ? window : best, null);
+          return [
+            jobButton(job.jobName),
+            `${formatDate(build.finishTime)}<br><span class="muted">${build.buildId}</span>`,
+            minutes(insights.underusedMinutes),
+            job.repoTimeline?.wallMinutes ? formatPercent(100 * insights.underusedMinutes / job.repoTimeline.wallMinutes) : "n/a",
+            windows.length,
+            longest ? `${escapeHtml(longest.repository)} ${minutes(longest.durationMinutes)} <span class="muted">at ${longest.startMinute.toFixed(0)} min, CPU ${formatPercent(longest.cpuBusyAvgPct)}</span>` : "",
+            topActivity ? `${activityText(topActivity)} <span class="muted">${topActivity.minutes.toFixed(1)} min</span>` : '<span class="muted">Not attributed</span>',
+          ];
+        }),
+      );
+    wireJobButtons(document.querySelector("#underused-jobs"));
+  }
+
+  function renderNoiseBands() {
+    const container = document.querySelector("#noise-bands");
+    if (!comparisonApi) {
+      container.innerHTML = "";
+      return;
+    }
+    const through = view.builds.at(-1).finishTime;
+    const rows = jobs
+      .map((jobName) => comparisonApi.noiseBands(data.builds, jobName, { before: through }))
+      .filter((noise) => !noise.durationMinutes.insufficient)
+      .map((noise) => ({ noise, width: noise.durationMinutes.p90 - noise.durationMinutes.p10 }))
+      .sort((left, right) => right.width - left.width);
+    document.querySelector("#noise-count").textContent = `${rows.length} jobs through ${formatDate(through)}`;
+    container.innerHTML = table(
+      ["Job", "Runs", "Whole job band (median)", "Width", "Width % of median", "Build task band", "Repository wall band", "Widest critical-path segment band"],
+      rows.map(({ noise, width }) => {
+        const widest = Object.entries(noise.segments)
+          .filter(([, band]) => !band.insufficient)
+          .map(([repository, band]) => ({ repository, band, width: band.p90 - band.p10 }))
+          .sort((left, right) => right.width - left.width)[0];
+        return [
+          jobButton(noise.jobName),
+          noise.runs,
+          bandCell(noise.durationMinutes),
+          minutes(width),
+          formatPercent(100 * width / noise.durationMinutes.median),
+          bandCell(noise.buildMinutes),
+          bandCell(noise.wallMinutes),
+          widest ? `${escapeHtml(widest.repository)} ${bandCell(widest.band)}` : '<span class="muted">n/a</span>',
+        ];
+      }),
+    );
+    wireJobButtons(container);
+  }
+
+  const compareSelected = document.querySelector("#compare-selected");
+  const compareBaseline = document.querySelector("#compare-baseline");
+  const compareCopy = document.querySelector("#compare-copy");
+  let currentComparison = null;
+
+  function initializeCompareSelectors() {
+    const options = data.builds
+      .slice()
+      .reverse()
+      .map((build) => [String(build.buildId), `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId}${build.result === "failed" ? " (failed)" : ""}`]);
+    for (const select of [compareSelected, compareBaseline]) {
+      select.replaceChildren(...options.map(([value, label]) => {
+        const option = document.createElement("option");
+        option.value = value;
+        option.textContent = label;
+        return option;
+      }));
+    }
+    const ids = options.map(([value]) => value);
+    const selectedId = ids.includes(parameters.get("compare")) ? parameters.get("compare") : ids[0];
+    const selectedIndex = ids.indexOf(selectedId);
+    const baselineId = ids.includes(parameters.get("base"))
+      ? parameters.get("base")
+      : ids[Math.min(selectedIndex + 1, ids.length - 1)];
+    compareSelected.value = selectedId;
+    compareBaseline.value = baselineId;
+  }
+
+  function comparisonRow(job, metric, extra = []) {
+    return [
+      jobButton(job.jobName),
+      ...extra,
+      metric.baseline == null ? "n/a" : metric.baseline.toFixed(1),
+      metric.selected == null ? "n/a" : metric.selected.toFixed(1),
+      comparisonApi.deltaText(metric),
+      bandCell(metric.noise),
+      noiseBadge(metric.position),
+    ];
+  }
+
+  function renderComparison() {
+    if (!comparisonApi || data.builds.length === 0) return;
+    const selected = data.builds.find((build) => String(build.buildId) === compareSelected.value);
+    const baseline = data.builds.find((build) => String(build.buildId) === compareBaseline.value);
+    if (!selected || !baseline) return;
+    const comparison = comparisonApi.compareBuilds(selected, baseline, data.builds);
+    currentComparison = comparison;
+    const { summary } = comparison;
+    const comparable = comparison.jobs.filter((job) => job.comparable);
+    document.querySelector("#compare-summary").innerHTML = [
+      stat("Compared jobs", `${summary.comparable}/${summary.jobs}`),
+      stat("Slower than band", summary.above),
+      stat("Faster than band", summary.below),
+      stat("Within noise", summary.within),
+      stat("Median job delta", summary.medianDeltaMinutes == null ? "n/a" : comparisonApi.signedText(summary.medianDeltaMinutes, 1, " min")),
+      ...(summary.notPassing.length > 0 ? [stat("Not passing", escapeHtml(summary.notPassing.map((job) => job.jobName).join(", ")))] : []),
+      ...(selected.buildId === baseline.buildId ? [stat("Note", "selected and baseline are the same build")] : []),
+    ].join("");
+
+    const headers = ["Job", "Baseline", "Selected", "Delta", "Noise band (median)", ""];
+    const changed = comparable
+      .filter((job) => ["above", "below"].includes(job.duration.position))
+      .sort((left, right) => (right.duration.vsMedian ?? 0) - (left.duration.vsMedian ?? 0));
+    document.querySelector("#compare-changed").innerHTML = changed.length === 0
+      ? '<p class="muted small">No job is outside its noise band.</p>'
+      : table(headers, changed.map((job) => comparisonRow(job, job.duration)));
+    document.querySelector("#compare-jobs").innerHTML = table(
+      [...headers, "Build task delta", "Build task band", ""],
+      [...comparable]
+        .sort((left, right) => (right.duration.delta ?? 0) - (left.duration.delta ?? 0))
+        .map((job) => {
+          const hasBuild = job.build.selected != null || job.build.baseline != null;
+          return [
+            ...comparisonRow(job, job.duration),
+            hasBuild ? comparisonApi.deltaText(job.build) : "–",
+            hasBuild ? bandCell(job.build.noise) : "–",
+            hasBuild ? noiseBadge(job.build.position) : "",
+          ];
+        }),
+    );
+
+    const segments = comparable
+      .flatMap((job) => (job.criticalPath ?? [])
+        .filter((segment) => ["above", "below"].includes(segment.position) || Math.abs(segment.delta ?? 0) >= 2)
+        .map((segment) => ({ job, segment })))
+      .sort((left, right) => Math.abs(right.segment.delta ?? 0) - Math.abs(left.segment.delta ?? 0));
+    const pathChanges = comparable.filter((job) => job.pathChanged).map((job) => job.jobName);
+    document.querySelector("#compare-segments").innerHTML = (segments.length === 0
+      ? '<p class="muted small">No critical-path segment is outside its noise band or changed by 2 minutes or more.</p>'
+      : table(
+        ["Job", "Repository", ...headers.slice(1)],
+        segments.map(({ job, segment }) => comparisonRow(job, segment, [
+          `${escapeHtml(segment.repository)}${segment.onSelectedPath && segment.onBaselinePath ? "" : ` <span class="muted">(${segment.onSelectedPath ? "selected" : "baseline"} path only)</span>`}`,
+        ])),
+      )) + (pathChanges.length > 0
+      ? `<p class="muted small">Critical path changed in ${escapeHtml(pathChanges.join(", "))}.</p>`
+      : "");
+
+    const withResources = comparable.filter((job) => job.resources);
+    const arrow = (metric, digits = 1) =>
+      `${metric.baseline == null ? "n/a" : metric.baseline.toFixed(digits)} → ${metric.selected == null ? "n/a" : metric.selected.toFixed(digits)}`;
+    document.querySelector("#compare-resources").innerHTML = withResources.length === 0
+      ? '<p class="muted small">No job has resource-monitor data in both builds.</p>'
+      : table(
+        ["Job", "Peak memory GB", "CPU busy %", "Repository CPU min", "Underused critical path min", "Largest repository CPU changes (min)"],
+        [...withResources]
+          .sort((left, right) => Math.abs(right.resources.repoCpuMinutes.delta ?? 0) - Math.abs(left.resources.repoCpuMinutes.delta ?? 0))
+          .map((job) => {
+            const resources = job.resources;
+            return [
+              jobButton(job.jobName),
+              `${arrow(resources.memUsedPeakGB)} <span class="muted">(${comparisonApi.signedText(resources.memUsedPeakGB.delta)})</span>`,
+              `${arrow(resources.cpuBusyAvgPct)} <span class="muted">(${comparisonApi.signedText(resources.cpuBusyAvgPct.delta)})</span>`,
+              `${arrow(resources.repoCpuMinutes)} <span class="muted">(${comparisonApi.signedText(resources.repoCpuMinutes.delta)})</span>`,
+              arrow(resources.underusedMinutes),
+              resources.repos
+                .filter((repo) => repo.cpuMinutes.delta != null && Math.abs(repo.cpuMinutes.delta) >= 0.5)
+                .slice(0, 3)
+                .map((repo) => `${escapeHtml(repo.repository)} ${comparisonApi.deltaText(repo.cpuMinutes)}`)
+                .join(", ") || '<span class="muted">none ≥ 0.5</span>',
+            ];
+          }),
+      );
+    for (const id of ["#compare-changed", "#compare-jobs", "#compare-segments", "#compare-resources"]) {
+      wireJobButtons(document.querySelector(id));
+    }
+  }
+
+  function updateCompareUrl() {
+    const url = new URL(globalThis.location.href);
+    url.searchParams.set("compare", compareSelected.value);
+    url.searchParams.set("base", compareBaseline.value);
+    globalThis.history.replaceState(null, "", url);
+  }
+
+  async function copyComparisonMarkdown() {
+    if (!currentComparison) return;
+    const markdown = comparisonApi.toMarkdown(currentComparison);
+    const original = compareCopy.textContent;
+    try {
+      await navigator.clipboard.writeText(markdown);
+      compareCopy.textContent = "Copied";
+    } catch {
+      // Clipboard access needs a secure context; fall back to a selectable prompt.
+      globalThis.prompt("Copy the comparison markdown:", markdown);
+    }
+    setTimeout(() => { compareCopy.textContent = original; }, 1500);
   }
 
   function renderOpportunities() {
@@ -781,11 +1162,17 @@
       return `<span class="path-segment" style="left: ${left.toFixed(2)}%; width: ${width.toFixed(2)}%; --repo-color: ${repoColor(segment.repository)}"
         title="${escapeHtml(segment.repository)}: starts ${segment.start.toFixed(1)} min, runs ${segment.duration.toFixed(1)} min${resourceDetails ? `; ${escapeHtml(resourceDetails)}` : ""}">${label}</span>`;
     }).join("");
+    const windows = (row.windows ?? []).map((window) => {
+      const left = (window.startMinute / scale) * 100;
+      const width = Math.max((window.durationMinutes / scale) * 100, 0.3);
+      return `<span class="path-underused" style="left: ${left.toFixed(2)}%; width: ${width.toFixed(2)}%"
+        title="Underused: ${escapeHtml(window.repository)} alone at ${window.startMinute.toFixed(1)} min for ${window.durationMinutes.toFixed(1)} min, CPU ${formatPercent(window.cpuBusyAvgPct)} average"></span>`;
+    }).join("");
     const text = row.segments
       .map((segment) => `${escapeHtml(segment.repository)} ${segment.duration.toFixed(1)}`)
       .join(" › ");
     const frequency = row.pathRuns === row.runs ? "" : ` <span class="muted">(path in ${row.pathRuns}/${row.runs} runs)</span>`;
-    return `<div class="path-bar">${bars}</div><div class="chain small">${text}${frequency}</div>`;
+    return `<div class="path-bar">${bars}${windows}</div><div class="chain small">${text}${frequency}</div>`;
   }
 
   const repoColors = {
@@ -1076,8 +1463,10 @@
     renderResources();
     renderSelectedJobPath();
     renderOpportunities();
+    renderUnderusedJobs();
     renderSignalTriage();
     renderInvestigations();
+    renderNoiseBands();
     wireJobButtons(document.querySelector("#longest-jobs"));
     wireJobButtons(document.querySelector("#parallelism"));
     wireJobButtons(document.querySelector("#signals"));
@@ -1114,7 +1503,19 @@
     renderAll();
     updateSelectionUrl();
   });
+  compareSelected.addEventListener("change", () => {
+    renderComparison();
+    updateCompareUrl();
+  });
+  compareBaseline.addEventListener("change", () => {
+    renderComparison();
+    updateCompareUrl();
+  });
+  compareCopy.addEventListener("click", copyComparisonMarkdown);
+  if (!comparisonApi) compareCopy.disabled = true;
+  initializeCompareSelectors();
   activateTab(defaultTab, false);
   renderAll();
+  renderComparison();
   if (requestedBuild) updateSelectionUrl();
 })();
