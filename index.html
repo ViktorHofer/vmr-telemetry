@@ -134,14 +134,20 @@
             <p id="resource-eyebrow" class="eyebrow">Selected range</p>
             <h2>Resource pressure across jobs</h2>
           </div>
-          <span id="resource-coverage" class="pill"></span>
+          <div class="controls">
+            <span id="resource-coverage" class="pill"></span>
+            <label>
+              Build
+              <select id="resource-range-build-select"></select>
+            </label>
+          </div>
         </div>
         <p class="muted small">Aggregated from the complete resource-monitor JSONL. CPU, memory, swap, disk, PSI, process groups, and critical-path contention are retained without embedding every 15-second sample.</p>
         <div id="resource-summary" class="job-stats"></div>
 
         <div class="resource-section-divider"></div>
         <h3>All monitored jobs</h3>
-        <p class="muted small">Latest monitored passing run in the selected range. Color emphasizes pressure, not duration; compare repeated runs of the same job before assigning causality.</p>
+        <p id="resource-jobs-description" class="muted small"></p>
         <div id="resource-jobs" class="table-wrap"></div>
       </section>
     </section>

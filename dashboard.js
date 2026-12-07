@@ -5,6 +5,7 @@
   const metricSelect = document.querySelector("#metric-select");
   const rangeSelect = document.querySelector("#range-select");
   const resourceBuildSelect = document.querySelector("#resource-build-select");
+  const resourceRangeBuildSelect = document.querySelector("#resource-range-build-select");
   const chart = document.querySelector("#trend-chart");
   const chartTooltip = document.querySelector("#chart-tooltip");
   const stats = document.querySelector("#job-stats");
@@ -36,6 +37,7 @@
   const requestedMetric = parameters.get("metric");
   const requestedDays = parameters.get("days");
   const requestedTab = parameters.get("tab");
+  let preferredResourceBuildId = parameters.get("resourceBuild") ?? "";
   const defaultJob = requestedJob && jobs.includes(requestedJob)
     ? requestedJob
     : jobs.includes("Windows_x64")
@@ -286,12 +288,16 @@
       build.jobs.filter(isPassing).map((job) => ({ build, job })),
     );
     const monitored = passingJobs.filter(({ job }) => job.resourceUsage);
+    const resourceBuild = updateResourceRangeBuildSelector(monitored);
+    const scopeJobs = resourceBuild ? passingJobs.filter(({ build }) => build === resourceBuild) : passingJobs;
+    const scopeMonitored = scopeJobs.filter(({ job }) => job.resourceUsage);
     const latestByJob = new Map();
-    for (const entry of monitored) {
+    for (const entry of scopeMonitored) {
       latestByJob.set(entry.job.jobName, entry);
     }
     const latestRuns = [...latestByJob.values()];
-    const passingJobNames = new Set(passingJobs.map(({ job }) => job.jobName));
+    const passingJobNames = new Set(scopeJobs.map(({ job }) => job.jobName));
+    const runsLabel = resourceBuild ? "runs" : "latest runs";
     const peakSaturation = [...latestRuns]
       .filter(({ job }) => job.resourceUsage.cpuSaturatedPct != null)
       .sort((left, right) => right.job.resourceUsage.cpuSaturatedPct - left.job.resourceUsage.cpuSaturatedPct)[0];
@@ -301,18 +307,22 @@
       (job.resourceUsage.psiIoFullPeakPct ?? 0) >= 10 ||
       (job.resourceUsage.diskBusyPeakPct ?? 0) >= 80);
 
-    document.querySelector("#resource-eyebrow").textContent = view.label;
+    document.querySelector("#resource-eyebrow").textContent = resourceBuild
+      ? `Build ${resourceBuild.buildNumber} · ${formatDate(resourceBuild.finishTime)}`
+      : view.label;
     document.querySelector("#resource-coverage").textContent =
       `${latestRuns.length}/${passingJobNames.size} jobs monitored`;
     document.querySelector("#resource-summary").innerHTML = [
-      stat("Monitored runs", `${monitored.length}/${passingJobs.length}`),
+      stat("Monitored runs", `${scopeMonitored.length}/${scopeJobs.length}`),
       stat("Highest CPU saturation", peakSaturation
         ? `${escapeHtml(peakSaturation.job.jobName)} ${formatPercent(peakSaturation.job.resourceUsage.cpuSaturatedPct)}`
         : "n/a"),
-      stat("Memory pressure", `${memoryPressure.length} latest runs at 85%+`),
-      stat("Swap active", `${swapping.length} latest runs`),
-      stat("I/O pressure", `${ioPressure.length} latest runs`),
+      stat("Memory pressure", `${memoryPressure.length} ${runsLabel} at 85%+`),
+      stat("Swap active", `${swapping.length} ${runsLabel}`),
+      stat("I/O pressure", `${ioPressure.length} ${runsLabel}`),
     ].join("");
+    document.querySelector("#resource-jobs-description").textContent =
+      `${resourceBuild ? `Every monitored passing job of build ${resourceBuild.buildId}.` : "Latest monitored passing run of each job in the selected range; pick a build to see one run."} Color emphasizes pressure, not duration; compare repeated runs of the same job before assigning causality.`;
 
     const selectedJobRuns = passingJobs.filter(({ job }) => job.jobName === jobSelect.value);
     const selectedResourceRuns = selectedJobRuns.filter(({ job }) => job.resourceUsage);
@@ -340,7 +350,7 @@
             .filter((value) => value != null && Number.isFinite(value));
           const ioValue = ioValues.length === 0 ? null : Math.max(...ioValues);
           return [
-            `${jobButton(job.jobName)}<span class="muted resource-platform">${escapeHtml(usage.os ?? "")}${usage.arch ? ` / ${escapeHtml(usage.arch)}` : ""}</span>`,
+            `${jobButton(job.jobName, build.buildId)}<span class="muted resource-platform">${escapeHtml(usage.os ?? "")}${usage.arch ? ` / ${escapeHtml(usage.arch)}` : ""}</span>`,
             `${formatDate(build.finishTime)}<br><span class="muted">${build.buildId}</span>`,
             resourcePressureBadges(usage),
             `${pressureCell(usage.cpuBusyAvgPct)}<span class="muted resource-metric-detail">sat ${formatPercent(usage.cpuSaturatedPct)}, over ${formatPercent(usage.cpuOversubscribedPct)}</span>`,
@@ -352,6 +362,37 @@
         }),
     );
     wireJobButtons(document.querySelector("#resource-jobs"));
+  }
+
+  // "" shows the latest monitored run of each job in the range; a build ID shows that build's runs.
+  function updateResourceRangeBuildSelector(monitored) {
+    const builds = [...new Set(monitored.map(({ build }) => build))];
+    const counts = new Map(builds.map((build) => [build, monitored.filter((entry) => entry.build === build).length]));
+    const latest = document.createElement("option");
+    latest.value = "";
+    latest.textContent = "Latest run per job";
+    resourceRangeBuildSelect.replaceChildren(latest, ...builds
+      .slice()
+      .reverse()
+      .map((build) => {
+        const option = document.createElement("option");
+        option.value = String(build.buildId);
+        option.textContent = `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId} (${counts.get(build)} jobs)`;
+        return option;
+      }));
+    const selected = builds.find((build) => String(build.buildId) === String(preferredResourceBuildId)) ?? null;
+    resourceRangeBuildSelect.value = selected ? String(selected.buildId) : "";
+    return selected;
+  }
+
+  function updateResourceRangeUrl() {
+    const url = new URL(globalThis.location.href);
+    if (resourceRangeBuildSelect.value) {
+      url.searchParams.set("resourceBuild", resourceRangeBuildSelect.value);
+    } else {
+      url.searchParams.delete("resourceBuild");
+    }
+    globalThis.history.replaceState(null, "", url);
   }
 
   function updateResourceBuildSelector(selectedJobRuns) {
@@ -1629,6 +1670,9 @@
     root.querySelectorAll("[data-job]").forEach((button) => {
       button.addEventListener("click", () => {
         jobSelect.value = button.dataset.job;
+        if (button.dataset.build) {
+          preferredBuildId = button.dataset.build;
+        }
         activateTab("selected");
         renderChart();
         renderResources();
@@ -1723,8 +1767,8 @@
       <tbody>${rows.map((row) => `<tr>${row.map((cell) => `<td>${cell}</td>`).join("")}</tr>`).join("")}</tbody></table>`;
   }
 
-  function jobButton(jobName) {
-    return `<button type="button" class="link-button" data-job="${escapeHtml(jobName)}">${escapeHtml(jobName)}</button>`;
+  function jobButton(jobName, buildId) {
+    return `<button type="button" class="link-button" data-job="${escapeHtml(jobName)}"${buildId == null ? "" : ` data-build="${escapeHtml(buildId)}"`}>${escapeHtml(jobName)}</button>`;
   }
 
   function badge(value, label) {
@@ -1857,6 +1901,11 @@
     renderSelectedJobPath();
     updateSelectionUrl();
   });
+  resourceRangeBuildSelect.addEventListener("change", () => {
+    preferredResourceBuildId = resourceRangeBuildSelect.value;
+    renderResources();
+    updateResourceRangeUrl();
+  });
   metricSelect.addEventListener("change", renderChart);
   rangeSelect.addEventListener("change", () => {
     const url = new URL(globalThis.location.href);
@@ -1864,6 +1913,7 @@
     globalThis.history.replaceState(null, "", url);
     renderAll();
     updateSelectionUrl();
+    updateResourceRangeUrl();
   });
   compareSelected.addEventListener("change", () => {
     renderComparison();
