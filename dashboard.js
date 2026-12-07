@@ -3,6 +3,7 @@
   const jobSelect = document.querySelector("#job-select");
   const metricSelect = document.querySelector("#metric-select");
   const rangeSelect = document.querySelector("#range-select");
+  const resourceBuildSelect = document.querySelector("#resource-build-select");
   const chart = document.querySelector("#trend-chart");
   const chartTooltip = document.querySelector("#chart-tooltip");
   const stats = document.querySelector("#job-stats");
@@ -30,6 +31,7 @@
 
   const parameters = new URLSearchParams(globalThis.location.search);
   const requestedJob = parameters.get("job");
+  const requestedBuild = parameters.get("build");
   const requestedMetric = parameters.get("metric");
   const requestedDays = parameters.get("days");
   const requestedTab = parameters.get("tab");
@@ -39,6 +41,7 @@
       ? "Windows_x64"
       : jobs[0];
   const defaultTab = tabPanels.has(requestedTab) ? requestedTab : "selected";
+  let preferredBuildId = requestedBuild;
   if (["durationMinutes", "buildMinutes"].includes(requestedMetric)) {
     metricSelect.value = requestedMetric;
   }
@@ -238,18 +241,19 @@
       stat("I/O pressure", `${ioPressure.length} latest runs`),
     ].join("");
 
-    const selectedRuns = monitored.filter(({ job }) => job.jobName === jobSelect.value);
-    const latest = selectedRuns.at(-1);
-    if (!latest) {
+    const selectedJobRuns = passingJobs.filter(({ job }) => job.jobName === jobSelect.value);
+    const selectedResourceRuns = selectedJobRuns.filter(({ job }) => job.resourceUsage);
+    const selected = updateResourceBuildSelector(selectedJobRuns);
+    if (!selected) {
       document.querySelector("#resource-job-summary").innerHTML =
-        '<span class="muted small">No resource-monitor data for this job in the selected range.</span>';
+        '<span class="muted small">No repository timeline or resource-monitor data for this job in the selected range.</span>';
       document.querySelector("#resource-history").innerHTML = "";
       document.querySelector("#resource-attribution").innerHTML =
         '<p class="muted small">No attribution data for the selected job.</p>';
       document.querySelector("#resource-external").innerHTML = "";
       document.querySelector("#resource-compiler-servers").innerHTML = "";
     } else {
-      renderSelectedResourceJob(selectedRuns, latest);
+      renderSelectedResourceJob(selectedResourceRuns, selected);
     }
 
     document.querySelector("#resource-jobs").innerHTML = table(
@@ -277,11 +281,46 @@
     wireJobButtons(document.querySelector("#resource-jobs"));
   }
 
-  function renderSelectedResourceJob(selectedRuns, latest) {
-    const { build, job } = latest;
+  function updateResourceBuildSelector(selectedJobRuns) {
+    const selectable = selectedJobRuns.filter(({ job }) => job.resourceUsage || job.repoTimeline);
+    const selected = selectable.find(({ build }) => String(build.buildId) === String(preferredBuildId))
+      ?? selectable.at(-1);
+
+    resourceBuildSelect.replaceChildren(...selectable
+      .slice()
+      .reverse()
+      .map(({ build }) => {
+        const option = document.createElement("option");
+        option.value = String(build.buildId);
+        option.textContent = `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId}`;
+        return option;
+      }));
+    resourceBuildSelect.disabled = selectable.length === 0;
+    if (selected) {
+      resourceBuildSelect.value = String(selected.build.buildId);
+      preferredBuildId = resourceBuildSelect.value;
+    } else {
+      preferredBuildId = null;
+    }
+    return selected;
+  }
+
+  function renderSelectedResourceJob(selectedRuns, selected) {
+    renderResourceHistory(selectedRuns);
+    const { build, job } = selected;
     const usage = job.resourceUsage;
+    if (!usage) {
+      document.querySelector("#resource-job-summary").innerHTML =
+        `<span class="muted small">No resource-monitor data is available for build ${build.buildId}; repository timings are shown below when available.</span>`;
+      document.querySelector("#resource-attribution").innerHTML =
+        '<p class="muted small">No attribution data for the selected build.</p>';
+      document.querySelector("#resource-external").innerHTML = "";
+      document.querySelector("#resource-compiler-servers").innerHTML = "";
+      return;
+    }
+
     document.querySelector("#resource-job-summary").innerHTML = [
-      stat("Latest monitored run", `${formatDate(build.finishTime)} / ${build.buildId}`),
+      stat("Selected monitored run", `${formatDate(build.finishTime)} / ${build.buildId}`),
       stat("Agent", escapeHtml(job.agentName ?? "n/a")),
       stat("CPU", `${formatPercent(usage.cpuBusyAvgPct)} busy / ${formatPercent(usage.cpuSaturatedPct)} saturated / ${formatPercent(usage.cpuOversubscribedPct)} oversubscribed`),
       stat("Scheduler", `${usage.cpuCount ?? "n/a"} cores / load ${formatNumber(usage.load1mPeak)} / runnable ${formatNumber(usage.runnablePeak)} / blocked ${formatNumber(usage.blockedPeak)}`),
@@ -298,6 +337,10 @@
       ...optionalResourceStats(usage),
     ].join("");
 
+    renderResourceAttribution(usage);
+  }
+
+  function renderResourceHistory(selectedRuns) {
     const history = selectedRuns.slice(-12).reverse();
     document.querySelector("#resource-history").innerHTML =
       `<div class="resource-history-grid">
@@ -317,7 +360,9 @@
           ].join("");
         }).join("")}
       </div>`;
+  }
 
+  function renderResourceAttribution(usage) {
     const groups = usage.groups ?? [];
     document.querySelector("#resource-attribution").innerHTML = table(
       ["Group", "CPU", "Job CPU", "Peak memory", "Active", "Starts", "Read", "Write"],
@@ -536,21 +581,61 @@
     };
   }
 
+  function getCriticalPathRunRow(jobName, job) {
+    const timeline = job.repoTimeline;
+    if (!timeline) return null;
+
+    const segments = timeline.criticalPath
+      .map((repository) => {
+        const interval = timeline.repos.find((repo) => repo.repository === repository);
+        if (!interval) return null;
+        const resources = job.resourceUsage?.repos?.find((repo) => repo.repository === repository);
+        return {
+          repository,
+          start: interval.startMinute ?? 0,
+          duration: interval.durationMinutes,
+          cpuMinutes: resources?.cpuMinutes ?? null,
+          jobCpuMinutes: resources?.jobCpuMinutes ?? null,
+          compilerServerCpuMinutes: resources?.compilerServerCpuMinutes ?? null,
+          soloPct: resources?.soloPct ?? null,
+          peakMemoryGB: resources?.peakMemoryGB ?? null,
+          readGB: resources?.readGB ?? null,
+          writeGB: resources?.writeGB ?? null,
+          machineBusyPct: resources?.machineBusyPct ?? null,
+          otherCores: resources?.otherCores ?? null,
+          contenders: resources?.contenders ?? {},
+        };
+      })
+      .filter(Boolean);
+    const repoTotal = timeline.repos.reduce((sum, repo) => sum + repo.durationMinutes, 0);
+    return {
+      jobName,
+      wall: timeline.wallMinutes,
+      repoTotal,
+      repoCount: timeline.repos.length,
+      runs: 1,
+      pathRuns: 1,
+      segments,
+      dominant: segments.reduce((best, segment) =>
+        !best || segment.duration > best.duration ? segment : best, null),
+    };
+  }
+
   function renderSelectedJobPath() {
-    const jobName = jobSelect.value;
-    const runs = view.builds
-      .map((build) => build.jobs.find((job) => job.jobName === jobName))
-      .filter((job) => job && isPassing(job));
-    const row = getCriticalPathRow(jobName, runs);
+    const build = view.builds.find((candidate) =>
+      String(candidate.buildId) === resourceBuildSelect.value);
+    const job = build?.jobs.find((candidate) =>
+      candidate.jobName === jobSelect.value && isPassing(candidate));
+    const row = job ? getCriticalPathRunRow(jobSelect.value, job) : null;
     const coverage = document.querySelector("#selected-path-coverage");
     const container = document.querySelector("#selected-parallelism");
     if (!row) {
-      coverage.textContent = "No timelines";
-      container.innerHTML = '<p class="muted small">No repository timeline is available for this job in the selected range.</p>';
+      coverage.textContent = build ? `Build ${build.buildId}` : "No build";
+      container.innerHTML = '<p class="muted small">No repository timeline is available for the selected job and build.</p>';
       return;
     }
 
-    coverage.textContent = `${row.runs}/${runs.length} runs with timelines`;
+    coverage.textContent = `Build ${build.buildId}`;
     container.innerHTML = `<div class="path-row selected-path-row">
       <div class="path-job">
         <span class="muted small">${minutes(row.wall)} repo wall · ${(row.repoTotal / row.wall).toFixed(2)}x parallelism · ${row.repoCount} repos</span>
@@ -800,10 +885,10 @@
       button.addEventListener("click", () => {
         jobSelect.value = button.dataset.job;
         activateTab("selected");
-        updateSelectedJobUrl();
         renderChart();
         renderResources();
         renderSelectedJobPath();
+        updateSelectionUrl();
         document.querySelector(".chart-panel").scrollIntoView({ behavior: "smooth" });
       });
     });
@@ -1002,17 +1087,28 @@
     wireJobButtons(document.querySelector("#signals"));
   }
 
-  function updateSelectedJobUrl() {
+  function updateSelectionUrl() {
     const url = new URL(globalThis.location.href);
     url.searchParams.set("job", jobSelect.value);
+    if (resourceBuildSelect.value) {
+      url.searchParams.set("build", resourceBuildSelect.value);
+    } else {
+      url.searchParams.delete("build");
+    }
     globalThis.history.replaceState(null, "", url);
   }
 
   jobSelect.addEventListener("change", () => {
-    updateSelectedJobUrl();
     renderChart();
     renderResources();
     renderSelectedJobPath();
+    updateSelectionUrl();
+  });
+  resourceBuildSelect.addEventListener("change", () => {
+    preferredBuildId = resourceBuildSelect.value;
+    renderResources();
+    renderSelectedJobPath();
+    updateSelectionUrl();
   });
   metricSelect.addEventListener("change", renderChart);
   rangeSelect.addEventListener("change", () => {
@@ -1020,7 +1116,9 @@
     url.searchParams.set("days", rangeSelect.value);
     globalThis.history.replaceState(null, "", url);
     renderAll();
+    updateSelectionUrl();
   });
   activateTab(defaultTab, false);
   renderAll();
+  if (requestedBuild) updateSelectionUrl();
 })();

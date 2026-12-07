@@ -91,16 +91,22 @@
           <div>
             <h2>Resource details</h2>
           </div>
+          <div class="controls">
+            <label>
+              Build
+              <select id="resource-build-select"></select>
+            </label>
+          </div>
         </div>
-        <p class="muted small">Resource-monitor diagnostics for the job selected above.</p>
+        <p class="muted small">Resource-monitor diagnostics and repository timings for the selected job and build.</p>
         <div id="resource-job-summary" class="job-stats"></div>
         <div class="subsection-header">
           <h3>Repository critical path</h3>
           <span id="selected-path-coverage" class="pill"></span>
         </div>
-        <p class="muted small">The most common dependency-constrained repository path for this job in the selected range, shown at median start and duration with resource details in each segment tooltip.</p>
+        <p class="muted small">The selected build's dependency-constrained repository path, with exact start and duration plus resource details in each segment tooltip.</p>
         <div id="selected-parallelism"></div>
-        <h3>Latest run attribution</h3>
+        <h3>Selected run attribution</h3>
         <div id="resource-attribution" class="table-wrap"></div>
         <div id="resource-external" class="resource-external"></div>
         <div id="resource-compiler-servers" class="table-wrap"></div>

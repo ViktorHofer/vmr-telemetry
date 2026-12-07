@@ -32,7 +32,7 @@ For local use, serve this repository with a static web server and open `index.ht
 - Agents with repeated variance signals
 - Retained investigations for explained regressions
 - Per-point build and agent details on hover
-- URL-selectable jobs and metrics for shareable views
+- URL-selectable jobs, builds, metrics, and tabs for shareable views
 
 ## Data source
 
