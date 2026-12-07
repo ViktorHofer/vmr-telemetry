@@ -869,25 +869,29 @@
       return;
     }
 
+    selectedTimeline = timelineState(job, row);
+    container.innerHTML =
+      `<p class="muted small">${minutes(row.wall)} repo wall · ${(row.repoTotal / row.wall).toFixed(2)}x parallelism · ${row.repoCount} repos</p>` +
+      timelineChart(selectedTimeline);
+    renderTimelineDetail();
+  }
+
+  function timelineState(job, row, includeWindows = true) {
     const repos = job.repoTimeline.repos
       .map((repo) => {
         const start = repo.startMinute ?? 0;
         return { repository: repo.repository, start, end: start + repo.durationMinutes, duration: repo.durationMinutes };
       })
       .sort((left, right) => left.start - right.start || left.repository.localeCompare(right.repository));
-    selectedTimeline = {
+    return {
       job,
       row,
       repos,
       scale: Math.max(row.wall, ...repos.map((repo) => repo.end), 1),
       critical: new Set(row.segments.map((segment) => segment.repository)),
-      windows: job.criticalPathInsights?.underusedWindows ?? [],
+      windows: includeWindows ? job.criticalPathInsights?.underusedWindows ?? [] : [],
       selection: null,
     };
-    container.innerHTML =
-      `<p class="muted small">${minutes(row.wall)} repo wall · ${(row.repoTotal / row.wall).toFixed(2)}x parallelism · ${row.repoCount} repos</p>` +
-      timelineChart(selectedTimeline);
-    renderTimelineDetail();
   }
 
   function timelinePercent(minute) {
@@ -896,7 +900,7 @@
 
   function timelineChart(state) {
     const { row, repos, scale, critical, windows } = state;
-    const pct = timelinePercent;
+    const pct = (minute) => `${(100 * minute / scale).toFixed(3)}%`;
     const step = [1, 2, 5, 10, 15, 20, 30, 60].find((candidate) => scale / candidate <= 10) ?? 120;
     const ticks = [];
     for (let minute = 0; minute <= scale; minute += step) ticks.push(minute);
@@ -1428,6 +1432,7 @@
 
     const gatingCounts = new Map();
     const runsByJob = new Map();
+    const jobBuildIds = new Map();
     for (const build of recent) {
       const gating = build.jobs.reduce((latest, job) =>
         !latest || job.finishTime > latest.finishTime ? job : latest, null);
@@ -1438,6 +1443,7 @@
         if (!isPassing(job)) continue;
         if (!runsByJob.has(job.jobName)) runsByJob.set(job.jobName, []);
         runsByJob.get(job.jobName).push(job);
+        jobBuildIds.set(job, build.buildId);
       }
     }
 
@@ -1450,53 +1456,59 @@
     ].join("");
 
     const jobRows = [...runsByJob.entries()].map(([jobName, runs]) => {
-      const overheadByTask = new Map();
-      for (const job of runs) {
-        const perRun = new Map();
-        for (const task of job.tasks ?? []) {
-          if (task.name === "Build") continue;
-          perRun.set(task.name, (perRun.get(task.name) ?? 0) + task.durationMinutes);
+      const taskRuns = runs.filter((job) => job.tasks?.length);
+      const phaseValues = Object.fromEntries(jobPhases.map((phase) => [phase.key, []]));
+      const taskValues = new Map();
+      for (const job of taskRuns) {
+        const perPhase = Object.fromEntries(jobPhases.map((phase) => [phase.key, 0]));
+        const perTask = new Map();
+        for (const task of job.tasks) {
+          perPhase[jobPhase(task.name)] += task.durationMinutes;
+          if (task.name !== "Build") perTask.set(task.name, (perTask.get(task.name) ?? 0) + task.durationMinutes);
         }
-        for (const [name, minutes] of perRun) {
-          if (!overheadByTask.has(name)) overheadByTask.set(name, []);
-          overheadByTask.get(name).push(minutes);
+        for (const phase of jobPhases) phaseValues[phase.key].push(perPhase[phase.key]);
+        for (const [name, value] of perTask) {
+          if (!taskValues.has(name)) taskValues.set(name, []);
+          taskValues.get(name).push(value);
         }
       }
-      const [topTask, topTaskMinutes] = [...overheadByTask.entries()]
-        .map(([name, values]) => [name, median(values)])
-        .sort((left, right) => right[1] - left[1])[0] ?? ["", 0];
+      // Tasks missing from a run count as zero so occasional steps don't look like fixed overhead.
+      const topTasks = [...taskValues.entries()]
+        .map(([name, values]) => [name, median([...values, ...Array(taskRuns.length - values.length).fill(0)])])
+        .filter(([, value]) => value >= 0.05)
+        .sort((left, right) => right[1] - left[1])
+        .slice(0, 3);
+      const durations = runs.map((job) => job.durationMinutes);
       const buildValues = runs.map((job) => job.buildMinutes).filter((value) => value != null);
-      const wholeMedian = median(runs.map((job) => job.durationMinutes));
-      const buildMedian = buildValues.length ? median(buildValues) : null;
       return {
         jobName,
         runs: runs.length,
-        wholeMedian,
-        buildMedian,
+        wholeMedian: median(durations),
+        p10: quantile(durations, 0.1),
+        p90: quantile(durations, 0.9),
+        buildMedian: buildValues.length ? median(buildValues) : null,
         overheadMedian: median(runs.map((job) => job.durationMinutes - (job.buildMinutes ?? 0))),
-        topTask,
-        topTaskMinutes,
+        phases: taskRuns.length
+          ? Object.fromEntries(jobPhases.map((phase) => [phase.key, median(phaseValues[phase.key])]))
+          : null,
+        topTasks,
         gating: gatingCounts.get(jobName) ?? 0,
       };
-    }).sort((left, right) => right.wholeMedian - left.wholeMedian);
+    });
 
-    document.querySelector("#longest-jobs").innerHTML = table(
-      ["Job", "Runs", "Whole", "Build", "Other", "Largest other task", "Last job"],
-      jobRows.slice(0, 12).map((row) => [
-        jobButton(row.jobName),
-        row.runs,
-        minutes(row.wholeMedian),
-        row.buildMedian == null ? "n/a" : minutes(row.buildMedian),
-        minutes(row.overheadMedian),
-        row.topTask ? `${escapeHtml(row.topTask)} (${minutes(row.topTaskMinutes)})` : "",
-        row.gating,
-      ]),
-    );
+    longestJobs.rows = jobRows;
+    longestJobs.buildCount = recent.length;
+    renderLongestJobs();
 
     const pathRows = [];
     for (const [jobName, runs] of runsByJob) {
       const row = getCriticalPathRow(jobName, runs);
-      if (row) pathRows.push(row);
+      if (!row) continue;
+      const timelineRuns = runs.filter((job) => job.repoTimeline);
+      const latest = timelineRuns.at(-1);
+      row.concurrency = medianConcurrency(timelineRuns);
+      row.latest = { job: latest, buildId: jobBuildIds.get(latest) };
+      pathRows.push(row);
     }
 
     const dominantStats = new Map();
@@ -1509,31 +1521,439 @@
       entry.shares.push(duration / row.wall);
       entry.minutes.push(duration);
     }
-    document.querySelector("#critical-repos").innerHTML = dominantStats.size === 0
+    criticalPaths.rows = pathRows;
+    criticalPaths.dominantStats = dominantStats;
+    if (criticalPaths.highlight && !pathRows.some((row) => row.segments.some((segment) => segment.repository === criticalPaths.highlight))) {
+      criticalPaths.highlight = null;
+    }
+    renderCriticalPaths();
+  }
+
+  // Median number of repositories building in each one-minute bucket across the given runs.
+  function medianConcurrency(runs) {
+    const perRun = runs.map((job) => {
+      const repos = job.repoTimeline.repos;
+      const length = Math.ceil(Math.max(job.repoTimeline.wallMinutes,
+        ...repos.map((repo) => (repo.startMinute ?? 0) + repo.durationMinutes)));
+      return Array.from({ length }, (_, minute) => repos.filter((repo) => {
+        const start = repo.startMinute ?? 0;
+        return start <= minute + 0.5 && minute + 0.5 < start + repo.durationMinutes;
+      }).length);
+    });
+    const length = Math.max(0, ...perRun.map((values) => values.length));
+    return Array.from({ length }, (_, minute) => median(perRun.map((values) => values[minute] ?? 0)));
+  }
+
+  const criticalPathSorts = [
+    { key: "wall", label: "Repo wall time", value: (row) => row.wall },
+    { key: "parallelism", label: "Lowest parallelism", value: (row) => -row.repoTotal / row.wall },
+    { key: "share", label: "Largest segment share", value: (row) => (row.dominant?.duration ?? 0) / row.wall },
+    { key: "highlight", label: "Highlighted repository time", value: (row) => criticalPathMinutes(row, criticalPaths.highlight) },
+  ];
+  const criticalPathsTop = 15;
+  const criticalPaths = {
+    rows: [], visible: [], dominantStats: new Map(), scale: 1,
+    sort: "wall", showAll: false, highlight: null, expanded: null, expandedState: null, wired: false,
+  };
+
+  function criticalPathMinutes(row, repository) {
+    return row.segments.filter((segment) => segment.repository === repository).reduce((total, segment) => total + segment.duration, 0);
+  }
+
+  function renderCriticalPaths() {
+    const { rows, dominantStats, highlight } = criticalPaths;
+    const chips = document.querySelector("#critical-repos");
+    const container = document.querySelector("#parallelism");
+    wireCriticalPaths(chips, container);
+
+    chips.innerHTML = dominantStats.size === 0
       ? '<p class="muted small">No repository timelines in the selected range.</p>'
       : `<span class="bottlenecks-label">Largest critical-path segment</span>` +
         [...dominantStats.entries()]
           .sort((left, right) => right[1].jobs - left[1].jobs || median(right[1].minutes) - median(left[1].minutes))
-          .map(([repository, entry]) => `<span class="bottleneck" style="--repo-color: ${repoColor(repository)}"
-              title="${escapeHtml(repository)} is the longest repository on the critical path in ${entry.jobs} of ${pathRows.length} jobs; median ${minutes(median(entry.minutes))}, ${Math.round(median(entry.shares) * 100)}% of repo wall">
+          .map(([repository, entry]) => `<button type="button" class="bottleneck" data-highlight-repo="${escapeHtml(repository)}"
+              aria-pressed="${repository === highlight}" style="--repo-color: ${repoColor(repository)}"
+              title="${escapeHtml(repository)} is the longest repository on the critical path in ${entry.jobs} of ${rows.length} jobs; median ${minutes(median(entry.minutes))}, ${Math.round(median(entry.shares) * 100)}% of repo wall. Click to highlight it in every job.">
               <strong>${escapeHtml(repository)}</strong>
               ${entry.jobs} ${entry.jobs === 1 ? "job" : "jobs"}
               <span class="muted">· ${Math.round(median(entry.shares) * 100)}% of wall</span>
-            </span>`)
-          .join("");
+            </button>`)
+          .join("") +
+        (highlight && !dominantStats.has(highlight)
+          ? `<button type="button" class="bottleneck" data-highlight-repo="${escapeHtml(highlight)}" aria-pressed="true" style="--repo-color: ${repoColor(highlight)}"><strong>${escapeHtml(highlight)}</strong></button>`
+          : "");
 
-    const rows = pathRows
-      .sort((left, right) => right.wall - left.wall)
-      .slice(0, 15);
-    document.querySelector("#parallelism").innerHTML = rows.length === 0 ? "" : rows
-      .map((row) => `<div class="path-row">
-          <div class="path-job">
-            ${jobButton(row.jobName)}
-            <span class="muted small">${minutes(row.wall)} repo wall · ${(row.repoTotal / row.wall).toFixed(2)}x parallelism · ${row.repoCount} repos</span>
-          </div>
-          <div>${criticalPathCell(row)}</div>
-        </div>`)
-      .join("");
+    if (rows.length === 0) {
+      container.innerHTML = "";
+      return;
+    }
+    const sortKey = criticalPaths.sort === "highlight" && !highlight ? "wall" : criticalPaths.sort;
+    const sort = criticalPathSorts.find((candidate) => candidate.key === sortKey) ?? criticalPathSorts[0];
+    const sorted = [...rows].sort((left, right) => sort.value(right) - sort.value(left) || right.wall - left.wall);
+    const visible = criticalPaths.showAll ? sorted : sorted.slice(0, criticalPathsTop);
+    criticalPaths.visible = visible;
+    const scale = Math.max(1, ...visible.map((row) => Math.max(row.wall, ...row.segments.map((segment) => segment.start + segment.duration))));
+    criticalPaths.scale = scale;
+    const step = [5, 10, 15, 20, 30, 60].find((candidate) => scale / candidate <= 8) ?? 120;
+    const pct = (value) => `${(Math.max(0, value) / scale * 100).toFixed(3)}%`;
+    const ticks = [];
+    for (let minute = 0; minute <= scale; minute += step) ticks.push(minute);
+    const peak = Math.max(1, ...visible.flatMap((row) => row.concurrency));
+
+    const barRows = visible.map((row, index) => {
+      const hasHighlight = highlight && row.segments.some((segment) => segment.repository === highlight);
+      const segments = row.segments.map((segment, segmentIndex) => {
+        const dimmed = highlight && segment.repository !== highlight ? " dimmed" : "";
+        const label = segment.duration / scale >= 0.07 ? escapeHtml(segment.repository) : "";
+        return `<span class="cp-segment${dimmed}" data-segment="${segmentIndex}"
+            style="left: ${pct(segment.start)}; width: max(2px, ${pct(segment.duration)}); --repo-color: ${repoColor(segment.repository)}">${label}</span>`;
+      }).join("");
+      const area = row.concurrency.map((value, minute) => `L${minute},${peak - value}L${minute + 1},${peak - value}`).join("");
+      const expanded = criticalPaths.expanded === row.jobName;
+      const frequency = row.pathRuns === row.runs
+        ? ""
+        : `<span class="badge" title="The most common critical path occurred in ${row.pathRuns} of ${row.runs} runs">${row.pathRuns}/${row.runs}</span>`;
+      const rowHtml = `<div class="jobbar-row cp-row${expanded ? " expanded" : ""}${highlight && !hasHighlight ? " dimmed" : ""}" data-row="${index}">
+          <span class="jobbar-label" title="${escapeHtml(row.jobName)}">${jobButton(row.jobName)}</span>
+          <button type="button" class="jobbar-track cp-track" data-expand="${escapeHtml(row.jobName)}" aria-expanded="${expanded}"
+            style="--tick: ${pct(step)}" aria-label="${escapeHtml(row.jobName)}: ${minutes(row.wall)} repo wall; show the latest run's timeline">
+            ${segments}
+            <svg class="cp-concurrency" viewBox="0 0 ${scale} ${peak}" preserveAspectRatio="none" aria-hidden="true">
+              <path d="M0,${peak}${area}L${row.concurrency.length},${peak}Z"></path>
+            </svg>
+            <span class="cp-cursor" hidden></span>
+          </button>
+          <span class="jobbar-value">${minutes(row.wall)} · ${(row.repoTotal / row.wall).toFixed(2)}x${frequency}</span>
+        </div>`;
+      return expanded ? rowHtml + criticalPathExpansion(row) : rowHtml;
+    }).join("");
+
+    container.innerHTML = `<div class="jobbar-controls">
+        <label>Sort by
+          <select data-cp-sort>${criticalPathSorts
+            .filter((candidate) => candidate.key !== "highlight" || highlight)
+            .map((candidate) => `<option value="${candidate.key}"${candidate.key === sort.key ? " selected" : ""}>${candidate.label}${candidate.key === "highlight" ? ` (${escapeHtml(highlight)})` : ""}</option>`)
+            .join("")}</select>
+        </label>
+        <div class="legend jobbar-legend">
+          <span><i class="cp-legend-path"></i>Critical-path repository, median start and duration</span>
+          <span><i class="cp-legend-concurrency"></i>Repositories building, median (peak ${peak})</span>
+          ${visible.some((row) => row.pathRuns !== row.runs) ? '<span><span class="badge">7/13</span>Runs that took the shown path</span>' : ""}
+        </div>
+        ${rows.length > criticalPathsTop
+          ? `<button type="button" class="link-button" data-cp-toggle>${criticalPaths.showAll ? `Show top ${criticalPathsTop}` : `Show all ${rows.length} jobs`}</button>`
+          : ""}
+      </div>
+      <div class="jobbars">
+        <div class="jobbar-row jobbar-axis"><span></span><div class="jobbar-axis-track">${ticks.map((minute) =>
+          `<span class="gantt-tick" style="left: ${pct(minute)}">${minute}</span>`).join("")}</div><span></span></div>
+        ${barRows}
+        <div class="jobbar-row jobbar-axis-label"><span></span><span>Minutes since the first repository started</span><span></span></div>
+      </div>
+      <div class="chart-tooltip jobbar-tooltip cp-tooltip" hidden></div>`;
+    wireJobButtons(container);
+  }
+
+  function criticalPathExpansion(row) {
+    const { job, buildId } = row.latest;
+    const runRow = getCriticalPathRunRow(row.jobName, job);
+    criticalPaths.expandedState = timelineState(job, runRow, false);
+    return `<div class="cp-expansion">
+        <div class="cp-expansion-header">
+          <span><strong>Latest run</strong> <span class="muted">· ${formatFullDate(job.finishTime)} · build ${escapeHtml(buildId)} · ${minutes(runRow.wall)} repo wall · ${(runRow.repoTotal / runRow.wall).toFixed(2)}x parallelism · ${runRow.repoCount} repos</span></span>
+          <span class="cp-expansion-actions">
+            <button type="button" class="link-button" data-job="${escapeHtml(row.jobName)}" data-build="${escapeHtml(buildId)}">Open in Job insights</button>
+            <button type="button" class="gantt-detail-close" data-expand="${escapeHtml(row.jobName)}" aria-label="Close timeline">×</button>
+          </span>
+        </div>
+        ${timelineChart(criticalPaths.expandedState)}
+      </div>`;
+  }
+
+  function wireCriticalPaths(chips, container) {
+    if (criticalPaths.wired) return;
+    criticalPaths.wired = true;
+    chips.addEventListener("click", (event) => {
+      const chip = event.target.closest("[data-highlight-repo]");
+      if (!chip) return;
+      const repository = chip.dataset.highlightRepo;
+      criticalPaths.highlight = criticalPaths.highlight === repository ? null : repository;
+      renderCriticalPaths();
+    });
+    container.addEventListener("change", (event) => {
+      if (!event.target.matches("[data-cp-sort]")) return;
+      criticalPaths.sort = event.target.value;
+      renderCriticalPaths();
+    });
+    container.addEventListener("click", (event) => {
+      if (event.target.closest("[data-cp-toggle]")) {
+        criticalPaths.showAll = !criticalPaths.showAll;
+        renderCriticalPaths();
+        return;
+      }
+      const expand = event.target.closest("[data-expand]");
+      if (expand) {
+        criticalPaths.expanded = criticalPaths.expanded === expand.dataset.expand ? null : expand.dataset.expand;
+        renderCriticalPaths();
+        return;
+      }
+      const lane = event.target.closest(".cp-expansion [data-repo]");
+      if (lane) {
+        criticalPaths.highlight = criticalPaths.highlight === lane.dataset.repo ? null : lane.dataset.repo;
+        renderCriticalPaths();
+      }
+    });
+    container.addEventListener("pointermove", (event) => {
+      const tooltip = container.querySelector(".cp-tooltip");
+      if (!tooltip) return;
+      hideCriticalPathCursors(container, event.target.closest(".cp-row"));
+      container.querySelector(".cp-expansion .gantt-readout")?.setAttribute("hidden", "");
+      container.querySelector(".cp-expansion .gantt-cursor")?.setAttribute("hidden", "");
+
+      const expansionBody = event.target.closest(".cp-expansion .gantt-body");
+      if (expansionBody && criticalPaths.expandedState) {
+        tooltip.hidden = true;
+        const state = criticalPaths.expandedState;
+        const track = expansionBody.querySelector(".gantt-path .gantt-track").getBoundingClientRect();
+        if (event.clientX < track.left || event.clientX > track.right) return;
+        const minute = (event.clientX - track.left) / track.width * state.scale;
+        const readout = container.querySelector(".cp-expansion .gantt-readout");
+        const cursor = container.querySelector(".cp-expansion .gantt-cursor");
+        cursor.style.left = `${(100 * minute / state.scale).toFixed(3)}%`;
+        cursor.hidden = false;
+        readout.innerHTML = timelineReadout(state, minute, event.target);
+        readout.hidden = false;
+        placeTooltip(readout, event, 16);
+        return;
+      }
+
+      const rowElement = event.target.closest(".cp-row");
+      const track = rowElement?.querySelector(".cp-track").getBoundingClientRect();
+      if (!rowElement || event.clientX < track.left || event.clientX > track.right) {
+        tooltip.hidden = true;
+        return;
+      }
+      rowElement.classList.add("active");
+      const row = criticalPaths.visible[Number(rowElement.dataset.row)];
+      const minute = (event.clientX - track.left) / track.width * criticalPaths.scale;
+      const cursor = rowElement.querySelector(".cp-cursor");
+      cursor.style.left = `${(100 * minute / criticalPaths.scale).toFixed(3)}%`;
+      cursor.hidden = false;
+      tooltip.innerHTML = criticalPathTooltip(row, minute);
+      tooltip.hidden = false;
+      placeTooltip(tooltip, event, 0);
+    });
+    container.addEventListener("pointerleave", () => {
+      container.querySelector(".cp-tooltip")?.setAttribute("hidden", "");
+      container.querySelector(".cp-expansion .gantt-readout")?.setAttribute("hidden", "");
+      container.querySelector(".cp-expansion .gantt-cursor")?.setAttribute("hidden", "");
+      hideCriticalPathCursors(container, null);
+    });
+  }
+
+  function hideCriticalPathCursors(container, keep) {
+    container.querySelectorAll(".cp-row.active").forEach((element) => {
+      if (element === keep) return;
+      element.classList.remove("active");
+      element.querySelector(".cp-cursor")?.setAttribute("hidden", "");
+    });
+  }
+
+  // chart-tooltip is translated by 12px; flip to the left of the pointer near the right edge.
+  function placeTooltip(tooltip, event, offset) {
+    const flip = event.clientX + tooltip.offsetWidth + 24 > window.innerWidth;
+    tooltip.style.left = `${flip ? event.clientX - tooltip.offsetWidth - 24 : event.clientX + offset}px`;
+    tooltip.style.top = `${Math.min(event.clientY + offset, window.innerHeight - tooltip.offsetHeight - 24)}px`;
+  }
+
+  function criticalPathTooltip(row, minute) {
+    const segment = row.segments.find((candidate) => candidate.start <= minute && minute < candidate.start + candidate.duration);
+    const building = row.concurrency[Math.floor(minute)];
+    const resources = segment ? resourceDetailsText(segment) : "";
+    return [
+      `<strong>${escapeHtml(row.jobName)} · ${minute.toFixed(1)} min</strong>`,
+      segment
+        ? `<div><i class="repo-dot" style="--repo-color: ${repoColor(segment.repository)}"></i><b>${escapeHtml(segment.repository)}</b> ${segment.start.toFixed(1)}-${(segment.start + segment.duration).toFixed(1)} min (${minutes(segment.duration)})</div>`
+        : '<div class="muted">No critical-path repository at this minute</div>',
+      resources ? `<span>${escapeHtml(resources)}</span>` : "",
+      building == null ? "" : `<span>${building} ${building === 1 ? "repository" : "repositories"} building (median)</span>`,
+      `<span>${minutes(row.wall)} repo wall · ${(row.repoTotal / row.wall).toFixed(2)}x parallelism · ${row.repoCount} repos</span>`,
+      `<span>Path: ${row.segments.map((candidate) => `${escapeHtml(candidate.repository)} ${candidate.duration.toFixed(1)}`).join(" › ")}${row.pathRuns === row.runs ? "" : ` (${row.pathRuns}/${row.runs} runs)`}</span>`,
+      `<span>Click to ${criticalPaths.expanded === row.jobName ? "hide" : "show"} the latest run's timeline</span>`,
+    ].join("");
+  }
+
+  const jobPhases = [
+    { key: "build", label: "Build task", color: "var(--accent-strong)" },
+    { key: "setup", label: "Setup & downloads", color: "#9b8cff" },
+    { key: "tests", label: "Tests", color: "var(--success)" },
+    { key: "publish", label: "Publish & sign", color: "var(--warning)" },
+    { key: "scan", label: "Scanning", color: "#7f8ea3" },
+  ];
+  const jobSorts = [
+    { key: "whole", label: "Median job time", value: (row) => row.wholeMedian },
+    { key: "build", label: "Build task", value: (row) => row.phases?.build ?? row.buildMedian ?? 0 },
+    { key: "other", label: "Non-build time", value: (row) => row.overheadMedian },
+    { key: "setup", label: "Setup & downloads", value: (row) => row.phases?.setup ?? 0 },
+    { key: "tests", label: "Tests", value: (row) => row.phases?.tests ?? 0 },
+    { key: "spread", label: "Spread (p90 - p10)", value: (row) => row.p90 - row.p10 },
+    { key: "gating", label: "Times last to finish", value: (row) => row.gating },
+  ];
+  const longestJobsTop = 12;
+  const longestJobs = { rows: [], visible: [], buildCount: 0, sort: "whole", showAll: false, wired: false };
+
+  function jobPhase(taskName) {
+    if (taskName === "Build") return "build";
+    if (/test/i.test(taskName)) return "tests";
+    if (/codeql|component detection/i.test(taskName)) return "scan";
+    if (/^(publish|sign)\b|^copy (logs|unmerged)/i.test(taskName)) return "publish";
+    return "setup";
+  }
+
+  function renderLongestJobs() {
+    const container = document.querySelector("#longest-jobs");
+    const { rows } = longestJobs;
+    if (rows.length === 0) {
+      container.innerHTML = '<p class="muted small">No passing jobs in this window yet.</p>';
+      return;
+    }
+    const sort = jobSorts.find((candidate) => candidate.key === longestJobs.sort) ?? jobSorts[0];
+    const sorted = [...rows].sort((left, right) => sort.value(right) - sort.value(left) || right.wholeMedian - left.wholeMedian);
+    const visible = longestJobs.showAll ? sorted : sorted.slice(0, longestJobsTop);
+    longestJobs.visible = visible;
+
+    const scale = Math.max(1, ...visible.map((row) => Math.max(row.p90, row.wholeMedian, phaseTotal(row))));
+    const step = [5, 10, 15, 20, 30, 60].find((candidate) => scale / candidate <= 8) ?? 120;
+    const pct = (value) => `${(Math.max(0, value) / scale * 100).toFixed(3)}%`;
+    const ticks = [];
+    for (let minute = 0; minute <= scale; minute += step) ticks.push(minute);
+
+    const shownPhases = jobPhases.filter((phase) => visible.some((row) => (row.phases?.[phase.key] ?? 0) > 0));
+    const legend = [
+      ...shownPhases.map((phase) => `<span><i class="repo-dot" style="--repo-color: ${phase.color}"></i>${phase.label}</span>`),
+      '<span><i class="jobbar-legend-median"></i>Median job time</span>',
+      '<span><i class="jobbar-legend-whisker"></i>p10-p90 job time</span>',
+    ].join("");
+
+    const barRows = visible.map((row, index) => {
+      let offset = 0;
+      const segments = row.phases
+        ? jobPhases.filter((phase) => row.phases[phase.key] > 0).map((phase) => {
+          const value = row.phases[phase.key];
+          const left = offset;
+          offset += value;
+          const label = phase.key === "build" && value / scale >= 0.12 ? minutes(value) : "";
+          return `<span class="jobbar-segment" data-phase="${phase.key}"
+              style="left: ${pct(left)}; width: max(2px, ${pct(value)}); --segment-color: ${phase.color}">${label}</span>`;
+        }).join("")
+        : `<span class="jobbar-segment" style="left: 0; width: ${pct(row.wholeMedian)}; --segment-color: var(--muted)"></span>`;
+      const gating = row.gating
+        ? `<span class="badge badge-gating" title="Last job to finish in ${row.gating} of ${longestJobs.buildCount} builds">last ${row.gating}/${longestJobs.buildCount}</span>`
+        : "";
+      return `<div class="jobbar-row" data-row="${index}">
+          <span class="jobbar-label" title="${escapeHtml(row.jobName)}">${jobButton(row.jobName)}</span>
+          <button type="button" class="jobbar-track" data-job="${escapeHtml(row.jobName)}" style="--tick: ${pct(step)}"
+            aria-label="${escapeHtml(row.jobName)}: median ${minutes(row.wholeMedian)}; open in Job insights">
+            ${segments}
+            <span class="jobbar-whisker" style="left: ${pct(row.p10)}; width: ${pct(row.p90 - row.p10)}"></span>
+            <span class="jobbar-median" style="left: ${pct(row.wholeMedian)}"></span>
+          </button>
+          <span class="jobbar-value">${minutes(row.wholeMedian)}${gating}</span>
+        </div>`;
+    }).join("");
+
+    const tableOpen = container.querySelector(".jobbar-table")?.open ? " open" : "";
+    const tableHtml = table(
+      ["Job", "Runs", "Median", "p10-p90", "Build", "Other", "Largest other tasks", "Last job"],
+      visible.map((row) => [
+        jobButton(row.jobName),
+        row.runs,
+        minutes(row.wholeMedian),
+        `${row.p10.toFixed(1)}-${row.p90.toFixed(1)} min`,
+        minutesOrNA(row.buildMedian),
+        minutes(row.overheadMedian),
+        escapeHtml(row.topTasks.map(([name, value]) => `${name} (${minutes(value)})`).join(", ")),
+        row.gating,
+      ]),
+    );
+
+    container.innerHTML = `<div class="jobbar-controls">
+        <label>Sort by
+          <select data-jobbar-sort>${jobSorts.map((candidate) =>
+            `<option value="${candidate.key}"${candidate.key === sort.key ? " selected" : ""}>${candidate.label}</option>`).join("")}</select>
+        </label>
+        <div class="legend jobbar-legend">${legend}</div>
+        ${rows.length > longestJobsTop
+          ? `<button type="button" class="link-button" data-jobbar-toggle>${longestJobs.showAll ? `Show top ${longestJobsTop}` : `Show all ${rows.length} jobs`}</button>`
+          : ""}
+      </div>
+      <div class="jobbars">
+        <div class="jobbar-row jobbar-axis"><span></span><div class="jobbar-axis-track">${ticks.map((minute) =>
+          `<span class="gantt-tick" style="left: ${pct(minute)}">${minute}</span>`).join("")}</div><span></span></div>
+        ${barRows}
+        <div class="jobbar-row jobbar-axis-label"><span></span><span>Minutes, passing runs in the selected range</span><span></span></div>
+      </div>
+      <details class="jobbar-table"${tableOpen}><summary>Table</summary>${tableHtml}</details>
+      <div class="chart-tooltip jobbar-tooltip" hidden></div>`;
+
+    if (!longestJobs.wired) {
+      longestJobs.wired = true;
+      container.addEventListener("change", (event) => {
+        if (!event.target.matches("[data-jobbar-sort]")) return;
+        longestJobs.sort = event.target.value;
+        renderLongestJobs();
+      });
+      container.addEventListener("click", (event) => {
+        if (!event.target.closest("[data-jobbar-toggle]")) return;
+        longestJobs.showAll = !longestJobs.showAll;
+        renderLongestJobs();
+      });
+      container.addEventListener("pointermove", (event) => {
+        const tooltip = container.querySelector(".jobbar-tooltip");
+        const rowElement = event.target.closest(".jobbar-row[data-row]");
+        container.querySelectorAll(".jobbar-row.active").forEach((element) => {
+          if (element !== rowElement) element.classList.remove("active");
+        });
+        if (!rowElement) {
+          tooltip.hidden = true;
+          return;
+        }
+        rowElement.classList.add("active");
+        tooltip.innerHTML = jobBarTooltip(longestJobs.visible[Number(rowElement.dataset.row)], event.target.closest("[data-phase]")?.dataset.phase);
+        tooltip.hidden = false;
+        const flip = event.clientX + tooltip.offsetWidth + 24 > window.innerWidth;
+        tooltip.style.left = `${flip ? event.clientX - tooltip.offsetWidth - 24 : event.clientX}px`;
+        tooltip.style.top = `${Math.min(event.clientY, window.innerHeight - tooltip.offsetHeight - 24)}px`;
+      });
+      container.addEventListener("pointerleave", () => {
+        container.querySelector(".jobbar-tooltip")?.setAttribute("hidden", "");
+        container.querySelectorAll(".jobbar-row.active").forEach((element) => element.classList.remove("active"));
+      });
+    }
+    wireJobButtons(container);
+  }
+
+  function phaseTotal(row) {
+    return row.phases ? jobPhases.reduce((total, phase) => total + row.phases[phase.key], 0) : row.wholeMedian;
+  }
+
+  function jobBarTooltip(row, hoveredPhase) {
+    const phases = row.phases
+      ? jobPhases.filter((phase) => row.phases[phase.key] > 0).map((phase) => {
+        const text = `<i class="repo-dot" style="--repo-color: ${phase.color}"></i>${phase.label} ${minutes(row.phases[phase.key])}`;
+        return `<div>${phase.key === hoveredPhase ? `<b>${text}</b>` : text}</div>`;
+      }).join("")
+      : '<div class="muted">No task breakdown</div>';
+    return [
+      `<strong>${escapeHtml(row.jobName)}</strong>`,
+      `<span>Median ${minutes(row.wholeMedian)} over ${row.runs} passing ${row.runs === 1 ? "run" : "runs"}; p10-p90 ${row.p10.toFixed(1)}-${row.p90.toFixed(1)} min</span>`,
+      phases,
+      row.topTasks.length
+        ? `<span>Largest non-build: ${row.topTasks.map(([name, value]) => `${escapeHtml(name)} ${minutes(value)}`).join(", ")}</span>`
+        : "",
+      row.gating ? `<div class="tooltip-signal">Last job to finish in ${row.gating} of ${longestJobs.buildCount} builds</div>` : "",
+      '<span>Click to open in Job insights</span>',
+    ].join("");
   }
 
   function resourceDetailsText(resources) {
@@ -1551,29 +1971,6 @@
         ? ""
         : `contenders ${Object.entries(resources.contenders).map(([name, cores]) => `${name} ${cores.toFixed(2)}`).join(", ")}`,
     ].filter(Boolean).join("; ");
-  }
-
-  function criticalPathCell(row) {
-    const scale = Math.max(row.wall, ...row.segments.map((segment) => segment.start + segment.duration));
-    const bars = row.segments.map((segment) => {
-      const left = (segment.start / scale) * 100;
-      const width = Math.max((segment.duration / scale) * 100, 0.4);
-      const label = width >= 9 ? escapeHtml(segment.repository) : "";
-      const resourceDetails = resourceDetailsText(segment);
-      return `<span class="path-segment" style="left: ${left.toFixed(2)}%; width: ${width.toFixed(2)}%; --repo-color: ${repoColor(segment.repository)}"
-        title="${escapeHtml(segment.repository)}: starts ${segment.start.toFixed(1)} min, runs ${segment.duration.toFixed(1)} min${resourceDetails ? `; ${escapeHtml(resourceDetails)}` : ""}">${label}</span>`;
-    }).join("");
-    const windows = (row.windows ?? []).map((window) => {
-      const left = (window.startMinute / scale) * 100;
-      const width = Math.max((window.durationMinutes / scale) * 100, 0.3);
-      return `<span class="path-underused" style="left: ${left.toFixed(2)}%; width: ${width.toFixed(2)}%"
-        title="Underused: ${escapeHtml(window.repository)} alone at ${window.startMinute.toFixed(1)} min for ${window.durationMinutes.toFixed(1)} min, CPU ${formatPercent(window.cpuBusyAvgPct)} average"></span>`;
-    }).join("");
-    const text = row.segments
-      .map((segment) => `${escapeHtml(segment.repository)} ${segment.duration.toFixed(1)}`)
-      .join(" › ");
-    const frequency = row.pathRuns === row.runs ? "" : ` <span class="muted">(path in ${row.pathRuns}/${row.runs} runs)</span>`;
-    return `<div class="path-bar">${bars}${windows}</div><div class="chain small">${text}${frequency}</div>`;
   }
 
   const repoColors = {
@@ -1827,6 +2224,13 @@
       : (sorted[middle - 1] + sorted[middle]) / 2;
   }
 
+  function quantile(values, q) {
+    const sorted = [...values].sort((left, right) => left - right);
+    const position = (sorted.length - 1) * q;
+    const lower = Math.floor(position);
+    return sorted[lower] + (sorted[Math.min(lower + 1, sorted.length - 1)] - sorted[lower]) * (position - lower);
+  }
+
   function medianOrNull(values) {
     const available = values.filter((value) => value != null && Number.isFinite(value));
     return available.length === 0 ? null : median(available);
@@ -1873,8 +2277,6 @@
     renderSignalTriage();
     renderInvestigations();
     renderNoiseBands();
-    wireJobButtons(document.querySelector("#longest-jobs"));
-    wireJobButtons(document.querySelector("#parallelism"));
     wireJobButtons(document.querySelector("#signals"));
   }
 

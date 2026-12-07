@@ -163,10 +163,10 @@
         </div>
         <div id="opportunity-summary" class="job-stats"></div>
         <h3>Longest jobs</h3>
-        <p class="muted small">Median whole-job time, split into the main Build task and everything else.</p>
+        <p class="muted small">Median whole-job time of passing runs, stacked by step category (Build task, setup and downloads, tests, publish and sign, scanning). The whisker spans p10-p90 job time and the red badge counts how often the job finished last. Hover for details, change the sort to find other bottlenecks, and click a bar to open the job in Job insights.</p>
         <div id="longest-jobs" class="table-wrap"></div>
         <h3>Repository critical paths</h3>
-        <p class="muted small">The dependency chain that controlled when each job's root orchestration build finished, from RepoBuild intervals and RepositoryReference edges. Bars show the most common path in the range at median start and duration, scaled to the repo wall time. Parallelism is total repository build minutes divided by repo wall time; a low value means one chain dominates.</p>
+        <p class="muted small">The dependency chain that controlled when each job's root orchestration build finished, from RepoBuild intervals and RepositoryReference edges. Each bar shows the job's most common path in the range at median start and duration on a shared minute scale; the gray strip below it shows how many repositories were building (median per minute). Parallelism is total repository build minutes divided by repo wall time; a low value means one chain dominates. Click a repository chip or a lane to highlight that repository in every job, and click a bar to expand the latest run's full timeline.</p>
         <div id="critical-repos" class="bottlenecks"></div>
         <div id="parallelism" class="table-wrap"></div>
         <h3>Underused critical-path time</h3>
