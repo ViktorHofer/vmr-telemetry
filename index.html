@@ -102,8 +102,8 @@
             </label>
           </div>
         </div>
-        <p class="muted small">Resource-monitor diagnostics and repository timings for the selected job and build.</p>
-        <div id="resource-job-summary" class="job-stats"></div>
+        <p class="muted small">Resource-monitor measurements for the selected job and build, grouped by subsystem. Bars fill toward the pressure mark; cards under pressure are flagged.</p>
+        <div id="resource-job-summary" class="rcards"></div>
         <div class="subsection-header">
           <h3>Repository timeline</h3>
         </div>
@@ -111,7 +111,8 @@
         <div id="selected-parallelism"></div>
         <div id="selected-path-detail"></div>
         <h3>Selected run attribution</h3>
-        <div id="resource-attribution" class="table-wrap"></div>
+        <p class="muted small">Resource use per process group in the selected build. Pick a metric to rank the groups; hover a bar for all of its measurements.</p>
+        <div id="resource-attribution"></div>
         <div id="resource-external" class="resource-external"></div>
         <div id="resource-compiler-servers" class="table-wrap"></div>
       </section>
@@ -122,7 +123,7 @@
             <h2>Resource history</h2>
           </div>
         </div>
-        <p class="muted small">Recent resource-monitor measurements for the selected job.</p>
+        <p class="muted small">Pressure metrics for each monitored run of the selected job in the range. Hover to compare a run across metrics; click to inspect that build above.</p>
         <div id="resource-history" class="resource-history"></div>
       </section>
     </section>
@@ -142,13 +143,13 @@
             </label>
           </div>
         </div>
-        <p class="muted small">Aggregated from the complete resource-monitor JSONL. CPU, memory, swap, disk, PSI, process groups, and critical-path contention are retained without embedding every 15-second sample.</p>
-        <div id="resource-summary" class="job-stats"></div>
+        <p class="muted small">Peak CPU, memory, swap and I/O pressure per job, aggregated from the complete resource-monitor samples. Click a card to sort the job heatmap by that metric.</p>
+        <div id="resource-summary" class="resource-kpis"></div>
 
         <div class="resource-section-divider"></div>
         <h3>All monitored jobs</h3>
         <p id="resource-jobs-description" class="muted small"></p>
-        <div id="resource-jobs" class="table-wrap"></div>
+        <div id="resource-jobs" class="resource-map"></div>
       </section>
     </section>
 
@@ -170,7 +171,7 @@
         <div id="critical-repos" class="bottlenecks"></div>
         <div id="parallelism" class="table-wrap"></div>
         <h3>Underused critical-path time</h3>
-        <p class="muted small">Latest run of each job with underused-window data: minutes where only one critical-path repository was building and machine CPU stayed at or below 30%. These serial tails are candidates for more parallelism or for moving work off the critical path.</p>
+        <p class="muted small">Minutes in each job's latest run where only one critical-path repository was building and machine CPU stayed at or below 30%. The task list sums the binlog tasks running in those windows across jobs (click one to highlight it); each job bar places its windows on the repo-wall timeline. Hover for details and click a bar to open the run in Job insights.</p>
         <div id="underused-jobs" class="table-wrap"></div>
       </section>
     </section>
@@ -184,8 +185,8 @@
           </div>
           <span id="signal-count" class="pill"></span>
         </div>
-        <p class="muted small">Persistence compares the next passing runs with the frozen baseline. Repository pattern compares the critical-path repository against unrelated repositories in the same job: uniform slowdowns point at the agent or shared resources rather than one repository.</p>
-        <div id="signals" class="table-wrap"></div>
+        <p class="muted small">Each signal is a job run that exceeded its frozen baseline. Persistence checks the next passing runs; repo pattern tells a single slow repository (localized) from agent-wide slowdowns (uniform).</p>
+        <div id="signals"></div>
         <h3>Agents with repeated signals</h3>
         <p class="muted small">Agent names are pool slot labels; the VM behind a label may be reimaged between runs, so treat clusters as a lead, not proof.</p>
         <div id="agents" class="table-wrap"></div>
@@ -199,6 +200,7 @@
           </div>
           <span id="investigation-count" class="pill"></span>
         </div>
+        <p class="muted small">Explained signals with their job, Build task and critical-path deltas; bars show how each critical-path repository added up to the total. Open Details for the full analysis.</p>
         <div id="investigations" class="investigation-list"></div>
       </section>
 
@@ -210,8 +212,8 @@
           </div>
           <span id="noise-count" class="pill"></span>
         </div>
-        <p class="muted small">Each job's normal whole-job time variation over its last 14 passing runs: median and p10-p90. Comparisons treat a value inside this band as noise. The widest bands come first.</p>
-        <div id="noise-bands" class="table-wrap"></div>
+        <p class="muted small">Each job's normal run-to-run variation over its last 14 passing runs (p10-p90 band and median). Comparisons treat a value inside this band as noise.</p>
+        <div id="noise-bands"></div>
       </section>
     </section>
 
@@ -237,19 +239,16 @@
         <p class="muted small">Per-job wall-time, critical-path segment and resource deltas between two collected builds. A value outside the p10-p90 noise band of the job's last 14 passing runs through the baseline is marked slower or faster. To compare a build that is not collected here, such as a PR validation run, use <code>./collect.ps1 -BuildId &lt;id&gt;</code>.</p>
         <div id="compare-summary" class="job-stats"></div>
         <div id="compare-results">
-        <h3>Jobs outside the noise band</h3>
-        <div id="compare-chart" class="compare-chart"></div>
-        <div id="compare-changed" class="table-wrap"></div>
-        <details class="compare-details">
-          <summary>All jobs</summary>
-          <div id="compare-jobs" class="table-wrap"></div>
-        </details>
+        <div id="compare-strip" class="cmp-strip"></div>
+        <h3>Jobs vs their noise band</h3>
+        <p class="muted small">Each bar runs from the job's noise-band median to the selected build's time, over the shaded p10-p90 band; the ring marks the baseline. Hover for details, click to open the job.</p>
+        <div id="compare-chart" class="cmp-area"></div>
         <h3>Critical-path segments</h3>
-        <p class="muted small">Critical-path repository segments outside their noise band or changed by 2 minutes or more.</p>
-        <div id="compare-segments" class="table-wrap"></div>
+        <p class="muted small">Critical-path repository segments against their noise band in each job, grouped by repository.</p>
+        <div id="compare-segments" class="cmp-area"></div>
         <h3>Resources</h3>
-        <p class="muted small">Repository CPU is each repository's own CPU time plus its share of the shared compiler server, summed for the job.</p>
-        <div id="compare-resources" class="table-wrap"></div>
+        <p class="muted small">Repository CPU change stacked by repository (own CPU plus its compiler-server share), with peak memory and CPU busy moving from baseline to selected.</p>
+        <div id="compare-resources" class="cmp-area"></div>
         </div>
       </section>
     </section>
