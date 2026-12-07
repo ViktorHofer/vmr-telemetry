@@ -320,7 +320,6 @@
     }
 
     document.querySelector("#resource-job-summary").innerHTML = [
-      stat("Selected monitored run", `${formatDate(build.finishTime)} / ${build.buildId}`),
       stat("Agent", escapeHtml(job.agentName ?? "n/a")),
       stat("CPU", `${formatPercent(usage.cpuBusyAvgPct)} busy / ${formatPercent(usage.cpuSaturatedPct)} saturated / ${formatPercent(usage.cpuOversubscribedPct)} oversubscribed`),
       stat("Scheduler", `${usage.cpuCount ?? "n/a"} cores / load ${formatNumber(usage.load1mPeak)} / runnable ${formatNumber(usage.runnablePeak)} / blocked ${formatNumber(usage.blockedPeak)}`),
@@ -627,15 +626,12 @@
     const job = build?.jobs.find((candidate) =>
       candidate.jobName === jobSelect.value && isPassing(candidate));
     const row = job ? getCriticalPathRunRow(jobSelect.value, job) : null;
-    const coverage = document.querySelector("#selected-path-coverage");
     const container = document.querySelector("#selected-parallelism");
     if (!row) {
-      coverage.textContent = build ? `Build ${build.buildId}` : "No build";
       container.innerHTML = '<p class="muted small">No repository timeline is available for the selected job and build.</p>';
       return;
     }
 
-    coverage.textContent = `Build ${build.buildId}`;
     container.innerHTML = `<div class="path-row selected-path-row">
       <div class="path-job">
         <span class="muted small">${minutes(row.wall)} repo wall · ${(row.repoTotal / row.wall).toFixed(2)}x parallelism · ${row.repoCount} repos</span>
