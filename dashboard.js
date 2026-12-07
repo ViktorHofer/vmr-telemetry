@@ -693,6 +693,10 @@
     };
   }
 
+  // State of the selected build's repository timeline, shared by the hover readout and the click handlers.
+  let selectedTimeline = null;
+  let timelineWired = false;
+
   function renderSelectedJobPath() {
     const build = view.builds.find((candidate) =>
       String(candidate.buildId) === resourceBuildSelect.value);
@@ -700,19 +704,270 @@
       candidate.jobName === jobSelect.value && isPassing(candidate));
     const row = job ? getCriticalPathRunRow(jobSelect.value, job) : null;
     const container = document.querySelector("#selected-parallelism");
-    renderSelectedInsights(job);
+    wireTimeline(container);
     if (!row) {
+      selectedTimeline = null;
       container.innerHTML = '<p class="muted small">No repository timeline is available for the selected job and build.</p>';
+      renderTimelineDetail();
       return;
     }
-    row.windows = job.criticalPathInsights?.underusedWindows ?? [];
 
-    container.innerHTML = `<div class="path-row selected-path-row">
-      <div class="path-job">
-        <span class="muted small">${minutes(row.wall)} repo wall · ${(row.repoTotal / row.wall).toFixed(2)}x parallelism · ${row.repoCount} repos</span>
+    const repos = job.repoTimeline.repos
+      .map((repo) => {
+        const start = repo.startMinute ?? 0;
+        return { repository: repo.repository, start, end: start + repo.durationMinutes, duration: repo.durationMinutes };
+      })
+      .sort((left, right) => left.start - right.start || left.repository.localeCompare(right.repository));
+    selectedTimeline = {
+      job,
+      row,
+      repos,
+      scale: Math.max(row.wall, ...repos.map((repo) => repo.end), 1),
+      critical: new Set(row.segments.map((segment) => segment.repository)),
+      windows: job.criticalPathInsights?.underusedWindows ?? [],
+      selection: null,
+    };
+    container.innerHTML =
+      `<p class="muted small">${minutes(row.wall)} repo wall · ${(row.repoTotal / row.wall).toFixed(2)}x parallelism · ${row.repoCount} repos</p>` +
+      timelineChart(selectedTimeline);
+    renderTimelineDetail();
+  }
+
+  function timelinePercent(minute) {
+    return `${(100 * minute / selectedTimeline.scale).toFixed(3)}%`;
+  }
+
+  function timelineChart(state) {
+    const { row, repos, scale, critical, windows } = state;
+    const pct = timelinePercent;
+    const step = [1, 2, 5, 10, 15, 20, 30, 60].find((candidate) => scale / candidate <= 10) ?? 120;
+    const ticks = [];
+    for (let minute = 0; minute <= scale; minute += step) ticks.push(minute);
+
+    const axis = ticks.map((minute) => `<span class="gantt-tick" style="left: ${pct(minute)}">${minute}</span>`).join("");
+    const grid = ticks.map((minute) => `<span class="gantt-gridline" style="left: ${pct(minute)}"></span>`).join("");
+    const pathBars = row.segments.map((segment) => `<span class="gantt-bar critical" data-repo="${escapeHtml(segment.repository)}"
+        style="left: ${pct(segment.start)}; width: max(2px, ${pct(segment.duration)}); --repo-color: ${repoColor(segment.repository)}">${segment.duration / scale >= 0.08 ? escapeHtml(segment.repository) : ""}</span>`).join("");
+    const windowMarks = windows.map((window, index) => `<button type="button" class="gantt-window" data-window="${index}"
+        style="left: ${pct(window.startMinute)}; width: max(5px, ${pct(window.durationMinutes)})"
+        aria-label="Underused window: ${escapeHtml(window.repository)} at ${window.startMinute.toFixed(1)} min"></button>`).join("");
+    const windowBands = windows.map((window) =>
+      `<span class="gantt-window-band" style="left: ${pct(window.startMinute)}; width: ${pct(window.durationMinutes)}"></span>`).join("");
+    const lanes = repos.map((repo) => {
+      const criticalClass = critical.has(repo.repository) ? " critical" : "";
+      return `<div class="gantt-row gantt-lane${criticalClass}" data-repo="${escapeHtml(repo.repository)}">
+          <span class="gantt-label">${escapeHtml(repo.repository)}</span>
+          <div class="gantt-track"><span class="gantt-bar${criticalClass}"
+            style="left: ${pct(repo.start)}; width: max(2px, ${pct(repo.duration)}); --repo-color: ${repoColor(repo.repository)}"></span></div>
+        </div>`;
+    }).join("");
+
+    return `<div class="gantt">
+        <div class="gantt-row gantt-axis"><span class="gantt-label"></span><div class="gantt-track">${axis}</div></div>
+        <div class="gantt-body">
+          <div class="gantt-row gantt-path"><span class="gantt-label">Critical path</span><div class="gantt-track">${pathBars}${windowMarks}</div></div>
+          ${lanes}
+          <div class="gantt-overlay">${grid}${windowBands}<span class="gantt-range" hidden></span><span class="gantt-cursor" hidden></span></div>
+        </div>
+        <div class="gantt-row gantt-axis-label"><span class="gantt-label"></span><div class="gantt-track">Minutes since the first repository started</div></div>
       </div>
-      <div>${criticalPathCell(row)}</div>
-    </div>`;
+      <div class="chart-tooltip gantt-readout" hidden></div>`;
+  }
+
+  function wireTimeline(container) {
+    if (timelineWired) return;
+    timelineWired = true;
+    const detail = document.querySelector("#selected-path-detail");
+
+    container.addEventListener("mousemove", (event) => {
+      const state = selectedTimeline;
+      const body = container.querySelector(".gantt-body");
+      const readout = container.querySelector(".gantt-readout");
+      const cursor = container.querySelector(".gantt-cursor");
+      if (!state || !body || !readout || !cursor) return;
+      const track = body.querySelector(".gantt-path .gantt-track").getBoundingClientRect();
+      const bounds = body.getBoundingClientRect();
+      if (event.clientX < track.left || event.clientX > track.right || event.clientY < bounds.top || event.clientY > bounds.bottom) {
+        readout.hidden = true;
+        cursor.hidden = true;
+        return;
+      }
+      const minute = (event.clientX - track.left) / track.width * state.scale;
+      cursor.style.left = timelinePercent(minute);
+      cursor.hidden = false;
+      readout.innerHTML = timelineReadout(state, minute, event.target);
+      readout.hidden = false;
+      const x = event.clientX + 16 + readout.offsetWidth > window.innerWidth ? event.clientX - 16 - readout.offsetWidth : event.clientX + 16;
+      readout.style.left = `${Math.max(4, x)}px`;
+      readout.style.top = `${Math.min(event.clientY + 16, window.innerHeight - readout.offsetHeight - 4)}px`;
+    });
+    container.addEventListener("mouseleave", () => {
+      container.querySelector(".gantt-readout")?.setAttribute("hidden", "");
+      container.querySelector(".gantt-cursor")?.setAttribute("hidden", "");
+    });
+
+    const onClick = (event) => {
+      if (!selectedTimeline) return;
+      const windowMark = event.target.closest("[data-window]");
+      const repo = event.target.closest("[data-repo]");
+      let selection = null;
+      if (windowMark) selection = { type: "window", index: Number(windowMark.dataset.window) };
+      else if (repo) selection = { type: "repo", repository: repo.dataset.repo };
+      else if (!event.target.closest("[data-clear]")) return;
+      const current = selectedTimeline.selection;
+      const same = current && selection && current.type === selection.type &&
+        current.index === selection.index && current.repository === selection.repository;
+      selectTimeline(same ? null : selection);
+    };
+    container.addEventListener("click", onClick);
+    detail.addEventListener("click", onClick);
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && selectedTimeline?.selection) selectTimeline(null);
+    });
+  }
+
+  function timelineReadout(state, minute, target) {
+    const building = state.repos.filter((repo) => repo.start <= minute && minute < repo.end);
+    const window = state.windows.find((candidate) =>
+      candidate.startMinute <= minute && minute < candidate.startMinute + candidate.durationMinutes);
+    const lines = building.map((repo) =>
+      `<div><i class="repo-dot" style="--repo-color: ${repoColor(repo.repository)}"></i>${state.critical.has(repo.repository) ? `<b>${escapeHtml(repo.repository)}</b>` : escapeHtml(repo.repository)} <small>${repo.start.toFixed(1)}-${repo.end.toFixed(1)} min</small></div>`);
+    const underused = window
+      ? `<div class="tooltip-signal">Underused: CPU ${formatPercent(window.cpuBusyAvgPct)} average${target.closest("[data-window]") ? "; click for tasks" : ""}</div>`
+      : "";
+    return `<strong>${minute.toFixed(1)} min · ${building.length} building</strong>${lines.join("")}${underused}`;
+  }
+
+  function selectTimeline(selection) {
+    const state = selectedTimeline;
+    const container = document.querySelector("#selected-parallelism");
+    state.selection = selection;
+    let range = null;
+    if (selection?.type === "window") {
+      const window = state.windows[selection.index];
+      range = { start: window.startMinute, end: window.startMinute + window.durationMinutes };
+    } else if (selection?.type === "repo") {
+      range = state.repos.find((repo) => repo.repository === selection.repository);
+    }
+
+    const rangeMark = container.querySelector(".gantt-range");
+    rangeMark.hidden = !range;
+    if (range) {
+      rangeMark.style.left = timelinePercent(range.start);
+      rangeMark.style.width = timelinePercent(range.end - range.start);
+    }
+    for (const lane of container.querySelectorAll(".gantt-lane")) {
+      const repo = state.repos.find((candidate) => candidate.repository === lane.dataset.repo);
+      lane.classList.toggle("dimmed", Boolean(range) && overlapMinutes(repo, range) < 0.05);
+      lane.classList.toggle("selected", selection?.type === "repo" && selection.repository === repo.repository);
+    }
+    for (const mark of container.querySelectorAll("[data-window]")) {
+      mark.classList.toggle("selected", selection?.type === "window" && selection.index === Number(mark.dataset.window));
+    }
+    renderTimelineDetail();
+    if (selection) document.querySelector("#selected-path-detail").scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+
+  function overlapMinutes(left, right) {
+    return Math.max(0, Math.min(left.end, right.end) - Math.max(left.start, right.start));
+  }
+
+  function underusedSummary(insights) {
+    if (!insights) {
+      return "Underused windows are not available for this build: critical-path insights are extracted from root binlogs collected since that feature was added.";
+    }
+    const windows = insights.underusedWindows ?? [];
+    if (windows.length === 0) {
+      return `No underused window: the critical path never ran alone at ${insights.cpuThresholdPct ?? 30}% CPU or less for a minute or more.`;
+    }
+    return `${minutes(insights.underusedMinutes ?? 0)} underused in ${windows.length} ${windows.length === 1 ? "window" : "windows"}: only one critical-path repository was building and machine CPU stayed at or below ${insights.cpuThresholdPct ?? 30}%.`;
+  }
+
+  function renderTimelineDetail() {
+    const detail = document.querySelector("#selected-path-detail");
+    const state = selectedTimeline;
+    if (!state) {
+      detail.innerHTML = "";
+      return;
+    }
+    const insights = state.job.criticalPathInsights;
+    const selection = state.selection;
+    if (!selection) {
+      detail.innerHTML = `<p class="muted small">${escapeHtml(underusedSummary(insights))}</p>`;
+      return;
+    }
+    const close = '<button type="button" class="link-button gantt-detail-close" data-clear>Close</button>';
+
+    if (selection.type === "window") {
+      const window = state.windows[selection.index];
+      // expensiveTasks is only collected when inner repository binlogs were analyzed.
+      const hasInner = insights.expensiveTasks != null;
+      const inner = [...new Set((insights.innerBinlogs ?? [])
+        .map((binlog) => `${escapeHtml(binlog.repository)}${binlog.error ? " (failed)" : ""}`))]
+        .join(", ");
+      const activities = window.activities ?? [];
+      detail.innerHTML = `<div class="gantt-detail">
+          <div class="gantt-detail-header">
+            <h4>Underused window ${selection.index + 1} of ${state.windows.length}</h4>
+            <span class="muted small"><i class="repo-dot" style="--repo-color: ${repoColor(window.repository)}"></i>${escapeHtml(window.repository)} alone · ${window.startMinute.toFixed(1)}-${(window.startMinute + window.durationMinutes).toFixed(1)} min · ${minutes(window.durationMinutes)} · CPU ${formatPercent(window.cpuBusyAvgPct)} average, ${formatPercent(window.cpuBusyPeakPct)} peak</span>
+            ${close}
+          </div>
+          <p class="muted small">${hasInner
+            ? `The repository's binlog tasks that overlapped this window most, from the inner binlogs of ${inner || "no repository"}.`
+            : "Inner binlogs were not analyzed for this build (only the 3 newest builds have them), so tasks are not attributed."}</p>
+          ${activities.length === 0
+            ? `<p class="muted small">${hasInner ? "No task in the repository's binlog overlapped this window." : ""}</p>`
+            : table(["Task", "Overlap"], activities.map((activity) => [activityText(activity), `${activity.minutes.toFixed(1)} min`]))}
+          ${window.untrackedMinutes > 0.1 ? `<p class="muted small">${window.untrackedMinutes.toFixed(1)} min of the window had no task.</p>` : ""}
+        </div>`;
+      return;
+    }
+
+    const repo = state.repos.find((candidate) => candidate.repository === selection.repository);
+    const others = state.repos
+      .filter((candidate) => candidate !== repo)
+      .map((candidate) => ({ ...candidate, overlap: overlapMinutes(candidate, repo) }))
+      .filter((candidate) => candidate.overlap >= 0.05)
+      .sort((left, right) => right.overlap - left.overlap);
+    // Minutes of the repository's interval during which no other repository was building.
+    const intervals = others
+      .map((candidate) => [Math.max(candidate.start, repo.start), Math.min(candidate.end, repo.end)])
+      .sort((left, right) => left[0] - right[0]);
+    let covered = 0;
+    let coveredEnd = repo.start;
+    for (const [start, end] of intervals) {
+      if (end <= coveredEnd) continue;
+      covered += end - Math.max(start, coveredEnd);
+      coveredEnd = end;
+    }
+    const alone = Math.max(0, repo.duration - covered);
+    const resources = resourceDetailsText(state.job.resourceUsage?.repos?.find((candidate) => candidate.repository === repo.repository) ?? {});
+    const windows = state.windows
+      .map((window, index) => ({ window, index }))
+      .filter(({ window }) => window.repository === repo.repository);
+    const isCritical = state.critical.has(repo.repository);
+    detail.innerHTML = `<div class="gantt-detail">
+        <div class="gantt-detail-header">
+          <h4><i class="repo-dot" style="--repo-color: ${repoColor(repo.repository)}"></i>${escapeHtml(repo.repository)}</h4>
+          <span class="muted small">${isCritical ? "critical path · " : ""}${repo.start.toFixed(1)}-${repo.end.toFixed(1)} min · ${minutes(repo.duration)} · alone for ${minutes(alone)} (${formatPercent(repo.duration > 0 ? 100 * alone / repo.duration : 0)})</span>
+          ${close}
+        </div>
+        ${resources ? `<p class="muted small">${escapeHtml(resources)}</p>` : ""}
+        ${windows.length === 0 ? "" : `<p class="small">Underused windows: ${windows.map(({ window, index }) =>
+          `<button type="button" class="link-button" data-window="${index}">${window.startMinute.toFixed(1)} min (${minutes(window.durationMinutes)})</button>`).join(", ")}</p>`}
+        ${others.length === 0
+          ? '<p class="muted small">No other repository built at the same time.</p>'
+          : table(
+            ["Built in parallel", "Start", "End", "Overlap", `Share of ${escapeHtml(repo.repository)}`],
+            others.map((other) => [
+              `<button type="button" class="link-button" data-repo="${escapeHtml(other.repository)}"><i class="repo-dot" style="--repo-color: ${repoColor(other.repository)}"></i>${escapeHtml(other.repository)}</button>${state.critical.has(other.repository) ? ' <span class="muted">critical path</span>' : ""}`,
+              `${other.start.toFixed(1)} min`,
+              `${other.end.toFixed(1)} min`,
+              minutes(other.overlap),
+              formatPercent(repo.duration > 0 ? 100 * other.overlap / repo.duration : 0),
+            ]),
+          )}
+      </div>`;
   }
 
   function activityText(activity) {
@@ -724,40 +979,6 @@
       ? `<br><code class="command" title="${escapeHtml(activity.command)}">${escapeHtml(activity.command)}</code>`
       : "";
     return `<strong>${escapeHtml(activity.task)}</strong>${target}${project}${command}`;
-  }
-
-  function renderSelectedInsights(job) {
-    const underused = document.querySelector("#selected-underused");
-    const insights = job?.criticalPathInsights;
-    if (!insights) {
-      const message = '<p class="muted small">Not available for this build. Critical-path insights are extracted from root binlogs collected since this feature was added.</p>';
-      underused.innerHTML = message;
-      return;
-    }
-
-    const windows = insights.underusedWindows ?? [];
-    // expensiveTasks is only collected when inner repository binlogs were analyzed.
-    const hasInner = insights.expensiveTasks != null;
-    const innerNote = (insights.innerBinlogs ?? [])
-      .map((binlog) => `${escapeHtml(binlog.repository)}${binlog.error ? " (failed)" : ""}`)
-      .join(", ");
-    underused.innerHTML = windows.length === 0
-      ? `<p class="muted small">No underused window of ${insights.cpuThresholdPct ?? 30}% CPU or less lasting a minute or more.</p>`
-      : `<p class="small">${minutes(insights.underusedMinutes ?? 0)} underused in ${windows.length} ${windows.length === 1 ? "window" : "windows"}${hasInner ? `; tasks from inner binlogs of ${innerNote || "no repository"}` : "; inner binlogs were not analyzed for this build, so tasks are not attributed"}.</p>` +
-        table(
-          ["Start", "Duration", "Repository", "CPU avg / peak", "Overlapping tasks (minutes of overlap)"],
-          windows.map((window) => [
-            `${window.startMinute.toFixed(1)} min`,
-            minutes(window.durationMinutes),
-            `<span class="repo-dot" style="--repo-color: ${repoColor(window.repository)}"></span>${escapeHtml(window.repository)}`,
-            `${formatPercent(window.cpuBusyAvgPct)} / ${formatPercent(window.cpuBusyPeakPct)}`,
-            (window.activities ?? []).length === 0
-              ? `<span class="muted">${hasInner ? "No task in the repository's binlog" : "Not attributed"}</span>`
-              : `<ul class="activity-list">${window.activities.map((activity) =>
-                `<li>${activityText(activity)} <span class="muted">${activity.minutes.toFixed(1)} min</span></li>`).join("")}</ul>` +
-                (window.untrackedMinutes > 0.1 ? `<span class="muted small">${window.untrackedMinutes.toFixed(1)} min without a task</span>` : ""),
-          ]),
-        );
   }
 
   function renderUnderusedJobs() {
@@ -1158,26 +1379,30 @@
       .join("");
   }
 
+  function resourceDetailsText(resources) {
+    return [
+      resources.cpuMinutes == null ? "" : `CPU ${resources.cpuMinutes.toFixed(1)} min`,
+      resources.jobCpuMinutes == null ? "" : `job CPU ${resources.jobCpuMinutes.toFixed(1)} min`,
+      resources.compilerServerCpuMinutes == null ? "" : `compiler share ${resources.compilerServerCpuMinutes.toFixed(1)} min`,
+      resources.soloPct == null ? "" : `building alone ${resources.soloPct.toFixed(0)}%`,
+      resources.machineBusyPct == null ? "" : `machine ${resources.machineBusyPct.toFixed(1)}% busy`,
+      resources.otherCores == null ? "" : `other work ${resources.otherCores.toFixed(2)} cores`,
+      resources.peakMemoryGB == null ? "" : `peak memory ${resources.peakMemoryGB.toFixed(2)} GB`,
+      resources.readGB == null ? "" : `read ${resources.readGB.toFixed(2)} GB`,
+      resources.writeGB == null ? "" : `write ${resources.writeGB.toFixed(2)} GB`,
+      Object.keys(resources.contenders ?? {}).length === 0
+        ? ""
+        : `contenders ${Object.entries(resources.contenders).map(([name, cores]) => `${name} ${cores.toFixed(2)}`).join(", ")}`,
+    ].filter(Boolean).join("; ");
+  }
+
   function criticalPathCell(row) {
     const scale = Math.max(row.wall, ...row.segments.map((segment) => segment.start + segment.duration));
     const bars = row.segments.map((segment) => {
       const left = (segment.start / scale) * 100;
       const width = Math.max((segment.duration / scale) * 100, 0.4);
       const label = width >= 9 ? escapeHtml(segment.repository) : "";
-      const resourceDetails = [
-        segment.cpuMinutes == null ? "" : `CPU ${segment.cpuMinutes.toFixed(1)} min`,
-        segment.jobCpuMinutes == null ? "" : `job CPU ${segment.jobCpuMinutes.toFixed(1)} min`,
-        segment.compilerServerCpuMinutes == null ? "" : `compiler share ${segment.compilerServerCpuMinutes.toFixed(1)} min`,
-        segment.soloPct == null ? "" : `building alone ${segment.soloPct.toFixed(0)}%`,
-        segment.machineBusyPct == null ? "" : `machine ${segment.machineBusyPct.toFixed(1)}% busy`,
-        segment.otherCores == null ? "" : `other work ${segment.otherCores.toFixed(2)} cores`,
-        segment.peakMemoryGB == null ? "" : `peak memory ${segment.peakMemoryGB.toFixed(2)} GB`,
-        segment.readGB == null ? "" : `read ${segment.readGB.toFixed(2)} GB`,
-        segment.writeGB == null ? "" : `write ${segment.writeGB.toFixed(2)} GB`,
-        Object.keys(segment.contenders).length === 0
-          ? ""
-          : `contenders ${Object.entries(segment.contenders).map(([name, cores]) => `${name} ${cores.toFixed(2)}`).join(", ")}`,
-      ].filter(Boolean).join("; ");
+      const resourceDetails = resourceDetailsText(segment);
       return `<span class="path-segment" style="left: ${left.toFixed(2)}%; width: ${width.toFixed(2)}%; --repo-color: ${repoColor(segment.repository)}"
         title="${escapeHtml(segment.repository)}: starts ${segment.start.toFixed(1)} min, runs ${segment.duration.toFixed(1)} min${resourceDetails ? `; ${escapeHtml(resourceDetails)}` : ""}">${label}</span>`;
     }).join("");
@@ -1209,6 +1434,8 @@
     razor: "#e6c384",
     templating: "#73daca",
     "nuget-client": "#bb9af7",
+    arcade: "#d5c4a1",
+    "command-line-api": "#2ac3de",
   };
 
   function repoColor(repository) {
