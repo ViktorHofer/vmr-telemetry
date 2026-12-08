@@ -433,8 +433,8 @@ static JsonObject CriticalPathInsights(
                 busyTotal += overlap * sample.CpuBusyPct!.Value;
                 busyWeight += overlap;
                 busyPeak = Math.Max(busyPeak, sample.CpuBusyPct.Value);
-                memoryPeak = Math.Max(memoryPeak, sample.MemUsedBytes ?? 0);
-                rssPeak = Math.Max(rssPeak, sample.Groups.GetValueOrDefault(group.Repository)?.RssBytes ?? 0);
+                memoryPeak = Math.Max(memoryPeak, Math.Max(sample.MemUsedBytes ?? 0, sample.MemUsedMaxBytes ?? 0));
+                rssPeak = Math.Max(rssPeak, sample.Groups.GetValueOrDefault(group.Repository)?.PeakRssBytes ?? 0);
             }
 
             var entry = group.ToJson();
@@ -647,7 +647,8 @@ static JsonObject AnalyzeResources(
                             Number(value?["rss_bytes"]),
                             Number(value?["io_read_bytes_per_s"]),
                             Number(value?["io_write_bytes_per_s"]),
-                            Number(value?["job_cpu_cores"]));
+                            Number(value?["job_cpu_cores"]),
+                            Number(value?["rss_max_bytes"]));
                     }
                 }
                 var compilerServers = new List<(int Pid, double Cores)>();
@@ -698,7 +699,8 @@ static JsonObject AnalyzeResources(
                     compilerServers,
                     Number(record["net_rx_bytes_per_s"]),
                     Number(record["net_tx_bytes_per_s"]),
-                    Number(record["mem_used_bytes"])));
+                    Number(record["mem_used_bytes"]),
+                    Number(record["mem_used_max_bytes"])));
                 break;
         }
     }
@@ -757,7 +759,7 @@ static JsonObject AnalyzeResources(
             var ownGroup = sample.Groups.GetValueOrDefault(repository);
             var ownCores = ownGroup?.EffectiveCores ?? 0;
             own += w * ownCores;
-            ownPeakMemoryBytes = Math.Max(ownPeakMemoryBytes, ownGroup?.RssBytes ?? 0);
+            ownPeakMemoryBytes = Math.Max(ownPeakMemoryBytes, ownGroup?.PeakRssBytes ?? 0);
             ownReadBytes += (ownGroup?.ReadBytesPerSecond ?? 0) * overlap;
             ownWriteBytes += (ownGroup?.WriteBytesPerSecond ?? 0) * overlap;
             var shares = compilerShares[index];
@@ -828,6 +830,7 @@ static JsonObject AnalyzeResources(
             ["machineBusyPct"] = busyAverage is double b ? Round(b, 1) : null,
             ["otherCores"] = busyAverage is double b2 ? Round(Math.Max(0, b2 / 100 * cpuCount - ownAverage - compilerAverage)) : null,
             ["peakMemoryGB"] = ownPeakMemoryBytes > 0 ? Gigabytes(ownPeakMemoryBytes) : null,
+            ["loweredPriorityPct"] = LoweredPriorityPct([summaryGroup], (string?)start["priority_scale"]),
             ["readGB"] = ownReadBytes > 0 ? Gigabytes(ownReadBytes) : null,
             ["writeGB"] = ownWriteBytes > 0 ? Gigabytes(ownWriteBytes) : null,
             ["netRxGB"] = hasNetwork ? Gigabytes(netRxBytes) : null,
@@ -856,8 +859,11 @@ static JsonObject AnalyzeResources(
     var os = (string?)start["os"];
     var usage = new JsonObject
     {
-        ["schemaVersion"] = 3,
+        ["schemaVersion"] = 4,
         ["monitorVersion"] = Number(start["version"]) ?? 1,
+        // Set when the monitor also read memory between samples, so peaks include short spikes.
+        ["peakIntervalSeconds"] = Number(start["peak_interval_s"]),
+        ["priorityScale"] = (string?)start["priority_scale"],
         ["os"] = os,
         ["arch"] = (string?)start["arch"],
         ["processArch"] = (string?)start["process_arch"],
@@ -929,6 +935,9 @@ static JsonObject AnalyzeResources(
         usage["compilerServerCpuMinutes"] = Round(Number(summary["groups"]?[CompilerServerGroup]?["cpu_s"]) / 60);
         usage["otherProcessesCpuMinutes"] = Round(Number(summary["groups"]?["_other"]?["cpu_s"]) / 60);
         usage["samplerCpuMinutes"] = Round(Number(summary["sampler_cpu_s"]) / 60);
+        usage["loweredPriorityPct"] = LoweredPriorityPct(
+            (summary["groups"] as JsonObject)?.Select(pair => pair.Value) ?? [],
+            (string?)start["priority_scale"]);
         // Windows build Job Object accounting: the whole build process tree, including processes the
         // sampler never saw.
         usage["buildCpuMinutes"] = Round(Number(summary["build_cpu_s"]) / 60);
@@ -951,6 +960,7 @@ static JsonObject AnalyzeResources(
                     ["cpuMinutes"] = Round(Number(group?["cpu_s"]) / 60),
                     ["jobCpuMinutes"] = Round(Number(group?["job_cpu_s"]) / 60),
                     ["peakMemoryGB"] = Gigabytes(Number(group?["rss_peak_bytes"])),
+                    ["loweredPriorityPct"] = LoweredPriorityPct([group], (string?)start["priority_scale"]),
                     ["activeMinutes"] = Round(Number(group?["active_s"]) / 60),
                     ["processStarts"] = Number(group?["job_process_starts"]) ?? Number(group?["new_procs"]),
                     ["readGB"] = Gigabytes(Number(group?["io_read_bytes"])),
@@ -1210,6 +1220,37 @@ static DateTime Timestamp(JsonNode? node) =>
 
 static double? Round(double? value, int digits = 2) => value is double number ? Math.Round(number, digits) : null;
 
+// The share of the groups' CPU that ran at lowered priority (Windows below normal, Unix positive
+// nice). The monitor buckets only each process's own CPU by priority, so this is a share of the
+// bucketed CPU rather than of the groups' total.
+static double? LoweredPriorityPct(IEnumerable<JsonNode?> groups, string? scale)
+{
+    double total = 0, lowered = 0;
+    foreach (var group in groups)
+    {
+        if (group?["cpu_s_by_priority"] is not JsonObject buckets)
+        {
+            continue;
+        }
+
+        foreach (var (key, value) in buckets)
+        {
+            if (!int.TryParse(key, NumberStyles.Integer, CultureInfo.InvariantCulture, out var priority) || Number(value) is not double cpu)
+            {
+                continue;
+            }
+
+            total += cpu;
+            if (scale == "windows_base_priority" ? priority < 8 : scale == "nice" && priority > 0)
+            {
+                lowered += cpu;
+            }
+        }
+    }
+
+    return total > 0 ? Round(100 * lowered / total, 1) : null;
+}
+
 static double? Gigabytes(double? bytes) => bytes is double value ? Math.Round(value / (1L << 30), 2) : null;
 
 // Busy cores not seen in any sampled process (Job Object CPU included). On Windows, the build Job Object
@@ -1280,17 +1321,22 @@ record Sample(
     List<(int Pid, double Cores)> CompilerServers,
     double? NetRxBytesPerSecond,
     double? NetTxBytesPerSecond,
-    double? MemUsedBytes);
+    double? MemUsedBytes,
+    double? MemUsedMaxBytes);
 
 record GroupSample(
     double CpuCores,
     double? RssBytes,
     double? ReadBytesPerSecond,
     double? WriteBytesPerSecond,
-    double? JobCpuCores)
+    double? JobCpuCores,
+    double? RssMaxBytes)
 {
     // Windows per-repository Job Object CPU also counts processes that started and exited between samples.
     public double EffectiveCores => Math.Max(CpuCores, JobCpuCores ?? 0);
+
+    // Includes the monitor's memory readings between samples (monitor with --peak-interval).
+    public double PeakRssBytes => Math.Max(RssBytes ?? 0, RssMaxBytes ?? 0);
 }
 
 // A sample's compiler server cores per repository, the repositories building during it and each

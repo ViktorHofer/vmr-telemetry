@@ -649,7 +649,7 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds, [hashtable]$Inne
                 ($null -ne $_.repoTimeline -and (
                     -not $_.Contains('resourceUsage') -or
                     ($null -ne $_.resourceUsage -and (
-                        [int]($_.resourceUsage.schemaVersion ?? 0) -lt 3 -or
+                        [int]($_.resourceUsage.schemaVersion ?? 0) -lt 4 -or
                         -not $_.Contains('criticalPathInsights') -or
                         ($wantsInner -and (Test-NeedsInnerBinlogs $_)))))))
         })
