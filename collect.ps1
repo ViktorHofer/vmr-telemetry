@@ -593,7 +593,7 @@ function Get-ArtifactFile([string]$DownloadUrl, [string]$SubPath, [string]$OutFi
     $url = $DownloadUrl -replace 'format=zip', "format=file&subPath=$([Uri]::EscapeDataString($SubPath))"
     for ($attempt = 1; $attempt -le 3; $attempt++) {
         try {
-            Invoke-WebRequest -Uri $url -OutFile $OutFile -ErrorAction Stop
+            Invoke-WebRequest -Uri $url -OutFile $OutFile -TimeoutSec 300 -ErrorAction Stop
             return 'downloaded'
         } catch {
             $response = $_.Exception.Response
