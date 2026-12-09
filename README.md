@@ -37,6 +37,7 @@ For local use, serve this repository with a static web server and open `index.ht
 - Agents with repeated variance signals
 - Retained investigations for explained regressions, as cards with wall/Build/critical-path deltas, a per-repository waterfall and the full analysis under **Details**
 - Per-point build and agent details on hover
+- Compact **?** help beside technical headings and resource metrics, available on hover, keyboard focus or tap (Escape dismisses). Help explains critical paths, CPU utilization versus contention, memory pressure, noise bands and heuristic thresholds without expanding the dashboard. Favor shorter comparable build times, not a universal CPU or memory percentage; high utilization alone is not a fault.
 - URL-selectable jobs, builds, metrics, and tabs for shareable views
 
 ## Data source

@@ -93,7 +93,7 @@
       <section class="panel">
         <div class="panel-header">
           <div>
-            <h2>Resource details</h2>
+            <h2 data-help-heading="resources">Resource details</h2>
           </div>
           <div class="controls">
             <label>
@@ -105,12 +105,12 @@
         <p class="muted small">Resource-monitor measurements for the selected job and build, grouped by subsystem. Bars fill toward the pressure mark; cards under pressure are flagged.</p>
         <div id="resource-job-summary" class="rcards"></div>
         <div class="subsection-header">
-          <h3>Repository timeline</h3>
+          <h3 data-help-heading="criticalPath">Repository timeline</h3>
         </div>
         <p class="muted small">Every repository's build interval in the selected build, in start order. Critical-path repositories are colored, and the top lane shows the critical path with underused windows hatched in red. Hover to see which repositories were building at that minute; click a bar to see what built in parallel with it, or a hatched window for the tasks that ran in it.</p>
         <div id="selected-parallelism"></div>
         <div id="selected-path-detail"></div>
-        <h3>Selected run attribution</h3>
+        <h3 data-help-heading="cpuMinutes">Selected run attribution</h3>
         <p class="muted small">Resource use per process group in the selected build. Pick a metric to rank the groups; hover a bar for all of its measurements.</p>
         <div id="resource-attribution"></div>
         <div id="resource-external" class="resource-external"></div>
@@ -120,7 +120,7 @@
       <section class="panel">
         <div class="panel-header">
           <div>
-            <h2>Resource history</h2>
+            <h2 data-help-heading="thresholds">Resource history</h2>
           </div>
         </div>
         <p class="muted small">Pressure metrics for each monitored run of the selected job in the range. Hover to compare a run across metrics; click to inspect that build above.</p>
@@ -133,7 +133,7 @@
         <div class="panel-header">
           <div>
             <p id="resource-eyebrow" class="eyebrow">Selected range</p>
-            <h2>Resource pressure across jobs</h2>
+            <h2 data-help-heading="resources">Resource pressure across jobs</h2>
           </div>
           <div class="controls">
             <span id="resource-coverage" class="pill"></span>
@@ -166,11 +166,11 @@
         <h3>Longest jobs</h3>
         <p class="muted small">Median whole-job time of passing runs, stacked by step category (Build task, setup and downloads, tests, publish and sign, scanning). The whisker spans p10-p90 job time and the red badge counts how often the job finished last. Hover for details, change the sort to find other bottlenecks, and click a bar to open the job in Job insights.</p>
         <div id="longest-jobs" class="table-wrap"></div>
-        <h3>Repository critical paths</h3>
-        <p class="muted small">The dependency chain that controlled when each job's root orchestration build finished, from RepoBuild intervals and RepositoryReference edges. Each bar shows the job's most common path in the range at median start and duration on a shared minute scale; the gray strip below it shows how many repositories were building (median per minute). Parallelism is total repository build minutes divided by repo wall time; a low value means one chain dominates. Click a repository chip or a lane to highlight that repository in every job, and click a bar to expand the latest run's full timeline.</p>
+        <h3 data-help-heading="criticalPath">Repository critical paths</h3>
+        <p class="muted small">The dependency chain that controlled when each job's root orchestration build finished, from RepoBuild intervals and RepositoryReference edges. Each bar shows the job's most common path in the range at median start and duration on a shared minute scale; the gray strip below it shows how many repositories were building (median per minute). <span data-help-heading="parallelism">Parallelism</span> is total repository build minutes divided by repo wall time; a low value means few repositories overlap. Click a repository chip or a lane to highlight that repository in every job, and click a bar to expand the latest run's full timeline.</p>
         <div id="critical-repos" class="bottlenecks"></div>
         <div id="parallelism" class="table-wrap"></div>
-        <h3>Underused critical-path time</h3>
+        <h3 data-help-heading="underused">Underused critical-path time</h3>
         <p class="muted small">Minutes in each job's latest run where only one critical-path repository was building and machine CPU stayed at or below 30%. The task list sums the binlog tasks running in those windows across jobs (click one to highlight it); each job bar places its windows on the repo-wall timeline. Hover for details and click a bar to open the run in Job insights.</p>
         <div id="underused-jobs" class="table-wrap"></div>
       </section>
@@ -181,7 +181,7 @@
         <div class="panel-header">
           <div>
             <p class="eyebrow">Automatic triage</p>
-            <h2>Variance signals</h2>
+            <h2 data-help-heading="signals">Variance signals</h2>
           </div>
           <span id="signal-count" class="pill"></span>
         </div>
@@ -208,7 +208,7 @@
         <div class="panel-header">
           <div>
             <p class="eyebrow">Run-to-run variation</p>
-            <h2>Noise bands</h2>
+            <h2 data-help-heading="noise">Noise bands</h2>
           </div>
           <span id="noise-count" class="pill"></span>
         </div>
@@ -240,13 +240,13 @@
         <div id="compare-summary" class="job-stats"></div>
         <div id="compare-results">
         <div id="compare-strip" class="cmp-strip"></div>
-        <h3>Jobs vs their noise band</h3>
+        <h3 data-help-heading="noise">Jobs vs their noise band</h3>
         <p class="muted small">Each bar runs from the job's noise-band median to the selected build's time, over the shaded p10-p90 band; the ring marks the baseline. Hover for details, click to open the job.</p>
         <div id="compare-chart" class="cmp-area"></div>
-        <h3>Critical-path segments</h3>
+        <h3 data-help-heading="criticalPath">Critical-path segments</h3>
         <p class="muted small">Critical-path repository segments against their noise band in each job, grouped by repository.</p>
         <div id="compare-segments" class="cmp-area"></div>
-        <h3>Resources</h3>
+        <h3 data-help-heading="cpuMinutes">Resources</h3>
         <p class="muted small">Repository CPU change stacked by repository (own CPU plus its compiler-server share), with peak memory and CPU busy moving from baseline to selected.</p>
         <div id="compare-resources" class="cmp-area"></div>
         </div>

@@ -26,6 +26,128 @@
     "inner-binlog": "Inner binlog analysis",
     "root-binlog-review": "Root binlog review",
   };
+  const metricHelp = {
+    resources: "Start with whole-job and critical-path time: for comparable builds, faster is the goal. High CPU busy can mean useful parallel work; low CPU can mean a serial step or waiting. Pair CPU with memory pressure, swap traffic and I/O stalls. Averages and peaks can come from different moments, so these summaries cannot prove the cause of a slowdown.",
+    thresholds: "Colors and pressure marks are investigation thresholds, not pass/fail grades or universal targets. High CPU use is not inherently bad, and high memory use alone does not prove a shortage. Compare the same job on similar machines and monitor versions; missing data is unknown, not zero.",
+    criticalPath: "The repository dependency chain traced back from the last repository to finish in the root orchestration build. Work on this chain controls repository build completion; making an unrelated parallel repository faster may not shorten the job. A critical-path repository is not necessarily inefficient, and setup, tests and other job steps are outside this path.",
+    parallelism: "Total repository build minutes divided by elapsed repository-build time: 2x means two repositories were building on average, not two CPU cores in use. A repository can use many cores itself. Low repository parallelism is a lead to inspect dependencies, not proof of wasted CPU.",
+    underused: "Reported windows of at least one minute with exactly one repository building, on the critical path, and machine CPU at or below 30%. One busier sample can be bridged if the window average stays below the threshold; only the eight longest windows are retained. These are investigation leads, not guaranteed time savings: serial work, disk or network waits and memory pressure can keep CPU low. Overlapping task times must not be added as potential savings.",
+    noise: "p10-p90 spans the 10th to 90th percentiles of recent passing runs, roughly the middle 80% of observed times; it is not a confidence interval. Build comparisons use up to 14 runs through the baseline, require at least five, and flag times outside the band only when also at least 1 minute from the median (0.5 minutes for a repository). Faster or slower describes time, not a proven code regression.",
+    signals: "A variance signal means a run exceeded its baseline threshold, not that a repository caused a regression. Check follow-up runs, the critical path and resource evidence; agent contention and changes outside the Build task can also explain it.",
+    cpuBusy: "Average machine CPU utilization across all cores during monitoring, including work outside the build. High can be healthy when it shortens the build without memory or scheduler pressure. Low can mean limited parallelism or waiting. There is no universal good percentage: judge it with elapsed time, memory pressure and I/O stalls; an average can hide bursts.",
+    cpuSat: "Percentage of monitored time with machine CPU at least 90% busy. This is time near CPU capacity, not average CPU use and not proof of a problem. High saturation with a faster build and little memory or scheduler pressure can be healthy; high saturation with CPU queues and no speedup suggests contention.",
+    cpuOver: "Percentage of monitored time with more runnable threads than logical CPU cores. Runnable threads are ready to execute, so some must wait for CPU. For example, 50% means oversubscribed for half the measured time, not 50% more threads. Persistent oversubscription can hurt latency; lower is generally less contention, but only reducing build time without shifting pressure elsewhere is an improvement.",
+    memory: "Peak machine memory used as a share of physical RAM, not an average and not just the build's memory. Lower is not automatically better: spare RAM may be unused capacity or useful cache. Sustained memory pressure, low available RAM and active swapping are stronger shortage signals. Pair them with CPU and elapsed time before increasing build parallelism; CPU averages and memory peaks need not coincide.",
+    commit: "Peak committed memory relative to the OS commit limit, rather than physical RAM used. Near the limit, allocations can fail even if CPU is low. Leave headroom and check physical memory pressure and paging as well.",
+    swap: "Peak swap space used. Low or zero is usually preferable for build latency, but allocated swap alone does not prove active paging: it may hold cold pages. Growing swap traffic together with memory pressure and a slower build is stronger evidence of a bottleneck.",
+    disk: "Peak sampled disk busy percentage. A brief high value can be normal; sustained busy time plus queueing, I/O stalls and a slower build suggests a storage bottleneck. Low disk busy is not itself a performance goal, and a peak does not describe the whole run.",
+    ioWait: "Average CPU time reported as waiting for I/O. Lower is generally preferable, but this is not total time that build tasks waited and cannot alone identify a slow disk. Correlate with disk busy, queue depth, I/O stalls and elapsed time.",
+    steal: "CPU time the virtual machine reports as taken by the host rather than available to the guest. Lower is preferable; elevated steal can indicate host contention rather than extra build work.",
+    throttle: "Peak reported CPU throttling by a container control group (cgroup). Lower is generally preferable; throttling suggests a configured CPU quota is restricting work, even if the host has idle cores. Compare with the machine's CPU limit and elapsed time.",
+    psi: "Linux Pressure Stall Information (PSI) measures time tasks could not make progress because a resource was unavailable. 'Some' means at least one task stalled; 'full' means all non-idle tasks stalled together. Cards show peak reported percentages, not whole-job averages. Lower is generally better; use the CPU, memory or I/O category to narrow the investigation.",
+    scheduler: "Runnable threads are ready to use CPU; blocked tasks are waiting. On Linux, load average includes runnable and uninterruptible tasks, so load divided by core count is not CPU utilization. A ratio above 1x is a queueing lead, not proof that CPU alone is the bottleneck; check CPU busy and PSI stalls.",
+    cpuMinutes: "CPU minutes add execution time across cores, unlike elapsed wall time: four cores busy for one minute use four CPU minutes. More CPU time can mean more work, not a slower build; compare it with wall time for the same job. Repository compiler-server shares are estimates and are most reliable when a repository builds alone.",
+    score: "A ranking heuristic, not a utilization percentage or health grade. It takes the maximum of CPU saturation, oversubscription, memory and commit use, platform memory-pressure flags (70/90), a swap-use flag (70 above 0.05 GB), disk busy, and three times I/O PSI full or CPU throttling. It can exceed 100 and mixes peaks with time shares; inspect the contributing metrics, not just the score.",
+    duration: "Elapsed time covered by the resource monitor, not necessarily whole-job or Build-task time. Less is better only for comparable work and complete monitoring; use the duration trend and critical path to judge build performance.",
+  };
+  const metricHelpKeys = {
+    CPU: "cpuBusy", Memory: "memory", "Disk / I/O": "disk", "Scheduler / PSI": "scheduler",
+    "Build job": "cpuMinutes", "Busy (average)": "cpuBusy", Saturated: "cpuSat", Oversubscribed: "cpuOver",
+    "Used (peak)": "memory", "Commit (peak)": "commit", "Swap used (peak)": "swap",
+    "I/O wait (average)": "ioWait", "Steal (average)": "steal", "cgroup throttled (peak)": "throttle",
+    "Disk busy (peak)": "disk", "Load / cores (peak)": "scheduler", "Runnable / cores (peak)": "scheduler",
+    "PSI CPU some": "psi", "PSI memory some": "psi", "PSI memory full": "psi",
+    "PSI I/O some": "psi", "PSI I/O full": "psi", "Compiler server CPU": "cpuMinutes",
+    "Other processes CPU": "cpuMinutes", "Unattributed CPU": "cpuMinutes",
+    "CPU busy (avg)": "cpuBusy", "CPU saturated": "cpuSat", "Memory (peak)": "memory",
+    "Swap (peak)": "swap", "I/O PSI full (peak)": "psi", "I/O wait (avg)": "ioWait",
+    busy: "cpuBusy", saturated: "cpuSat", oversubscribed: "cpuOver",
+    cpuBusy: "cpuBusy", cpuSat: "cpuSat", cpuOver: "cpuOver", mem: "memory", commit: "commit",
+    swap: "swap", disk: "disk", psiIo: "psi", throttle: "throttle", score: "score", duration: "duration",
+  };
+
+  function helpIcon(label, key = metricHelpKeys[label], detail = "") {
+    if (!metricHelp[key] && !detail) return "";
+    return ` <button type="button" class="metric-help" aria-label="${escapeHtml(`About ${label}`)}"
+      data-help="${escapeHtml(key ?? "")}" data-help-detail="${escapeHtml(detail)}">?</button>`;
+  }
+
+  function initializeMetricHelp() {
+    for (const heading of document.querySelectorAll("[data-help-heading]")) {
+      heading.insertAdjacentHTML("beforeend", helpIcon(heading.textContent.trim(), heading.dataset.helpHeading));
+    }
+    const tooltip = document.createElement("div");
+    tooltip.id = "metric-help-tooltip";
+    tooltip.className = "metric-help-tooltip";
+    tooltip.setAttribute("role", "tooltip");
+    tooltip.hidden = true;
+    document.body.append(tooltip);
+    let active = null;
+    let hideTimer;
+    function hide() {
+      clearTimeout(hideTimer);
+      active?.removeAttribute("aria-describedby");
+      active = null;
+      tooltip.hidden = true;
+    }
+    function position() {
+      if (!active) return;
+      const rect = active.getBoundingClientRect();
+      if (!active.isConnected || rect.bottom < 0 || rect.top > window.innerHeight || !active.getClientRects().length) {
+        hide();
+        return;
+      }
+      const left = Math.max(8, Math.min(rect.left, window.innerWidth - tooltip.offsetWidth - 8));
+      const below = rect.bottom + 8;
+      const top = below + tooltip.offsetHeight <= window.innerHeight - 8 ? below : rect.top - tooltip.offsetHeight - 8;
+      tooltip.style.left = `${left}px`;
+      tooltip.style.top = `${Math.max(8, top)}px`;
+    }
+    function show(button) {
+      hide();
+      active = button;
+      tooltip.textContent = [metricHelp[button.dataset.help], button.dataset.helpDetail].filter(Boolean).join(" ");
+      tooltip.hidden = false;
+      button.setAttribute("aria-describedby", tooltip.id);
+      position();
+    }
+    function scheduleHide() {
+      clearTimeout(hideTimer);
+      hideTimer = setTimeout(() => {
+        if (document.activeElement !== active && !active?.matches(":hover") && !tooltip.matches(":hover")) hide();
+      }, 120);
+    }
+    document.addEventListener("pointerover", (event) => {
+      const button = event.target.closest(".metric-help");
+      if (button && button !== active) show(button);
+      if (button || tooltip.contains(event.target)) clearTimeout(hideTimer);
+    });
+    document.addEventListener("pointerout", (event) => {
+      if (event.target.closest(".metric-help") || tooltip.contains(event.target)) scheduleHide();
+    });
+    document.addEventListener("focusin", (event) => {
+      if (event.target.matches(".metric-help")) show(event.target);
+      else hide();
+    });
+    document.addEventListener("focusout", (event) => {
+      if (event.target.matches(".metric-help")) scheduleHide();
+    });
+    document.addEventListener("click", (event) => {
+      const button = event.target.closest(".metric-help");
+      if (button) show(button);
+      else hide();
+    });
+    document.addEventListener("keydown", (event) => {
+      if (event.key === "Escape" && active) {
+        hide();
+        event.stopPropagation();
+      }
+    }, true);
+    document.addEventListener("scroll", (event) => {
+      if (!tooltip.contains(event.target)) position();
+    }, true);
+    window.addEventListener("resize", hide);
+  }
 
   const jobs = [...new Set(
     data.builds.flatMap((build) => build.jobs.map((job) => job.jobName)),
@@ -915,7 +1037,7 @@
 
     selectedTimeline = timelineState(job, row);
     container.innerHTML =
-      `<p class="muted small">${minutes(row.wall)} repo wall · ${(row.repoTotal / row.wall).toFixed(2)}x parallelism · ${row.repoCount} repos</p>` +
+      `<p class="muted small">${minutes(row.wall)} repo wall · ${(row.repoTotal / row.wall).toFixed(2)}x parallelism${helpIcon("Repository parallelism", "parallelism")} · ${row.repoCount} repos</p>` +
       timelineChart(selectedTimeline);
     renderTimelineDetail();
   }
@@ -2329,8 +2451,8 @@
     return {
       kind: "gauge",
       level,
-      html: `<div class="rcard-gauge ${level}"${title ? ` title="${escapeHtml(title)}"` : ""}>
-          <span class="rcard-gauge-label">${label}</span>
+      html: `<div class="rcard-gauge ${level}">
+          <span class="rcard-gauge-label">${label}${helpIcon(label, metricHelpKeys[label], title)}</span>
           <span class="rcard-gauge-value">${text}</span>
           <span class="rcard-gauge-track"><i style="width: ${fill.toFixed(1)}%"></i>${mark > 0 && mark < 100 ? `<b style="left: ${mark.toFixed(1)}%"></b>` : ""}</span>
         </div>`,
@@ -2343,7 +2465,7 @@
     return {
       kind: "fact",
       level,
-      html: `<div class="rcard-fact ${level}"${title ? ` title="${escapeHtml(title)}"` : ""}><span>${label}</span><strong>${format(value)}</strong></div>`,
+      html: `<div class="rcard-fact ${level}"><span>${label}${helpIcon(label, metricHelpKeys[label], title)}</span><strong>${format(value)}</strong></div>`,
     };
   }
 
@@ -2354,7 +2476,7 @@
     const gauges = shown.filter((item) => item.kind === "gauge");
     const facts = shown.filter((item) => item.kind === "fact");
     return `<article class="rcard ${level}">
-        <header><h4>${title}</h4>${level === "hot" ? badge("hot", "High") : level === "warn" ? badge("warn", "Elevated") : ""}</header>
+        <header><h4>${title}${helpIcon(title)}</h4>${level === "hot" ? badge("hot", "High") : level === "warn" ? badge("warn", "Elevated") : ""}</header>
         ${headline ? `<div class="rcard-headline">${headline}</div>` : ""}
         ${gauges.length ? `<div class="rcard-gauges">${gauges.map((item) => item.html).join("")}</div>` : ""}
         ${facts.length ? `<div class="rcard-facts">${facts.map((item) => item.html).join("")}</div>` : ""}
@@ -2376,9 +2498,9 @@
     const min = (value) => minutesOrNA(value);
     const cardsHtml = [
       resourceCard("CPU", usage.cpuBusyAvgPct == null ? "" : resourceHeadline(formatPercent(usage.cpuBusyAvgPct), `busy on average${cores ? ` · ${cores} cores` : ""}`), [
-        resourceGauge("Busy (average)", usage.cpuBusyAvgPct, { title: "Average CPU utilization across all cores" }),
-        resourceGauge("Saturated", usage.cpuSaturatedPct, { warning: 50, hot: 75, title: "Share of samples with all cores busy" }),
-        resourceGauge("Oversubscribed", usage.cpuOversubscribedPct, { warning: 25, hot: 50, title: "Share of samples with more runnable threads than cores" }),
+        resourceGauge("Busy (average)", usage.cpuBusyAvgPct),
+        resourceGauge("Saturated", usage.cpuSaturatedPct, { warning: 50, hot: 75 }),
+        resourceGauge("Oversubscribed", usage.cpuOversubscribedPct, { warning: 25, hot: 50 }),
         resourceGauge("I/O wait (average)", usage.cpuIowaitAvgPct, { warning: 5, hot: 15 }),
         resourceGauge("Steal (average)", usage.cpuStealAvgPct, { warning: 5, hot: 15 }),
         resourceGauge("cgroup throttled (peak)", usage.cgroupCpuThrottledPeakPct, { warning: 5, hot: 20 }),
@@ -2682,7 +2804,7 @@
     const detail = metric.detail && shownValue != null ? ` <span class="muted">${metric.detail(runs[shownIndex].job.resourceUsage)}</span>` : "";
     return `<div class="rhist-card" data-metric="${metric.key}">
         <div class="rhist-head">
-          <span class="rhist-title">${metric.label}</span>
+          <span class="rhist-title">${metric.label}${helpIcon(metric.label)}</span>
           <span class="rhist-current ${level}" title="${selectedIndex >= 0 ? "Selected build" : "Latest run"}">${resourceHistoryFormat(metric, shownValue)}${detail}</span>
         </div>
         <div class="rhist-plot" data-count="${count}">
@@ -2780,7 +2902,7 @@
   const resourceMetrics = [
     { key: "score", label: "Pressure index", short: "Score", unit: "", warn: 50, hot: 75, max: 150, value: (usage) => resourcePressureScore(usage) },
     { key: "cpuBusy", label: "CPU busy (average)", short: "CPU busy", unit: "%", warn: 75, hot: 90, value: (usage) => usage.cpuBusyAvgPct },
-    { key: "cpuSat", label: "CPU saturated (all cores busy)", short: "CPU sat", unit: "%", warn: 25, hot: 50, value: (usage) => usage.cpuSaturatedPct },
+    { key: "cpuSat", label: "CPU saturated (90%+ busy)", short: "CPU sat", unit: "%", warn: 25, hot: 50, value: (usage) => usage.cpuSaturatedPct },
     { key: "cpuOver", label: "CPU oversubscribed", short: "Oversub", unit: "%", warn: 25, hot: 50, value: (usage) => usage.cpuOversubscribedPct },
     { key: "mem", label: "Memory peak", short: "Memory", unit: "%", warn: 75, hot: 85, value: (usage) => memoryUtilization(usage),
       detail: (usage) => `${formatGB(usage.memUsedPeakGB)} / ${formatGB(usage.memTotalGB)}` },
@@ -2795,7 +2917,7 @@
   const resourceAxisKeys = ["cpuSat", "cpuBusy", "cpuOver", "mem", "commit", "disk", "psiIo", "score"];
   const resourceSizeKeys = ["duration", "disk", "swap", "psiIo", "none"];
   const resourceKpis = [
-    { metric: "cpuSat", label: "CPU saturated", kind: "hot", rule: "all cores busy 50%+ of the time", caption: "time all cores busy",
+    { metric: "cpuSat", label: "CPU saturated", kind: "hot", rule: "90%+ busy for 50%+ of the time", caption: "time at 90%+ busy",
       match: (usage) => (usage.cpuSaturatedPct ?? 0) >= 50 },
     { metric: "mem", label: "Memory pressure", kind: "hot", rule: "peak memory at 85%+", caption: "peak memory used",
       match: (usage) => (memoryUtilization(usage) ?? 0) >= 85 },
@@ -3142,8 +3264,8 @@
     const arrow = (key) => resourceViz.sort === key ? (direction < 0 ? " ▼" : " ▲") : "";
     const header = `<div class="rp-row rp-header">
         <button type="button" class="rp-head rp-head-job${resourceViz.sort === "job" ? " active" : ""}" data-rp-sort="job">Job${arrow("job")}</button>
-        ${columns.map((metric) => `<button type="button" class="rp-head${resourceViz.sort === metric.key ? " active" : ""}" data-rp-sort="${metric.key}"
-          title="${escapeHtml(metric.label)}${metric.neutral ? "" : `; warning at ${metric.warn}${resourceUnit(metric)}, hot at ${metric.hot}${resourceUnit(metric)}`}. Click to sort.">${metric.short}<small>${metric.unit === "%" ? "%" : metric.unit}</small>${arrow(metric.key)}</button>`).join("")}
+        ${columns.map((metric) => `<div class="rp-head-cell"><button type="button" class="rp-head${resourceViz.sort === metric.key ? " active" : ""}" data-rp-sort="${metric.key}"
+          title="${escapeHtml(metric.label)}${metric.neutral ? "" : `; warning at ${metric.warn}${resourceUnit(metric)}, hot at ${metric.hot}${resourceUnit(metric)}`}. Click to sort.">${metric.short}<small>${metric.unit === "%" ? "%" : metric.unit}</small>${arrow(metric.key)}</button>${helpIcon(metric.label, metricHelpKeys[metric.key])}</div>`).join("")}
       </div>`;
     let previousFamily = null;
     const rows = visible.map(({ run, index }) => {
@@ -3240,19 +3362,19 @@
       </div>
       <div class="rp-block">
         <div class="rp-block-header">
-          <h4>Pressure map</h4>
+          <h4>Pressure map${helpIcon("Pressure map", "thresholds")}</h4>
           <div class="rp-axis-controls">
-            <label>X <select data-rp-axis="x">${options(resourceAxisKeys, resourceViz.x)}</select></label>
-            <label>Y <select data-rp-axis="y">${options(resourceAxisKeys, resourceViz.y)}</select></label>
-            <label>Size <select data-rp-axis="size">${options(resourceSizeKeys, resourceViz.size)}</select></label>
+            <label>X <select data-rp-axis="x">${options(resourceAxisKeys, resourceViz.x)}</select></label>${helpIcon(resourceMetricByKey(resourceViz.x).label, metricHelpKeys[resourceViz.x])}
+            <label>Y <select data-rp-axis="y">${options(resourceAxisKeys, resourceViz.y)}</select></label>${helpIcon(resourceMetricByKey(resourceViz.y).label, metricHelpKeys[resourceViz.y])}
+            <label>Size <select data-rp-axis="size">${options(resourceSizeKeys, resourceViz.size)}</select></label>${resourceViz.size === "none" ? "" : helpIcon(resourceMetricByKey(resourceViz.size).label, metricHelpKeys[resourceViz.size])}
           </div>
         </div>
-        <p class="muted small">One bubble per job, colored by platform. Jobs toward the top right were short of both resources; hover for details, click to open Job insights.</p>
+        <p class="muted small">One bubble per job, colored by platform. Top right means higher values on both axes, not necessarily a bottleneck; hover for details, click to open Job insights.</p>
         <div class="rp-scatter-wrap">${resourceScatter(filtered, measured > 0 ? measured : 1100)}</div>
       </div>
       <div class="rp-block rp-heatmap-block">
         <div class="rp-block-header">
-          <h4>Job heatmap</h4>
+          <h4>Job heatmap${helpIcon("Job heatmap", "thresholds")}</h4>
           <label class="rp-group-toggle"><input type="checkbox" data-rp-group${resourceViz.group ? " checked" : ""}> Group by platform</label>
         </div>
         <p class="muted small">Cells are colored by severity against each metric's warning and hot thresholds. Click a column to sort; hover a cell for the run's details.</p>
@@ -4808,6 +4930,7 @@
   });
   compareCopy.addEventListener("click", copyComparisonMarkdown);
   if (!comparisonApi) compareCopy.disabled = true;
+  initializeMetricHelp();
   initializeCompareSelectors();
   activateTab(defaultTab, false);
   renderAll();
