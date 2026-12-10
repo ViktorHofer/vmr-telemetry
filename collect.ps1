@@ -11,6 +11,9 @@ param(
     # Analyze critical-path repository binlogs for every build that gets repository timelines in this
     # run, not just the most recent builds.
     [switch]$BackfillInnerBinlogs,
+    # Include completed main-branch builds outside the scheduled query, such as a manually queued
+    # run that used the same job matrix. The normal success or 95%-passing eligibility rule applies.
+    [int[]]$IncludeBuildId,
     # Comparison mode: extract this build (any definition 278 build, including PR validation and
     # manual runs) and compare it with a baseline instead of updating data.js.
     [int]$BuildId,
@@ -613,8 +616,9 @@ function Test-NeedsInnerBinlogs($Job) {
 function Invoke-RepoTimelineExtractor([object[]]$Entries, [string]$WorkDirectory) {
     $manifestPath = Join-Path $WorkDirectory 'manifest.json'
     $outputPath = Join-Path $WorkDirectory 'timelines.json'
+    $artifactsPath = Join-Path $WorkDirectory 'dotnet-artifacts'
     ConvertTo-Json -InputObject @($Entries) -Depth 5 | Set-Content -Path $manifestPath -Encoding utf8
-    & dotnet run (Join-Path $PSScriptRoot 'tools/RepoTimeline.cs') -- $manifestPath $outputPath | Out-Host
+    & dotnet run --project (Join-Path $PSScriptRoot 'tools/RepoTimeline.csproj') --artifacts-path $artifactsPath -- $manifestPath $outputPath | Out-Host
     if ($LASTEXITCODE -ne 0) {
         throw "RepoTimeline extraction failed with exit code $LASTEXITCODE."
     }
@@ -772,9 +776,15 @@ function Add-RepoTimelines($Builds, [hashtable]$TargetBuildIds, [hashtable]$Inne
             foreach ($item in $downloaded) {
                 $timeline = $timelines[$item.key]
                 if ($null -eq $timeline -or $timeline.ContainsKey('error')) {
-                    $item.job.repoTimeline = $null
-                    $item.job.resourceUsage = $null
-                    $item.job.criticalPathInsights = $null
+                    $errorMessage = if ($null -eq $timeline) {
+                        'The extractor returned no result.'
+                    } else {
+                        [string]$timeline.error
+                    }
+                    Write-Warning "Unable to extract repository timeline for $($item.key): $errorMessage"
+                    $item.job.Remove('repoTimeline') | Out-Null
+                    $item.job.Remove('resourceUsage') | Out-Null
+                    $item.job.Remove('criticalPathInsights') | Out-Null
                     continue
                 }
                 $item.job.repoTimeline = [ordered]@{
@@ -979,12 +989,35 @@ $queriedBuilds = @($response.value | Where-Object {
     $_.sourceBranch -eq $branch -and
     $_.status -eq 'completed'
 })
+$includedBuildIds = @{}
+foreach ($id in @($IncludeBuildId)) {
+    $build = Invoke-RestMethod -Uri "$apiRoot/build/builds/${id}?api-version=7.1"
+    if ([int]$build.definition.id -ne $definitionId) {
+        throw "Build $id belongs to definition $($build.definition.id), not dotnet-unified-build ($definitionId)."
+    }
+    if ($build.sourceBranch -ne $branch) {
+        throw "Build $id ran on $($build.sourceBranch), not $branch."
+    }
+    if ($build.status -ne 'completed') {
+        throw "Build $id has not completed yet (status: $($build.status))."
+    }
+
+    $includedBuildIds[[string]$id] = $true
+    if (-not ($queriedBuilds | Where-Object { [int]$_.id -eq $id })) {
+        $queriedBuilds += $build
+    }
+}
+$queriedBuilds = @($queriedBuilds | Sort-Object { $_.finishTime } -Descending)
 
 $collectedBuildIds = @{}
 foreach ($build in $queriedBuilds) {
-    Write-Host "Collecting build $($build.id) ($($build.buildNumber))"
+    Write-Host "Collecting build $($build.id) ($($build.buildNumber), $($build.reason))"
     $record = Get-BuildRecord $build
     if ($null -ne $record) {
+        if ($includedBuildIds.ContainsKey([string]$record.buildId)) {
+            $record.reason = [string]$build.reason
+            $record.sourceBranch = [string]$build.sourceBranch
+        }
         $previous = $existingById[[string]$record.buildId]
         if ($null -ne $previous) {
             $previousJobs = @{}
@@ -996,7 +1029,8 @@ foreach ($build in $queriedBuilds) {
                 if ($null -eq $previousJob) {
                     continue
                 }
-                if ($previousJob.Contains('repoTimeline') -and $previousJob.finishTime -eq $job.finishTime) {
+                if ($previousJob.Contains('repoTimeline') -and $null -ne $previousJob.repoTimeline -and
+                    $previousJob.finishTime -eq $job.finishTime) {
                     $job.repoTimeline = $previousJob.repoTimeline
                     if ($previousJob.Contains('resourceUsage')) {
                         $job.resourceUsage = $previousJob.resourceUsage

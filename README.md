@@ -2,7 +2,7 @@
 
 # VMR build-time dashboard
 
-**Build-duration trends and variance investigations for scheduled `dotnet/dotnet` VMR builds.**
+**Build-duration trends and variance investigations for scheduled and explicitly included equivalent `dotnet/dotnet` VMR builds.**
 
 [![Open the live dashboard](https://img.shields.io/badge/Open_live_dashboard-0969DA?style=for-the-badge&logo=githubpages&logoColor=white)](https://viktorhofer.github.io/vmr-telemetry/)
 
@@ -42,7 +42,7 @@ For local use, serve this repository with a static web server and open `index.ht
 
 ## Data source
 
-The dashboard reads the canonical accumulated dataset from [`data.js`](data.js). Its data comes from scheduled `refs/heads/main` builds in the public Azure DevOps [`dotnet-unified-build` pipeline (definition 278)](https://dev.azure.com/dnceng-public/public/_build?definitionId=278&_a=summary).
+The dashboard reads the canonical accumulated dataset from [`data.js`](data.js). Its data comes from scheduled `refs/heads/main` builds in the public Azure DevOps [`dotnet-unified-build` pipeline (definition 278)](https://dev.azure.com/dnceng-public/public/_build?definitionId=278&_a=summary), plus explicitly requested completed `main` builds that use the equivalent job matrix.
 
 Each passing job also records `agentName` and, while the BuildLogs artifact is retained (about four weeks), a `repoTimeline`. The timeline comes from the root orchestration binlog (`artifacts/log/Release/Build.binlog`). It holds the wall-clock `RepoBuild` interval for each repository and the critical path, which follows `RepositoryReference` edges back from the repository that finished last. [`tools/RepoTimeline.cs`](tools/RepoTimeline.cs) extracts it. The collector downloads only that file from the artifact.
 
@@ -94,7 +94,7 @@ node comparison.js --data data.js --selected <buildId|build.json> --baseline <bu
 ## Updating the data
 
 1. Start from the latest repository worktree so the existing `data.js` is present.
-2. Run `.\collect.ps1` incrementally, without `-RefreshAll`. Timelines are attached for new builds and builds from the last 7 days. Use `-BackfillRepoTimelines` once to fill every retained build. Use `-SkipRepoTimelines` to skip binlog and resource-usage downloads. Inner repository binlogs are analyzed for the 3 newest builds; use `-SkipInnerBinlogs` to skip them, or `-BackfillInnerBinlogs` to analyze every retained build (about 12 GB of downloads per build).
+2. Run `.\collect.ps1` incrementally, without `-RefreshAll`. To retain a completed equivalent `main` run outside the scheduled query, pass `-IncludeBuildId <buildId>`; the normal successful-build or 95%-passing failed-build rule still applies. Timelines are attached for new builds and builds from the last 7 days. Use `-BackfillRepoTimelines` once to fill every retained build. Use `-SkipRepoTimelines` to skip binlog and resource-usage downloads. Inner repository binlogs are analyzed for the 3 newest builds; use `-SkipInnerBinlogs` to skip them, or `-BackfillInnerBinlogs` to analyze every retained build (about 12 GB of downloads per build).
 3. Confirm that prior retained build history and investigations remain in `data.js`.
 4. Review the dashboard, then commit and push the data update to this repository.
 

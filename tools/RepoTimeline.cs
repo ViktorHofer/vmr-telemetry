@@ -1,6 +1,3 @@
-#:package MSBuild.StructuredLogger@2.3.71
-#:property PublishAot=false
-
 // Extracts VMR repository build intervals and the dependency-constrained critical path
 // from root orchestration binlogs (artifacts/log/<Configuration>/Build.binlog).
 //
@@ -15,7 +12,7 @@
 // "innerBinlogCandidates"), the insights also attribute those windows to the tasks that ran then and
 // list the most expensive critical-path tasks with the machine's resource use during them.
 //
-// Usage: dotnet run tools/RepoTimeline.cs -- <manifest.json> <output.json>
+// Usage: dotnet run --project tools/RepoTimeline.csproj -- <manifest.json> <output.json>
 // The manifest is a JSON array of { "key": "...", "path": "...", "resourcePath": "...",
 // "innerBinlogs": [{ "repository": "...", "file": "...", "path": "..." }] } entries (resourcePath and
 // innerBinlogs are optional). The output is a JSON object keyed by manifest key containing either a

@@ -207,7 +207,8 @@
       signalsByBuild.set(String(signal.buildId), (signalsByBuild.get(String(signal.buildId)) ?? 0) + 1);
     }
     const latest = builds.at(-1);
-    const buildLabel = (build) => `${formatDate(build.finishTime)} · ${build.buildNumber}`;
+    const buildLabel = (build) =>
+      `${formatDate(build.finishTime)} · ${build.buildNumber}${build.reason && build.reason !== "schedule" ? ` · ${build.reason}` : ""}`;
     document.querySelector("#summary").innerHTML = [
       summaryCard(
         latestWall == null ? "n/a" : `${formatNumber(latestWall)}<small> min</small>`,
@@ -575,7 +576,7 @@
       .map((build) => {
         const option = document.createElement("option");
         option.value = String(build.buildId);
-        option.textContent = `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId} (${counts.get(build)} jobs)`;
+        option.textContent = `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId}${build.reason && build.reason !== "schedule" ? ` · ${build.reason}` : ""} (${counts.get(build)} jobs)`;
         return option;
       }));
     const selected = builds.find((build) => String(build.buildId) === String(preferredResourceBuildId)) ?? null;
@@ -604,7 +605,7 @@
       .map(({ build }) => {
         const option = document.createElement("option");
         option.value = String(build.buildId);
-        option.textContent = `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId}`;
+        option.textContent = `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId}${build.reason && build.reason !== "schedule" ? ` · ${build.reason}` : ""}`;
         return option;
       }));
     resourceBuildSelect.disabled = selectable.length === 0;
@@ -1486,7 +1487,7 @@
     const options = data.builds
       .slice()
       .reverse()
-      .map((build) => [String(build.buildId), `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId}${build.result === "failed" ? " (failed)" : ""}`]);
+      .map((build) => [String(build.buildId), `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId}${build.reason && build.reason !== "schedule" ? ` · ${build.reason}` : ""}${build.result === "failed" ? " (failed)" : ""}`]);
     for (const select of [compareSelected, compareBaseline]) {
       select.replaceChildren(...options.map(([value, label]) => {
         const option = document.createElement("option");
