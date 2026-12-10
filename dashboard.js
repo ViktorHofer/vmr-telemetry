@@ -477,25 +477,6 @@
       </div>`;
     })();
     const deltaClass = latestBand && position !== "within band" ? (delta > 0 ? "up" : "down") : "";
-    const knownEnvironments = series.filter((point) => point.environment).length;
-    const environmentChangeCount = environmentChanges.filter(Boolean).length;
-    const latestEnvironmentChangedFrom = environmentChanges.at(-1);
-    const latestPreviousEnvironment = allSeries[offset + series.length - 2]?.environment;
-    const environmentNote = latest.environment
-      ? `<div class="environment-note${latestEnvironmentChangedFrom ? " environment-changed" : ""}">
-          <span class="badge badge-environment">${latestEnvironmentChangedFrom ? "Machine/image changed" : "Machine/image"}</span>
-          <strong>${escapeHtml(latest.environment.label)}</strong>
-          <span>${latestEnvironmentChangedFrom
-            ? `Previous recorded run: ${escapeHtml(latestEnvironmentChangedFrom.label)}.`
-            : latestPreviousEnvironment
-              ? "Same fingerprint as the previous recorded run."
-              : "No prior recorded fingerprint is available for comparison."}
-            ${environmentChangeCount} visible transition${environmentChangeCount === 1 ? "" : "s"} across ${knownEnvironments} measured run${knownEnvironments === 1 ? "" : "s"} in this range. Dashed chart points mark a changed fingerprint; time deltas may reflect the environment rather than code.</span>
-        </div>`
-      : `<div class="environment-note">
-          <span class="badge badge-environment">Machine/image unavailable</span>
-          <span>This range has no recorded hardware or VM-image fingerprint for the latest run, so environment equivalence cannot be confirmed.</span>
-        </div>`;
     stats.innerHTML = `<div class="trend-kpis">
       <div class="trend-kpi">
         <span>Latest passing run</span>
@@ -518,7 +499,7 @@
         <strong>${series.length}</strong>
         <em>${signalCount ? `<b class="trend-signal">${signalCount} variance signal${signalCount === 1 ? "" : "s"}</b>` : "no variance signals"}</em>
       </div>
-    </div>${environmentNote}`;
+    </div>`;
     enablePointTooltips();
   }
 
