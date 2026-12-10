@@ -1601,11 +1601,6 @@
 
     const pipelineWall = median(recent.map((build) => minutesBetween(build.startTime, build.finishTime)));
     const [topGating, topGatingCount] = [...gatingCounts.entries()].sort((left, right) => right[1] - left[1])[0] ?? ["n/a", 0];
-    document.querySelector("#opportunity-summary").innerHTML = [
-      stat("Median pipeline wall", `${pipelineWall.toFixed(1)} min`),
-      stat("Most frequent last job", `${escapeHtml(topGating)} (${topGatingCount}/${recent.length})`),
-      stat("Jobs with repo timelines", [...runsByJob.values()].filter((runs) => runs.some((job) => job.repoTimeline)).length),
-    ].join("");
 
     const jobRows = [...runsByJob.entries()].map(([jobName, runs]) => {
       const taskRuns = runs.filter((job) => job.tasks?.length);
@@ -1647,6 +1642,23 @@
         gating: gatingCounts.get(jobName) ?? 0,
       };
     });
+    const topGatingRuns = runsByJob.get(topGating) ?? [];
+    const topGatingMonitored = topGatingRuns.filter((job) => job.resourceUsage).length;
+    const topOverhead = [...jobRows].sort((left, right) => right.overheadMedian - left.overheadMedian)[0];
+    const [topOverheadTaskName, topOverheadTaskMinutes] = topOverhead?.topTasks[0] ?? [];
+    document.querySelector("#opportunity-summary").innerHTML = [
+      stat("Median pipeline wall", `${pipelineWall.toFixed(1)} min`),
+      stat("Most frequent last job",
+        `${escapeHtml(topGating)} (${topGatingCount}/${recent.length})${topGatingRuns.length
+          ? ` · resource data ${topGatingMonitored}/${topGatingRuns.length}`
+          : ""}`),
+      stat("Largest non-Build overhead", topOverhead
+        ? `${escapeHtml(topOverhead.jobName)} · ${minutes(topOverhead.overheadMedian)}${topOverheadTaskName
+          ? `; ${escapeHtml(topOverheadTaskName)} ${minutes(topOverheadTaskMinutes)}`
+          : ""}`
+        : "n/a"),
+      stat("Jobs with repo timelines", [...runsByJob.values()].filter((runs) => runs.some((job) => job.repoTimeline)).length),
+    ].join("");
 
     longestJobs.rows = jobRows;
     longestJobs.buildCount = recent.length;
