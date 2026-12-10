@@ -2375,8 +2375,7 @@
   }
 
   function movePointTooltip(event) {
-    chartTooltip.style.left = `${event.clientX}px`;
-    chartTooltip.style.top = `${event.clientY}px`;
+    placeTooltip(chartTooltip, event, 0);
   }
 
   function hidePointTooltip() {
