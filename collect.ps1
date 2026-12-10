@@ -11,24 +11,39 @@ param(
     # Analyze critical-path repository binlogs for every build that gets repository timelines in this
     # run, not just the most recent builds.
     [switch]$BackfillInnerBinlogs,
-    # Include completed main-branch builds outside the scheduled query, such as a manually queued
-    # run that used the same job matrix. The normal success or 95%-passing eligibility rule applies.
+    # Include completed builds of the configured branch outside the query for the configured reason,
+    # such as a manually queued run that used the same job matrix. The normal success or 95%-passing
+    # eligibility rule applies.
     [int[]]$IncludeBuildId,
-    # Comparison mode: extract this build (any definition 278 build, including PR validation and
-    # manual runs) and compare it with a baseline instead of updating data.js.
+    # Comparison mode: extract this build (any build of the pipeline definition, including PR
+    # validation and manual runs) and compare it with a baseline instead of updating the data store.
     [int]$BuildId,
-    # The comparison baseline. Defaults to the latest scheduled main build in data.js.
+    # The comparison baseline. Defaults to the latest collected build that did not fail.
     [int]$BaselineBuildId,
-    # Where comparison mode writes its markdown and JSON reports.
-    [string]$OutputDirectory = (Join-Path $PSScriptRoot 'comparisons')
+    # Where comparison mode writes its markdown and JSON reports. Defaults to a comparisons directory
+    # next to the pipelines file.
+    [string]$OutputDirectory,
+    # The pipeline registry. A private repository that includes this one as a submodule passes its own.
+    [string]$PipelinesFile = (Join-Path $PSScriptRoot 'pipelines.json'),
+    # The pipeline id in the registry. Defaults to the registry's defaultPipeline.
+    [string]$Pipeline
 )
 
 $ErrorActionPreference = 'Stop'
 
-$dataPath = Join-Path $PSScriptRoot 'data.js'
-$apiRoot = 'https://dev.azure.com/dnceng-public/public/_apis'
-$definitionId = 278
-$branch = 'refs/heads/main'
+Import-Module (Join-Path $PSScriptRoot 'tools/TelemetryStore.psm1') -Force
+$pipelineConfig = Get-TelemetryPipeline -PipelinesFile $PipelinesFile -Id $Pipeline
+if (-not $PSBoundParameters.ContainsKey('OutputDirectory')) {
+    $OutputDirectory = Join-Path $pipelineConfig.baseDirectory 'comparisons'
+}
+Assert-TelemetryPipelineLocation -Pipeline $pipelineConfig -PublicRoot $PSScriptRoot -OutputPaths @($OutputDirectory)
+
+$dataDirectory = $pipelineConfig.dataDirectory
+$apiRoot = "https://dev.azure.com/$([Uri]::EscapeDataString($pipelineConfig.organization))/$([Uri]::EscapeDataString($pipelineConfig.project))/_apis"
+$definitionId = $pipelineConfig.definitionId
+$definitionName = $pipelineConfig.definitionName
+$branch = $pipelineConfig.branch
+$buildReason = $pipelineConfig.reason
 # Jobs absent from this many consecutive fully succeeded builds are pruned with their history.
 $retiredJobWindow = 7
 # The most recent builds whose critical-path repository binlogs are analyzed by default. Older
@@ -68,32 +83,13 @@ function ConvertTo-IsoTime($Value) {
 }
 
 function Read-ExistingData {
-    if (-not (Test-Path $dataPath)) {
+    $data = Read-TelemetryStore -DataDirectory $dataDirectory
+    if ($null -eq $data) {
         return @{
             builds = @()
             signals = @()
             investigations = @()
         }
-    }
-
-    $content = Get-Content -Raw $dataPath
-    $match = [regex]::Match(
-        $content,
-        '^\s*globalThis\.vmrBuildTimeData\s*=\s*(?<json>\{.*\})\s*;\s*$',
-        [Text.RegularExpressions.RegexOptions]::Singleline)
-    if (-not $match.Success) {
-        throw "Unable to parse $dataPath. Expected a globalThis.vmrBuildTimeData JSON assignment."
-    }
-
-    $data = $match.Groups['json'].Value | ConvertFrom-Json -AsHashtable -DateKind String
-    if (-not $data.ContainsKey('builds')) {
-        $data.builds = @()
-    }
-    if (-not $data.ContainsKey('signals')) {
-        $data.signals = @()
-    }
-    if (-not $data.ContainsKey('investigations')) {
-        $data.investigations = @()
     }
 
     foreach ($build in @($data.builds)) {
@@ -905,7 +901,7 @@ function Get-ComparisonBuild([int]$Id, [hashtable]$ExistingById) {
 
     $build = Invoke-RestMethod -Uri "$apiRoot/build/builds/${Id}?api-version=7.1"
     if ([int]$build.definition.id -ne $definitionId) {
-        throw "Build $Id belongs to definition $($build.definition.id), not dotnet-unified-build ($definitionId)."
+        throw "Build $Id belongs to definition $($build.definition.id), not $definitionName ($definitionId)."
     }
     if ($build.status -ne 'completed') {
         throw "Build $Id has not completed yet (status: $($build.status))."
@@ -937,14 +933,14 @@ function Invoke-BuildComparison($Data, [hashtable]$ExistingById) {
     $selected = Get-ComparisonBuild $BuildId $ExistingById
     $baselineId = $BaselineBuildId
     if (-not $baselineId) {
-        # The latest scheduled build that did not fail and finished before the compared one, or
-        # simply the latest such build for a build that is not in data.js.
+        # The latest collected build that did not fail and finished before the compared one, or
+        # simply the latest such build for a build that has not been collected.
         $baselineBuild = @($Data.builds |
             Where-Object { [int]$_.buildId -ne $BuildId -and $_.result -ne 'failed' -and ($_.finishTime -le $selected.finishTime -or -not $ExistingById.ContainsKey([string]$BuildId)) } |
             Sort-Object { $_.finishTime } -Descending |
             Select-Object -First 1)
         if ($baselineBuild.Count -eq 0) {
-            throw 'No baseline build found in data.js; pass -BaselineBuildId.'
+            throw "No baseline build found in $dataDirectory; pass -BaselineBuildId."
         }
         $baselineId = [int]$baselineBuild[0].buildId
     }
@@ -957,7 +953,7 @@ function Invoke-BuildComparison($Data, [hashtable]$ExistingById) {
     $baseline | ConvertTo-Json -Depth 100 | Set-Content -Path $baselinePath -Encoding utf8
     $markdownPath = Join-Path $OutputDirectory "comparison-$BuildId-vs-$baselineId.md"
     $jsonPath = Join-Path $OutputDirectory "comparison-$BuildId-vs-$baselineId.json"
-    & node (Join-Path $PSScriptRoot 'comparison.js') --data $dataPath --selected $selectedPath --baseline $baselinePath --markdown $markdownPath --json $jsonPath
+    & node (Join-Path $PSScriptRoot 'comparison.js') --data $dataDirectory --selected $selectedPath --baseline $baselinePath --markdown $markdownPath --json $jsonPath
     if ($LASTEXITCODE -ne 0) {
         throw "comparison.js failed with exit code $LASTEXITCODE."
     }
@@ -977,7 +973,7 @@ if ($BuildId) {
     return
 }
 
-$buildsUrl = "$apiRoot/build/builds?definitions=$definitionId&branchName=$([Uri]::EscapeDataString($branch))&statusFilter=completed&reasonFilter=schedule&queryOrder=finishTimeDescending&%24top=500&api-version=7.1"
+$buildsUrl = "$apiRoot/build/builds?definitions=$definitionId&branchName=$([Uri]::EscapeDataString($branch))&statusFilter=completed&reasonFilter=$([Uri]::EscapeDataString($buildReason))&queryOrder=finishTimeDescending&%24top=500&api-version=7.1"
 if (-not $RefreshAll -and $data.builds.Count -gt 0) {
     $latestFinishTime = @($data.builds | Sort-Object { $_.finishTime } -Descending | Select-Object -First 1).finishTime
     $buildsUrl += "&minTime=$([Uri]::EscapeDataString($latestFinishTime))"
@@ -985,7 +981,7 @@ if (-not $RefreshAll -and $data.builds.Count -gt 0) {
 
 $response = Invoke-RestMethod -Uri $buildsUrl
 $queriedBuilds = @($response.value | Where-Object {
-    $_.reason -eq 'schedule' -and
+    $_.reason -eq $buildReason -and
     $_.sourceBranch -eq $branch -and
     $_.status -eq 'completed'
 })
@@ -993,7 +989,7 @@ $includedBuildIds = @{}
 foreach ($id in @($IncludeBuildId)) {
     $build = Invoke-RestMethod -Uri "$apiRoot/build/builds/${id}?api-version=7.1"
     if ([int]$build.definition.id -ne $definitionId) {
-        throw "Build $id belongs to definition $($build.definition.id), not dotnet-unified-build ($definitionId)."
+        throw "Build $id belongs to definition $($build.definition.id), not $definitionName ($definitionId)."
     }
     if ($build.sourceBranch -ne $branch) {
         throw "Build $id ran on $($build.sourceBranch), not $branch."
@@ -1104,23 +1100,15 @@ if (-not $SkipRepoTimelines) {
     Add-RepoTimelines $mergedBuilds $timelineBuildIds $innerBuildIds
 }
 
-$output = [ordered]@{
-    generatedAt = [DateTimeOffset]::UtcNow.ToString('o')
-    pipeline = [ordered]@{
-        organization = 'dnceng-public'
-        project = 'public'
-        definitionId = $definitionId
-        definitionName = 'dotnet-unified-build'
-        branch = $branch
-        reason = 'schedule'
-    }
-    builds = $mergedBuilds
-    signals = Get-VarianceSignals $mergedBuilds
-    investigations = $investigations
+$signals = @(Get-VarianceSignals $mergedBuilds)
+$pipelineInfo = [ordered]@{
+    organization = $pipelineConfig.organization
+    project = $pipelineConfig.project
+    definitionId = $definitionId
+    definitionName = $definitionName
+    branch = $branch
+    reason = $buildReason
 }
+$result = Write-TelemetryStore -DataDirectory $dataDirectory -Pipeline $pipelineInfo -Builds @($mergedBuilds) -Signals $signals -Investigations @($investigations)
 
-$json = $output | ConvertTo-Json -Depth 100
-$content = "globalThis.vmrBuildTimeData = $json;`n"
-[IO.File]::WriteAllText($dataPath, $content, [Text.UTF8Encoding]::new($false))
-
-Write-Host "Wrote $($mergedBuilds.Count) builds, $($output.signals.Count) signals, and $($output.investigations.Count) investigations to $dataPath"
+Write-Host "Stored $($mergedBuilds.Count) builds, $($signals.Count) signals, and $($investigations.Count) investigations in $dataDirectory ($($result.ChangedFiles.Count) files written, $($result.RemovedFiles.Count) removed)"

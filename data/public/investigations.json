@@ -1,0 +1,1503 @@
+[
+  {
+    "buildId": 1610222,
+    "jobName": "Windows_Pgo_x64",
+    "baselineBuildId": 1602024,
+    "summary": "Job wall time increased 13.916 minutes versus the preceding-run median; the Build task increased 14.004 minutes. The root orchestration critical path from arcade through runtime, efcore, aspnetcore, and sdk accounts for 13.901 minutes of added RepoBuild wall time.",
+    "causeSummary": "Unresolved: the root binlogs locate the completion delay on the critical path, led by runtime (+6.421 minutes), aspnetcore (+4.059), and sdk (+2.184), but do not distinguish intrinsic repository work from machine or cross-repository resource contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 105.14,
+      "baselineBuildMinutes": 91.136,
+      "impactMinutes": 14.004,
+      "otherTaskImpactMinutes": -0.088
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 1.034,
+        "baselineMinutes": 0.833,
+        "impactMinutes": 0.201
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 1.637,
+        "baselineMinutes": 1.633,
+        "impactMinutes": 0.004
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 71.203,
+        "baselineMinutes": 64.782,
+        "impactMinutes": 6.421
+      },
+      {
+        "repository": "efcore",
+        "selectedMinutes": 3.778,
+        "baselineMinutes": 2.345,
+        "impactMinutes": 1.433
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 17.461,
+        "baselineMinutes": 13.402,
+        "impactMinutes": 4.059
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 8.661,
+        "baselineMinutes": 6.477,
+        "impactMinutes": 2.184
+      }
+    ]
+  },
+  {
+    "buildId": 1611787,
+    "jobName": "SB_Ubuntu2404Arm64_Offline_MsftSdk_arm64",
+    "baselineBuildId": 1592130,
+    "summary": "Job wall time increased 13.004 minutes and the Build task increased 12.347 minutes. The dependency-constrained path from source-build-assets through runtime, the compiler/tooling repositories, aspnetcore, and sdk accounts for 11.876 minutes of added RepoBuild wall time.",
+    "causeSummary": "Unresolved: runtime (+6.084 minutes) and sdk (+3.011) are the main critical-path delay locations, but the root binlogs alone cannot prove repo-local causality on this shared, parallel build agent.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 122.615,
+      "baselineBuildMinutes": 110.268,
+      "impactMinutes": 12.347,
+      "otherTaskImpactMinutes": 0.657
+    },
+    "criticalPath": [
+      {
+        "repository": "source-build-assets",
+        "selectedMinutes": 7.837,
+        "baselineMinutes": 6.923,
+        "impactMinutes": 0.914
+      },
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.614,
+        "baselineMinutes": 0.558,
+        "impactMinutes": 0.056
+      },
+      {
+        "repository": "cecil",
+        "selectedMinutes": 0.641,
+        "baselineMinutes": 0.684,
+        "impactMinutes": -0.043
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 73.599,
+        "baselineMinutes": 67.515,
+        "impactMinutes": 6.084
+      },
+      {
+        "repository": "roslyn",
+        "selectedMinutes": 6.486,
+        "baselineMinutes": 5.852,
+        "impactMinutes": 0.634
+      },
+      {
+        "repository": "msbuild",
+        "selectedMinutes": 1.792,
+        "baselineMinutes": 1.575,
+        "impactMinutes": 0.217
+      },
+      {
+        "repository": "nuget-client",
+        "selectedMinutes": 1.557,
+        "baselineMinutes": 1.398,
+        "impactMinutes": 0.159
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 8.026,
+        "baselineMinutes": 7.182,
+        "impactMinutes": 0.844
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 18.178,
+        "baselineMinutes": 15.167,
+        "impactMinutes": 3.011
+      }
+    ]
+  },
+  {
+    "buildId": 1624484,
+    "jobName": "Windows_Workloads_x64_BuildPass2",
+    "baselineBuildId": 1602024,
+    "summary": "Job wall time increased 10.008 minutes and the Build task increased 10.429 minutes. The root orchestration contains one critical RepoBuild, sdk, whose wall-clock span increased 10.302 minutes.",
+    "causeSummary": "Unresolved: sdk is the isolated completion-delay location, but the root binlog does not establish whether additional sdk work or build-agent resource variability caused the longer span.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 37.678,
+      "baselineBuildMinutes": 27.249,
+      "impactMinutes": 10.429,
+      "otherTaskImpactMinutes": -0.421
+    },
+    "criticalPath": [
+      {
+        "repository": "sdk",
+        "selectedMinutes": 36.759,
+        "baselineMinutes": 26.457,
+        "impactMinutes": 10.302
+      }
+    ]
+  },
+  {
+    "buildId": 1639049,
+    "jobName": "SB_Ubuntu2404_Offline_MsftSdk_x64",
+    "baselineBuildId": 1637800,
+    "summary": "Job wall time increased 5.313 minutes and the Build task increased 5.150 minutes. The dependency-constrained path from source-build-assets through runtime, the compiler/tooling repositories, aspnetcore, and sdk added 4.680 minutes, led by runtime (+2.604) and sdk (+1.111).",
+    "causeSummary": "Unresolved: the root binlogs locate the delay across runtime and sdk on the critical path, but do not prove repo-local additional work rather than shared-agent or cross-repository resource contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 49.756,
+      "baselineBuildMinutes": 44.606,
+      "impactMinutes": 5.15,
+      "otherTaskImpactMinutes": 0.163
+    },
+    "criticalPath": [
+      {
+        "repository": "source-build-assets",
+        "selectedMinutes": 2.909,
+        "baselineMinutes": 2.611,
+        "impactMinutes": 0.298
+      },
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.196,
+        "baselineMinutes": 0.16,
+        "impactMinutes": 0.036
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.335,
+        "baselineMinutes": 0.316,
+        "impactMinutes": 0.019
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 29.42,
+        "baselineMinutes": 26.816,
+        "impactMinutes": 2.604
+      },
+      {
+        "repository": "roslyn",
+        "selectedMinutes": 1.885,
+        "baselineMinutes": 1.714,
+        "impactMinutes": 0.171
+      },
+      {
+        "repository": "msbuild",
+        "selectedMinutes": 0.508,
+        "baselineMinutes": 0.458,
+        "impactMinutes": 0.05
+      },
+      {
+        "repository": "nuget-client",
+        "selectedMinutes": 0.61,
+        "baselineMinutes": 0.566,
+        "impactMinutes": 0.044
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 3.282,
+        "baselineMinutes": 2.935,
+        "impactMinutes": 0.347
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 8.54,
+        "baselineMinutes": 7.429,
+        "impactMinutes": 1.111
+      }
+    ]
+  },
+  {
+    "buildId": 1643157,
+    "jobName": "iOS_Shortstack_arm64",
+    "baselineBuildId": 1631038,
+    "summary": "Job wall time increased 65.643 minutes; the Build task increased 63.403 minutes, with simulator-runtime cleanup (+1.378) secondary. The critical path from arcade through command-line-api to runtime added 63.476 minutes, with runtime blocking completion for 64.246 additional minutes while earlier path stages were slightly faster.",
+    "causeSummary": "Unresolved: runtime is the completion-delay location, but Mac-pool variability is substantial and there is no inner-runtime evidence or resource telemetry separating intrinsic runtime work from machine or cross-repository contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 138.473,
+      "baselineBuildMinutes": 75.07,
+      "impactMinutes": 63.403,
+      "otherTaskImpactMinutes": 2.24
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 2.245,
+        "baselineMinutes": 2.874,
+        "impactMinutes": -0.629
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.743,
+        "baselineMinutes": 0.884,
+        "impactMinutes": -0.141
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 133.05,
+        "baselineMinutes": 68.804,
+        "impactMinutes": 64.246
+      }
+    ]
+  },
+  {
+    "buildId": 1644936,
+    "jobName": "Ubuntu2404_Ubuntu_BuildTests_x64",
+    "baselineBuildId": 1630651,
+    "summary": "Job wall time increased 11.820 minutes. The Build task contributed 8.629 minutes and Run Tests contributed 3.392 minutes. The dependency-constrained Build path from arcade through runtime, efcore, aspnetcore, and sdk added 8.615 minutes, led by runtime (+5.719).",
+    "causeSummary": "Unresolved: tests independently explain part of the job regression, while the root binlogs locate the Build delay on the runtime-to-sdk critical path without proving which repository, machine pressure, or cross-repository contention caused it.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 84.889,
+      "baselineBuildMinutes": 76.26,
+      "impactMinutes": 8.629,
+      "otherTaskImpactMinutes": 3.191
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 1.342,
+        "baselineMinutes": 1.162,
+        "impactMinutes": 0.18
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.883,
+        "baselineMinutes": 0.811,
+        "impactMinutes": 0.072
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 64.713,
+        "baselineMinutes": 58.994,
+        "impactMinutes": 5.719
+      },
+      {
+        "repository": "efcore",
+        "selectedMinutes": 2.229,
+        "baselineMinutes": 1.814,
+        "impactMinutes": 0.415
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 7.725,
+        "baselineMinutes": 6.492,
+        "impactMinutes": 1.233
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 7.167,
+        "baselineMinutes": 6.171,
+        "impactMinutes": 0.996
+      }
+    ]
+  },
+  {
+    "buildId": 1646415,
+    "jobName": "Windows_Pgo_x64",
+    "baselineBuildId": 1627590,
+    "summary": "Job wall time increased 19.401 minutes and the Build task increased 19.566 minutes. The dependency-constrained path from arcade through runtime, efcore, aspnetcore, and sdk added 19.628 minutes, led by runtime (+12.960), sdk (+2.949), and aspnetcore (+2.920).",
+    "causeSummary": "Unresolved: the root binlogs identify the completion-delay locations on the critical path, but provide no repo-intrinsic work or resource evidence that assigns causal ownership instead of shared-agent contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 103.257,
+      "baselineBuildMinutes": 83.691,
+      "impactMinutes": 19.566,
+      "otherTaskImpactMinutes": -0.165
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.887,
+        "baselineMinutes": 0.709,
+        "impactMinutes": 0.178
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.719,
+        "baselineMinutes": 0.558,
+        "impactMinutes": 0.161
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 71.111,
+        "baselineMinutes": 58.151,
+        "impactMinutes": 12.96
+      },
+      {
+        "repository": "efcore",
+        "selectedMinutes": 2.681,
+        "baselineMinutes": 2.221,
+        "impactMinutes": 0.46
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 17.053,
+        "baselineMinutes": 14.133,
+        "impactMinutes": 2.92
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 9.893,
+        "baselineMinutes": 6.944,
+        "impactMinutes": 2.949
+      }
+    ]
+  },
+  {
+    "buildId": 1650331,
+    "jobName": "Windows_arm64",
+    "baselineBuildId": 1624484,
+    "summary": "Job wall time increased 15.477 minutes and the Build task increased 15.063 minutes. The dependency-constrained path from arcade through runtime, efcore, aspnetcore, and sdk added 15.132 minutes, led by runtime (+7.102), sdk (+4.103), and aspnetcore (+3.667).",
+    "causeSummary": "Unresolved: runtime, aspnetcore, and sdk are where critical-path completion was delayed, but the root binlogs alone cannot distinguish repository-local work from machine or cross-repository resource contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 125.898,
+      "baselineBuildMinutes": 110.835,
+      "impactMinutes": 15.063,
+      "otherTaskImpactMinutes": 0.414
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.883,
+        "baselineMinutes": 0.845,
+        "impactMinutes": 0.038
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 1.259,
+        "baselineMinutes": 1.696,
+        "impactMinutes": -0.437
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 86.243,
+        "baselineMinutes": 79.141,
+        "impactMinutes": 7.102
+      },
+      {
+        "repository": "efcore",
+        "selectedMinutes": 2.983,
+        "baselineMinutes": 2.324,
+        "impactMinutes": 0.659
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 17.521,
+        "baselineMinutes": 13.854,
+        "impactMinutes": 3.667
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 15.806,
+        "baselineMinutes": 11.703,
+        "impactMinutes": 4.103
+      }
+    ]
+  },
+  {
+    "buildId": 1652132,
+    "jobName": "Linux_Alpine_arm",
+    "baselineBuildId": 1637800,
+    "summary": "Job wall time increased 9.493 minutes and the Build task increased 9.591 minutes; container initialization added 0.328 minutes but was secondary. The dependency-constrained path from arcade through runtime, efcore, aspnetcore, and sdk added 9.532 minutes, led by runtime (+5.916).",
+    "causeSummary": "Unresolved: the root binlogs locate the completion delay mainly in runtime, with smaller aspnetcore and sdk increases, but do not establish repo-local causality over shared-agent contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 72.119,
+      "baselineBuildMinutes": 62.528,
+      "impactMinutes": 9.591,
+      "otherTaskImpactMinutes": -0.098
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.716,
+        "baselineMinutes": 0.614,
+        "impactMinutes": 0.102
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.694,
+        "baselineMinutes": 0.659,
+        "impactMinutes": 0.035
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 44.038,
+        "baselineMinutes": 38.122,
+        "impactMinutes": 5.916
+      },
+      {
+        "repository": "efcore",
+        "selectedMinutes": 1.242,
+        "baselineMinutes": 1.095,
+        "impactMinutes": 0.147
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 11.799,
+        "baselineMinutes": 10.047,
+        "impactMinutes": 1.752
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 12.953,
+        "baselineMinutes": 11.373,
+        "impactMinutes": 1.58
+      }
+    ]
+  },
+  {
+    "buildId": 1652132,
+    "jobName": "Windows_Workloads_x64_BuildPass2",
+    "baselineBuildId": 1637800,
+    "summary": "Job wall time increased 15.553 minutes and the Build task increased 14.662 minutes; checkout and artifact downloads were secondary. The root orchestration has one critical RepoBuild, sdk, whose span increased 15.847 minutes, partly offset by other work inside the Build task.",
+    "causeSummary": "Unresolved: sdk is the isolated completion-delay location, but the root binlog does not prove whether additional sdk work or build-agent resource variability caused the longer span.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 43.318,
+      "baselineBuildMinutes": 28.655,
+      "impactMinutes": 14.662,
+      "otherTaskImpactMinutes": 0.891
+    },
+    "criticalPath": [
+      {
+        "repository": "sdk",
+        "selectedMinutes": 42.654,
+        "baselineMinutes": 26.807,
+        "impactMinutes": 15.847
+      }
+    ]
+  },
+  {
+    "buildId": 1653814,
+    "jobName": "Android_Shortstack_arm64",
+    "baselineBuildId": 1644936,
+    "summary": "Job wall time increased 6.900 minutes and the Build task increased 6.343 minutes; container initialization added 0.327 minutes. The critical path from arcade through command-line-api to runtime added 6.526 minutes, dominated by runtime (+6.382).",
+    "causeSummary": "Unresolved: runtime is the completion-delay location, but the root binlogs contain no inner-runtime or resource evidence that separates intrinsic repository work from machine or cross-repository contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 37.087,
+      "baselineBuildMinutes": 30.745,
+      "impactMinutes": 6.343,
+      "otherTaskImpactMinutes": 0.557
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 1.098,
+        "baselineMinutes": 0.989,
+        "impactMinutes": 0.109
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.38,
+        "baselineMinutes": 0.345,
+        "impactMinutes": 0.035
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 34.93,
+        "baselineMinutes": 28.548,
+        "impactMinutes": 6.382
+      }
+    ]
+  },
+  {
+    "buildId": 1655528,
+    "jobName": "SB_CentOSStream10_Online_MsftSdk_x64",
+    "baselineBuildId": 1652132,
+    "summary": "Job wall time increased 9.240 minutes. The Build task contributed 7.323 minutes and Prep the Build contributed 1.515 minutes. The dependency-constrained path from source-build-assets through runtime, the compiler/tooling repositories, aspnetcore, and sdk added 7.100 minutes, led by runtime (+3.389) and sdk (+1.332).",
+    "causeSummary": "Unresolved: setup independently explains part of the regression, while the root binlogs locate the Build delay across the critical path without proving repo-local ownership rather than shared-agent contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 47.75,
+      "baselineBuildMinutes": 40.427,
+      "impactMinutes": 7.323,
+      "otherTaskImpactMinutes": 1.917
+    },
+    "criticalPath": [
+      {
+        "repository": "source-build-assets",
+        "selectedMinutes": 3.447,
+        "baselineMinutes": 2.561,
+        "impactMinutes": 0.886
+      },
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.25,
+        "baselineMinutes": 0.169,
+        "impactMinutes": 0.081
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.313,
+        "baselineMinutes": 0.294,
+        "impactMinutes": 0.019
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 26.895,
+        "baselineMinutes": 23.506,
+        "impactMinutes": 3.389
+      },
+      {
+        "repository": "roslyn",
+        "selectedMinutes": 2.108,
+        "baselineMinutes": 1.695,
+        "impactMinutes": 0.413
+      },
+      {
+        "repository": "msbuild",
+        "selectedMinutes": 0.624,
+        "baselineMinutes": 0.487,
+        "impactMinutes": 0.137
+      },
+      {
+        "repository": "nuget-client",
+        "selectedMinutes": 0.724,
+        "baselineMinutes": 0.557,
+        "impactMinutes": 0.167
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 3.468,
+        "baselineMinutes": 2.792,
+        "impactMinutes": 0.676
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 8.462,
+        "baselineMinutes": 7.13,
+        "impactMinutes": 1.332
+      }
+    ]
+  },
+  {
+    "buildId": 1655528,
+    "jobName": "Windows_Pgo_arm64",
+    "baselineBuildId": 1633039,
+    "summary": "Job wall time increased 14.341 minutes and the Build task increased 14.066 minutes. The dependency-constrained path from arcade through runtime, efcore, aspnetcore, and sdk added 13.507 minutes, led by runtime (+8.866), aspnetcore (+2.027), sdk (+1.273), and efcore (+1.183).",
+    "causeSummary": "Unresolved: the critical-path spans show where completion was blocked, but the root binlogs provide no intrinsic-work or resource evidence that assigns the slowdown to a repository rather than machine or cross-repository contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 102.309,
+      "baselineBuildMinutes": 88.243,
+      "impactMinutes": 14.066,
+      "otherTaskImpactMinutes": 0.275
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.821,
+        "baselineMinutes": 0.613,
+        "impactMinutes": 0.208
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.746,
+        "baselineMinutes": 0.796,
+        "impactMinutes": -0.05
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 71.401,
+        "baselineMinutes": 62.535,
+        "impactMinutes": 8.866
+      },
+      {
+        "repository": "efcore",
+        "selectedMinutes": 3.128,
+        "baselineMinutes": 1.945,
+        "impactMinutes": 1.183
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 15.973,
+        "baselineMinutes": 13.946,
+        "impactMinutes": 2.027
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 9.264,
+        "baselineMinutes": 7.991,
+        "impactMinutes": 1.273
+      }
+    ]
+  },
+  {
+    "buildId": 1665288,
+    "jobName": "Ubuntu2404_Ubuntu_BuildTests_x64",
+    "baselineBuildId": 1655528,
+    "summary": "Job wall time increased 9.589 minutes. The Build task contributed 7.359 minutes, Run Tests contributed 2.866 minutes, and checkout contributed 0.514 minutes. The dependency-constrained path from arcade through runtime, efcore, aspnetcore, and sdk added 7.920 minutes, led by runtime (+5.888).",
+    "causeSummary": "Unresolved: the root binlogs locate most of the completion delay in the runtime span, with smaller increases in aspnetcore and sdk, but provide no inner-repository or resource evidence that separates intrinsic work from machine or cross-repository contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 81.541,
+      "baselineBuildMinutes": 74.182,
+      "impactMinutes": 7.359,
+      "otherTaskImpactMinutes": 2.23
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 1.222,
+        "baselineMinutes": 1.029,
+        "impactMinutes": 0.193
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.889,
+        "baselineMinutes": 1.025,
+        "impactMinutes": -0.136
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 62.655,
+        "baselineMinutes": 56.767,
+        "impactMinutes": 5.888
+      },
+      {
+        "repository": "efcore",
+        "selectedMinutes": 2.133,
+        "baselineMinutes": 1.779,
+        "impactMinutes": 0.354
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 7.068,
+        "baselineMinutes": 6.303,
+        "impactMinutes": 0.765
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 6.854,
+        "baselineMinutes": 5.998,
+        "impactMinutes": 0.856
+      }
+    ]
+  },
+  {
+    "buildId": 1668936,
+    "jobName": "SB_CentOSStream10_Offline_PreviousSourceBuiltSdk_x64",
+    "baselineBuildId": 1661207,
+    "summary": "Job wall time increased 6.696 minutes and the Build task contributed 6.453 minutes. The dependency-constrained path from source-build-assets through the compiler/tooling repositories, runtime, aspnetcore, and sdk added 5.540 minutes, led by runtime (+3.129) and source-build-assets (+1.320).",
+    "causeSummary": "Unresolved: the root binlogs locate the completion delay on the critical path, but multiple repositories changed and there is no inner-repository or resource evidence that separates intrinsic work from shared-agent or cross-repository contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 49.442,
+      "baselineBuildMinutes": 42.989,
+      "impactMinutes": 6.453,
+      "otherTaskImpactMinutes": 0.243
+    },
+    "criticalPath": [
+      {
+        "repository": "source-build-assets",
+        "selectedMinutes": 4.317,
+        "baselineMinutes": 2.997,
+        "impactMinutes": 1.32
+      },
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.171,
+        "baselineMinutes": 0.141,
+        "impactMinutes": 0.03
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.282,
+        "baselineMinutes": 0.291,
+        "impactMinutes": -0.009
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 25.871,
+        "baselineMinutes": 22.743,
+        "impactMinutes": 3.129
+      },
+      {
+        "repository": "roslyn",
+        "selectedMinutes": 1.899,
+        "baselineMinutes": 1.594,
+        "impactMinutes": 0.305
+      },
+      {
+        "repository": "msbuild",
+        "selectedMinutes": 0.458,
+        "baselineMinutes": 0.429,
+        "impactMinutes": 0.029
+      },
+      {
+        "repository": "nuget-client",
+        "selectedMinutes": 0.537,
+        "baselineMinutes": 0.513,
+        "impactMinutes": 0.024
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 2.458,
+        "baselineMinutes": 2.118,
+        "impactMinutes": 0.34
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 4.706,
+        "baselineMinutes": 4.334,
+        "impactMinutes": 0.373
+      }
+    ]
+  },
+  {
+    "buildId": 1668936,
+    "jobName": "SB_CentOSStream10_Online_PreviousSourceBuiltSdk_x64",
+    "baselineBuildId": 1661207,
+    "summary": "Job wall time increased 7.449 minutes. The Build task contributed 6.564 minutes and downloading the previous source-built SDK contributed 0.743 minutes. The dependency-constrained path from source-build-assets through the compiler/tooling repositories, runtime, aspnetcore, and sdk added 7.187 minutes, led by runtime (+3.084), source-build-assets (+1.682), and sdk (+1.178).",
+    "causeSummary": "Unresolved: the root binlogs locate the completion delay across the critical path, but multiple repositories changed and there is no inner-repository or resource evidence that assigns the slowdown to repo-local work rather than shared-agent or cross-repository contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 46.467,
+      "baselineBuildMinutes": 39.903,
+      "impactMinutes": 6.564,
+      "otherTaskImpactMinutes": 0.885
+    },
+    "criticalPath": [
+      {
+        "repository": "source-build-assets",
+        "selectedMinutes": 4.576,
+        "baselineMinutes": 2.893,
+        "impactMinutes": 1.682
+      },
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.222,
+        "baselineMinutes": 0.173,
+        "impactMinutes": 0.049
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.313,
+        "baselineMinutes": 0.293,
+        "impactMinutes": 0.02
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 26.383,
+        "baselineMinutes": 23.298,
+        "impactMinutes": 3.084
+      },
+      {
+        "repository": "roslyn",
+        "selectedMinutes": 2.152,
+        "baselineMinutes": 1.692,
+        "impactMinutes": 0.46
+      },
+      {
+        "repository": "msbuild",
+        "selectedMinutes": 0.526,
+        "baselineMinutes": 0.449,
+        "impactMinutes": 0.078
+      },
+      {
+        "repository": "nuget-client",
+        "selectedMinutes": 0.61,
+        "baselineMinutes": 0.543,
+        "impactMinutes": 0.067
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 2.843,
+        "baselineMinutes": 2.274,
+        "impactMinutes": 0.569
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 7.489,
+        "baselineMinutes": 6.311,
+        "impactMinutes": 1.178
+      }
+    ]
+  },
+  {
+    "buildId": 1669823,
+    "jobName": "Linux_Pgo_arm64",
+    "baselineBuildId": 1639801,
+    "summary": "Job wall time increased 11.614 minutes and the Build task contributed 11.922 minutes; all other tasks were net 0.308 minutes faster. The dependency-constrained path from arcade through command-line-api, runtime, efcore, aspnetcore, and sdk added 11.816 minutes, led by runtime (+8.184), sdk (+1.721), and aspnetcore (+1.397).",
+    "causeSummary": "Unresolved: the root binlogs locate the completion delay on the critical path and the inner runtime binlog was 3.683 minutes longer than recent baseline build 1665288, but it executed the same 669 projects. Without a demonstrated work-count change or resource telemetry, the evidence does not distinguish repo-local work from shared-agent or cross-repository contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 89.424,
+      "baselineBuildMinutes": 77.502,
+      "impactMinutes": 11.922,
+      "otherTaskImpactMinutes": -0.308
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.759,
+        "baselineMinutes": 0.615,
+        "impactMinutes": 0.144
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.756,
+        "baselineMinutes": 0.627,
+        "impactMinutes": 0.129
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 58.818,
+        "baselineMinutes": 50.634,
+        "impactMinutes": 8.184
+      },
+      {
+        "repository": "efcore",
+        "selectedMinutes": 1.375,
+        "baselineMinutes": 1.134,
+        "impactMinutes": 0.241
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 12.026,
+        "baselineMinutes": 10.63,
+        "impactMinutes": 1.397
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 15.04,
+        "baselineMinutes": 13.319,
+        "impactMinutes": 1.721
+      }
+    ]
+  },
+  {
+    "buildId": 1679081,
+    "jobName": "Linux_Alpine_arm64",
+    "baselineBuildId": 1657377,
+    "summary": "Job wall time increased 20.007 minutes versus the preceding 28-run median; the Build task increased 19.401 minutes. The dependency-constrained path from arcade through command-line-api, runtime, efcore, aspnetcore, and sdk added 18.873 minutes of RepoBuild wall time, led by runtime (+13.197 minutes).",
+    "causeSummary": "Unresolved: the root binlogs locate the completion delay mainly in runtime, with smaller aspnetcore and sdk increases, but provide no inner-repository work or resource evidence that distinguishes repo-local work from shared-agent or cross-repository contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 97.145,
+      "baselineBuildMinutes": 77.744,
+      "impactMinutes": 19.401,
+      "otherTaskImpactMinutes": 0.606
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.8,
+        "baselineMinutes": 0.616,
+        "impactMinutes": 0.184
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.952,
+        "baselineMinutes": 0.66,
+        "impactMinutes": 0.292
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 65.835,
+        "baselineMinutes": 52.637,
+        "impactMinutes": 13.197
+      },
+      {
+        "repository": "efcore",
+        "selectedMinutes": 1.406,
+        "baselineMinutes": 1.164,
+        "impactMinutes": 0.242
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 12.94,
+        "baselineMinutes": 10.436,
+        "impactMinutes": 2.504
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 14.072,
+        "baselineMinutes": 11.618,
+        "impactMinutes": 2.454
+      }
+    ]
+  },
+  {
+    "buildId": 1680974,
+    "jobName": "Wasi_Shortstack_wasm",
+    "baselineBuildId": 1674663,
+    "summary": "Job wall time increased 5.516 minutes and the Build task increased 5.560 minutes versus the preceding 28-run medians. The dependency-constrained path from arcade through command-line-api to runtime added 5.415 minutes, almost entirely in the runtime RepoBuild span (+5.350).",
+    "causeSummary": "Unresolved: runtime is the completion-delay location, but the root binlog does not show whether intrinsic runtime work, changed inputs, or build-agent resource variability caused the longer span.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 23.182,
+      "baselineBuildMinutes": 17.622,
+      "impactMinutes": 5.56,
+      "otherTaskImpactMinutes": -0.044
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 1.041,
+        "baselineMinutes": 0.956,
+        "impactMinutes": 0.086
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.318,
+        "baselineMinutes": 0.339,
+        "impactMinutes": -0.021
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 21.183,
+        "baselineMinutes": 15.833,
+        "impactMinutes": 5.35
+      }
+    ]
+  },
+  {
+    "buildId": 1681886,
+    "jobName": "Wasi_Shortstack_wasm",
+    "baselineBuildId": 1674663,
+    "summary": "Job wall time increased 5.246 minutes and the Build task increased 5.599 minutes versus the preceding 28-run medians. The dependency-constrained path from arcade through command-line-api to runtime added 5.598 minutes, dominated by the runtime RepoBuild span (+5.575).",
+    "causeSummary": "Unresolved: the runtime delay repeated in another daily build, but without inner-runtime work evidence or resource telemetry the root binlog cannot prove repo-local causality over machine variability.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 23.313,
+      "baselineBuildMinutes": 17.714,
+      "impactMinutes": 5.599,
+      "otherTaskImpactMinutes": -0.353
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 1.012,
+        "baselineMinutes": 0.956,
+        "impactMinutes": 0.056
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.306,
+        "baselineMinutes": 0.339,
+        "impactMinutes": -0.033
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 21.408,
+        "baselineMinutes": 15.833,
+        "impactMinutes": 5.575
+      }
+    ]
+  },
+  {
+    "buildId": 1684918,
+    "jobName": "tvOS_Shortstack_arm64",
+    "baselineBuildId": 1679081,
+    "summary": "Job wall time increased 54.942 minutes; the Build task increased 49.745 minutes, with simulator-runtime cleanup (+3.502) and checkout (+1.730) secondary. The dependency-constrained path from arcade through command-line-api to runtime added 48.490 minutes, dominated by runtime (+46.511).",
+    "causeSummary": "Unresolved: runtime is where completion was blocked, but the shared Mac pool is variable and the root binlogs contain no inner-runtime or resource evidence that separates intrinsic work from machine or cross-repository contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 111.092,
+      "baselineBuildMinutes": 61.347,
+      "impactMinutes": 49.745,
+      "otherTaskImpactMinutes": 5.197
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 3.779,
+        "baselineMinutes": 2.117,
+        "impactMinutes": 1.662
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.945,
+        "baselineMinutes": 0.628,
+        "impactMinutes": 0.317
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 102.741,
+        "baselineMinutes": 56.231,
+        "impactMinutes": 46.511
+      }
+    ]
+  },
+  {
+    "buildId": 1684918,
+    "jobName": "Wasi_Shortstack_wasm",
+    "baselineBuildId": 1674663,
+    "summary": "Job wall time increased 5.727 minutes and the Build task increased 5.965 minutes versus the preceding 28-run medians. The dependency-constrained path from arcade through command-line-api to runtime added 6.052 minutes, almost entirely in runtime (+6.025).",
+    "causeSummary": "Unresolved: the runtime span remained elevated across multiple daily builds, but the root binlogs alone do not prove intrinsic runtime work or distinguish it from recurring build-agent resource variability.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 23.739,
+      "baselineBuildMinutes": 17.774,
+      "impactMinutes": 5.965,
+      "otherTaskImpactMinutes": -0.238
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 1.005,
+        "baselineMinutes": 0.956,
+        "impactMinutes": 0.049
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.317,
+        "baselineMinutes": 0.339,
+        "impactMinutes": -0.022
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 21.858,
+        "baselineMinutes": 15.833,
+        "impactMinutes": 6.025
+      }
+    ]
+  },
+  {
+    "buildId": 1687170,
+    "jobName": "SB_Fedora43_Offline_CurrentSourceBuiltSdk_x64",
+    "baselineBuildId": 1669823,
+    "summary": "Job wall time increased 5.689 minutes and the Build task increased 5.938 minutes versus the preceding 28-run medians. The dependency-constrained path from source-build-assets through runtime and the downstream toolchain to sdk added 6.400 minutes, led by runtime (+4.448), sdk (+0.911), and aspnetcore (+0.443).",
+    "causeSummary": "Unresolved: runtime was the largest completion-delay location and several downstream critical-path repositories were also slower, but the root binlogs contain no inner-repository, input-change, or resource evidence that distinguishes intrinsic work from machine or cross-repository contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 46.303,
+      "baselineBuildMinutes": 40.364,
+      "impactMinutes": 5.938,
+      "otherTaskImpactMinutes": -0.249
+    },
+    "criticalPath": [
+      {
+        "repository": "source-build-assets",
+        "selectedMinutes": 4.107,
+        "baselineMinutes": 3.914,
+        "impactMinutes": 0.193
+      },
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.16,
+        "baselineMinutes": 0.151,
+        "impactMinutes": 0.009
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.291,
+        "baselineMinutes": 0.273,
+        "impactMinutes": 0.018
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 27.392,
+        "baselineMinutes": 22.943,
+        "impactMinutes": 4.448
+      },
+      {
+        "repository": "roslyn",
+        "selectedMinutes": 1.947,
+        "baselineMinutes": 1.652,
+        "impactMinutes": 0.295
+      },
+      {
+        "repository": "msbuild",
+        "selectedMinutes": 0.428,
+        "baselineMinutes": 0.385,
+        "impactMinutes": 0.043
+      },
+      {
+        "repository": "nuget-client",
+        "selectedMinutes": 0.508,
+        "baselineMinutes": 0.468,
+        "impactMinutes": 0.04
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 3.603,
+        "baselineMinutes": 3.16,
+        "impactMinutes": 0.443
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 6.643,
+        "baselineMinutes": 5.732,
+        "impactMinutes": 0.911
+      }
+    ]
+  },
+  {
+    "buildId": 1687170,
+    "jobName": "Wasi_Shortstack_wasm",
+    "baselineBuildId": 1669823,
+    "summary": "Job wall time increased 5.710 minutes and the Build task increased 6.022 minutes versus the preceding 28-run medians. The dependency-constrained path from arcade through command-line-api to runtime added 6.210 minutes, almost entirely in runtime (+6.179).",
+    "causeSummary": "Unresolved: runtime remained the completion-delay location across consecutive daily builds, but the root binlogs contain no inner-runtime, input-change, or resource evidence that proves repo-local causality over recurring machine or cross-repository contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 23.814,
+      "baselineBuildMinutes": 17.792,
+      "impactMinutes": 6.022,
+      "otherTaskImpactMinutes": -0.312
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.988,
+        "baselineMinutes": 0.953,
+        "impactMinutes": 0.035
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.328,
+        "baselineMinutes": 0.332,
+        "impactMinutes": -0.004
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 21.849,
+        "baselineMinutes": 15.67,
+        "impactMinutes": 6.179
+      }
+    ]
+  },
+  {
+    "buildId": 1689467,
+    "jobName": "tvOSSimulator_Shortstack_arm64",
+    "baselineBuildId": 1661207,
+    "summary": "Job wall time increased 57.140 minutes and the Build task increased 54.450 minutes versus the preceding 28-run medians. The dependency-constrained path from arcade through command-line-api to runtime added 53.976 minutes, led by runtime (+51.301) and arcade (+1.525).",
+    "causeSummary": "Unresolved: runtime was the completion-delay location, but its inner binlog executed fewer projects than baseline (610 versus 624) and the build changes contain no runtime source flow. Without resource telemetry, the evidence cannot prove machine or cross-repository contention even though it does not support increased intrinsic runtime work.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 125.08,
+      "baselineBuildMinutes": 70.63,
+      "impactMinutes": 54.45,
+      "otherTaskImpactMinutes": 2.69
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 4.045,
+        "baselineMinutes": 2.52,
+        "impactMinutes": 1.525
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 1.954,
+        "baselineMinutes": 0.804,
+        "impactMinutes": 1.15
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 115.863,
+        "baselineMinutes": 64.562,
+        "impactMinutes": 51.301
+      }
+    ]
+  },
+  {
+    "buildId": 1691528,
+    "jobName": "Wasi_Shortstack_wasm",
+    "baselineBuildId": 1667093,
+    "summary": "Job wall time increased 5.267 minutes and the Build task increased 5.066 minutes versus the preceding 28-run medians. The dependency-constrained path from arcade through command-line-api to runtime added 5.288 minutes, almost entirely in runtime (+5.273).",
+    "causeSummary": "Unresolved: the build includes a runtime source flow and the inner runtime binlog executed 622 projects versus 588 in baseline, which supports additional intrinsic work, but it does not establish that this modest work-count increase caused the full runtime span increase without project-level or resource telemetry.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 23.008,
+      "baselineBuildMinutes": 17.942,
+      "impactMinutes": 5.066,
+      "otherTaskImpactMinutes": 0.201
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.951,
+        "baselineMinutes": 0.969,
+        "impactMinutes": -0.019
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.339,
+        "baselineMinutes": 0.305,
+        "impactMinutes": 0.034
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 21.115,
+        "baselineMinutes": 15.842,
+        "impactMinutes": 5.273
+      }
+    ]
+  },
+  {
+    "buildId": 1693405,
+    "jobName": "Wasi_Shortstack_wasm",
+    "baselineBuildId": 1668936,
+    "summary": "Job wall time increased 5.176 minutes and the Build task increased 5.393 minutes versus the preceding 28-run medians. The dependency-constrained path from arcade through cecil to runtime added 5.632 minutes, entirely in the runtime RepoBuild span (+5.662).",
+    "causeSummary": "Unresolved: runtime was the completion-delay location and the build changes contain no runtime source flow, but the root binlogs contain no inner-runtime or resource evidence that distinguishes recurring machine or cross-repository contention from repo-local work.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 23.458,
+      "baselineBuildMinutes": 18.065,
+      "impactMinutes": 5.393,
+      "otherTaskImpactMinutes": -0.217
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.977,
+        "baselineMinutes": 1.004,
+        "impactMinutes": -0.027
+      },
+      {
+        "repository": "cecil",
+        "selectedMinutes": 0.327,
+        "baselineMinutes": 0.33,
+        "impactMinutes": -0.003
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 21.502,
+        "baselineMinutes": 15.84,
+        "impactMinutes": 5.662
+      }
+    ]
+  },
+  {
+    "buildId": 1694336,
+    "jobName": "SB_CentOSStream10_Offline_PreviousSourceBuiltSdk_x64",
+    "baselineBuildId": 1680974,
+    "summary": "Job wall time increased 6.771 minutes; the Build task increased 4.389 minutes, with build preparation (+1.517) and prior-SDK download (+0.778) also contributing. The dependency-constrained path to sdk added 2.972 minutes, led by runtime (+1.918), aspnetcore (+0.308), and source-build-assets (+0.305).",
+    "causeSummary": "Unresolved: several repositories on the completion path were slower and the build changes contain no runtime source flow, but the root binlogs provide no inner-repository or resource evidence that separates intrinsic work from machine or cross-repository contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 47.072,
+      "baselineBuildMinutes": 42.684,
+      "impactMinutes": 4.389,
+      "otherTaskImpactMinutes": 2.382
+    },
+    "criticalPath": [
+      {
+        "repository": "source-build-assets",
+        "selectedMinutes": 4.182,
+        "baselineMinutes": 3.877,
+        "impactMinutes": 0.305
+      },
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.176,
+        "baselineMinutes": 0.144,
+        "impactMinutes": 0.032
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.297,
+        "baselineMinutes": 0.288,
+        "impactMinutes": 0.01
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 26.083,
+        "baselineMinutes": 24.165,
+        "impactMinutes": 1.918
+      },
+      {
+        "repository": "roslyn",
+        "selectedMinutes": 1.759,
+        "baselineMinutes": 1.661,
+        "impactMinutes": 0.098
+      },
+      {
+        "repository": "msbuild",
+        "selectedMinutes": 0.451,
+        "baselineMinutes": 0.404,
+        "impactMinutes": 0.048
+      },
+      {
+        "repository": "nuget-client",
+        "selectedMinutes": 0.533,
+        "baselineMinutes": 0.482,
+        "impactMinutes": 0.051
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 2.368,
+        "baselineMinutes": 2.06,
+        "impactMinutes": 0.308
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 4.618,
+        "baselineMinutes": 4.416,
+        "impactMinutes": 0.202
+      }
+    ]
+  },
+  {
+    "buildId": 1696517,
+    "jobName": "Wasi_Shortstack_wasm",
+    "baselineBuildId": 1652132,
+    "summary": "Job wall time increased 5.966 minutes and the Build task increased 5.851 minutes versus the preceding 28-run medians. The dependency-constrained path from arcade through cecil to runtime added 5.940 minutes, almost entirely in runtime (+5.913).",
+    "causeSummary": "Unresolved: the build includes runtime source flows and runtime was the completion-delay location, but the root binlogs contain no project-level or resource evidence proving those input changes caused the longer span rather than machine or cross-repository contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 24.158,
+      "baselineBuildMinutes": 18.307,
+      "impactMinutes": 5.851,
+      "otherTaskImpactMinutes": 0.115
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 1.022,
+        "baselineMinutes": 0.992,
+        "impactMinutes": 0.03
+      },
+      {
+        "repository": "cecil",
+        "selectedMinutes": 0.342,
+        "baselineMinutes": 0.345,
+        "impactMinutes": -0.003
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 22.203,
+        "baselineMinutes": 16.29,
+        "impactMinutes": 5.913
+      }
+    ]
+  },
+  {
+    "buildId": 1698549,
+    "jobName": "tvOS_Shortstack_arm64",
+    "baselineBuildId": 1681886,
+    "summary": "Job wall time increased 63.118 minutes and the Build task increased 62.926 minutes versus the preceding 28-run medians. The dependency-constrained path from arcade through command-line-api to runtime added 62.618 minutes, with runtime accounting for 62.920 minutes.",
+    "causeSummary": "Unresolved: runtime was the completion-delay location and the build includes a runtime source flow, but the shared Mac pool is variable and the root binlogs contain no inner-runtime or resource evidence that separates intrinsic work from machine or cross-repository contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 122.137,
+      "baselineBuildMinutes": 59.212,
+      "impactMinutes": 62.926,
+      "otherTaskImpactMinutes": 0.192
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 2.368,
+        "baselineMinutes": 2.675,
+        "impactMinutes": -0.307
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.734,
+        "baselineMinutes": 0.729,
+        "impactMinutes": 0.005
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 116.47,
+        "baselineMinutes": 53.551,
+        "impactMinutes": 62.92
+      }
+    ]
+  },
+  {
+    "buildId": 1703533,
+    "jobName": "iOS_Shortstack_arm64",
+    "baselineBuildId": 1682693,
+    "baselineBuildIds": [
+      1682693,
+      1676942
+    ],
+    "summary": "Job wall time increased 85.443 minutes and the Build task increased 83.714 minutes versus the preceding 28-run medians. The dependency-constrained path from arcade through command-line-api to runtime added 79.608 minutes against the representative baseline, with runtime accounting for 75.423 minutes.",
+    "causeSummary": "Unresolved: the selected build included the runtime-pack-default change, but the VMR had already enabled that behavior explicitly, the inner runtime binlog executed 611 projects versus 610 and 626 in the two median-near baselines, and the next scheduled run returned to normal. Without resource telemetry, neither repo-local work nor machine or cross-repository contention is proven as the cause.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 149.708,
+      "baselineBuildMinutes": 65.994,
+      "impactMinutes": 83.714,
+      "otherTaskImpactMinutes": 1.73
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 4.738,
+        "baselineMinutes": 1.867,
+        "impactMinutes": 2.871
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 1.832,
+        "baselineMinutes": 0.518,
+        "impactMinutes": 1.315
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 137.481,
+        "baselineMinutes": 62.058,
+        "impactMinutes": 75.423
+      }
+    ]
+  },
+  {
+    "buildId": 1705738,
+    "jobName": "tvOS_Shortstack_arm64",
+    "baselineBuildId": 1679081,
+    "summary": "A one-off spike on Azure Pipelines 23 increased job wall time by 108.742 minutes and the Build task by 100.395 minutes versus the preceding 28-run medians. The next scheduled run was only 0.698 minutes above the frozen baseline, so the regression did not persist.",
+    "causeSummary": "Unresolved one-off noise: the following run returned to baseline, so no binlog analysis was performed and repository causality is not attributable.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 161.207,
+      "baselineBuildMinutes": 60.812,
+      "impactMinutes": 100.395,
+      "otherTaskImpactMinutes": 8.347
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 4.293,
+        "baselineMinutes": 2.111,
+        "impactMinutes": 2.182
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.899,
+        "baselineMinutes": 0.628,
+        "impactMinutes": 0.271
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 149.955,
+        "baselineMinutes": 53.551,
+        "impactMinutes": 96.404
+      }
+    ]
+  },
+  {
+    "buildId": 1707896,
+    "jobName": "iOS_Shortstack_arm64",
+    "baselineBuildId": 1676942,
+    "summary": "A one-off spike on Azure Pipelines 75 increased job wall time by 51.060 minutes and the Build task by 53.694 minutes versus the preceding 28-run medians; checkout and setup were 0.778 minutes faster in aggregate, while tests, publishing, and other tasks added 0.472 minutes. The next retained run was 26.324 minutes above the frozen baseline, below the 48.216-minute signal threshold, so the regression did not persist.",
+    "causeSummary": "Unresolved one-off noise: no binlog analysis was performed. The selected run had 85.2% CPU saturation, 8.76 GB peak memory, and 0.89 GB peak swap; macOS disk and PSI metrics were unavailable, runtime's main concurrent groups were _other at 1.41 cores and _unattributed at 0.48 cores, and mds_stores peaked at 1.33 external cores. The resource verdict is insufficient-resource-baseline, so repository causality is not attributable. No code change is recommended unless the slowdown repeats.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 117.517,
+      "baselineBuildMinutes": 63.823,
+      "impactMinutes": 53.694,
+      "otherTaskImpactMinutes": -2.634,
+      "checkoutImpactMinutes": -0.224,
+      "setupImpactMinutes": -0.554,
+      "testImpactMinutes": 0.281,
+      "publishingImpactMinutes": 0.16,
+      "remainingTaskImpactMinutes": 0.031
+    },
+    "resourceEvidence": {
+      "verdict": "insufficient-resource-baseline",
+      "agentName": "Azure Pipelines 75",
+      "cpuSaturatedPct": 85.2,
+      "peakMemoryGB": 8.76,
+      "peakSwapGB": 0.89,
+      "diskPsiEvidence": "macOS disk and PSI metrics unavailable",
+      "contenders": [
+        "_other 1.41 cores during runtime",
+        "_unattributed 0.48 cores during runtime",
+        "mds_stores 1.33 peak external cores"
+      ]
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 1.624,
+        "baselineMinutes": 2.153,
+        "impactMinutes": -0.529
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.665,
+        "baselineMinutes": 0.629,
+        "impactMinutes": 0.036
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 113.02,
+        "baselineMinutes": 57.358,
+        "impactMinutes": 55.662
+      }
+    ]
+  }
+]

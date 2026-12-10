@@ -10,11 +10,16 @@
   <main class="shell">
     <header class="hero">
       <div>
-        <p class="eyebrow">dotnet-unified-build / main / scheduled</p>
+        <p id="pipeline-eyebrow" class="eyebrow">dotnet-unified-build / main / scheduled</p>
         <h1>VMR build-time dashboard</h1>
-        <p id="generated" class="muted"></p>
+        <p id="generated" class="muted">Loading telemetry data…</p>
+        <p id="load-status" class="muted small load-status" role="status" aria-live="polite" hidden></p>
       </div>
       <div class="controls hero-actions">
+        <label id="pipeline-picker" hidden>
+          Pipeline
+          <select id="pipeline-select"></select>
+        </label>
         <label>
           Time range
           <select id="range-select">
@@ -26,7 +31,7 @@
             <option value="all">All data</option>
           </select>
         </label>
-        <a class="pipeline-link" href="https://dev.azure.com/dnceng-public/public/_build?definitionId=278&_a=summary">
+        <a id="pipeline-link" class="pipeline-link" href="https://dev.azure.com/dnceng-public/public/_build?definitionId=278&_a=summary">
           Open Azure DevOps
         </a>
       </div>
@@ -256,7 +261,7 @@
     </section>
   </main>
 
-  <script src="data.js"></script>
+  <script src="data-loader.js"></script>
   <script src="comparison.js"></script>
   <script src="dashboard.js"></script>
 </body>

@@ -6,7 +6,7 @@
 
 [![Open the live dashboard](https://img.shields.io/badge/Open_live_dashboard-0969DA?style=for-the-badge&logo=githubpages&logoColor=white)](https://viktorhofer.github.io/vmr-telemetry/)
 
-[![Data refresh](https://img.shields.io/badge/data_refresh-daily-2EA44F?style=flat-square)](https://viktorhofer.github.io/vmr-telemetry/data.js)
+[![Data refresh](https://img.shields.io/badge/data_refresh-daily-2EA44F?style=flat-square)](https://viktorhofer.github.io/vmr-telemetry/data/public/index.json)
 [![Pipeline source](https://img.shields.io/badge/source-Azure_DevOps-0078D4?style=flat-square&logo=azuredevops&logoColor=white)](https://dev.azure.com/dnceng-public/public/_build?definitionId=278&_a=summary)
 
 </div>
@@ -21,8 +21,9 @@ To open a specific view, pass a job and metric in the query string:
 - Build-task duration: `?job=<job-name>&metric=buildMinutes`
 - Dashboard section: `?tab=resources`, `?tab=optimization`, `?tab=variance`, or `?tab=compare` (`selected` is the default)
 - Build comparison: `?tab=compare&compare=<buildId>&base=<buildId>`
+- Pipeline: `?pipeline=<id>` from `pipelines.json`. A pipeline picker appears when the registry lists more than one.
 
-For local use, serve this repository with a static web server and open `index.html`.
+For local use, serve this repository with a static web server, for example `python -m http.server`, and open `index.html`. The dashboard fetches its data files, so opening `index.html` from `file://` does not work.
 
 ## What it shows
 
@@ -42,7 +43,19 @@ For local use, serve this repository with a static web server and open `index.ht
 
 ## Data source
 
-The dashboard reads the canonical accumulated dataset from [`data.js`](data.js). Its data comes from scheduled `refs/heads/main` builds in the public Azure DevOps [`dotnet-unified-build` pipeline (definition 278)](https://dev.azure.com/dnceng-public/public/_build?definitionId=278&_a=summary), plus explicitly requested completed `main` builds that use the equivalent job matrix.
+The canonical accumulated dataset is the [`data/public`](data/public) directory. Its data comes from scheduled `refs/heads/main` builds in the public Azure DevOps [`dotnet-unified-build` pipeline (definition 278)](https://dev.azure.com/dnceng-public/public/_build?definitionId=278&_a=summary), plus explicitly requested completed `main` builds that use the equivalent job matrix.
+
+### Data layout
+
+[`pipelines.json`](pipelines.json) registers each collected pipeline: its id, `displayName`, Azure DevOps `organization`, `project`, `definitionId`, `definitionName`, `branch`, build `reason`, `visibility`, and `dataPath` (relative to the registry). `defaultPipeline` names the one the dashboard and collector use without `?pipeline=` or `-Pipeline`. Each pipeline's data directory holds:
+
+- `index.json`: the pipeline, a table of distinct machine/image fingerprints (`environments`), and every build with its jobs' whole-job and Build-task times, result, agent, and fingerprint id. Each build names its `detail` file. This is all the dashboard needs for trends, signals, and the build lists, so it loads first.
+- `signals.json` and `investigations.json`: the variance signals and retained investigations.
+- `builds/<yyyy>/<mm>/<buildId>.json`: one file per build with each job's pipeline-task times (`tasks`, keyed by the build's `taskNames`), `repoTimeline`, `resourceUsage`, and `criticalPathInsights`.
+
+The dashboard ([`data-loader.js`](data-loader.js)) loads the index, signals, and investigations, then fetches only the build files that the current view needs (the builds in the selected time range and the baseline runs it compares them with, a compared build, or a resource build) and caches them. Data in a build file is not duplicated in the index. The collector rewrites only files whose content changed, so a daily refresh changes the index, the signals, and the new or re-extracted build files. There is no retention policy: history stays in git and is loaded on demand.
+
+Run `node tools/check-data.js` after changing data files. It validates the registry; checks that the index and build files agree (no missing, orphaned, or duplicated builds or jobs, and fingerprints that match `resourceUsage`); and checks that the public repository contains only public pipelines and no internal Azure DevOps organization.
 
 Each passing job also records `agentName` and, while the BuildLogs artifact is retained (about four weeks), a `repoTimeline`. The timeline comes from the root orchestration binlog (`artifacts/log/Release/Build.binlog`). It holds the wall-clock `RepoBuild` interval for each repository and the critical path, which follows `RepositoryReference` edges back from the repository that finished last. [`tools/RepoTimeline.cs`](tools/RepoTimeline.cs) extracts it. The collector downloads only that file from the artifact.
 
@@ -59,7 +72,7 @@ Jobs built with the VMR resource monitor (`eng/resource-monitor`, enabled in CI 
 
 Per-repository CPU excludes the shared compiler server (`_compiler-server`), which runs most C# compilation. The extractor estimates each repository's share of it in every sample: a compiler server running from a repository's own toolset (`src/<repo>/`) goes to that repository while it builds, and the rest is split among the repositories building at the time in proportion to their own CPU. The estimate is exact while a repository builds alone (see `soloPct`). That share counts as the repository's work in `compilerServerCpuMinutes` and is excluded from its `otherCores` and its `_compiler-server` contender. On Windows, per-repository Job Objects count short-lived processes; the build Job Object's remaining short-lived processes appear as the `_build-unattributed` contender, and busy CPU outside any sampled process as `_unattributed`. Compare a repository's CPU only with the same job in other runs.
 
-The trend panel shows its selected job's resource details as grouped cards (CPU, memory, disk, scheduler/PSI, build job, machine) with pressure gauges, an interactive process-group attribution chart with a metric selector, compiler servers, top external processes, and per-metric resource-history sparklines (click a run to select that build). On the duration trend, a dashed point marks a change in the recorded machine/image fingerprint (`cpuModel`, `processArch`, `cpuLimitCores`, `image`, and `container`), with the transition shown in its tooltip. Agent names are excluded because they are pool slot labels, not hardware identities. The compiler server table numbers each server and runs a check on it. A warning badge marks a server whose toolset path is not normalized (for example `binfx/../bincore`, which gets its own pipe; see dotnet/roslyn#86732), and a server that ran alongside an earlier server for the same normalized toolset. The heading counts the flagged servers, and a summary gives their CPU and memory cost and the peak number of concurrent servers. A server restarted from the same path after the earlier one exited, or a concurrent server from a different toolset (such as wpf's toolset package), is labeled but not flagged. The separate **Resource pressure across jobs** section (Resources tab) shows KPI cards with coverage and CPU, memory, swap and I/O pressure distributions (click one to sort by it), a bubble chart of two selectable pressure metrics per job colored by platform, and a sortable job heatmap with platform filter chips; by default it shows the latest run of every monitored job, with the old table kept under **Table**; its build picker switches it to the jobs of one build (`resourceBuild` URL parameter). Clicking a job opens Job insights on that run. Repository critical-path tooltips include resource use, the compiler share, and concurrent contenders. The raw 15-second samples are not embedded in `data.js`; the extractor reads the complete JSONL and retains the aggregates useful for cross-run comparison and causality analysis.
+The trend panel shows its selected job's resource details as grouped cards (CPU, memory, disk, scheduler/PSI, build job, machine) with pressure gauges, an interactive process-group attribution chart with a metric selector, compiler servers, top external processes, and per-metric resource-history sparklines (click a run to select that build). On the duration trend, a dashed point marks a change in the recorded machine/image fingerprint (`cpuModel`, `processArch`, `cpuLimitCores`, `image`, and `container`), with the transition shown in its tooltip. Agent names are excluded because they are pool slot labels, not hardware identities. The compiler server table numbers each server and runs a check on it. A warning badge marks a server whose toolset path is not normalized (for example `binfx/../bincore`, which gets its own pipe; see dotnet/roslyn#86732), and a server that ran alongside an earlier server for the same normalized toolset. The heading counts the flagged servers, and a summary gives their CPU and memory cost and the peak number of concurrent servers. A server restarted from the same path after the earlier one exited, or a concurrent server from a different toolset (such as wpf's toolset package), is labeled but not flagged. The separate **Resource pressure across jobs** section (Resources tab) shows KPI cards with coverage and CPU, memory, swap and I/O pressure distributions (click one to sort by it), a bubble chart of two selectable pressure metrics per job colored by platform, and a sortable job heatmap with platform filter chips; by default it shows the latest run of every monitored job, with the old table kept under **Table**; its build picker switches it to the jobs of one build (`resourceBuild` URL parameter). Clicking a job opens Job insights on that run. Repository critical-path tooltips include resource use, the compiler share, and concurrent contenders. The raw 15-second samples are not stored in the data files; the extractor reads the complete JSONL and retains the aggregates useful for cross-run comparison and causality analysis.
 
 ### Critical-path insights
 
@@ -79,30 +92,48 @@ Build comparisons also compare the recorded machine/image fingerprint for each j
 
 ## Comparing builds
 
-To compare any build of definition 278 with a baseline, for example a PR validation run (`/azp run dotnet-unified-build` on a `dotnet/dotnet` PR), run:
+To compare any build of the pipeline definition with a baseline, for example a PR validation run (`/azp run dotnet-unified-build` on a `dotnet/dotnet` PR), run:
 
 ```powershell
 ./collect.ps1 -BuildId <buildId> [-BaselineBuildId <buildId>] [-OutputDirectory <path>]
 ```
 
-The build may be in `data.js` or not, and it may be a PR, manual or failed build. Without `-BaselineBuildId`, the baseline is the latest collected scheduled build that did not fail and finished before the selected build (the latest such build in `data.js` for a build that is not collected). The command extracts repository timelines, resource usage and underused windows for builds that are not in `data.js` (root binlogs only). It writes `comparison-<id>-vs-<baselineId>.md` and `.json` to `comparisons/` (ignored by git) and prints the markdown, which is sized for a PR comment: a summary with 🔴 slower / 🟢 faster / ⚪ normal counts, a Mermaid bar chart and table of the jobs outside their noise band, and collapsible sections for all jobs, critical-path segments and resources. Noise bands come from `data.js` runs through the baseline. Comparison mode does not modify `data.js`.
+The build may be collected or not, and it may be a PR, manual or failed build. Without `-BaselineBuildId`, the baseline is the latest collected build that did not fail and finished before the selected build (the latest such build for a build that is not collected). The command extracts repository timelines, resource usage and underused windows for builds that are not collected (root binlogs only). It writes `comparison-<id>-vs-<baselineId>.md` and `.json` to `comparisons/` (ignored by git) and prints the markdown, which is sized for a PR comment: a summary with 🔴 slower / 🟢 faster / ⚪ normal counts, a Mermaid bar chart and table of the jobs outside their noise band, and collapsible sections for all jobs, critical-path segments and resources. Noise bands come from the collected runs through the baseline. Comparison mode does not modify the data files.
 
-Builds already in `data.js` can also be compared without the collector:
+Collected builds can also be compared without the collector:
 
 ```powershell
-node comparison.js --data data.js --selected <buildId|build.json> --baseline <buildId|build.json> [--markdown out.md] [--json out.json]
+node comparison.js --data data/public --selected <buildId|build.json> --baseline <buildId|build.json> [--markdown out.md] [--json out.json]
 ```
 
 ## Updating the data
 
-1. Start from the latest repository worktree so the existing `data.js` is present.
-2. Run `.\collect.ps1` incrementally, without `-RefreshAll`. To retain a completed equivalent `main` run outside the scheduled query, pass `-IncludeBuildId <buildId>`; the normal successful-build or 95%-passing failed-build rule still applies. Timelines are attached for new builds and builds from the last 7 days. Use `-BackfillRepoTimelines` once to fill every retained build. Use `-SkipRepoTimelines` to skip binlog and resource-usage downloads. Inner repository binlogs are analyzed for the 3 newest builds; use `-SkipInnerBinlogs` to skip them, or `-BackfillInnerBinlogs` to analyze every retained build (about 12 GB of downloads per build).
-3. Confirm that prior retained build history and investigations remain in `data.js`.
+1. Start from the latest repository worktree so the existing data files are present.
+2. Run `.\collect.ps1` incrementally, without `-RefreshAll`. To retain a completed equivalent `main` run outside the scheduled query, pass `-IncludeBuildId <buildId>`; the normal successful-build or 95%-passing failed-build rule still applies. Timelines are attached for new builds and builds from the last 7 days. Use `-BackfillRepoTimelines` once to fill every retained build. Use `-SkipRepoTimelines` to skip binlog and resource-usage downloads. Inner repository binlogs are analyzed for the 3 newest builds; use `-SkipInnerBinlogs` to skip them, or `-BackfillInnerBinlogs` to analyze every retained build (about 12 GB of downloads per build). `-Pipeline <id>` selects a pipeline other than the registry's default, and `-PipelinesFile <path>` selects another registry.
+3. Run `node tools/check-data.js`, and confirm that prior retained build history and investigations remain. To add or edit an investigation, edit `investigations.json`; the collector preserves it.
 4. Review the dashboard, then commit and push the data update to this repository.
 
 Do not regenerate, truncate, or replace the existing dataset before collecting new builds.
 
 The only history the collector removes is for jobs deleted from the pipeline. A job missing from all of the 7 most recent fully succeeded builds is treated as removed. Its records are dropped from every build, along with its signals and investigations. Failed and partially succeeded builds are ignored for this check because they can omit jobs.
+
+## Private pipelines
+
+Data from internal pipelines must never be committed to this public repository. To publish it, use a private repository that includes this one as a git submodule, so the dashboard and collector have a single source:
+
+```text
+private-repo/
+  public/              # this repository as a submodule
+  pipelines.json       # registry with the internal pipelines, and optionally the public one
+  data/internal/       # data for each internal pipeline
+```
+
+- In the private registry, set `visibility` to `internal` and `dataPath` to a directory in the private repository. A pipeline entry can also point `dataPath` at `public/data/public` to show the public data on the same site.
+- Collect with `./public/collect.ps1 -PipelinesFile ./pipelines.json -Pipeline <id>`.
+- To publish, copy the site files from the submodule (`index.html`, `styles.css`, `data-loader.js`, `comparison.js`, and `dashboard.js`) next to the private `pipelines.json` and serve that directory privately. The dashboard reads `pipelines.json` from its own directory and resolves each `dataPath` relative to it.
+- Check with `node public/tools/check-data.js --pipelines pipelines.json`.
+
+The collector and `tools/check-data.js` reject a registry inside this repository that lists a non-public pipeline, and a non-public pipeline whose data (or, for the collector, comparison output) would be inside this repository. `tools/check-data.js` also rejects public pipeline data that mentions the internal Azure DevOps organization. The collector reads Azure DevOps anonymously, so internal pipelines also need authenticated requests before they can be collected.
 
 ## Triaging variance signals
 

@@ -3,11 +3,12 @@
 // The dashboard uses this as globalThis.vmrComparison. From the command line it compares two builds
 // and writes a markdown report suitable for a PR comment plus the same comparison as JSON:
 //
-//   node comparison.js --data data.js --selected <build.json|buildId> --baseline <build.json|buildId>
+//   node comparison.js --data data/public --selected <build.json|buildId> --baseline <build.json|buildId>
 //     [--markdown comparison.md] [--json comparison.json]
 //
-// A build is either the ID of a build in data.js or a JSON file holding one build record in the
-// data.js format (collect.ps1 -BuildId writes these for builds that are not in data.js).
+// --data is a telemetry data directory (see data-loader.js). A build is either the ID of a build in
+// that directory or a JSON file holding one collector build record (collect.ps1 -BuildId writes these
+// for builds that are not collected).
 (function (root, factory) {
   const api = factory();
   root.vmrComparison = api;
@@ -25,7 +26,7 @@
   // median by at least this much; very stable jobs otherwise flag sub-minute differences.
   const MIN_JOB_CHANGE_MINUTES = 1;
   const MIN_SEGMENT_CHANGE_MINUTES = 0.5;
-  const PIPELINE_URL = "https://dev.azure.com/dnceng-public/public/_build/results?buildId=";
+  const RESULTS_URL = "https://dev.azure.com/dnceng-public/public/_build/results?buildId=";
 
   function isPassing(job) {
     return job != null && ["succeeded", "succeededWithIssues"].includes(job.result);
@@ -63,17 +64,40 @@
     return value == null ? null : new Date(value).getTime();
   }
 
-  // The job's last passing runs that finished at or before `before`, oldest first.
-  function jobRuns(builds, jobName, { before = null, excludeBuildId = null, count = NOISE_RUNS } = {}) {
+  // The job's last passing runs that finished at or before `before`, oldest first, with their builds.
+  function jobRunEntries(builds, jobName, { before = null, excludeBuildId = null, count = NOISE_RUNS } = {}) {
     const limit = time(before);
     return builds
       .filter((build) =>
         (limit == null || time(build.finishTime) <= limit) &&
         (excludeBuildId == null || String(build.buildId) !== String(excludeBuildId)))
       .sort((left, right) => time(left.finishTime) - time(right.finishTime))
-      .map((build) => build.jobs.find((job) => job.jobName === jobName))
-      .filter(isPassing)
+      .map((build) => ({ build, job: build.jobs.find((job) => job.jobName === jobName) }))
+      .filter((entry) => isPassing(entry.job))
       .slice(-count);
+  }
+
+  function jobRuns(builds, jobName, options = {}) {
+    return jobRunEntries(builds, jobName, options).map((entry) => entry.job);
+  }
+
+  // IDs of the builds noiseBands reads for these jobs, so a lazy loader can fetch their details first.
+  function noiseBuildIds(builds, jobNames, options = {}) {
+    const ids = new Set();
+    for (const jobName of jobNames) {
+      for (const { build } of jobRunEntries(builds, jobName, options)) ids.add(build.buildId);
+    }
+    return [...ids];
+  }
+
+  // IDs of every build compareBuilds reads for this pair.
+  function comparisonBuildIds(selected, baseline, history, options = {}) {
+    const names = new Set([...selected.jobs, ...baseline.jobs].map((job) => job.jobName));
+    return [...new Set([selected.buildId, baseline.buildId, ...noiseBuildIds(history, names, {
+      before: options.before ?? baseline.finishTime,
+      excludeBuildId: selected.buildId,
+      count: options.count ?? NOISE_RUNS,
+    })])];
   }
 
   // The normal run-to-run variation of a job's wall time, Build task time and repository segment
@@ -123,8 +147,9 @@
 
   // A stable description of the machine/image properties emitted by resource-monitor v2. Agent
   // names are deliberately excluded because they are pool slot labels, not hardware identities.
+  // `job.environment` is the same fingerprint from the data index, for jobs whose details are not loaded.
   function environment(job) {
-    const usage = job?.resourceUsage;
+    const usage = job?.resourceUsage ?? job?.environment;
     if (!usage) return null;
     const fields = {
       cpuModel: usage.cpuModel ?? null,
@@ -249,7 +274,7 @@
     return entry;
   }
 
-  function buildInfo(build) {
+  function buildInfo(build, resultsUrl = RESULTS_URL) {
     return {
       buildId: build.buildId,
       buildNumber: build.buildNumber,
@@ -260,12 +285,13 @@
       hasResourceData: build.jobs.some((job) => job.resourceUsage),
       sourceVersion: build.sourceVersion,
       finishTime: build.finishTime,
-      url: `${PIPELINE_URL}${build.buildId}`,
+      url: `${resultsUrl}${build.buildId}`,
     };
   }
 
-  // Compares two builds job by job. The noise bands come from `history` (data.js builds): each job's
+  // Compares two builds job by job. The noise bands come from `history` (collected builds): each job's
   // last passing scheduled runs that finished by the baseline, never including the selected build.
+  // With lazily loaded data, load the details of comparisonBuildIds() first.
   function compareBuilds(selected, baseline, history, options = {}) {
     const before = options.before ?? baseline.finishTime;
     const names = [...new Set([...selected.jobs, ...baseline.jobs].map((job) => job.jobName))].sort();
@@ -281,8 +307,8 @@
       // Positions compare the selected build with its normal range, not with the baseline, so comparing a
       // build with itself would still report it as slower or faster.
       sameBuild: String(selected.buildId) === String(baseline.buildId),
-      selected: buildInfo(selected),
-      baseline: buildInfo(baseline),
+      selected: buildInfo(selected, options.resultsUrl),
+      baseline: buildInfo(baseline, options.resultsUrl),
       noise: {
         runs: options.count ?? NOISE_RUNS,
         minimumRuns: MIN_NOISE_RUNS,
@@ -560,9 +586,26 @@
     return lines.join("\n");
   }
 
+  // Reads --data: a telemetry data directory, or a legacy single-file data.js.
+  function loadData(dataPath) {
+    const fs = require("fs");
+    if (fs.statSync(dataPath).isDirectory()) {
+      const store = require("./data-loader.js").loadDirectorySync(dataPath);
+      return {
+        builds: store.data.builds,
+        ensureDetails: (ids) => store.ensureDetailsSync(ids),
+        resultsUrl: store.urls.results,
+      };
+    }
+    const vm = require("vm");
+    const context = {};
+    vm.createContext(context);
+    vm.runInContext(fs.readFileSync(dataPath, "utf8"), context);
+    return { builds: context.vmrBuildTimeData.builds, ensureDetails: () => {}, resultsUrl: RESULTS_URL };
+  }
+
   function main(argv) {
     const fs = require("fs");
-    const vm = require("vm");
     const options = {};
     for (let index = 0; index < argv.length; index += 2) {
       if (!argv[index].startsWith("--") || index + 1 >= argv.length) {
@@ -572,25 +615,24 @@
       options[argv[index].slice(2)] = argv[index + 1];
     }
     if (!options.data || !options.selected || !options.baseline) {
-      console.error("Usage: node comparison.js --data data.js --selected <build.json|buildId> --baseline <build.json|buildId> [--markdown out.md] [--json out.json]");
+      console.error("Usage: node comparison.js --data data/public --selected <build.json|buildId> --baseline <build.json|buildId> [--markdown out.md] [--json out.json]");
       return 2;
     }
 
-    const context = {};
-    vm.createContext(context);
-    vm.runInContext(fs.readFileSync(options.data, "utf8"), context);
-    const data = context.vmrBuildTimeData;
-    const load = (value) => {
-      if (fs.existsSync(value)) {
-        return JSON.parse(fs.readFileSync(value, "utf8").replace(/^\uFEFF/, ""));
-      }
-      const build = data.builds.find((candidate) => String(candidate.buildId) === String(value));
-      if (!build) throw new Error(`Build ${value} is neither a file nor a build in ${options.data}.`);
-      return build;
-    };
-
     try {
-      const comparison = compareBuilds(load(options.selected), load(options.baseline), data.builds);
+      const data = loadData(options.data);
+      const load = (value) => {
+        if (fs.existsSync(value)) {
+          return JSON.parse(fs.readFileSync(value, "utf8").replace(/^\uFEFF/, ""));
+        }
+        const build = data.builds.find((candidate) => String(candidate.buildId) === String(value));
+        if (!build) throw new Error(`Build ${value} is neither a file nor a build in ${options.data}.`);
+        return build;
+      };
+      const selected = load(options.selected);
+      const baseline = load(options.baseline);
+      data.ensureDetails(comparisonBuildIds(selected, baseline, data.builds));
+      const comparison = compareBuilds(selected, baseline, data.builds, { resultsUrl: data.resultsUrl });
       if (comparison.sameBuild) {
         console.error(`Build ${comparison.selected.buildId} is both the selected build and the baseline.`);
         return 2;
@@ -613,6 +655,8 @@
     chartBars,
     noiseBand: band,
     noiseBands,
+    noiseBuildIds,
+    comparisonBuildIds,
     classify,
     compareBuilds,
     compareEnvironment,

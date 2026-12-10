@@ -1,0 +1,1624 @@
+[
+  {
+    "buildId": 1610222,
+    "buildNumber": "20260923.59",
+    "finishTime": "2026-09-24T08:25:04.5012549+00:00",
+    "jobName": "Windows_Pgo_x64",
+    "agentName": null,
+    "selectedMinutes": 109.227,
+    "baselineMinutes": 95.312,
+    "impactMinutes": 13.916,
+    "thresholdMinutes": 12.534,
+    "robustSigmaMinutes": 4.178,
+    "baselineRunCount": 16,
+    "buildSelectedMinutes": 105.14,
+    "buildBaselineMinutes": 91.136,
+    "buildImpactMinutes": 14.004,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      -8.801,
+      -8.6,
+      -7.718
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1611787,
+    "buildNumber": "20260924.44",
+    "finishTime": "2026-09-25T08:08:30.2945071+00:00",
+    "jobName": "SB_Ubuntu2404Arm64_Offline_MsftSdk_arm64",
+    "agentName": null,
+    "selectedMinutes": 131.025,
+    "baselineMinutes": 118.021,
+    "impactMinutes": 13.004,
+    "thresholdMinutes": 11.802,
+    "robustSigmaMinutes": 3.151,
+    "baselineRunCount": 17,
+    "buildSelectedMinutes": 122.615,
+    "buildBaselineMinutes": 110.268,
+    "buildImpactMinutes": 12.347,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      1.131,
+      0.306,
+      0.062
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1624484,
+    "buildNumber": "20261005.56",
+    "finishTime": "2026-10-06T08:23:42.2203197+00:00",
+    "jobName": "Windows_Workloads_x64_BuildPass2",
+    "agentName": null,
+    "selectedMinutes": 45.161,
+    "baselineMinutes": 35.153,
+    "impactMinutes": 10.008,
+    "thresholdMinutes": 8.019,
+    "robustSigmaMinutes": 2.673,
+    "baselineRunCount": 22,
+    "buildSelectedMinutes": 37.678,
+    "buildBaselineMinutes": 27.249,
+    "buildImpactMinutes": 10.429,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      -2.2,
+      2.314,
+      4.325
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1639049,
+    "buildNumber": "20261016.12",
+    "finishTime": "2026-10-17T08:02:10.2727326+00:00",
+    "jobName": "SB_Ubuntu2404_Offline_MsftSdk_x64",
+    "agentName": null,
+    "selectedMinutes": 55.931,
+    "baselineMinutes": 50.618,
+    "impactMinutes": 5.313,
+    "thresholdMinutes": 5.062,
+    "robustSigmaMinutes": 1.52,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 49.756,
+    "buildBaselineMinutes": 44.606,
+    "buildImpactMinutes": 5.15,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      1.492,
+      -2.312,
+      -3.649
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1643157,
+    "buildNumber": "20261020.37",
+    "finishTime": "2026-10-21T09:02:38.3880958+00:00",
+    "jobName": "iOS_Shortstack_arm64",
+    "agentName": null,
+    "selectedMinutes": 146.747,
+    "baselineMinutes": 81.104,
+    "impactMinutes": 65.643,
+    "thresholdMinutes": 36.063,
+    "robustSigmaMinutes": 12.021,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 138.473,
+    "buildBaselineMinutes": 75.07,
+    "buildImpactMinutes": 63.403,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      6.048,
+      -16.222,
+      1.123
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1644936,
+    "buildNumber": "20261021.61",
+    "finishTime": "2026-10-22T08:31:46.4416236+00:00",
+    "jobName": "Ubuntu2404_Ubuntu_BuildTests_x64",
+    "agentName": null,
+    "selectedMinutes": 97.539,
+    "baselineMinutes": 85.718,
+    "impactMinutes": 11.82,
+    "thresholdMinutes": 10.406,
+    "robustSigmaMinutes": 3.469,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 84.889,
+    "buildBaselineMinutes": 76.26,
+    "buildImpactMinutes": 8.629,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      0.806,
+      -3.947,
+      -4.615
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1646415,
+    "buildNumber": "20261022.27",
+    "finishTime": "2026-10-23T08:11:56.2140906+00:00",
+    "jobName": "Windows_Pgo_x64",
+    "agentName": null,
+    "selectedMinutes": 107.23,
+    "baselineMinutes": 87.83,
+    "impactMinutes": 19.401,
+    "thresholdMinutes": 13.877,
+    "robustSigmaMinutes": 4.626,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 103.257,
+    "buildBaselineMinutes": 83.691,
+    "buildImpactMinutes": 19.566,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      1.974,
+      -4.076,
+      -4.638
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1650331,
+    "buildNumber": "20261026.39",
+    "finishTime": "2026-10-27T07:40:44.4305640+00:00",
+    "jobName": "Windows_arm64",
+    "agentName": null,
+    "selectedMinutes": 130.566,
+    "baselineMinutes": 115.089,
+    "impactMinutes": 15.477,
+    "thresholdMinutes": 14.702,
+    "robustSigmaMinutes": 4.901,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 125.898,
+    "buildBaselineMinutes": 110.835,
+    "buildImpactMinutes": 15.063,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      -10.904,
+      -10.951,
+      -3.897
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1652132,
+    "buildNumber": "20261027.52",
+    "finishTime": "2026-10-28T08:42:18.3369949+00:00",
+    "jobName": "Linux_Alpine_arm",
+    "agentName": null,
+    "selectedMinutes": 77.505,
+    "baselineMinutes": 68.012,
+    "impactMinutes": 9.493,
+    "thresholdMinutes": 6.801,
+    "robustSigmaMinutes": 1.572,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 72.119,
+    "buildBaselineMinutes": 62.528,
+    "buildImpactMinutes": 9.591,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      4.687,
+      -0.936,
+      2.716
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1652132,
+    "buildNumber": "20261027.52",
+    "finishTime": "2026-10-28T08:42:18.3369949+00:00",
+    "jobName": "Windows_Workloads_x64_BuildPass2",
+    "agentName": null,
+    "selectedMinutes": 52.196,
+    "baselineMinutes": 36.643,
+    "impactMinutes": 15.553,
+    "thresholdMinutes": 11.22,
+    "robustSigmaMinutes": 3.74,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 43.318,
+    "buildBaselineMinutes": 28.656,
+    "buildImpactMinutes": 14.662,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      2.0,
+      -1.998,
+      2.032
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1653814,
+    "buildNumber": "20261028.51",
+    "finishTime": "2026-10-29T08:22:44.1351717+00:00",
+    "jobName": "Android_Shortstack_arm64",
+    "agentName": null,
+    "selectedMinutes": 43.485,
+    "baselineMinutes": 36.585,
+    "impactMinutes": 6.9,
+    "thresholdMinutes": 5.0,
+    "robustSigmaMinutes": 1.019,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 37.087,
+    "buildBaselineMinutes": 30.745,
+    "buildImpactMinutes": 6.343,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      1.778,
+      0.672,
+      -0.305
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1655528,
+    "buildNumber": "20261029.35",
+    "finishTime": "2026-10-30T08:35:23.9022616+00:00",
+    "jobName": "SB_CentOSStream10_Online_MsftSdk_x64",
+    "agentName": null,
+    "selectedMinutes": 55.683,
+    "baselineMinutes": 46.443,
+    "impactMinutes": 9.24,
+    "thresholdMinutes": 5.377,
+    "robustSigmaMinutes": 1.792,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 47.75,
+    "buildBaselineMinutes": 40.427,
+    "buildImpactMinutes": 7.323,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      1.486,
+      -1.754,
+      -2.805
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1655528,
+    "buildNumber": "20261029.35",
+    "finishTime": "2026-10-30T08:35:23.9022616+00:00",
+    "jobName": "Windows_Pgo_arm64",
+    "agentName": null,
+    "selectedMinutes": 106.261,
+    "baselineMinutes": 91.92,
+    "impactMinutes": 14.341,
+    "thresholdMinutes": 10.452,
+    "robustSigmaMinutes": 3.484,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 102.309,
+    "buildBaselineMinutes": 88.243,
+    "buildImpactMinutes": 14.066,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      -2.77,
+      -1.597,
+      5.192
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1665288,
+    "buildNumber": "20261104.52",
+    "finishTime": "2026-11-05T08:00:42.7603031+00:00",
+    "jobName": "Ubuntu2404_Ubuntu_BuildTests_x64",
+    "agentName": "NetCore-Public-XL 23",
+    "selectedMinutes": 94.482,
+    "baselineMinutes": 84.893,
+    "impactMinutes": 9.589,
+    "thresholdMinutes": 8.729,
+    "robustSigmaMinutes": 2.91,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 81.541,
+    "buildBaselineMinutes": 74.182,
+    "buildImpactMinutes": 7.359,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      -0.485,
+      -4.815,
+      -6.179
+    ],
+    "repoComparison": {
+      "pattern": "insufficient-baseline",
+      "baselineTimelineCount": 1
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1668936,
+    "buildNumber": "20261106.43",
+    "finishTime": "2026-11-07T08:31:32.7371867+00:00",
+    "jobName": "SB_CentOSStream10_Offline_PreviousSourceBuiltSdk_x64",
+    "agentName": "NetCore-Public-XL 5",
+    "selectedMinutes": 55.194,
+    "baselineMinutes": 48.498,
+    "impactMinutes": 6.696,
+    "thresholdMinutes": 5.0,
+    "robustSigmaMinutes": 1.6,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 49.442,
+    "buildBaselineMinutes": 42.989,
+    "buildImpactMinutes": 6.453,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      -2.615,
+      -1.514,
+      -0.566
+    ],
+    "repoComparison": {
+      "pattern": "mixed",
+      "baselineTimelineCount": 3,
+      "criticalPath": [
+        {
+          "repository": "source-build-assets",
+          "selectedMinutes": 4.317,
+          "baselineMinutes": 2.997,
+          "impactMinutes": 1.32
+        },
+        {
+          "repository": "arcade",
+          "selectedMinutes": 0.171,
+          "baselineMinutes": 0.144,
+          "impactMinutes": 0.027
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 0.282,
+          "baselineMinutes": 0.291,
+          "impactMinutes": -0.009
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 25.871,
+          "baselineMinutes": 22.743,
+          "impactMinutes": 3.128
+        },
+        {
+          "repository": "roslyn",
+          "selectedMinutes": 1.899,
+          "baselineMinutes": 1.594,
+          "impactMinutes": 0.305
+        },
+        {
+          "repository": "msbuild",
+          "selectedMinutes": 0.458,
+          "baselineMinutes": 0.429,
+          "impactMinutes": 0.029
+        },
+        {
+          "repository": "nuget-client",
+          "selectedMinutes": 0.537,
+          "baselineMinutes": 0.513,
+          "impactMinutes": 0.024
+        },
+        {
+          "repository": "aspnetcore",
+          "selectedMinutes": 2.458,
+          "baselineMinutes": 2.118,
+          "impactMinutes": 0.34
+        },
+        {
+          "repository": "sdk",
+          "selectedMinutes": 4.706,
+          "baselineMinutes": 4.523,
+          "impactMinutes": 0.183
+        }
+      ],
+      "criticalPathImpactMinutes": 5.347,
+      "dominantRepository": "runtime",
+      "dominantRatio": 1.138,
+      "otherRepoCount": 7,
+      "otherMedianRatio": 1.137,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1668936,
+    "buildNumber": "20261106.43",
+    "finishTime": "2026-11-07T08:31:32.7371867+00:00",
+    "jobName": "SB_CentOSStream10_Online_PreviousSourceBuiltSdk_x64",
+    "agentName": "NetCore-Public-XL 8",
+    "selectedMinutes": 52.914,
+    "baselineMinutes": 45.466,
+    "impactMinutes": 7.449,
+    "thresholdMinutes": 6.609,
+    "robustSigmaMinutes": 2.203,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 46.467,
+    "buildBaselineMinutes": 39.903,
+    "buildImpactMinutes": 6.564,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      2.23,
+      0.208,
+      0.166
+    ],
+    "repoComparison": {
+      "pattern": "uniform",
+      "baselineTimelineCount": 3,
+      "criticalPath": [
+        {
+          "repository": "source-build-assets",
+          "selectedMinutes": 4.576,
+          "baselineMinutes": 2.861,
+          "impactMinutes": 1.715
+        },
+        {
+          "repository": "arcade",
+          "selectedMinutes": 0.222,
+          "baselineMinutes": 0.165,
+          "impactMinutes": 0.057
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 0.313,
+          "baselineMinutes": 0.284,
+          "impactMinutes": 0.029
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 26.383,
+          "baselineMinutes": 22.875,
+          "impactMinutes": 3.508
+        },
+        {
+          "repository": "roslyn",
+          "selectedMinutes": 2.152,
+          "baselineMinutes": 1.639,
+          "impactMinutes": 0.513
+        },
+        {
+          "repository": "msbuild",
+          "selectedMinutes": 0.526,
+          "baselineMinutes": 0.422,
+          "impactMinutes": 0.104
+        },
+        {
+          "repository": "nuget-client",
+          "selectedMinutes": 0.61,
+          "baselineMinutes": 0.486,
+          "impactMinutes": 0.124
+        },
+        {
+          "repository": "aspnetcore",
+          "selectedMinutes": 2.843,
+          "baselineMinutes": 2.162,
+          "impactMinutes": 0.681
+        },
+        {
+          "repository": "sdk",
+          "selectedMinutes": 7.489,
+          "baselineMinutes": 6.311,
+          "impactMinutes": 1.178
+        }
+      ],
+      "criticalPathImpactMinutes": 7.909,
+      "dominantRepository": "runtime",
+      "dominantRatio": 1.153,
+      "otherRepoCount": 5,
+      "otherMedianRatio": 1.313,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1669823,
+    "buildNumber": "20261107.3",
+    "finishTime": "2026-11-08T08:29:15.4412424+00:00",
+    "jobName": "Linux_Pgo_arm64",
+    "agentName": "NetCore-Public-XL 18",
+    "selectedMinutes": 94.766,
+    "baselineMinutes": 83.152,
+    "impactMinutes": 11.614,
+    "thresholdMinutes": 8.967,
+    "robustSigmaMinutes": 2.989,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 89.424,
+    "buildBaselineMinutes": 77.502,
+    "buildImpactMinutes": 11.922,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      2.667,
+      0.411,
+      4.683
+    ],
+    "repoComparison": {
+      "pattern": "mixed",
+      "baselineTimelineCount": 4,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 0.759,
+          "baselineMinutes": 0.645,
+          "impactMinutes": 0.114
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 0.756,
+          "baselineMinutes": 0.612,
+          "impactMinutes": 0.144
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 58.818,
+          "baselineMinutes": 52.212,
+          "impactMinutes": 6.605
+        },
+        {
+          "repository": "efcore",
+          "selectedMinutes": 1.375,
+          "baselineMinutes": 1.152,
+          "impactMinutes": 0.223
+        },
+        {
+          "repository": "aspnetcore",
+          "selectedMinutes": 12.026,
+          "baselineMinutes": 10.456,
+          "impactMinutes": 1.57
+        },
+        {
+          "repository": "sdk",
+          "selectedMinutes": 15.04,
+          "baselineMinutes": 13.599,
+          "impactMinutes": 1.441
+        }
+      ],
+      "criticalPathImpactMinutes": 10.097,
+      "dominantRepository": "runtime",
+      "dominantRatio": 1.127,
+      "otherRepoCount": 14,
+      "otherMedianRatio": 1.186,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1679081,
+    "buildNumber": "20261112.51",
+    "finishTime": "2026-11-13T07:28:37.2537112+00:00",
+    "jobName": "Linux_Alpine_arm64",
+    "agentName": "NetCore-Public-XL 22",
+    "selectedMinutes": 102.953,
+    "baselineMinutes": 82.946,
+    "impactMinutes": 20.007,
+    "thresholdMinutes": 10.739,
+    "robustSigmaMinutes": 3.58,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 97.145,
+    "buildBaselineMinutes": 77.744,
+    "buildImpactMinutes": 19.401,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      -7.987,
+      -7.707,
+      -1.4
+    ],
+    "repoComparison": {
+      "pattern": "mixed",
+      "baselineTimelineCount": 8,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 0.8,
+          "baselineMinutes": 0.628,
+          "impactMinutes": 0.172
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 0.952,
+          "baselineMinutes": 0.663,
+          "impactMinutes": 0.289
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 65.835,
+          "baselineMinutes": 51.179,
+          "impactMinutes": 14.656
+        },
+        {
+          "repository": "efcore",
+          "selectedMinutes": 1.406,
+          "baselineMinutes": 1.093,
+          "impactMinutes": 0.313
+        },
+        {
+          "repository": "aspnetcore",
+          "selectedMinutes": 12.94,
+          "baselineMinutes": 10.178,
+          "impactMinutes": 2.762
+        },
+        {
+          "repository": "sdk",
+          "selectedMinutes": 14.072,
+          "baselineMinutes": 11.35,
+          "impactMinutes": 2.722
+        }
+      ],
+      "criticalPathImpactMinutes": 20.914,
+      "dominantRepository": "runtime",
+      "dominantRatio": 1.286,
+      "otherRepoCount": 17,
+      "otherMedianRatio": 1.169,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1680974,
+    "buildNumber": "20261113.45",
+    "finishTime": "2026-11-14T08:13:02.0144691+00:00",
+    "jobName": "Wasi_Shortstack_wasm",
+    "agentName": "NetCore-Public 68",
+    "selectedMinutes": 28.748,
+    "baselineMinutes": 23.232,
+    "impactMinutes": 5.516,
+    "thresholdMinutes": 5.0,
+    "robustSigmaMinutes": 1.283,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 23.182,
+    "buildBaselineMinutes": 17.622,
+    "buildImpactMinutes": 5.56,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "sustained",
+    "followUpImpactMinutes": [
+      5.46,
+      5.186,
+      6.154
+    ],
+    "repoComparison": {
+      "pattern": "insufficient-parallel-evidence",
+      "baselineTimelineCount": 9,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 1.041,
+          "baselineMinutes": 0.969,
+          "impactMinutes": 0.072
+        },
+        {
+          "repository": "cecil",
+          "selectedMinutes": 0.321,
+          "baselineMinutes": 0.332,
+          "impactMinutes": -0.011
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 21.183,
+          "baselineMinutes": 15.842,
+          "impactMinutes": 5.341
+        }
+      ],
+      "criticalPathImpactMinutes": 5.402,
+      "dominantRepository": "runtime",
+      "dominantRatio": 1.337,
+      "otherRepoCount": 1,
+      "otherMedianRatio": null,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "inner-binlog"
+  },
+  {
+    "buildId": 1681886,
+    "buildNumber": "20261114.8",
+    "finishTime": "2026-11-15T08:15:44.2740798+00:00",
+    "jobName": "Wasi_Shortstack_wasm",
+    "agentName": "NetCore-Public 41",
+    "selectedMinutes": 28.692,
+    "baselineMinutes": 23.446,
+    "impactMinutes": 5.246,
+    "thresholdMinutes": 5.0,
+    "robustSigmaMinutes": 1.159,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 23.313,
+    "buildBaselineMinutes": 17.714,
+    "buildImpactMinutes": 5.599,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "sustained",
+    "followUpImpactMinutes": [
+      4.972,
+      5.94,
+      5.97
+    ],
+    "repoComparison": {
+      "pattern": "insufficient-parallel-evidence",
+      "baselineTimelineCount": 10,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 1.012,
+          "baselineMinutes": 0.974,
+          "impactMinutes": 0.038
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 0.306,
+          "baselineMinutes": 0.33,
+          "impactMinutes": -0.024
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 21.408,
+          "baselineMinutes": 15.944,
+          "impactMinutes": 5.465
+        }
+      ],
+      "criticalPathImpactMinutes": 5.479,
+      "dominantRepository": "runtime",
+      "dominantRatio": 1.343,
+      "otherRepoCount": 1,
+      "otherMedianRatio": null,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "inner-binlog"
+  },
+  {
+    "buildId": 1684918,
+    "buildNumber": "20261116.76",
+    "finishTime": "2026-11-17T08:29:48.7289305+00:00",
+    "jobName": "tvOS_Shortstack_arm64",
+    "agentName": "Azure Pipelines 57",
+    "selectedMinutes": 123.106,
+    "baselineMinutes": 68.164,
+    "impactMinutes": 54.942,
+    "thresholdMinutes": 32.854,
+    "robustSigmaMinutes": 10.951,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 111.092,
+    "buildBaselineMinutes": 61.347,
+    "buildImpactMinutes": 49.745,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      24.158,
+      -14.225,
+      20.481
+    ],
+    "repoComparison": {
+      "pattern": "uniform",
+      "baselineTimelineCount": 12,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 3.779,
+          "baselineMinutes": 2.032,
+          "impactMinutes": 1.747
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 0.945,
+          "baselineMinutes": 0.587,
+          "impactMinutes": 0.358
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 102.741,
+          "baselineMinutes": 52.407,
+          "impactMinutes": 50.334
+        }
+      ],
+      "criticalPathImpactMinutes": 52.439,
+      "dominantRepository": "runtime",
+      "dominantRatio": 1.96,
+      "otherRepoCount": 3,
+      "otherMedianRatio": 1.61,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1684918,
+    "buildNumber": "20261116.76",
+    "finishTime": "2026-11-17T08:29:48.7289305+00:00",
+    "jobName": "Wasi_Shortstack_wasm",
+    "agentName": "NetCore-Public 73",
+    "selectedMinutes": 29.386,
+    "baselineMinutes": 23.659,
+    "impactMinutes": 5.727,
+    "thresholdMinutes": 5.0,
+    "robustSigmaMinutes": 1.049,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 23.739,
+    "buildBaselineMinutes": 17.774,
+    "buildImpactMinutes": 5.965,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "sustained",
+    "followUpImpactMinutes": [
+      5.757,
+      4.802,
+      5.493
+    ],
+    "repoComparison": {
+      "pattern": "insufficient-parallel-evidence",
+      "baselineTimelineCount": 12,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 1.005,
+          "baselineMinutes": 0.974,
+          "impactMinutes": 0.031
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 0.317,
+          "baselineMinutes": 0.33,
+          "impactMinutes": -0.013
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 21.858,
+          "baselineMinutes": 16.099,
+          "impactMinutes": 5.759
+        }
+      ],
+      "criticalPathImpactMinutes": 5.777,
+      "dominantRepository": "runtime",
+      "dominantRatio": 1.358,
+      "otherRepoCount": 1,
+      "otherMedianRatio": null,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "inner-binlog"
+  },
+  {
+    "buildId": 1687170,
+    "buildNumber": "20261117.50",
+    "finishTime": "2026-11-18T08:14:31.4159931+00:00",
+    "jobName": "SB_Fedora43_Offline_CurrentSourceBuiltSdk_x64",
+    "agentName": "NetCore-Public-XL 2",
+    "selectedMinutes": 52.024,
+    "baselineMinutes": 46.335,
+    "impactMinutes": 5.689,
+    "thresholdMinutes": 5.0,
+    "robustSigmaMinutes": 1.207,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 46.303,
+    "buildBaselineMinutes": 40.364,
+    "buildImpactMinutes": 5.938,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      2.101,
+      2.354,
+      2.994
+    ],
+    "repoComparison": {
+      "pattern": "localized",
+      "baselineTimelineCount": 13,
+      "criticalPath": [
+        {
+          "repository": "source-build-assets",
+          "selectedMinutes": 4.107,
+          "baselineMinutes": 3.958,
+          "impactMinutes": 0.149
+        },
+        {
+          "repository": "arcade",
+          "selectedMinutes": 0.16,
+          "baselineMinutes": 0.148,
+          "impactMinutes": 0.012
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 0.291,
+          "baselineMinutes": 0.282,
+          "impactMinutes": 0.009
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 27.392,
+          "baselineMinutes": 24.513,
+          "impactMinutes": 2.879
+        },
+        {
+          "repository": "roslyn",
+          "selectedMinutes": 1.947,
+          "baselineMinutes": 1.652,
+          "impactMinutes": 0.295
+        },
+        {
+          "repository": "msbuild",
+          "selectedMinutes": 0.428,
+          "baselineMinutes": 0.4,
+          "impactMinutes": 0.028
+        },
+        {
+          "repository": "nuget-client",
+          "selectedMinutes": 0.508,
+          "baselineMinutes": 0.479,
+          "impactMinutes": 0.029
+        },
+        {
+          "repository": "aspnetcore",
+          "selectedMinutes": 3.603,
+          "baselineMinutes": 3.189,
+          "impactMinutes": 0.414
+        },
+        {
+          "repository": "sdk",
+          "selectedMinutes": 6.643,
+          "baselineMinutes": 6.197,
+          "impactMinutes": 0.446
+        }
+      ],
+      "criticalPathImpactMinutes": 4.261,
+      "dominantRepository": "runtime",
+      "dominantRatio": 1.117,
+      "otherRepoCount": 5,
+      "otherMedianRatio": 1.072,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1687170,
+    "buildNumber": "20261117.50",
+    "finishTime": "2026-11-18T08:14:31.4159931+00:00",
+    "jobName": "Wasi_Shortstack_wasm",
+    "agentName": "NetCore-Public 273",
+    "selectedMinutes": 29.416,
+    "baselineMinutes": 23.706,
+    "impactMinutes": 5.71,
+    "thresholdMinutes": 5.0,
+    "robustSigmaMinutes": 0.979,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 23.814,
+    "buildBaselineMinutes": 17.792,
+    "buildImpactMinutes": 6.022,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "sustained",
+    "followUpImpactMinutes": [
+      4.754,
+      5.446,
+      5.453
+    ],
+    "repoComparison": {
+      "pattern": "insufficient-parallel-evidence",
+      "baselineTimelineCount": 13,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 0.988,
+          "baselineMinutes": 0.979,
+          "impactMinutes": 0.009
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 0.328,
+          "baselineMinutes": 0.329,
+          "impactMinutes": -0.001
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 21.849,
+          "baselineMinutes": 16.153,
+          "impactMinutes": 5.696
+        }
+      ],
+      "criticalPathImpactMinutes": 5.704,
+      "dominantRepository": "runtime",
+      "dominantRatio": 1.353,
+      "otherRepoCount": 1,
+      "otherMedianRatio": null,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "inner-binlog"
+  },
+  {
+    "buildId": 1689467,
+    "buildNumber": "20261118.60",
+    "finishTime": "2026-11-19T12:01:25.8971186+00:00",
+    "jobName": "tvOSSimulator_Shortstack_arm64",
+    "agentName": "Azure Pipelines 72",
+    "selectedMinutes": 133.642,
+    "baselineMinutes": 76.502,
+    "impactMinutes": 57.14,
+    "thresholdMinutes": 38.367,
+    "robustSigmaMinutes": 12.789,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 125.08,
+    "buildBaselineMinutes": 70.63,
+    "buildImpactMinutes": 54.45,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      -5.234,
+      -4.565,
+      -0.411
+    ],
+    "repoComparison": {
+      "pattern": "uniform",
+      "baselineTimelineCount": 14,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 4.045,
+          "baselineMinutes": 2.072,
+          "impactMinutes": 1.973
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 1.954,
+          "baselineMinutes": 0.692,
+          "impactMinutes": 1.261
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 115.863,
+          "baselineMinutes": 64.141,
+          "impactMinutes": 51.722
+        }
+      ],
+      "criticalPathImpactMinutes": 54.956,
+      "dominantRepository": "runtime",
+      "dominantRatio": 1.806,
+      "otherRepoCount": 3,
+      "otherMedianRatio": 2.822,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1691528,
+    "buildNumber": "20261119.61",
+    "finishTime": "2026-11-20T08:13:37.5986931+00:00",
+    "jobName": "Wasi_Shortstack_wasm",
+    "agentName": "NetCore-Public 82",
+    "selectedMinutes": 29.152,
+    "baselineMinutes": 23.886,
+    "impactMinutes": 5.267,
+    "thresholdMinutes": 5.0,
+    "robustSigmaMinutes": 1.055,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 23.008,
+    "buildBaselineMinutes": 17.942,
+    "buildImpactMinutes": 5.066,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "sustained",
+    "followUpImpactMinutes": [
+      5.273,
+      4.664,
+      5.241
+    ],
+    "repoComparison": {
+      "pattern": "insufficient-parallel-evidence",
+      "baselineTimelineCount": 15,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 0.951,
+          "baselineMinutes": 0.979,
+          "impactMinutes": -0.028
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 0.339,
+          "baselineMinutes": 0.328,
+          "impactMinutes": 0.011
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 21.115,
+          "baselineMinutes": 16.536,
+          "impactMinutes": 4.579
+        }
+      ],
+      "criticalPathImpactMinutes": 4.562,
+      "dominantRepository": "runtime",
+      "dominantRatio": 1.277,
+      "otherRepoCount": 1,
+      "otherMedianRatio": null,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "inner-binlog"
+  },
+  {
+    "buildId": 1693405,
+    "buildNumber": "20261120.41",
+    "finishTime": "2026-11-21T08:11:11.5521301+00:00",
+    "jobName": "Wasi_Shortstack_wasm",
+    "agentName": "NetCore-Public 40",
+    "selectedMinutes": 29.159,
+    "baselineMinutes": 23.984,
+    "impactMinutes": 5.176,
+    "thresholdMinutes": 5.0,
+    "robustSigmaMinutes": 1.164,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 23.458,
+    "buildBaselineMinutes": 18.065,
+    "buildImpactMinutes": 5.393,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "sustained",
+    "followUpImpactMinutes": [
+      4.567,
+      5.143,
+      6.239
+    ],
+    "repoComparison": {
+      "pattern": "insufficient-parallel-evidence",
+      "baselineTimelineCount": 16,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 0.977,
+          "baselineMinutes": 0.974,
+          "impactMinutes": 0.003
+        },
+        {
+          "repository": "cecil",
+          "selectedMinutes": 0.327,
+          "baselineMinutes": 0.326,
+          "impactMinutes": 0.001
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 21.502,
+          "baselineMinutes": 16.717,
+          "impactMinutes": 4.785
+        }
+      ],
+      "criticalPathImpactMinutes": 4.789,
+      "dominantRepository": "runtime",
+      "dominantRatio": 1.286,
+      "otherRepoCount": 1,
+      "otherMedianRatio": null,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "inner-binlog"
+  },
+  {
+    "buildId": 1694336,
+    "buildNumber": "20261122.6",
+    "finishTime": "2026-11-23T08:35:17.4089108+00:00",
+    "jobName": "SB_CentOSStream10_Offline_PreviousSourceBuiltSdk_x64",
+    "agentName": "NetCore-Public-XL 17",
+    "selectedMinutes": 55.027,
+    "baselineMinutes": 48.256,
+    "impactMinutes": 6.771,
+    "thresholdMinutes": 5.0,
+    "robustSigmaMinutes": 1.325,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 47.072,
+    "buildBaselineMinutes": 42.684,
+    "buildImpactMinutes": 4.389,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      0.42,
+      0.906,
+      -1.297
+    ],
+    "repoComparison": {
+      "pattern": "localized",
+      "baselineTimelineCount": 18,
+      "criticalPath": [
+        {
+          "repository": "source-build-assets",
+          "selectedMinutes": 4.182,
+          "baselineMinutes": 3.884,
+          "impactMinutes": 0.298
+        },
+        {
+          "repository": "arcade",
+          "selectedMinutes": 0.176,
+          "baselineMinutes": 0.147,
+          "impactMinutes": 0.029
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 0.297,
+          "baselineMinutes": 0.278,
+          "impactMinutes": 0.019
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 26.083,
+          "baselineMinutes": 24.242,
+          "impactMinutes": 1.841
+        },
+        {
+          "repository": "roslyn",
+          "selectedMinutes": 1.759,
+          "baselineMinutes": 1.628,
+          "impactMinutes": 0.131
+        },
+        {
+          "repository": "msbuild",
+          "selectedMinutes": 0.451,
+          "baselineMinutes": 0.404,
+          "impactMinutes": 0.047
+        },
+        {
+          "repository": "nuget-client",
+          "selectedMinutes": 0.533,
+          "baselineMinutes": 0.486,
+          "impactMinutes": 0.048
+        },
+        {
+          "repository": "aspnetcore",
+          "selectedMinutes": 2.368,
+          "baselineMinutes": 2.096,
+          "impactMinutes": 0.272
+        },
+        {
+          "repository": "sdk",
+          "selectedMinutes": 4.618,
+          "baselineMinutes": 4.487,
+          "impactMinutes": 0.131
+        }
+      ],
+      "criticalPathImpactMinutes": 2.816,
+      "dominantRepository": "runtime",
+      "dominantRatio": 1.076,
+      "otherRepoCount": 5,
+      "otherMedianRatio": 1.077,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1696517,
+    "buildNumber": "20261123.54",
+    "finishTime": "2026-11-24T07:45:41.6988053+00:00",
+    "jobName": "Wasi_Shortstack_wasm",
+    "agentName": "NetCore-Public 346",
+    "selectedMinutes": 30.222,
+    "baselineMinutes": 24.256,
+    "impactMinutes": 5.966,
+    "thresholdMinutes": 5.0,
+    "robustSigmaMinutes": 1.572,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 24.158,
+    "buildBaselineMinutes": 18.307,
+    "buildImpactMinutes": 5.851,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      4.595,
+      5.299,
+      4.938
+    ],
+    "repoComparison": {
+      "pattern": "outside-repo-builds",
+      "baselineTimelineCount": 19,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 1.022,
+          "baselineMinutes": 0.977,
+          "impactMinutes": 0.045
+        },
+        {
+          "repository": "cecil",
+          "selectedMinutes": 0.342,
+          "baselineMinutes": 0.327,
+          "impactMinutes": 0.015
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 22.203,
+          "baselineMinutes": 20.962,
+          "impactMinutes": 1.241
+        }
+      ],
+      "criticalPathImpactMinutes": 1.301,
+      "dominantRepository": "runtime",
+      "dominantRatio": null,
+      "otherRepoCount": 0,
+      "otherMedianRatio": null,
+      "resourceEvidence": null
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1698549,
+    "buildNumber": "20261124.56",
+    "finishTime": "2026-11-25T08:33:05.7015711+00:00",
+    "jobName": "tvOS_Shortstack_arm64",
+    "agentName": "Azure Pipelines 38",
+    "selectedMinutes": 129.47,
+    "baselineMinutes": 66.352,
+    "impactMinutes": 63.118,
+    "thresholdMinutes": 34.406,
+    "robustSigmaMinutes": 11.469,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 122.137,
+    "buildBaselineMinutes": 59.212,
+    "buildImpactMinutes": 62.926,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      34.014,
+      17.102,
+      8.65
+    ],
+    "repoComparison": {
+      "pattern": "mixed",
+      "baselineTimelineCount": 20,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 2.368,
+          "baselineMinutes": 2.109,
+          "impactMinutes": 0.259
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 0.734,
+          "baselineMinutes": 0.604,
+          "impactMinutes": 0.129
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 116.47,
+          "baselineMinutes": 52.407,
+          "impactMinutes": 64.063
+        }
+      ],
+      "criticalPathImpactMinutes": 64.451,
+      "dominantRepository": "runtime",
+      "dominantRatio": 2.222,
+      "otherRepoCount": 3,
+      "otherMedianRatio": 1.214,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1703533,
+    "buildNumber": "20261127.23",
+    "finishTime": "2026-11-28T08:51:34.6247737+00:00",
+    "jobName": "iOS_Shortstack_arm64",
+    "agentName": "Azure Pipelines 5",
+    "selectedMinutes": 158.966,
+    "baselineMinutes": 73.523,
+    "impactMinutes": 85.443,
+    "thresholdMinutes": 44.921,
+    "robustSigmaMinutes": 14.974,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 149.708,
+    "buildBaselineMinutes": 65.994,
+    "buildImpactMinutes": 83.714,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      -13.159,
+      12.153,
+      49.993
+    ],
+    "repoComparison": {
+      "pattern": "uniform",
+      "baselineTimelineCount": 23,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 4.738,
+          "baselineMinutes": 2.004,
+          "impactMinutes": 2.734
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 1.832,
+          "baselineMinutes": 0.608,
+          "impactMinutes": 1.224
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 137.481,
+          "baselineMinutes": 57.131,
+          "impactMinutes": 80.35
+        }
+      ],
+      "criticalPathImpactMinutes": 84.308,
+      "dominantRepository": "runtime",
+      "dominantRatio": 2.406,
+      "otherRepoCount": 3,
+      "otherMedianRatio": 3.013,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1705738,
+    "buildNumber": "20261202.57",
+    "finishTime": "2026-12-03T08:14:57.9406002+00:00",
+    "jobName": "tvOS_Shortstack_arm64",
+    "agentName": "Azure Pipelines 23",
+    "selectedMinutes": 178.768,
+    "baselineMinutes": 70.026,
+    "impactMinutes": 108.742,
+    "thresholdMinutes": 50.932,
+    "robustSigmaMinutes": 16.977,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 161.207,
+    "buildBaselineMinutes": 60.812,
+    "buildImpactMinutes": 100.395,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      0.698,
+      7.121,
+      -22.746
+    ],
+    "repoComparison": {
+      "pattern": "mixed",
+      "baselineTimelineCount": 25,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 4.293,
+          "baselineMinutes": 2.111,
+          "impactMinutes": 2.182
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 0.899,
+          "baselineMinutes": 0.628,
+          "impactMinutes": 0.271
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 149.955,
+          "baselineMinutes": 53.551,
+          "impactMinutes": 96.404
+        }
+      ],
+      "criticalPathImpactMinutes": 98.857,
+      "dominantRepository": "runtime",
+      "dominantRatio": 2.8,
+      "otherRepoCount": 3,
+      "otherMedianRatio": 1.47,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1707896,
+    "buildNumber": "20261203.49",
+    "finishTime": "2026-12-04T08:23:24.2148801+00:00",
+    "jobName": "iOS_Shortstack_arm64",
+    "agentName": "Azure Pipelines 75",
+    "selectedMinutes": 123.516,
+    "baselineMinutes": 72.456,
+    "impactMinutes": 51.06,
+    "thresholdMinutes": 48.216,
+    "robustSigmaMinutes": 16.072,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 117.517,
+    "buildBaselineMinutes": 63.823,
+    "buildImpactMinutes": 53.694,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      26.324,
+      -25.732,
+      -15.825
+    ],
+    "repoComparison": {
+      "pattern": "localized",
+      "baselineTimelineCount": 26,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 1.624,
+          "baselineMinutes": 2.153,
+          "impactMinutes": -0.529
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 0.665,
+          "baselineMinutes": 0.629,
+          "impactMinutes": 0.036
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 113.02,
+          "baselineMinutes": 57.358,
+          "impactMinutes": 55.662
+        }
+      ],
+      "criticalPathImpactMinutes": 55.169,
+      "dominantRepository": "runtime",
+      "dominantRatio": 1.97,
+      "otherRepoCount": 3,
+      "otherMedianRatio": 0.959,
+      "resourceEvidence": {
+        "verdict": "insufficient-resource-baseline",
+        "baselineCount": 0
+      }
+    },
+    "analysisRecommendation": "transient-skip"
+  }
+]

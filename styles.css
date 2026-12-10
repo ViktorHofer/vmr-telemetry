@@ -131,6 +131,14 @@ h2 {
   color: var(--muted);
 }
 
+.load-status {
+  margin-top: 6px;
+}
+
+.load-error {
+  color: var(--signal);
+}
+
 .pipeline-link {
   flex: none;
   border: 1px solid var(--border);

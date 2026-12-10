@@ -1,6 +1,18 @@
-(() => {
-  const data = globalThis.vmrBuildTimeData;
+(async () => {
   const comparisonApi = globalThis.vmrComparison;
+  const generated = document.querySelector("#generated");
+  const loadStatus = document.querySelector("#load-status");
+  let store;
+  try {
+    store = await globalThis.vmrTelemetry.load({
+      pipeline: new URLSearchParams(globalThis.location.search).get("pipeline"),
+    });
+  } catch (error) {
+    generated.textContent = `Could not load the telemetry data. ${error.message}`;
+    generated.classList.add("load-error");
+    return;
+  }
+  const data = store.data;
   const jobSelect = document.querySelector("#job-select");
   const metricSelect = document.querySelector("#metric-select");
   const rangeSelect = document.querySelector("#range-select");
@@ -174,24 +186,96 @@
     rangeSelect.value = requestedDays;
   }
 
-  document.querySelector("#generated").textContent =
+  const pipelineEntry = store.pipeline ?? {};
+  const pipelineInfo = { ...data.pipeline, ...pipelineEntry };
+  const pipelineReason = pipelineInfo.reason === "schedule" ? "scheduled" : pipelineInfo.reason;
+  document.querySelector("#pipeline-eyebrow").textContent = [
+    pipelineInfo.definitionName,
+    pipelineInfo.branch?.replace(/^refs\/heads\//, ""),
+    pipelineReason,
+  ].filter(Boolean).join(" / ");
+  document.querySelector("#pipeline-link").href = store.urls.summary;
+  generated.textContent =
     `Generated ${new Date(data.generatedAt).toLocaleString()} from pipeline definition ${data.pipeline.definitionId}.`;
+  initializePipelinePicker();
+
+  // Build IDs, job and comparison selections are pipeline-specific, so switching pipelines starts over.
+  function initializePipelinePicker() {
+    const pipelines = store.registry?.pipelines ?? [];
+    if (pipelines.length < 2) return;
+    const select = document.querySelector("#pipeline-select");
+    select.replaceChildren(...pipelines.map((entry) => {
+      const option = document.createElement("option");
+      option.value = entry.id;
+      option.textContent = entry.displayName ?? entry.id;
+      return option;
+    }));
+    select.value = pipelineEntry.id;
+    document.querySelector("#pipeline-picker").hidden = false;
+    select.addEventListener("change", () => {
+      const url = new URL(globalThis.location.href);
+      for (const name of ["job", "build", "compare", "base", "resourceBuild"]) url.searchParams.delete(name);
+      url.searchParams.set("pipeline", select.value);
+      globalThis.location.assign(url);
+    });
+  }
+
+  // Build details (tasks, repository timelines, resource usage) load on demand. Each refresh
+  // renders only after the builds it reads are loaded, and only if no newer refresh started.
+  const loading = new Map();
+  function showLoadProgress(key, done, total) {
+    if (done >= total) loading.delete(key);
+    else loading.set(key, { done, total });
+    const pending = [...loading.values()];
+    loadStatus.hidden = pending.length === 0;
+    loadStatus.classList.remove("load-error");
+    if (pending.length > 0) {
+      const loaded = pending.reduce((sum, entry) => sum + entry.done, 0);
+      const requested = pending.reduce((sum, entry) => sum + entry.total, 0);
+      loadStatus.textContent = `Loading build details ${loaded}/${requested}…`;
+    }
+  }
+
+  async function ensureDetails(ids, key) {
+    try {
+      await store.ensureDetails(ids, (done, total) => showLoadProgress(key, done, total));
+      return true;
+    } catch (error) {
+      loading.delete(key);
+      loadStatus.hidden = false;
+      loadStatus.classList.add("load-error");
+      loadStatus.textContent = `Could not load build details. ${error.message}`;
+      return false;
+    }
+  }
 
   // The range is anchored to the newest build so it stays meaningful when the data is stale.
   const view = { builds: [], signals: [], investigations: [], start: null, end: null, label: "" };
-  function applyRange() {
+  function computeRange() {
     const end = new Date(data.builds.at(-1).finishTime).getTime();
     const days = rangeSelect.value === "all" ? null : Number(rangeSelect.value);
     const start = days == null ? null : end - days * 24 * 60 * 60 * 1000;
-    view.builds = data.builds.filter((build) => start == null || new Date(build.finishTime).getTime() >= start);
-    const buildIds = new Set(view.builds.map((build) => String(build.buildId)));
-    view.signals = data.signals.filter((signal) => buildIds.has(String(signal.buildId)));
-    view.investigations = data.investigations.filter((item) => buildIds.has(String(item.buildId)));
-    view.start = start;
-    view.end = end;
-    view.label = days == null ? "All data" : `Last ${days} days`;
-    view.dateRange = `${formatDate(view.builds[0].finishTime)} - ${formatDate(view.builds.at(-1).finishTime)}`;
-    view.inRange = (finishTime) => start == null || new Date(finishTime).getTime() >= start;
+    const builds = data.builds.filter((build) => start == null || new Date(build.finishTime).getTime() >= start);
+    const buildIds = new Set(builds.map((build) => String(build.buildId)));
+    return {
+      builds,
+      signals: data.signals.filter((signal) => buildIds.has(String(signal.buildId))),
+      investigations: data.investigations.filter((item) => buildIds.has(String(item.buildId))),
+      start,
+      end,
+      label: days == null ? "All data" : `Last ${days} days`,
+      dateRange: `${formatDate(builds[0].finishTime)} - ${formatDate(builds.at(-1).finishTime)}`,
+      inRange: (finishTime) => start == null || new Date(finishTime).getTime() >= start,
+    };
+  }
+
+  // Every build the range views read: the range itself plus the runs behind each job's noise band.
+  function rangeBuildIds(range) {
+    const ids = range.builds.map((build) => build.buildId);
+    if (comparisonApi) {
+      ids.push(...comparisonApi.noiseBuildIds(data.builds, jobs, { before: range.builds.at(-1).finishTime }));
+    }
+    return ids;
   }
 
   function renderSummary() {
@@ -1576,7 +1660,7 @@
     const selected = data.builds.find((build) => String(build.buildId) === compareSelected.value);
     const baseline = data.builds.find((build) => String(build.buildId) === compareBaseline.value);
     if (!selected || !baseline) return;
-    const comparison = comparisonApi.compareBuilds(selected, baseline, data.builds);
+    const comparison = comparisonApi.compareBuilds(selected, baseline, data.builds, { resultsUrl: store.urls.results });
     const sections = ["#compare-strip", "#compare-chart", "#compare-segments", "#compare-resources"];
     compareCopy.disabled = comparison.sameBuild;
     document.querySelector("#compare-results").hidden = comparison.sameBuild;
@@ -4941,8 +5025,8 @@
     });
   }
 
-  function renderAll() {
-    applyRange();
+  function renderAll(range) {
+    Object.assign(view, range);
     renderSummary();
     renderChart();
     renderResources();
@@ -4953,6 +5037,28 @@
     renderInvestigations();
     renderNoiseBands();
     wireJobButtons(document.querySelector("#signals"));
+  }
+
+  let rangeRefresh = 0;
+  async function refreshAll() {
+    const token = ++rangeRefresh;
+    const range = computeRange();
+    if (!await ensureDetails(rangeBuildIds(range), "range") || token !== rangeRefresh) return false;
+    renderAll(range);
+    return true;
+  }
+
+  let comparisonRefresh = 0;
+  async function refreshComparison() {
+    if (!comparisonApi || data.builds.length === 0) return false;
+    const token = ++comparisonRefresh;
+    const selected = data.builds.find((build) => String(build.buildId) === compareSelected.value);
+    const baseline = data.builds.find((build) => String(build.buildId) === compareBaseline.value);
+    if (!selected || !baseline) return false;
+    const ids = comparisonApi.comparisonBuildIds(selected, baseline, data.builds);
+    if (!await ensureDetails(ids, "comparison") || token !== comparisonRefresh) return false;
+    renderComparison();
+    return true;
   }
 
   function updateSelectionUrl() {
@@ -4966,7 +5072,10 @@
     globalThis.history.replaceState(null, "", url);
   }
 
+  // Controls that re-render part of the page wait for the first range render.
+  const ready = () => view.inRange != null;
   jobSelect.addEventListener("change", () => {
+    if (!ready()) return;
     renderChart();
     renderResources();
     renderSelectedJobPath();
@@ -4974,38 +5083,43 @@
   });
   resourceBuildSelect.addEventListener("change", () => {
     preferredBuildId = resourceBuildSelect.value;
+    if (!ready()) return;
     renderResources();
     renderSelectedJobPath();
     updateSelectionUrl();
   });
   resourceRangeBuildSelect.addEventListener("change", () => {
     preferredResourceBuildId = resourceRangeBuildSelect.value;
+    if (!ready()) return;
     renderResources();
     updateResourceRangeUrl();
   });
-  metricSelect.addEventListener("change", renderChart);
-  rangeSelect.addEventListener("change", () => {
+  metricSelect.addEventListener("change", () => {
+    if (ready()) renderChart();
+  });
+  rangeSelect.addEventListener("change", async () => {
     const url = new URL(globalThis.location.href);
     url.searchParams.set("days", rangeSelect.value);
     globalThis.history.replaceState(null, "", url);
-    renderAll();
-    updateSelectionUrl();
-    updateResourceRangeUrl();
+    if (await refreshAll()) {
+      updateSelectionUrl();
+      updateResourceRangeUrl();
+    }
   });
   compareSelected.addEventListener("change", () => {
-    renderComparison();
     updateCompareUrl();
+    refreshComparison();
   });
   compareBaseline.addEventListener("change", () => {
-    renderComparison();
     updateCompareUrl();
+    refreshComparison();
   });
   compareCopy.addEventListener("click", copyComparisonMarkdown);
   if (!comparisonApi) compareCopy.disabled = true;
   initializeMetricHelp();
   initializeCompareSelectors();
   activateTab(defaultTab, false);
-  renderAll();
-  renderComparison();
-  if (requestedBuild) updateSelectionUrl();
+  const initialRender = refreshAll();
+  refreshComparison();
+  if (requestedBuild && await initialRender) updateSelectionUrl();
 })();
