@@ -314,6 +314,7 @@
           finishTime: build.finishTime,
           value,
           agentName: job.agentName,
+          environment: comparisonApi?.environment(job) ?? null,
           signal: signalByKey.get(`${build.buildId}|${jobName}`),
         };
       })
@@ -351,6 +352,12 @@
     // a suffix of the full series, so earlier runs outside the range still contribute.
     const offset = allSeries.length - series.length;
     const bands = series.map((point, index) => trailingBand(allSeries, offset + index));
+    const environmentChanges = series.map((point, index) => {
+      const previous = allSeries[offset + index - 1];
+      return previous?.environment && point.environment && previous.environment.key !== point.environment.key
+        ? previous.environment
+        : null;
+    });
     const bandValues = bands.filter(Boolean).flatMap((band) => [band.p10, band.p90]);
     const min = Math.min(...values, medianValue, ...bandValues);
     const max = Math.max(...values, medianValue, ...bandValues);
@@ -391,8 +398,12 @@
       const classes = ["point"];
       if (point.signal) classes.push("signal");
       if (index === series.length - 1) classes.push("latest");
+      if (environmentChanges[index]) classes.push("environment-change");
       const signalText = point.signal
         ? `; signal +${point.signal.impactMinutes.toFixed(1)} min`
+        : "";
+      const environmentText = environmentChanges[index]
+        ? `; machine/image changed from ${environmentChanges[index].label} to ${point.environment.label}`
         : "";
       return `<circle class="${classes.join(" ")}" cx="${x(index)}" cy="${y(point.value)}" r="${point.signal ? 6 : 4}"
         data-build-id="${point.buildId}"
@@ -400,9 +411,11 @@
         data-finish-time="${escapeHtml(point.finishTime)}"
         data-value="${point.value.toFixed(3)}"
         data-agent="${escapeHtml(point.agentName ?? "")}"
+        data-environment="${escapeHtml(point.environment?.label ?? "")}"
+        data-environment-change="${environmentChanges[index] ? escapeHtml(`${environmentChanges[index].label} → ${point.environment.label}`) : ""}"
         data-signal="${point.signal ? escapeHtml(`Signal ${signed1(point.signal.impactMinutes)}, ${point.signal.persistence ?? "n/a"}, ${recommendationLabels[point.signal.analysisRecommendation] ?? "n/a"}`) : ""}"
         data-metric="${escapeHtml(metricLabel)}">
-        <title>${point.buildNumber}: ${point.value.toFixed(1)} min${signalText}</title>
+        <title>${point.buildNumber}: ${point.value.toFixed(1)} min${signalText}${environmentText}</title>
       </circle>`;
     }).join("");
 
@@ -448,6 +461,7 @@
       signal: signalCount > 0,
       median: true,
       band: bandPaths.length > 0,
+      environment: environmentChanges.some(Boolean),
     });
     const position = latestBand ? noisePosition(latest.value, latestBand) : null;
     const gauge = (() => {
@@ -463,6 +477,25 @@
       </div>`;
     })();
     const deltaClass = latestBand && position !== "within band" ? (delta > 0 ? "up" : "down") : "";
+    const knownEnvironments = series.filter((point) => point.environment).length;
+    const environmentChangeCount = environmentChanges.filter(Boolean).length;
+    const latestEnvironmentChangedFrom = environmentChanges.at(-1);
+    const latestPreviousEnvironment = allSeries[offset + series.length - 2]?.environment;
+    const environmentNote = latest.environment
+      ? `<div class="environment-note${latestEnvironmentChangedFrom ? " environment-changed" : ""}">
+          <span class="badge badge-environment">${latestEnvironmentChangedFrom ? "Machine/image changed" : "Machine/image"}</span>
+          <strong>${escapeHtml(latest.environment.label)}</strong>
+          <span>${latestEnvironmentChangedFrom
+            ? `Previous recorded run: ${escapeHtml(latestEnvironmentChangedFrom.label)}.`
+            : latestPreviousEnvironment
+              ? "Same fingerprint as the previous recorded run."
+              : "No prior recorded fingerprint is available for comparison."}
+            ${environmentChangeCount} visible transition${environmentChangeCount === 1 ? "" : "s"} across ${knownEnvironments} measured run${knownEnvironments === 1 ? "" : "s"} in this range. Dashed chart points mark a changed fingerprint; time deltas may reflect the environment rather than code.</span>
+        </div>`
+      : `<div class="environment-note">
+          <span class="badge badge-environment">Machine/image unavailable</span>
+          <span>This range has no recorded hardware or VM-image fingerprint for the latest run, so environment equivalence cannot be confirmed.</span>
+        </div>`;
     stats.innerHTML = `<div class="trend-kpis">
       <div class="trend-kpi">
         <span>Latest passing run</span>
@@ -485,7 +518,7 @@
         <strong>${series.length}</strong>
         <em>${signalCount ? `<b class="trend-signal">${signalCount} variance signal${signalCount === 1 ? "" : "s"}</b>` : "no variance signals"}</em>
       </div>
-    </div>`;
+    </div>${environmentNote}`;
     enablePointTooltips();
   }
 
@@ -1518,6 +1551,45 @@
     ];
   }
 
+  function environmentComparisonText(job) {
+    return job.environment?.changed
+      ? `${job.environment.baseline.label} → ${job.environment.selected.label}`
+      : "";
+  }
+
+  function renderCompareEnvironment() {
+    const container = document.querySelector("#compare-environment");
+    const comparable = currentComparison.jobs.filter((job) => job.comparable);
+    const changed = comparable.filter((job) => job.environment.changed);
+    const unavailable = comparable.filter((job) => !job.environment.comparable).length;
+    if (changed.length === 0) {
+      const observed = comparable.length - unavailable;
+      container.innerHTML = `<div class="environment-note">
+          <span class="badge badge-environment">Machine/image</span>
+          <span>${observed === 0
+            ? `Identity is unavailable for all ${unavailable} compared job${unavailable === 1 ? "" : "s"}; environment equivalence cannot be confirmed.`
+            : `No recorded fingerprint differences across ${observed} comparable job${observed === 1 ? "" : "s"}${unavailable ? `; identity is unavailable for ${unavailable} additional job${unavailable === 1 ? "" : "s"}` : ""}.`}</span>
+        </div>`;
+      return;
+    }
+    container.innerHTML = `<div class="environment-note environment-changed">
+        <span class="badge badge-environment">Machine/image changed</span>
+        <strong>${changed.length} job${changed.length === 1 ? "" : "s"}</strong>
+        <span>Time and resource deltas for these jobs may reflect different hardware or VM images, not a code change.${unavailable ? ` Identity is unavailable for ${unavailable} additional job${unavailable === 1 ? "" : "s"}.` : ""}</span>
+      </div>
+      <details class="environment-details"><summary>Show machine/image differences</summary>
+        <div class="table-wrap">${table(
+          ["Job", "Baseline environment", "Selected environment"],
+          changed.map((job) => [
+            jobButton(job.jobName),
+            escapeHtml(job.environment.baseline.label),
+            escapeHtml(job.environment.selected.label),
+          ]),
+        )}</div>
+      </details>`;
+    wireJobButtons(container);
+  }
+
   function renderComparison() {
     if (!comparisonApi || data.builds.length === 0) return;
     const selected = data.builds.find((build) => String(build.buildId) === compareSelected.value);
@@ -1531,6 +1603,7 @@
       currentComparison = null;
       document.querySelector("#compare-summary").innerHTML =
         stat("Same build", "Selected and baseline are the same build. Pick a different baseline to compare.");
+      document.querySelector("#compare-environment").innerHTML = "";
       for (const id of sections) document.querySelector(id).innerHTML = "";
       return;
     }
@@ -1541,6 +1614,7 @@
       stat("Compared jobs", `${summary.comparable}/${summary.jobs}`),
       stat("Median job delta", summary.medianDeltaMinutes == null ? "n/a" : comparisonApi.signedText(summary.medianDeltaMinutes, 1, " min")),
       stat("Critical path changed", `${pathChanges} ${pathChanges === 1 ? "job" : "jobs"}`),
+      stat("Machine/image changed", `${summary.environmentChanged.length} ${summary.environmentChanged.length === 1 ? "job" : "jobs"}`),
       ...(summary.notPassing.length > 0 ? [stat("Not passing", escapeHtml(summary.notPassing.map((job) => job.jobName).join(", ")))] : []),
       ...[["Only in selected", summary.onlyInSelected], ["Only in baseline", summary.onlyInBaseline]]
         .filter(([, names]) => names.length > 0)
@@ -1548,6 +1622,7 @@
           ? escapeHtml(names.join(", "))
           : `<span title="${escapeHtml(names.join(", "))}">${names.length} jobs</span>`)),
     ].join("");
+    renderCompareEnvironment();
     wireCompareCharts();
     renderCompareStrip();
     renderCompareJobs();
@@ -2310,6 +2385,8 @@
       `<span>${Number(point.dataset.value).toFixed(3)} minutes</span>`,
       `<span>${formatFullDate(point.dataset.finishTime)} / build ${escapeHtml(point.dataset.buildId)}</span>`,
       point.dataset.agent ? `<span>Agent ${escapeHtml(point.dataset.agent)}</span>` : "",
+      point.dataset.environment ? `<span>Machine/image ${escapeHtml(point.dataset.environment)}</span>` : "",
+      point.dataset.environmentChange ? `<span class="tooltip-environment">Changed: ${escapeHtml(point.dataset.environmentChange)}</span>` : "",
       point.dataset.signal ? `<span class="tooltip-signal">${escapeHtml(point.dataset.signal)}</span>` : "",
     ].join("");
     chartTooltip.hidden = false;
@@ -4327,6 +4404,7 @@
   const compareOutside = (metric) => ["above", "below"].includes(metric.position);
   const compareJobFilters = [
     { key: "outside", label: "Outside the band", test: (job) => compareOutside(job.duration) },
+    { key: "environment", label: "Machine/image changed", test: (job) => job.environment?.changed },
     { key: "above", label: "Slower", test: (job) => job.duration.position === "above" },
     { key: "below", label: "Faster", test: (job) => job.duration.position === "below" },
     { key: "within", label: "Within noise", test: (job) => job.duration.position === "within" },
@@ -4532,7 +4610,7 @@
         <span class="jobbar-label" title="${escapeHtml(job.jobName)}">${jobButton(job.jobName)}</span>
         <button type="button" class="jobbar-track cmp-track" data-job="${escapeHtml(job.jobName)}" style="--tick: ${scale.tickWidth}"
           aria-label="${escapeHtml(job.jobName)}: ${escapeHtml(comparisonApi.deltaText(job.duration))} vs baseline; open in Job insights">${compareDeltaMarks(job.duration, scale)}</button>
-        <span class="jobbar-value cmp-value">${compareValueCell(job.duration)}${job.pathChanged ? '<span class="badge" title="The critical path differs from the baseline">path</span>' : ""}</span>
+        <span class="jobbar-value cmp-value">${compareValueCell(job.duration)}${job.environment.changed ? `<span class="badge badge-environment" title="${escapeHtml(environmentComparisonText(job))}">machine/image</span>` : ""}${job.pathChanged ? '<span class="badge" title="The critical path differs from the baseline">path</span>' : ""}</span>
       </div>`).join("");
     const tableRows = compareOrder(filtered, sort, Infinity, name).map((job) => {
       const hasBuild = job.build.selected != null || job.build.baseline != null;
@@ -4565,6 +4643,7 @@
       build,
       wall,
       job.pathChanged ? '<span class="tooltip-signal">Critical path differs from the baseline</span>' : "",
+      job.environment.changed ? `<span class="tooltip-environment">Machine/image changed: ${escapeHtml(environmentComparisonText(job))}</span>` : "",
       "<span>Click to open in Job insights</span>",
     ].join("");
   }

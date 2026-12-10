@@ -121,6 +121,40 @@
     return entry;
   }
 
+  // A stable description of the machine/image properties emitted by resource-monitor v2. Agent
+  // names are deliberately excluded because they are pool slot labels, not hardware identities.
+  function environment(job) {
+    const usage = job?.resourceUsage;
+    if (!usage) return null;
+    const fields = {
+      cpuModel: usage.cpuModel ?? null,
+      processArch: usage.processArch ?? null,
+      cpuLimitCores: usage.cpuLimitCores ?? null,
+      image: usage.image ?? null,
+      container: usage.container ?? null,
+    };
+    if (Object.values(fields).every((value) => value == null)) return null;
+    const label = [
+      fields.cpuModel,
+      fields.processArch ? `arch ${fields.processArch}` : null,
+      fields.cpuLimitCores != null ? `${fields.cpuLimitCores} CPU limit` : null,
+      fields.image ? `image ${fields.image}` : null,
+      fields.container === true ? "container" : fields.container === false ? "host" : null,
+    ].filter(Boolean).join(" · ");
+    return { ...fields, key: JSON.stringify(fields), label };
+  }
+
+  function compareEnvironment(selectedJob, baselineJob) {
+    const selected = environment(selectedJob);
+    const baseline = environment(baselineJob);
+    return {
+      selected,
+      baseline,
+      comparable: selected != null && baseline != null,
+      changed: selected != null && baseline != null && selected.key !== baseline.key,
+    };
+  }
+
   function repoCpu(entry, useJobCpu) {
     if (!entry) return null;
     const own = useJobCpu ? entry.jobCpuMinutes : entry.cpuMinutes;
@@ -176,6 +210,7 @@
       selectedResult: selectedJob?.result ?? null,
       baselineResult: baselineJob?.result ?? null,
       comparable: passing,
+      environment: compareEnvironment(selectedJob, baselineJob),
       duration: metric(
         isPassing(selectedJob) ? selectedJob.durationMinutes : null,
         isPassing(baselineJob) ? baselineJob.durationMinutes : null,
@@ -268,6 +303,10 @@
         notPassing: jobs
           .filter((job) => job.selectedResult && job.baselineResult && !job.comparable)
           .map((job) => ({ jobName: job.jobName, selected: job.selectedResult, baseline: job.baselineResult })),
+        environmentChanged: comparable
+          .filter((job) => job.environment.changed)
+          .map((job) => job.jobName),
+        environmentUnavailable: comparable.filter((job) => !job.environment.comparable).length,
       },
       jobs,
     };
@@ -392,6 +431,27 @@
     const baselineBranch = effectiveBranch(comparison.baseline);
     if (selectedBranch !== baselineBranch) {
       lines.push(`> [!WARNING]`, `> The selected build is for \`${selectedBranch}\` but the baseline and noise bands come from \`${baselineBranch}\`; differences can come from the branches, not the change.`, "");
+    }
+
+    const environmentChanged = comparable.filter((job) => job.environment.changed);
+    if (environmentChanged.length > 0) {
+      lines.push(
+        "> [!WARNING]",
+        `> The recorded machine/image fingerprint changed in ${environmentChanged.length} compared ${environmentChanged.length === 1 ? "job" : "jobs"}. Time and resource deltas for those jobs may reflect different hardware or VM images, not a code change.`,
+        "",
+        `<details><summary>Machine/image differences (${environmentChanged.length})</summary>`,
+        "",
+        markdownTable(
+          ["Job", "Baseline environment", "Selected environment"],
+          environmentChanged.map((job) => [
+            job.jobName,
+            job.environment.baseline.label,
+            job.environment.selected.label,
+          ])),
+        "",
+        "</details>",
+        "",
+      );
     }
 
     if (changed.length > 0) {
@@ -555,6 +615,8 @@
     noiseBands,
     classify,
     compareBuilds,
+    compareEnvironment,
+    environment,
     toMarkdown,
     positionMarks,
     bandText,

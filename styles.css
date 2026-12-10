@@ -239,6 +239,46 @@ h2 {
   font-weight: 700;
 }
 
+.environment-note {
+  display: flex;
+  flex: 1 1 100%;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 6px 10px;
+  margin-top: 10px;
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 9px 12px;
+  background: rgba(152, 166, 186, 0.06);
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
+.environment-note strong {
+  color: var(--text);
+}
+
+.environment-note.environment-changed {
+  border-color: color-mix(in srgb, var(--warning) 55%, var(--border));
+  background: rgba(243, 201, 105, 0.08);
+}
+
+.badge-environment {
+  background: rgba(243, 201, 105, 0.14);
+  color: var(--warning);
+}
+
+.environment-details {
+  margin-top: 8px;
+}
+
+.environment-details summary {
+  color: var(--warning);
+  font-size: 0.82rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
 .trend-gauge {
   position: relative;
   height: 10px;
@@ -579,6 +619,12 @@ select {
   stroke-width: 3;
 }
 
+.point.environment-change {
+  stroke: var(--warning);
+  stroke-dasharray: 3 2;
+  stroke-width: 4;
+}
+
 .legend {
   flex-wrap: wrap;
   gap: 18px;
@@ -606,6 +652,15 @@ select {
 
 .dot.signal {
   background: var(--signal);
+}
+
+.dot.environment {
+  border: 2px dashed var(--warning);
+  background: transparent;
+}
+
+.tooltip-environment {
+  color: var(--warning) !important;
 }
 
 .line {

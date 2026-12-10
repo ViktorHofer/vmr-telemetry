@@ -85,6 +85,7 @@
         <div id="trend-legend" class="legend">
           <span data-legend="normal"><i class="dot normal"></i> Passing run</span>
           <span data-legend="signal"><i class="dot signal"></i> Variance signal</span>
+          <span data-legend="environment"><i class="dot environment"></i> Machine/image changed</span>
           <span data-legend="median"><i class="line median"></i> 28-run median</span>
           <span data-legend="band"><i class="band"></i> Noise band (p10-p90 of the trailing 14 runs)</span>
         </div>
@@ -238,6 +239,7 @@
         </div>
         <p class="muted small">Per-job wall-time, critical-path segment and resource deltas between two collected builds. A value outside the p10-p90 noise band of the job's last 14 passing runs through the baseline is marked slower or faster. To compare a build that is not collected here, such as a PR validation run, use <code>./collect.ps1 -BuildId &lt;id&gt;</code>.</p>
         <div id="compare-summary" class="job-stats"></div>
+        <div id="compare-environment"></div>
         <div id="compare-results">
         <div id="compare-strip" class="cmp-strip"></div>
         <h3 data-help-heading="noise">Jobs vs their noise band</h3>
