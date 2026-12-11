@@ -413,7 +413,7 @@
           failed: build.result === "failed",
           title: `${buildLabel(build)}: ${walls[index] == null ? "n/a" : `${formatNumber(walls[index])} min`}${build.result === "failed" ? " (failed)" : ""}`,
         })), medianWall),
-        { interactive: true, action: "Explore", label: "Open the pipeline wall timeline" },
+        { interactive: true, label: "Open the pipeline wall timeline" },
       ),
       summaryCard(
         builds.length,
@@ -2938,7 +2938,7 @@
     const attributes = options.interactive
       ? ` data-summary-pipeline role="button" tabindex="0" aria-label="${escapeHtml(options.label ?? label)}"`
       : "";
-    return `<div class="${className}"${attributes}><div class="summary-head"><strong>${value}</strong>${visual}</div><span>${label}</span>${note}${options.action ? `<b class="summary-action">${escapeHtml(options.action)} →</b>` : ""}</div>`;
+    return `<div class="${className}"${attributes}><div class="summary-head"><strong>${value}</strong>${visual}</div><span>${label}</span>${note}</div>`;
   }
 
   function table(headers, rows) {

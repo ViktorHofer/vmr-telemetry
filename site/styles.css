@@ -233,13 +233,6 @@ h2 {
   transform: translateY(-1px);
 }
 
-.summary-action {
-  display: block;
-  margin-top: 8px;
-  color: var(--accent);
-  font-size: 0.78rem;
-}
-
 .summary-card strong {
   display: block;
   margin-bottom: 4px;
