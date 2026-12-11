@@ -21,9 +21,16 @@ To open a specific view, pass a job and metric in the query string:
 - Build-task duration: `?job=<job-name>&metric=buildMinutes`
 - Dashboard section: `?tab=resources`, `?tab=optimization`, `?tab=variance`, or `?tab=compare` (`selected` is the default)
 - Build comparison: `?tab=compare&compare=<buildId>&base=<buildId>`
-- Pipeline: `?pipeline=<id>` from `pipelines.json`. A pipeline picker appears when the registry lists more than one.
+- Pipeline: `?pipeline=<id>` from `pipelines.json`, when a registry lists more than one. Each site normally registers one pipeline, so the dashboard has no pipeline picker.
 
-For local use, serve this repository with a static web server, for example `python -m http.server`, and open `index.html`. The dashboard fetches its data files, so opening `index.html` from `file://` does not work.
+For local use, run `dotnet tools/serve.cs` and open http://localhost:8080/ (`--port <port>` changes the port). It serves `site/` together with `pipelines.json` and each pipeline's data directory, the same layout as the published site. The dashboard fetches its data files, so opening `site/index.html` from `file://` does not work.
+
+## Repository layout
+
+- [`site/`](site): the static dashboard (`index.html`, `styles.css`, `dashboard.js`, `data-loader.js`, and `comparison.js`).
+- [`pipelines.json`](pipelines.json) and [`data/`](data): the pipeline registry and the telemetry data.
+- [`tools/`](tools): C# [file-based apps](https://learn.microsoft.com/dotnet/core/sdk/file-based-apps) that run with `dotnet tools/<name>.cs` and need no project file. `collect.cs` collects the data, `check-data.cs` validates it, `RepoTimeline.cs` extracts binlogs and resource usage for the collector, and `serve.cs` serves the dashboard locally. They share code from `tools/shared/` through `#:include`, which needs the .NET SDK 10.0.300 or later. `RepoTimeline.cs` targets `net10.0`, so it also needs the .NET 10 runtime: .NET 11 changed `Math.Round(double, digits)` midpoint results, and pinning keeps extracted values comparable across SDKs. The collector also runs `site/comparison.js` with Node.js.
+- [`.github/workflows/pages.yml`](.github/workflows/pages.yml): on every push to `main`, publishes `site/` with `pipelines.json` and `data/` next to it to GitHub Pages, so the dashboard URLs match the local server's.
 
 ## What it shows
 
@@ -47,15 +54,15 @@ The canonical accumulated dataset is the [`data/public`](data/public) directory.
 
 ### Data layout
 
-[`pipelines.json`](pipelines.json) registers each collected pipeline: its id, `displayName`, Azure DevOps `organization`, `project`, `definitionId`, `definitionName`, `branch`, build `reason`, `visibility`, and `dataPath` (relative to the registry). `defaultPipeline` names the one the dashboard and collector use without `?pipeline=` or `-Pipeline`. Each pipeline's data directory holds:
+[`pipelines.json`](pipelines.json) registers each collected pipeline: its id, `displayName`, Azure DevOps `organization`, `project`, `definitionId`, `definitionName`, `branch`, build `reason`, `visibility`, and `dataPath` (relative to the registry). `defaultPipeline` names the one the dashboard and collector use without `?pipeline=` or `--pipeline`. Each pipeline's data directory holds:
 
 - `index.json`: the pipeline, a table of distinct machine/image fingerprints (`environments`), and every build with its jobs' whole-job and Build-task times, result, agent, and fingerprint id. Each build names its `detail` file. This is all the dashboard needs for trends, signals, and the build lists, so it loads first.
 - `signals.json` and `investigations.json`: the variance signals and retained investigations.
 - `builds/<yyyy>/<mm>/<buildId>.json`: one file per build with each job's pipeline-task times (`tasks`, keyed by the build's `taskNames`), `repoTimeline`, `resourceUsage`, and `criticalPathInsights`.
 
-The dashboard ([`data-loader.js`](data-loader.js)) loads the index, signals, and investigations, then fetches only the build files that the current view needs (the builds in the selected time range and the baseline runs it compares them with, a compared build, or a resource build) and caches them. Data in a build file is not duplicated in the index. The collector rewrites only files whose content changed, so a daily refresh changes the index, the signals, and the new or re-extracted build files. There is no retention policy: history stays in git and is loaded on demand.
+The dashboard ([`site/data-loader.js`](site/data-loader.js)) loads the index, signals, and investigations, then fetches only the build files that the current view needs (the builds in the selected time range and the baseline runs it compares them with, a compared build, or a resource build) and caches them. Data in a build file is not duplicated in the index. The collector rewrites only files whose content changed, so a daily refresh changes the index, the signals, and the new or re-extracted build files. There is no retention policy: history stays in git and is loaded on demand.
 
-Run `node tools/check-data.js` after changing data files. It validates the registry; checks that the index and build files agree (no missing, orphaned, or duplicated builds or jobs, and fingerprints that match `resourceUsage`); and checks that the public repository contains only public pipelines and no internal Azure DevOps organization.
+Run `dotnet tools/check-data.cs` after changing data files. It validates the registry; checks that the index and build files agree (no missing, orphaned, or duplicated builds or jobs, and fingerprints that match `resourceUsage`); and checks that the public repository contains only public pipelines and no internal Azure DevOps organization.
 
 Each passing job also records `agentName` and, while the BuildLogs artifact is retained (about four weeks), a `repoTimeline`. The timeline comes from the root orchestration binlog (`artifacts/log/Release/Build.binlog`). It holds the wall-clock `RepoBuild` interval for each repository and the critical path, which follows `RepositoryReference` edges back from the repository that finished last. [`tools/RepoTimeline.cs`](tools/RepoTimeline.cs) extracts it. The collector downloads only that file from the artifact.
 
@@ -86,7 +93,7 @@ The windows need only the root binlog and samples, so they are filled for every 
 
 ### Noise bands
 
-[`comparison.js`](comparison.js) computes a job's noise band from its last 14 passing scheduled runs (at least 5 are needed): median, p10 and p90 of the whole-job time, the Build task, the repository wall time and every repository segment. A value is slower or faster than normal only when it is outside p10-p90 and also at least 1 minute (0.5 minutes for a repository segment) from the median. The dashboard and the comparison command share this module.
+[`site/comparison.js`](site/comparison.js) computes a job's noise band from its last 14 passing scheduled runs (at least 5 are needed): median, p10 and p90 of the whole-job time, the Build task, the repository wall time and every repository segment. A value is slower or faster than normal only when it is outside p10-p90 and also at least 1 minute (0.5 minutes for a repository segment) from the median. The dashboard and the comparison command share this module.
 
 Build comparisons also compare the recorded machine/image fingerprint for each job. A warning, per-job badge, filter, and details table identify jobs whose hardware or VM image differs between the baseline and selected builds. Those time and resource deltas remain visible, but should not be attributed to code without additional evidence. Older runs without resource-monitor v2 identity fields are reported as unavailable rather than assumed equivalent.
 
@@ -95,22 +102,22 @@ Build comparisons also compare the recorded machine/image fingerprint for each j
 To compare any build of the pipeline definition with a baseline, for example a PR validation run (`/azp run dotnet-unified-build` on a `dotnet/dotnet` PR), run:
 
 ```powershell
-./collect.ps1 -BuildId <buildId> [-BaselineBuildId <buildId>] [-OutputDirectory <path>]
+dotnet tools/collect.cs --build-id <buildId> [--baseline-build-id <buildId>] [--output-directory <path>]
 ```
 
-The build may be collected or not, and it may be a PR, manual or failed build. Without `-BaselineBuildId`, the baseline is the latest collected build that did not fail and finished before the selected build (the latest such build for a build that is not collected). The command extracts repository timelines, resource usage and underused windows for builds that are not collected (root binlogs only). It writes `comparison-<id>-vs-<baselineId>.md` and `.json` to `comparisons/` (ignored by git) and prints the markdown, which is sized for a PR comment: a summary with 🔴 slower / 🟢 faster / ⚪ normal counts, a Mermaid bar chart and table of the jobs outside their noise band, and collapsible sections for all jobs, critical-path segments and resources. Noise bands come from the collected runs through the baseline. Comparison mode does not modify the data files.
+The build may be collected or not, and it may be a PR, manual or failed build. Without `--baseline-build-id`, the baseline is the latest collected build that did not fail and finished before the selected build (the latest such build for a build that is not collected). The command extracts repository timelines, resource usage and underused windows for builds that are not collected (root binlogs only). It writes `comparison-<id>-vs-<baselineId>.md` and `.json` to `comparisons/` (ignored by git) and prints the markdown, which is sized for a PR comment: a summary with 🔴 slower / 🟢 faster / ⚪ normal counts, a Mermaid bar chart and table of the jobs outside their noise band, and collapsible sections for all jobs, critical-path segments and resources. Noise bands come from the collected runs through the baseline. Comparison mode does not modify the data files.
 
 Collected builds can also be compared without the collector:
 
 ```powershell
-node comparison.js --data data/public --selected <buildId|build.json> --baseline <buildId|build.json> [--markdown out.md] [--json out.json]
+node site/comparison.js --data data/public --selected <buildId|build.json> --baseline <buildId|build.json> [--markdown out.md] [--json out.json]
 ```
 
 ## Updating the data
 
 1. Start from the latest repository worktree so the existing data files are present.
-2. Run `.\collect.ps1` incrementally, without `-RefreshAll`. To retain a completed equivalent `main` run outside the scheduled query, pass `-IncludeBuildId <buildId>`; the normal successful-build or 95%-passing failed-build rule still applies. Timelines are attached for new builds and builds from the last 7 days. Use `-BackfillRepoTimelines` once to fill every retained build. Use `-SkipRepoTimelines` to skip binlog and resource-usage downloads. Inner repository binlogs are analyzed for the 3 newest builds; use `-SkipInnerBinlogs` to skip them, or `-BackfillInnerBinlogs` to analyze every retained build (about 12 GB of downloads per build). `-Pipeline <id>` selects a pipeline other than the registry's default, and `-PipelinesFile <path>` selects another registry.
-3. Run `node tools/check-data.js`, and confirm that prior retained build history and investigations remain. To add or edit an investigation, edit `investigations.json`; the collector preserves it.
+2. Run `dotnet tools/collect.cs` incrementally, without `--refresh-all`. To retain a completed equivalent `main` run outside the scheduled query, pass `--include-build-id <buildId>` (repeatable); the normal successful-build or 95%-passing failed-build rule still applies. Timelines are attached for new builds and builds from the last 7 days. Use `--backfill-repo-timelines` once to fill every retained build. Use `--skip-repo-timelines` to skip binlog and resource-usage downloads. Inner repository binlogs are analyzed for the 3 newest builds; use `--skip-inner-binlogs` to skip them, or `--backfill-inner-binlogs` to analyze every retained build (about 12 GB of downloads per build). `--pipeline <id>` selects a pipeline other than the registry's default, and `--pipelines-file <path>` selects another registry.
+3. Run `dotnet tools/check-data.cs`, and confirm that prior retained build history and investigations remain. To add or edit an investigation, edit `investigations.json`; the collector preserves it.
 4. Review the dashboard, then commit and push the data update to this repository.
 
 Do not regenerate, truncate, or replace the existing dataset before collecting new builds.
@@ -128,12 +135,12 @@ private-repo/
   data/internal/       # data for each internal pipeline
 ```
 
-- In the private registry, set `visibility` to `internal` and `dataPath` to a directory in the private repository. A pipeline entry can also point `dataPath` at `public/data/public` to show the public data on the same site.
-- Collect with `./public/collect.ps1 -PipelinesFile ./pipelines.json -Pipeline <id>`.
-- To publish, copy the site files from the submodule (`index.html`, `styles.css`, `data-loader.js`, `comparison.js`, and `dashboard.js`) next to the private `pipelines.json` and serve that directory privately. The dashboard reads `pipelines.json` from its own directory and resolves each `dataPath` relative to it.
-- Check with `node public/tools/check-data.js --pipelines pipelines.json`.
+- In the private registry, set `visibility` to `internal` and `dataPath` to a directory in the private repository. The private site is separate from the public one; it shows its registry's `defaultPipeline`.
+- Collect with `dotnet public/tools/collect.cs --pipelines-file pipelines.json --pipeline <id>`.
+- Preview with `dotnet public/tools/serve.cs --registry pipelines.json`. To publish, copy the submodule's `site/` directory next to the private `pipelines.json` and the data directories, then serve that directory privately (the public repository's [Pages workflow](.github/workflows/pages.yml) shows the layout). The dashboard reads `pipelines.json` from its own directory and resolves each `dataPath` relative to it.
+- Check with `dotnet public/tools/check-data.cs --pipelines pipelines.json`.
 
-The collector and `tools/check-data.js` reject a registry inside this repository that lists a non-public pipeline, and a non-public pipeline whose data (or, for the collector, comparison output) would be inside this repository. `tools/check-data.js` also rejects public pipeline data that mentions the internal Azure DevOps organization. The collector reads Azure DevOps anonymously, so internal pipelines also need authenticated requests before they can be collected.
+The collector and `tools/check-data.cs` reject a registry inside this repository that lists a non-public pipeline, and a non-public pipeline whose data (or, for the collector, comparison output) would be inside this repository. `tools/check-data.cs` also rejects public pipeline data that mentions the internal Azure DevOps organization. The collector reads Azure DevOps anonymously, so internal pipelines also need authenticated requests before they can be collected.
 
 ## Triaging variance signals
 

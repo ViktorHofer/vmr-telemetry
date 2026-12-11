@@ -1,0 +1,550 @@
+using System.Globalization;
+using System.Numerics;
+using System.Text;
+
+// Reads and writes the split telemetry store used by collect.cs, check-data.cs and the dashboard.
+//
+// <dataDirectory>/index.json           build and job summaries plus a machine/image environment table
+// <dataDirectory>/signals.json         variance signals
+// <dataDirectory>/investigations.json  retained regression investigations
+// <dataDirectory>/builds/YYYY/MM/<buildId>.json
+//                                      per-build job details: compact tasks, repoTimeline,
+//                                      resourceUsage and criticalPathInsights
+//
+// In memory, builds keep the shape the collector has always used: full build records whose jobs hold
+// their tasks and details. Only the on-disk layout is split.
+
+sealed class TelemetryPipeline
+{
+    public required string Id { get; init; }
+    public required string Organization { get; init; }
+    public required string Project { get; init; }
+    public required int DefinitionId { get; init; }
+    public required string DefinitionName { get; init; }
+    public required string Branch { get; init; }
+    public required string Reason { get; init; }
+    public required string Visibility { get; init; }
+    public required string PipelinesFile { get; init; }
+    public required string BaseDirectory { get; init; }
+    public required string DataDirectory { get; init; }
+    public required List<object?> AllPipelines { get; init; }
+}
+
+sealed class TelemetryData
+{
+    public string? GeneratedAt { get; init; }
+    public object? Pipeline { get; init; }
+    public required List<JsonMap> Builds { get; init; }
+    public required List<object?> Signals { get; init; }
+    public required List<object?> Investigations { get; init; }
+}
+
+sealed class TelemetryWriteResult
+{
+    public string? GeneratedAt { get; init; }
+    public required List<string> ChangedFiles { get; init; }
+    public required List<string> RemovedFiles { get; init; }
+    public int Environments { get; init; }
+}
+
+static class TelemetryStore
+{
+    public const int SchemaVersion = 1;
+
+    // Job fields that always live in the per-build file, even when null (null records that extraction
+    // was attempted). Any other non-scalar job field is also stored there; scalar fields go to the index.
+    static readonly string[] DetailJobFields = ["tasks", "repoTimeline", "resourceUsage", "criticalPathInsights"];
+
+    // resourceUsage fields that identify the machine/image. Agent names are pool slot labels, not identities.
+    public static readonly string[] EnvironmentFields = ["cpuModel", "processArch", "cpuLimitCores", "image", "container"];
+
+    static readonly UTF8Encoding Utf8NoBom = new(false);
+
+    public static TelemetryPipeline GetPipeline(string pipelinesFile, string? id)
+    {
+        var resolvedFile = Path.GetFullPath(pipelinesFile);
+        if (!File.Exists(resolvedFile))
+        {
+            throw new FileNotFoundException($"Cannot find path '{resolvedFile}' because it does not exist.", resolvedFile);
+        }
+
+        var registry = Json.ReadFile(resolvedFile) as JsonMap
+            ?? throw new InvalidDataException($"{resolvedFile} does not hold a JSON object.");
+        var pipelineId = string.IsNullOrEmpty(id) ? Ps.Str(registry.Get("defaultPipeline")) : id;
+        var allPipelines = Ps.Items(registry.Get("pipelines"));
+        var entries = allPipelines.OfType<JsonMap>().Where(entry => Ps.Eq(entry.Get("id"), pipelineId)).ToList();
+        if (entries.Count != 1)
+        {
+            throw new InvalidOperationException($"Pipeline '{pipelineId}' is not defined in {resolvedFile}.");
+        }
+
+        var pipeline = entries[0];
+        foreach (var field in new[] { "organization", "project", "definitionId", "definitionName", "branch", "reason", "visibility", "dataPath" })
+        {
+            if (!pipeline.ContainsKey(field) || string.IsNullOrWhiteSpace(Ps.Str(pipeline[field])))
+            {
+                throw new InvalidOperationException($"Pipeline '{pipelineId}' in {resolvedFile} has no '{field}'.");
+            }
+        }
+
+        var baseDirectory = Path.GetDirectoryName(resolvedFile)!;
+        return new TelemetryPipeline
+        {
+            Id = Ps.Str(pipeline.Get("id")),
+            Organization = Ps.Str(pipeline["organization"]),
+            Project = Ps.Str(pipeline["project"]),
+            DefinitionId = Ps.Int(pipeline["definitionId"]),
+            DefinitionName = Ps.Str(pipeline["definitionName"]),
+            Branch = Ps.Str(pipeline["branch"]),
+            Reason = Ps.Str(pipeline["reason"]),
+            Visibility = Ps.Str(pipeline["visibility"]),
+            PipelinesFile = resolvedFile,
+            BaseDirectory = baseDirectory,
+            DataDirectory = Path.GetFullPath(Path.Combine(baseDirectory, Ps.Str(pipeline["dataPath"]))),
+            AllPipelines = allPipelines,
+        };
+    }
+
+    public static bool IsPathUnder(string path, string root)
+    {
+        var fullPath = Path.GetFullPath(path).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
+        var fullRoot = Path.GetFullPath(root).TrimEnd('\\', '/') + Path.DirectorySeparatorChar;
+        return fullPath.StartsWith(fullRoot, StringComparison.OrdinalIgnoreCase);
+    }
+
+    // The public repository must never hold non-public pipeline definitions or data. A private repository
+    // that includes this one as a submodule keeps its own pipelines.json and data outside the submodule.
+    public static void AssertPipelineLocation(TelemetryPipeline pipeline, string publicRoot, IEnumerable<string?> outputPaths)
+    {
+        if (IsPathUnder(pipeline.PipelinesFile, publicRoot))
+        {
+            var nonPublic = pipeline.AllPipelines
+                .Where(entry => !Ps.Eq((entry as JsonMap)?.Get("visibility"), "public"))
+                .ToList();
+            if (nonPublic.Count > 0)
+            {
+                var ids = string.Join(", ", nonPublic.Select(entry => Ps.Str((entry as JsonMap)?.Get("id"))));
+                throw new InvalidOperationException(
+                    $"{pipeline.PipelinesFile} is in the public repository but defines non-public pipelines ({ids}). Keep them in a private repository's pipelines.json.");
+            }
+        }
+
+        if (!Ps.Eq(pipeline.Visibility, "public"))
+        {
+            foreach (var path in outputPaths.Prepend(pipeline.DataDirectory))
+            {
+                if (!string.IsNullOrEmpty(path) && IsPathUnder(path, publicRoot))
+                {
+                    throw new InvalidOperationException(
+                        $"Pipeline '{pipeline.Id}' is {pipeline.Visibility}, but {path} is inside the public repository ({publicRoot}).");
+                }
+            }
+        }
+    }
+
+    public static JsonMap? GetEnvironmentFields(JsonMap job)
+    {
+        if (job.Get("resourceUsage") is not JsonMap usage)
+        {
+            return null;
+        }
+
+        var fields = new JsonMap();
+        var any = false;
+        foreach (var name in EnvironmentFields)
+        {
+            var value = usage.Get(name);
+            fields[name] = value;
+            any |= value is not null;
+        }
+
+        return any ? fields : null;
+    }
+
+    public static string GetBuildDetailPath(JsonMap build)
+    {
+        var time = Ps.ParseTime(build.Get("queueTime")).ToUniversalTime();
+        return string.Format(CultureInfo.InvariantCulture, "builds/{0:yyyy}/{0:MM}/{1}.json", time, Ps.Str(build.Get("buildId")));
+    }
+
+    static long ToUtcTicks(object? value) => Ps.ParseTime(value).UtcTicks;
+
+    static string FromUtcTicks(long ticks) =>
+        new DateTimeOffset(ticks, TimeSpan.Zero).ToString("o", CultureInfo.InvariantCulture);
+
+    static bool IsScalar(object? value) => value is null or string or bool or long or int or double or decimal or BigInteger;
+
+    static bool IsDetailField(string key) => DetailJobFields.Contains(key, StringComparer.OrdinalIgnoreCase);
+
+    static string Compact(object? value) => Json.Serialize(value);
+
+    // One JSON object whose listed array properties are written one compact item per line, so the files
+    // stay compact while diffs show which build or job changed.
+    static string FormatStoreDocument(JsonMap document, params string[] lineArrays)
+    {
+        var lines = new List<string> { "{" };
+        var index = 0;
+        foreach (var (key, value) in document)
+        {
+            var comma = index++ < document.Count - 1 ? "," : "";
+            var name = Compact(key);
+            var items = Ps.Items(value);
+            if (lineArrays.Contains(key, StringComparer.OrdinalIgnoreCase) && items.Count > 0)
+            {
+                lines.Add($"  {name}: [");
+                for (var item = 0; item < items.Count; item++)
+                {
+                    lines.Add("    " + Compact(items[item]) + (item < items.Count - 1 ? "," : ""));
+                }
+                lines.Add($"  ]{comma}");
+            }
+            else
+            {
+                lines.Add($"  {name}: {Compact(value)}{comma}");
+            }
+        }
+        lines.Add("}");
+        return string.Join("\n", lines) + "\n";
+    }
+
+    static string FormatPrettyArray(IEnumerable<object?> items) => Json.Serialize(items.ToList(), indented: true) + "\n";
+
+    static JsonMap ToBuildDetailDocument(JsonMap build)
+    {
+        var taskNames = new List<object?>();
+        // Task names that differ only in case share an entry, as they always have.
+        var taskNameIndex = new Dictionary<string, int>(StringComparer.OrdinalIgnoreCase);
+        var jobs = new List<object?>();
+        foreach (var job in Ps.Maps(build.Get("jobs")))
+        {
+            var jobStartTicks = ToUtcTicks(job.Get("startTime"));
+            var tasks = new List<object?>();
+            foreach (var task in Ps.Maps(job.Get("tasks")))
+            {
+                var name = Ps.Str(task.Get("name"));
+                if (!taskNameIndex.TryGetValue(name, out var nameIndex))
+                {
+                    nameIndex = taskNames.Count;
+                    taskNameIndex[name] = nameIndex;
+                    taskNames.Add(name);
+                }
+                var startTicks = ToUtcTicks(task.Get("startTime"));
+                // [name index, result, start offset from the job start, duration] in 100 ns ticks, plus the
+                // collector's rounded minutes, which cannot be recomputed exactly from the ticks.
+                tasks.Add(new List<object?>
+                {
+                    (long)nameIndex,
+                    task.Get("result"),
+                    startTicks - jobStartTicks,
+                    ToUtcTicks(task.Get("finishTime")) - startTicks,
+                    task.Get("durationMinutes"),
+                });
+            }
+
+            var entry = new JsonMap
+            {
+                ["jobName"] = Ps.Str(job.Get("jobName")),
+                ["tasks"] = tasks,
+            };
+            foreach (var (key, value) in job)
+            {
+                if (key.Equals("tasks", StringComparison.OrdinalIgnoreCase) || key.Equals("jobName", StringComparison.OrdinalIgnoreCase))
+                {
+                    continue;
+                }
+                if (IsDetailField(key) || !IsScalar(value))
+                {
+                    entry[key] = value;
+                }
+            }
+            jobs.Add(entry);
+        }
+
+        return new JsonMap
+        {
+            ["schemaVersion"] = (long)SchemaVersion,
+            ["buildId"] = build.Get("buildId"),
+            ["taskNames"] = taskNames,
+            ["jobs"] = jobs,
+        };
+    }
+
+    static JsonMap ToIndexBuild(JsonMap build, string detailPath, List<object?> environments, Dictionary<string, int> environmentIndex)
+    {
+        var entry = new JsonMap();
+        foreach (var (key, value) in build)
+        {
+            if (!key.Equals("jobs", StringComparison.OrdinalIgnoreCase))
+            {
+                entry[key] = value;
+            }
+        }
+        entry["detail"] = detailPath;
+
+        var jobs = new List<object?>();
+        foreach (var job in Ps.Maps(build.Get("jobs")))
+        {
+            var summary = new JsonMap();
+            foreach (var (key, value) in job)
+            {
+                if (!IsDetailField(key) && IsScalar(value))
+                {
+                    summary[key] = value;
+                }
+            }
+            var fields = GetEnvironmentFields(job);
+            if (fields is not null)
+            {
+                var environmentKey = Compact(fields);
+                if (!environmentIndex.TryGetValue(environmentKey, out var position))
+                {
+                    position = environments.Count;
+                    environmentIndex[environmentKey] = position;
+                    environments.Add(fields);
+                }
+                summary["environment"] = (long)position;
+            }
+            jobs.Add(summary);
+        }
+        entry["jobs"] = jobs;
+        return entry;
+    }
+
+    static object? ReadJsonFile(string path) => Json.ReadFile(path);
+
+    // Reads the store into full build records. With resolveEnvironments, each job keeps its "environment"
+    // resolved to the fingerprint it refers to (as the dashboard does); otherwise it is dropped, since the
+    // writer derives it from resourceUsage.
+    public static TelemetryData? Read(string dataDirectory, bool resolveEnvironments = false)
+    {
+        var indexPath = Path.Combine(dataDirectory, "index.json");
+        if (!File.Exists(indexPath))
+        {
+            return null;
+        }
+
+        var index = ReadJsonFile(indexPath) as JsonMap
+            ?? throw new InvalidDataException($"{indexPath} does not hold a JSON object.");
+        var environments = Ps.Items(index.Get("environments"));
+        var builds = new List<JsonMap>();
+        foreach (var build in Ps.Maps(index.Get("builds")))
+        {
+            var buildId = Ps.Str(build.Get("buildId"));
+            var detailPath = Path.Combine(dataDirectory, Ps.Str(build.Get("detail")));
+            if (!File.Exists(detailPath))
+            {
+                throw new InvalidDataException($"Build {buildId} refers to missing detail file {detailPath}.");
+            }
+            var detail = ReadJsonFile(detailPath) as JsonMap
+                ?? throw new InvalidDataException($"{detailPath} does not hold a JSON object.");
+            if (!string.Equals(Ps.Str(detail.Get("buildId")), buildId, StringComparison.OrdinalIgnoreCase))
+            {
+                throw new InvalidDataException($"{detailPath} holds build {Ps.Str(detail.Get("buildId"))}, not {buildId}.");
+            }
+            var detailJobs = new Dictionary<string, JsonMap>(StringComparer.OrdinalIgnoreCase);
+            foreach (var detailJob in Ps.Maps(detail.Get("jobs")))
+            {
+                detailJobs[Ps.Str(detailJob.Get("jobName"))] = detailJob;
+            }
+            var taskNames = Ps.Items(detail.Get("taskNames"));
+
+            build.Remove("detail");
+            foreach (var job in Ps.Maps(build.Get("jobs")))
+            {
+                if (resolveEnvironments && job.TryGetValue("environment", out var environment) && IsIntegral(environment, out var position))
+                {
+                    if (position >= 0 && position < environments.Count && environments[(int)position] is not null)
+                    {
+                        job["environment"] = environments[(int)position];
+                    }
+                    else
+                    {
+                        job.Remove("environment");
+                    }
+                }
+                else if (!resolveEnvironments)
+                {
+                    job.Remove("environment");
+                }
+
+                if (!detailJobs.TryGetValue(Ps.Str(job.Get("jobName")), out var detailJob))
+                {
+                    throw new InvalidDataException($"{detailPath} has no details for job {Ps.Str(job.Get("jobName"))}.");
+                }
+                var jobStartTicks = ToUtcTicks(job.Get("startTime"));
+                var tasks = new List<object?>();
+                foreach (var task in Ps.Items(detailJob.Get("tasks")).OfType<List<object?>>())
+                {
+                    var startTicks = jobStartTicks + Ps.Long(task.ElementAtOrDefault(2));
+                    var nameIndex = Ps.Int(task.ElementAtOrDefault(0));
+                    tasks.Add(new JsonMap
+                    {
+                        ["name"] = Ps.Str(nameIndex >= 0 && nameIndex < taskNames.Count ? taskNames[nameIndex] : null),
+                        ["result"] = task.ElementAtOrDefault(1),
+                        ["startTime"] = FromUtcTicks(startTicks),
+                        ["finishTime"] = FromUtcTicks(startTicks + Ps.Long(task.ElementAtOrDefault(3))),
+                        ["durationMinutes"] = task.ElementAtOrDefault(4),
+                    });
+                }
+                job["tasks"] = tasks;
+                foreach (var (key, value) in detailJob)
+                {
+                    if (!key.Equals("jobName", StringComparison.OrdinalIgnoreCase) && !key.Equals("tasks", StringComparison.OrdinalIgnoreCase))
+                    {
+                        job[key] = value;
+                    }
+                }
+            }
+            builds.Add(build);
+        }
+
+        var signalsPath = Path.Combine(dataDirectory, "signals.json");
+        var investigationsPath = Path.Combine(dataDirectory, "investigations.json");
+        return new TelemetryData
+        {
+            GeneratedAt = Ps.Str(index.Get("generatedAt")),
+            Pipeline = index.Get("pipeline"),
+            Builds = builds,
+            Signals = File.Exists(signalsPath) ? ReadArray(signalsPath) : [],
+            Investigations = File.Exists(investigationsPath) ? ReadArray(investigationsPath) : [],
+        };
+    }
+
+    static List<object?> ReadArray(string path) => ReadJsonFile(path) switch
+    {
+        List<object?> list => list,
+        null => [],
+        var value => [value],
+    };
+
+    static bool IsIntegral(object? value, out long result)
+    {
+        switch (value)
+        {
+            case long number:
+                result = number;
+                return true;
+            case double number when Math.Floor(number) == number && Math.Abs(number) < long.MaxValue:
+                result = (long)number;
+                return true;
+            default:
+                result = 0;
+                return false;
+        }
+    }
+
+    // Writes only files whose content changed and removes build files that no build refers to. generatedAt
+    // records when the data last changed, so a run that collects nothing new leaves every file untouched.
+    public static TelemetryWriteResult Write(
+        string dataDirectory,
+        JsonMap pipeline,
+        IEnumerable<JsonMap> builds,
+        IEnumerable<object?> signals,
+        IEnumerable<object?> investigations,
+        string? generatedAt = null)
+    {
+        var files = new OrderedDictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var environments = new List<object?>();
+        var environmentIndex = new Dictionary<string, int>(StringComparer.Ordinal);
+        var indexBuilds = new List<object?>();
+        var sortedBuilds = Ps.Sort(builds, (left, right) =>
+        {
+            var byFinish = Ps.CompareStrings(Ps.Str(left.Get("finishTime")), Ps.Str(right.Get("finishTime")));
+            return byFinish != 0 ? byFinish : Ps.Long(left.Get("buildId")).CompareTo(Ps.Long(right.Get("buildId")));
+        });
+        foreach (var build in sortedBuilds)
+        {
+            var detailPath = GetBuildDetailPath(build);
+            if (files.ContainsKey(detailPath))
+            {
+                throw new InvalidOperationException($"Build {Ps.Str(build.Get("buildId"))} appears more than once.");
+            }
+            files[detailPath] = FormatStoreDocument(ToBuildDetailDocument(build), "jobs");
+            indexBuilds.Add(ToIndexBuild(build, detailPath, environments, environmentIndex));
+        }
+        files["signals.json"] = FormatPrettyArray(signals);
+        files["investigations.json"] = FormatPrettyArray(investigations);
+
+        string FormatIndex(string timestamp) => FormatStoreDocument(
+            new JsonMap
+            {
+                ["schemaVersion"] = (long)SchemaVersion,
+                ["generatedAt"] = timestamp,
+                ["pipeline"] = pipeline,
+                ["environments"] = environments,
+                ["builds"] = indexBuilds,
+            },
+            "environments",
+            "builds");
+
+        var existingContent = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
+        foreach (var relativePath in files.Keys.Append("index.json"))
+        {
+            var path = Path.Combine(dataDirectory, relativePath);
+            // Checkouts with core.autocrlf have CRLF line endings; git normalizes them, so they are not changes.
+            existingContent[relativePath] = File.Exists(path)
+                ? File.ReadAllText(path, Utf8NoBom).Replace("\r\n", "\n")
+                : null;
+        }
+        var changed = files.Keys.Where(relativePath => !string.Equals(existingContent[relativePath], files[relativePath], StringComparison.Ordinal)).ToList();
+
+        var buildsRoot = Path.Combine(dataDirectory, "builds");
+        var orphans = new List<string>();
+        if (Directory.Exists(buildsRoot))
+        {
+            orphans = Directory.EnumerateFiles(buildsRoot, "*.json", SearchOption.AllDirectories)
+                .Where(file => !files.ContainsKey(RelativePath(dataDirectory, file)))
+                .ToList();
+        }
+
+        string? previousGeneratedAt = null;
+        if (!string.IsNullOrEmpty(existingContent["index.json"]))
+        {
+            previousGeneratedAt = Ps.Str((Json.Parse(existingContent["index.json"]!) as JsonMap)?.Get("generatedAt"));
+        }
+        var indexContent = string.IsNullOrEmpty(previousGeneratedAt) ? null : FormatIndex(previousGeneratedAt);
+        var resultGeneratedAt = previousGeneratedAt;
+        if (changed.Count > 0 || orphans.Count > 0 || indexContent is null ||
+            !string.Equals(existingContent["index.json"], indexContent, StringComparison.Ordinal))
+        {
+            resultGeneratedAt = string.IsNullOrEmpty(generatedAt)
+                ? DateTimeOffset.UtcNow.ToString("o", CultureInfo.InvariantCulture)
+                : generatedAt;
+            files["index.json"] = FormatIndex(resultGeneratedAt);
+            changed.Add("index.json");
+        }
+
+        foreach (var relativePath in changed)
+        {
+            var path = Path.Combine(dataDirectory, relativePath);
+            Directory.CreateDirectory(Path.GetDirectoryName(path)!);
+            File.WriteAllText(path, files[relativePath], Utf8NoBom);
+        }
+        foreach (var orphan in orphans)
+        {
+            File.Delete(orphan);
+        }
+        if (Directory.Exists(buildsRoot))
+        {
+            foreach (var directory in Directory.EnumerateDirectories(buildsRoot, "*", SearchOption.AllDirectories)
+                .OrderByDescending(directory => directory.Length)
+                .ToList())
+            {
+                if (!Directory.EnumerateFileSystemEntries(directory).Any())
+                {
+                    Directory.Delete(directory);
+                }
+            }
+        }
+
+        return new TelemetryWriteResult
+        {
+            GeneratedAt = resultGeneratedAt,
+            ChangedFiles = changed,
+            RemovedFiles = orphans.Select(orphan => RelativePath(dataDirectory, orphan)).ToList(),
+            Environments = environments.Count,
+        };
+    }
+
+    static string RelativePath(string directory, string path) => Path.GetRelativePath(directory, path).Replace('\\', '/');
+}

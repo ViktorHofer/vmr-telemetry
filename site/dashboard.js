@@ -197,28 +197,6 @@
   document.querySelector("#pipeline-link").href = store.urls.summary;
   generated.textContent =
     `Generated ${new Date(data.generatedAt).toLocaleString()} from pipeline definition ${data.pipeline.definitionId}.`;
-  initializePipelinePicker();
-
-  // Build IDs, job and comparison selections are pipeline-specific, so switching pipelines starts over.
-  function initializePipelinePicker() {
-    const pipelines = store.registry?.pipelines ?? [];
-    if (pipelines.length < 2) return;
-    const select = document.querySelector("#pipeline-select");
-    select.replaceChildren(...pipelines.map((entry) => {
-      const option = document.createElement("option");
-      option.value = entry.id;
-      option.textContent = entry.displayName ?? entry.id;
-      return option;
-    }));
-    select.value = pipelineEntry.id;
-    document.querySelector("#pipeline-picker").hidden = false;
-    select.addEventListener("change", () => {
-      const url = new URL(globalThis.location.href);
-      for (const name of ["job", "build", "compare", "base", "resourceBuild"]) url.searchParams.delete(name);
-      url.searchParams.set("pipeline", select.value);
-      globalThis.location.assign(url);
-    });
-  }
 
   // Build details (tasks, repository timelines, resource usage) load on demand. Each refresh
   // renders only after the builds it reads are loaded, and only if no newer refresh started.

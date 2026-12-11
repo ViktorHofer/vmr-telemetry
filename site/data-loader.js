@@ -179,7 +179,7 @@
   // Browser entry point. `pipeline` selects a registry entry; it defaults to the registry's default.
   async function load({ pipeline: requested = null, registryUrl = "pipelines.json" } = {}) {
     if (globalThis.location?.protocol === "file:") {
-      throw new Error("Browsers do not let file:// pages load the telemetry data. Serve this folder over HTTP (for example `python -m http.server` or `npx http-server`) and open it from http://localhost.");
+      throw new Error("Browsers do not let file:// pages load the telemetry data. Serve the dashboard over HTTP with `dotnet tools/serve.cs` and open it from http://localhost.");
     }
     const registryLocation = new URL(registryUrl, globalThis.location.href);
     const registry = await fetchJson(registryLocation);
@@ -201,7 +201,7 @@
     });
   }
 
-  // Node entry point: reads a data directory synchronously, for comparison.js and tools/check-data.js.
+  // Node entry point: reads a data directory synchronously, for comparison.js.
   function loadDirectorySync(directory) {
     const fs = require("fs");
     const path = require("path");
