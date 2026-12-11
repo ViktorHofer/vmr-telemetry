@@ -8,6 +8,13 @@
   <link rel="stylesheet" href="styles.css">
 </head>
 <body>
+  <div id="loading-overlay" class="loading-overlay" role="status" aria-live="polite" aria-atomic="true">
+    <div class="loading-card">
+      <span class="loading-spinner" aria-hidden="true"></span>
+      <strong id="loading-overlay-label">Loading telemetry data…</strong>
+      <span class="muted small">Please wait while the dashboard updates.</span>
+    </div>
+  </div>
   <main class="shell">
     <header class="hero">
       <div>

@@ -1198,7 +1198,7 @@ sealed class Collector : IDisposable
             (job["repoTimeline"] is not null && (
                 !job.ContainsKey("resourceUsage") ||
                 (job["resourceUsage"] is not null && (
-                    Ps.Int((job["resourceUsage"] as JsonMap)?.Get("schemaVersion")) < 4 ||
+                    Ps.Int((job["resourceUsage"] as JsonMap)?.Get("schemaVersion")) < 5 ||
                     !job.ContainsKey("criticalPathInsights") ||
                     (wantsInner && NeedsInnerBinlogs(job)))))));
 

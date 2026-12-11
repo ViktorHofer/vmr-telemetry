@@ -861,7 +861,7 @@ static JsonObject AnalyzeResources(
     var os = (string?)start["os"];
     var usage = new JsonObject
     {
-        ["schemaVersion"] = 4,
+        ["schemaVersion"] = 5,
         ["monitorVersion"] = Number(start["version"]) ?? 1,
         // Set when the monitor also read memory between samples, so peaks include short spikes.
         ["peakIntervalSeconds"] = Number(start["peak_interval_s"]),
@@ -1060,8 +1060,33 @@ static JsonObject AnalyzeResources(
         .SelectMany(sample => sample.TopOther)
         .GroupBy(pair => pair.Key, StringComparer.OrdinalIgnoreCase)
         .ToDictionary(group => group.Key, group => group.Max(pair => pair.Value), StringComparer.OrdinalIgnoreCase);
+    var msbuildCpuSeconds = externalCpu
+        .Where(pair => IsBuildOwnedProcess(pair.Key))
+        .Sum(pair => pair.Value);
+    if (msbuildCpuSeconds > 0)
+    {
+        usage["msbuildCpuMinutes"] = Round(msbuildCpuSeconds / 60);
+        usage["otherProcessesCpuMinutes"] = Round(Math.Max(
+            0,
+            (Number(summary?["groups"]?["_other"]?["cpu_s"]) ?? 0) - msbuildCpuSeconds) / 60);
+        if (usage["groups"] is JsonArray groups)
+        {
+            var other = groups.OfType<JsonObject>()
+                .FirstOrDefault(group => (string?)group["name"] == "_other");
+            if (other is not null)
+            {
+                other["cpuMinutes"] = usage["otherProcessesCpuMinutes"]?.DeepClone();
+            }
+            groups.Add(new JsonObject
+            {
+                ["name"] = "_msbuild",
+                ["cpuMinutes"] = usage["msbuildCpuMinutes"]?.DeepClone(),
+            });
+        }
+    }
     var externalProcesses = new JsonArray();
     foreach (var name in externalPeaks.Keys.Union(externalCpu.Keys, StringComparer.OrdinalIgnoreCase)
+        .Where(name => !IsBuildOwnedProcess(name))
         .OrderByDescending(name => externalCpu.GetValueOrDefault(name))
         .ThenByDescending(name => externalPeaks.GetValueOrDefault(name))
         .ThenBy(name => name, StringComparer.OrdinalIgnoreCase)
@@ -1083,6 +1108,10 @@ static JsonObject AnalyzeResources(
     RemoveNulls(usage);
     return usage;
 }
+
+static bool IsBuildOwnedProcess(string name) =>
+    name.Equals("MSBuild", StringComparison.OrdinalIgnoreCase) ||
+    name.Equals("MSBuild.exe", StringComparison.OrdinalIgnoreCase);
 
 static string? AgentImage(JsonNode? agent)
 {

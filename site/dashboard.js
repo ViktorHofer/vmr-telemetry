@@ -3,8 +3,36 @@
   const generated = document.querySelector("#generated");
   const loadStatus = document.querySelector("#load-status");
   const branchSelect = document.querySelector("#branch-select");
+  const shell = document.querySelector(".shell");
+  const loadingOverlay = document.querySelector("#loading-overlay");
+  const loadingOverlayLabel = document.querySelector("#loading-overlay-label");
+  const blockingLoads = new Map([["initial", "Loading telemetry data…"]]);
   const reasonLabel = comparisonApi?.reasonLabel ?? ((reason) => reason ?? "");
   const startParameters = new URLSearchParams(globalThis.location.search);
+  function updateLoadingOverlay() {
+    const active = blockingLoads.size > 0;
+    loadingOverlay.hidden = !active;
+    shell.inert = active;
+    document.body.classList.toggle("dashboard-loading", active);
+    if (active) loadingOverlayLabel.textContent = [...blockingLoads.values()].at(-1);
+  }
+  function beginBlockingLoad(key, label) {
+    blockingLoads.set(key, label);
+    updateLoadingOverlay();
+  }
+  function endBlockingLoad(key) {
+    blockingLoads.delete(key);
+    updateLoadingOverlay();
+  }
+  async function withLoadingScreen(key, label, action) {
+    beginBlockingLoad(key, label);
+    try {
+      return await action();
+    } finally {
+      endBlockingLoad(key);
+    }
+  }
+  updateLoadingOverlay();
   let store;
   try {
     const selection = await globalThis.vmrTelemetry.resolve({
@@ -14,6 +42,7 @@
     renderBranchPicker(selection);
     store = await globalThis.vmrTelemetry.loadSelection(selection);
   } catch (error) {
+    endBlockingLoad("initial");
     generated.textContent = `Could not load the telemetry data. ${error.message}`;
     generated.classList.add("load-error");
     return;
@@ -36,7 +65,8 @@
       for (const name of ["build", "resourceBuild", "compare", "base"]) url.searchParams.delete(name);
       if (branchSelect.value === pipeline.defaultBranch) url.searchParams.delete("branch");
       else url.searchParams.set("branch", branchSelect.value);
-      globalThis.location.assign(url);
+      beginBlockingLoad("branch", `Loading ${branchSelect.value} telemetry…`);
+      requestAnimationFrame(() => globalThis.location.assign(url));
     });
   }
   const data = store.data;
@@ -106,7 +136,7 @@
     "I/O wait (average)": "ioWait", "Steal (average)": "steal", "cgroup throttled (peak)": "throttle",
     "Disk busy (peak)": "disk", "Load / cores (peak)": "scheduler", "Runnable / cores (peak)": "scheduler",
     "PSI CPU some": "psi", "PSI memory some": "psi", "PSI memory full": "psi",
-    "PSI I/O some": "psi", "PSI I/O full": "psi", "Compiler server CPU": "cpuMinutes",
+    "PSI I/O some": "psi", "PSI I/O full": "psi", "Compiler server CPU": "cpuMinutes", "MSBuild CPU": "cpuMinutes",
     "Other processes CPU": "cpuMinutes", "Unattributed CPU": "cpuMinutes",
     "CPU busy (avg)": "cpuBusy", "CPU saturated": "cpuSat", "Memory (peak)": "memory",
     "Swap (peak)": "swap", "I/O PSI full (peak)": "psi", "I/O wait (avg)": "ioWait",
@@ -879,16 +909,50 @@
   ];
   const resourceContenders = { metric: "cpu", runs: [], selectedBuild: null, wired: false };
 
+  function isBuildOwnedProcess(name) {
+    return /^msbuild(?:\.exe)?$/i.test(name?.trim() ?? "");
+  }
+
+  function msbuildCpuMinutes(usage) {
+    const attributed = (usage.groups ?? []).find((group) => group.name === "_msbuild")?.cpuMinutes;
+    if (Number.isFinite(attributed)) return attributed;
+    const total = (usage.externalProcesses ?? [])
+      .filter((process) => isBuildOwnedProcess(process.name))
+      .reduce((total, process) => total + (Number(process.cpuMinutes) || 0), 0);
+    return total > 0 ? total : null;
+  }
+
+  function attributedResourceGroups(usage) {
+    const groups = (usage.groups ?? []).map((group) => ({ ...group }));
+    if (groups.some((group) => group.name === "_msbuild")) return groups;
+    const cpuMinutes = msbuildCpuMinutes(usage) ?? 0;
+    if (cpuMinutes <= 0) return groups;
+    const other = groups.find((group) => group.name === "_other");
+    if (Number.isFinite(other?.cpuMinutes)) other.cpuMinutes = Math.max(0, other.cpuMinutes - cpuMinutes);
+    groups.push({ name: "_msbuild", cpuMinutes });
+    return groups;
+  }
+
+  function externalResourceProcesses(usage) {
+    return (usage.externalProcesses ?? []).filter((process) => !isBuildOwnedProcess(process.name));
+  }
+
+  function otherProcessesCpuMinutes(usage) {
+    if ((usage.groups ?? []).some((group) => group.name === "_msbuild")) return usage.otherProcessesCpuMinutes;
+    if (usage.otherProcessesCpuMinutes == null) return null;
+    return Math.max(0, usage.otherProcessesCpuMinutes - (msbuildCpuMinutes(usage) ?? 0));
+  }
+
   function renderResourceContenders(runs, selectedBuild) {
     const container = document.querySelector("#resource-contenders");
     resourceContenders.runs = runs;
     resourceContenders.selectedBuild = selectedBuild;
     const contenders = new Map();
     for (const { build, job } of runs) {
-      for (const process of job.resourceUsage?.externalProcesses ?? []) {
+      for (const process of externalResourceProcesses(job.resourceUsage ?? {})) {
         const cpuMinutes = Number(process.cpuMinutes);
         const peakCores = Number(process.peakCores);
-        if (!process.name || !Number.isFinite(cpuMinutes) || cpuMinutes <= 0) continue;
+        if (!process.name || isBuildOwnedProcess(process.name) || !Number.isFinite(cpuMinutes) || cpuMinutes <= 0) continue;
         const contender = contenders.get(process.name) ?? {
           name: process.name,
           cpuMinutes: 0,
@@ -1208,7 +1272,7 @@
   }
 
   function renderResourceAttribution(usage) {
-    resourceAttribution.groups = usage.groups ?? [];
+    resourceAttribution.groups = attributedResourceGroups(usage);
     renderResourceAttributionChart();
     const servers = usage.compilerServers ?? [];
     const findings = compilerServerFindings(servers);
@@ -1260,7 +1324,7 @@
           ];
         }),
       )}`;
-    const external = usage.externalProcesses ?? [];
+    const external = externalResourceProcesses(usage);
     document.querySelector("#resource-external").innerHTML = resourceExternalBars(external);
   }
 
@@ -1992,17 +2056,19 @@
 
   // Choosing a "Load month" option loads that month and selects its newest build.
   async function changeCompareBuild(select) {
-    if (select.value.startsWith(MONTH_OPTION)) {
-      const month = select.value.slice(MONTH_OPTION.length);
-      select.value = select.dataset.current;
-      if (!await ensureMonths([month], "comparison")) return;
-      const newest = store.monthBuilds(month).at(-1);
-      if (!newest) return;
-      select.value = String(newest.buildId);
-    }
-    select.dataset.current = select.value;
-    updateCompareUrl();
-    refreshComparison();
+    await withLoadingScreen("comparison-change", "Loading comparison data…", async () => {
+      if (select.value.startsWith(MONTH_OPTION)) {
+        const month = select.value.slice(MONTH_OPTION.length);
+        select.value = select.dataset.current;
+        if (!await ensureMonths([month], "comparison")) return;
+        const newest = store.monthBuilds(month).at(-1);
+        if (!newest) return;
+        select.value = String(newest.buildId);
+      }
+      select.dataset.current = select.value;
+      updateCompareUrl();
+      await refreshComparison();
+    });
   }
 
   function comparisonRow(job, metric, extra = []) {
@@ -2987,6 +3053,7 @@
 
   const resourceGroupInfo = {
     "_compiler-server": "Shared compiler server processes (not attributed to one repository)",
+    _msbuild: "Build-owned MSBuild processes whose repository could not be identified",
     _vmr: "VMR orchestration outside the repository builds",
     _other: "Processes outside the build, such as agent services and scanners",
   };
@@ -3064,7 +3131,8 @@
         resourceGauge("Steal (average)", usage.cpuStealAvgPct, { warning: 5, hot: 15 }),
         resourceGauge("cgroup throttled (peak)", usage.cgroupCpuThrottledPeakPct, { warning: 5, hot: 20 }),
         resourceFact("Compiler server CPU", usage.compilerServerCpuMinutes, min),
-        resourceFact("Other processes CPU", usage.otherProcessesCpuMinutes, min),
+        resourceFact("MSBuild CPU", msbuildCpuMinutes(usage), min),
+        resourceFact("Other processes CPU", otherProcessesCpuMinutes(usage), min),
         resourceFact("Unattributed CPU", usage.unattributedCpuMinutes, min),
         resourceFact("Monitor overhead", usage.samplerCpuMinutes, min),
         resourceFact("Lowered priority", usage.loweredPriorityPct, formatPercent,
@@ -5454,28 +5522,32 @@
   let rangeRefresh = 0;
   async function refreshAll() {
     const token = ++rangeRefresh;
-    if (!await ensureRangeMonths("range") || token !== rangeRefresh) return false;
-    const range = computeRange();
-    if (!await ensureDetails(rangeBuildIds(range), "range") || token !== rangeRefresh) return false;
-    renderAll(range);
-    return true;
+    return withLoadingScreen("range-refresh", "Updating dashboard range…", async () => {
+      if (!await ensureRangeMonths("range") || token !== rangeRefresh) return false;
+      const range = computeRange();
+      if (!await ensureDetails(rangeBuildIds(range), "range") || token !== rangeRefresh) return false;
+      renderAll(range);
+      return true;
+    });
   }
 
   let comparisonRefresh = 0;
   async function refreshComparison() {
     if (!comparisonApi || data.months.length === 0) return false;
     const token = ++comparisonRefresh;
-    const selected = data.builds.find((build) => String(build.buildId) === compareSelected.value);
-    const baseline = data.builds.find((build) => String(build.buildId) === compareBaseline.value);
-    if (!selected || !baseline) return false;
-    // Each job's noise band covers its passing runs up to the baseline, excluding the selected build.
-    const jobNames = new Set([...selected.jobs, ...baseline.jobs].map((job) => job.jobName));
-    const history = [{ before: baseline.finishTime, excludeBuildId: selected.buildId, count: comparisonApi.NOISE_RUNS }];
-    if (!await ensureHistory(jobNames, history, "comparison") || token !== comparisonRefresh) return false;
-    const ids = comparisonApi.comparisonBuildIds(selected, baseline, data.builds);
-    if (!await ensureDetails(ids, "comparison") || token !== comparisonRefresh) return false;
-    renderComparison();
-    return true;
+    return withLoadingScreen("comparison-refresh", "Updating build comparison…", async () => {
+      const selected = data.builds.find((build) => String(build.buildId) === compareSelected.value);
+      const baseline = data.builds.find((build) => String(build.buildId) === compareBaseline.value);
+      if (!selected || !baseline) return false;
+      // Each job's noise band covers its passing runs up to the baseline, excluding the selected build.
+      const jobNames = new Set([...selected.jobs, ...baseline.jobs].map((job) => job.jobName));
+      const history = [{ before: baseline.finishTime, excludeBuildId: selected.buildId, count: comparisonApi.NOISE_RUNS }];
+      if (!await ensureHistory(jobNames, history, "comparison") || token !== comparisonRefresh) return false;
+      const ids = comparisonApi.comparisonBuildIds(selected, baseline, data.builds);
+      if (!await ensureDetails(ids, "comparison") || token !== comparisonRefresh) return false;
+      renderComparison();
+      return true;
+    });
   }
 
   function updateSelectionUrl() {
@@ -5530,6 +5602,12 @@
   initializeMetricHelp();
   activateTab(defaultTab, false);
   const initialRender = refreshAll();
-  initializeCompareSelectors().then((initialized) => initialized && refreshComparison());
-  if (requestedBuild && await initialRender) updateSelectionUrl();
+  const initialComparison = withLoadingScreen("comparison-init", "Loading comparison data…", async () => {
+    const initialized = await initializeCompareSelectors();
+    if (initialized) await refreshComparison();
+  });
+  const rendered = await initialRender;
+  endBlockingLoad("initial");
+  if (requestedBuild && rendered) updateSelectionUrl();
+  await initialComparison;
 })();
