@@ -3,7 +3,7 @@
 // The dashboard uses this as globalThis.vmrComparison. From the command line it compares two builds
 // and writes a markdown report suitable for a PR comment plus the same comparison as JSON:
 //
-//   node site/comparison.js --data data/public/main --selected <build.json|buildId> --baseline <build.json|buildId>
+//   node site/comparison.js --data data/main --selected <build.json|buildId> --baseline <build.json|buildId>
 //     [--markdown comparison.md] [--json comparison.json]
 //
 // --data is a telemetry data directory (see data-loader.js). A build is either the ID of a build in
@@ -631,7 +631,7 @@
       options[argv[index].slice(2)] = argv[index + 1];
     }
     if (!options.data || !options.selected || !options.baseline) {
-      console.error("Usage: node site/comparison.js --data data/public/main --selected <build.json|buildId> --baseline <build.json|buildId> [--markdown out.md] [--json out.json]");
+      console.error("Usage: node site/comparison.js --data data/main --selected <build.json|buildId> --baseline <build.json|buildId> [--markdown out.md] [--json out.json]");
       return 2;
     }
 

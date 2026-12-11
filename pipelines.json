@@ -12,7 +12,7 @@
       "reasons": ["schedule", "individualCI", "batchedCI"],
       "defaultBranch": "main",
       "branches": [
-        { "name": "main", "dataPath": "data/public/main" }
+        { "name": "main", "dataPath": "data/main" }
       ]
     }
   ]

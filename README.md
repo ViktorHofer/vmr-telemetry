@@ -6,7 +6,7 @@
 
 [![Open the live dashboard](https://img.shields.io/badge/Open_live_dashboard-0969DA?style=for-the-badge&logo=githubpages&logoColor=white)](https://viktorhofer.github.io/vmr-telemetry/)
 
-[![Data refresh](https://img.shields.io/badge/data_refresh-daily-2EA44F?style=flat-square)](https://viktorhofer.github.io/vmr-telemetry/data/public/main/index.json)
+[![Data refresh](https://img.shields.io/badge/data_refresh-daily-2EA44F?style=flat-square)](https://viktorhofer.github.io/vmr-telemetry/data/main/index.json)
 [![Pipeline source](https://img.shields.io/badge/source-Azure_DevOps-0078D4?style=flat-square&logo=azuredevops&logoColor=white)](https://dev.azure.com/dnceng-public/public/_build?definitionId=278&_a=summary)
 
 </div>
@@ -52,7 +52,7 @@ For local use, run `dotnet tools/serve.cs` and open http://localhost:8080/ (`--p
 
 ## Data source
 
-The canonical accumulated dataset is the [`data/public/main`](data/public/main) directory. Its data comes from scheduled and rolling (`individualCI` and `batchedCI`) `refs/heads/main` builds in the public Azure DevOps [`dotnet-unified-build` pipeline (definition 278)](https://dev.azure.com/dnceng-public/public/_build?definitionId=278&_a=summary), plus explicitly requested completed `main` builds that use the equivalent job matrix. The public pipeline runs only scheduled and manual builds of `main`; release branches build in the internal pipeline (see [Private pipelines](#private-pipelines)).
+The canonical accumulated dataset is the [`data/main`](data/main) directory. Its data comes from scheduled and rolling (`individualCI` and `batchedCI`) `refs/heads/main` builds in the public Azure DevOps [`dotnet-unified-build` pipeline (definition 278)](https://dev.azure.com/dnceng-public/public/_build?definitionId=278&_a=summary), plus explicitly requested completed `main` builds that use the equivalent job matrix. The public pipeline runs only scheduled and manual builds of `main`; release branches build in the internal pipeline (see [Private pipelines](#private-pipelines)).
 
 ### Data layout
 
@@ -115,7 +115,7 @@ The build may be collected or not, and it may be a PR, manual or failed build. W
 Collected builds can also be compared without the collector:
 
 ```powershell
-node site/comparison.js --data data/public/main --selected <buildId|build.json> --baseline <buildId|build.json> [--markdown out.md] [--json out.json]
+node site/comparison.js --data data/main --selected <buildId|build.json> --baseline <buildId|build.json> [--markdown out.md] [--json out.json]
 ```
 
 ## Updating the data
@@ -136,8 +136,8 @@ Data from internal pipelines must never be committed to this public repository. 
 ```text
 private-repo/
   public/              # this repository as a submodule
-  pipelines.json       # registry with the internal pipelines, and optionally the public one
-  data/internal/       # data for each internal pipeline branch, for example data/internal/main
+  pipelines.json       # registry with the internal pipeline (and optionally the public one, with dataPath public/data/main)
+  data/                # data for each internal pipeline branch, for example data/main
 ```
 
 - In the private registry, set `visibility` to `internal` and list the branches with a `dataPath` in the private repository each, for example:
@@ -146,11 +146,11 @@ private-repo/
   "reasons": ["schedule", "individualCI", "batchedCI"],
   "defaultBranch": "main",
   "branches": [
-    { "name": "main", "dataPath": "data/internal/main" },
-    { "name": "release/11.0.2xx-preview", "dataPath": "data/internal/release-11.0.2xx-preview" },
-    { "name": "release/11.0.1xx", "dataPath": "data/internal/release-11.0.1xx" },
-    { "name": "release/10.0.4xx", "dataPath": "data/internal/release-10.0.4xx" },
-    { "name": "release/10.0.1xx", "dataPath": "data/internal/release-10.0.1xx" }
+    { "name": "main", "dataPath": "data/main" },
+    { "name": "release/11.0.2xx-preview", "dataPath": "data/release-11.0.2xx-preview" },
+    { "name": "release/11.0.1xx", "dataPath": "data/release-11.0.1xx" },
+    { "name": "release/10.0.4xx", "dataPath": "data/release-10.0.4xx" },
+    { "name": "release/10.0.1xx", "dataPath": "data/release-10.0.1xx" }
   ]
   ```
 
