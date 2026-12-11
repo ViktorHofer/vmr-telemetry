@@ -50,6 +50,10 @@
   const rangeSelect = document.querySelector("#range-select");
   const resourceBuildSelect = document.querySelector("#resource-build-select");
   const resourceRangeBuildSelect = document.querySelector("#resource-range-build-select");
+  const summary = document.querySelector("#summary");
+  const pipelineDetailDialog = document.querySelector("#pipeline-detail-dialog");
+  const pipelineDetailChart = document.querySelector("#pipeline-detail-chart");
+  const pipelineDetailSelection = document.querySelector("#pipeline-detail-selection");
   const chart = document.querySelector("#trend-chart");
   const chartTooltip = document.querySelector("#chart-tooltip");
   const stats = document.querySelector("#job-stats");
@@ -369,7 +373,7 @@
     const latest = builds.at(-1);
     const buildLabel = (build) =>
       `${formatDate(build.finishTime)} · ${build.buildNumber} · ${buildReason(build)}`;
-    document.querySelector("#summary").innerHTML = [
+    summary.innerHTML = [
       summaryCard(
         latestWall == null ? "n/a" : `${formatNumber(latestWall)}<small> min</small>`,
         "latest pipeline wall",
@@ -379,6 +383,7 @@
           failed: build.result === "failed",
           title: `${buildLabel(build)}: ${walls[index] == null ? "n/a" : `${formatNumber(walls[index])} min`}${build.result === "failed" ? " (failed)" : ""}`,
         })), medianWall),
+        { interactive: true, action: "Explore", label: "Open the pipeline wall timeline" },
       ),
       summaryCard(
         builds.length,
@@ -418,6 +423,181 @@
         })),
       ),
     ].join("");
+    renderPipelineDetail(builds, walls, medianWall);
+  }
+
+  const pipelineDetail = { builds: [], walls: [], median: null, selectedBuildId: null, wired: false };
+
+  function renderPipelineDetail(builds, walls, medianWall) {
+    pipelineDetail.builds = builds;
+    pipelineDetail.walls = walls;
+    pipelineDetail.median = medianWall;
+    if (!builds.some((build) => String(build.buildId) === pipelineDetail.selectedBuildId)) {
+      pipelineDetail.selectedBuildId = String(builds.at(-1)?.buildId ?? "");
+    }
+    document.querySelector("#pipeline-detail-eyebrow").textContent = view.label;
+    if (builds.length === 0 || walls.every((wall) => wall == null)) {
+      pipelineDetailChart.innerHTML = '<p class="muted small">No pipeline wall data in this range.</p>';
+      pipelineDetailSelection.innerHTML = "";
+      return;
+    }
+
+    const width = 960;
+    const height = 330;
+    const margin = { left: 58, right: 24, top: 24, bottom: 46 };
+    const values = walls.filter((wall) => wall != null);
+    const rawMin = Math.min(...values);
+    const rawMax = Math.max(...values);
+    const spread = Math.max(10, rawMax - rawMin);
+    const yMin = Math.max(0, Math.floor((rawMin - spread * 0.15) / 10) * 10);
+    const yMax = Math.ceil((rawMax + spread * 0.15) / 10) * 10;
+    const times = builds.map((build) => new Date(build.finishTime).getTime());
+    const start = Math.min(...times);
+    const end = Math.max(...times);
+    const timeSpread = Math.max(1, end - start);
+    const plotWidth = width - margin.left - margin.right;
+    const plotHeight = height - margin.top - margin.bottom;
+    const x = (time) => margin.left + (time - start) / timeSpread * plotWidth;
+    const y = (value) => margin.top + (yMax - value) / Math.max(1, yMax - yMin) * plotHeight;
+    const points = builds.map((build, index) => ({ build, wall: walls[index], x: x(times[index]) }));
+    const path = points.filter((point) => point.wall != null)
+      .map((point) => `${point.x.toFixed(1)},${y(point.wall).toFixed(1)}`).join(" ");
+    const yTicks = Array.from({ length: 5 }, (_, index) => yMin + (yMax - yMin) * index / 4);
+    const xTickIndexes = [...new Set(Array.from({ length: Math.min(6, builds.length) }, (_, index) =>
+      Math.round(index * (builds.length - 1) / Math.max(1, Math.min(6, builds.length) - 1))))];
+    const medianLine = medianWall == null ? "" : `
+      <line class="pipeline-median" x1="${margin.left}" x2="${width - margin.right}" y1="${y(medianWall).toFixed(1)}" y2="${y(medianWall).toFixed(1)}"></line>
+      <text class="pipeline-median-label" x="${width - margin.right}" y="${(y(medianWall) - 6).toFixed(1)}" text-anchor="end">median ${formatNumber(medianWall)} min</text>`;
+    const circles = points.map((point) => {
+      if (point.wall == null) return "";
+      const selected = String(point.build.buildId) === pipelineDetail.selectedBuildId;
+      const classes = ["pipeline-point", point.build.result === "failed" ? "failed" : "", selected ? "selected" : ""].filter(Boolean).join(" ");
+      const label = `${formatDate(point.build.finishTime)}, ${point.build.buildNumber}, ${buildReason(point.build)}: ${formatNumber(point.wall)} minutes, ${point.build.passedJobs}/${point.build.totalJobs} jobs passed`;
+      return `<circle class="${classes}" data-pipeline-build="${point.build.buildId}" tabindex="0" role="button"
+        aria-label="${escapeHtml(label)}" cx="${point.x.toFixed(1)}" cy="${y(point.wall).toFixed(1)}" r="${selected ? 6 : 4}"></circle>`;
+    }).join("");
+
+    pipelineDetailChart.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Pipeline wall time by build">
+        ${yTicks.map((tick) => `<line class="grid-line" x1="${margin.left}" x2="${width - margin.right}" y1="${y(tick).toFixed(1)}" y2="${y(tick).toFixed(1)}"></line>
+          <text class="tick-label" x="${margin.left - 10}" y="${(y(tick) + 4).toFixed(1)}" text-anchor="end">${formatNumber(tick)}</text>`).join("")}
+        ${xTickIndexes.map((index) => `<text class="tick-label" x="${points[index].x.toFixed(1)}" y="${height - 16}" text-anchor="middle">${formatDate(builds[index].finishTime)}</text>`).join("")}
+        ${medianLine}
+        <polyline class="pipeline-line" points="${path}"></polyline>
+        ${circles}
+        <text class="pipeline-axis-label" x="16" y="${margin.top + plotHeight / 2}" text-anchor="middle" transform="rotate(-90 16 ${margin.top + plotHeight / 2})">Pipeline wall (min)</text>
+      </svg>
+      <div class="pipeline-legend"><span><i class="pipeline-dot"></i>Passed</span><span><i class="pipeline-dot failed"></i>Near-green failed</span><span>Select a point for details</span></div>
+      <div class="chart-tooltip pipeline-tooltip" hidden></div>`;
+    renderPipelineSelection();
+    wirePipelineDetail();
+  }
+
+  function pipelineBuildDetails(buildId) {
+    const index = pipelineDetail.builds.findIndex((build) => String(build.buildId) === String(buildId));
+    if (index < 0) return null;
+    const build = pipelineDetail.builds[index];
+    const wall = pipelineDetail.walls[index];
+    const dataIndex = data.builds.findIndex((candidate) => String(candidate.buildId) === String(build.buildId));
+    const previousPassing = data.builds.slice(0, dataIndex).reverse().find((candidate) => candidate.result !== "failed");
+    const signalCount = view.signals.filter((signal) => String(signal.buildId) === String(build.buildId)).length;
+    return { build, wall, previousPassing, signalCount };
+  }
+
+  function renderPipelineSelection() {
+    const details = pipelineBuildDetails(pipelineDetail.selectedBuildId);
+    if (!details) {
+      pipelineDetailSelection.innerHTML = "";
+      return;
+    }
+    const { build, wall, previousPassing, signalCount } = details;
+    const delta = wall != null && pipelineDetail.median != null ? wall - pipelineDetail.median : null;
+    pipelineDetailSelection.innerHTML = `<div class="pipeline-selection-summary">
+        <div><span>Build</span><strong>${escapeHtml(build.buildNumber)}</strong><small>${formatDate(build.finishTime)} · ${escapeHtml(buildReason(build))}</small></div>
+        <div><span>Pipeline wall</span><strong>${wall == null ? "n/a" : minutes(wall)}</strong><small>${delta == null ? "No range median" : `${signed1(delta)} vs range median`}</small></div>
+        <div><span>Result</span><strong class="${build.result === "failed" ? "up" : "down"}">${build.passedJobs}/${build.totalJobs} passed</strong><small>${escapeHtml(build.result)}${signalCount ? ` · ${signalCount} signal${signalCount === 1 ? "" : "s"}` : " · no signals"}</small></div>
+      </div>
+      <div class="pipeline-selection-actions">
+        <button type="button" class="action-button" data-pipeline-compare="${build.buildId}"${previousPassing ? "" : " disabled"}>Compare with previous passing build</button>
+        <a class="pipeline-link" href="${store.urls.results}${build.buildId}" target="_blank" rel="noreferrer">Open build in Azure DevOps</a>
+      </div>`;
+  }
+
+  function selectPipelineBuild(buildId) {
+    if (!pipelineBuildDetails(buildId)) return;
+    pipelineDetail.selectedBuildId = String(buildId);
+    pipelineDetailChart.querySelectorAll("[data-pipeline-build]").forEach((point) => {
+      const selected = point.dataset.pipelineBuild === pipelineDetail.selectedBuildId;
+      point.classList.toggle("selected", selected);
+      point.setAttribute("r", selected ? "6" : "4");
+    });
+    renderPipelineSelection();
+  }
+
+  function openPipelineComparison(buildId) {
+    const details = pipelineBuildDetails(buildId);
+    if (!details?.previousPassing) return;
+    populateCompareSelectors();
+    compareSelected.value = String(details.build.buildId);
+    compareBaseline.value = String(details.previousPassing.buildId);
+    if (!compareSelected.value || !compareBaseline.value) return;
+    compareSelected.dataset.current = compareSelected.value;
+    compareBaseline.dataset.current = compareBaseline.value;
+    updateCompareUrl();
+    pipelineDetailDialog.close();
+    activateTab("compare");
+    refreshComparison();
+    document.querySelector("#panel-compare").scrollIntoView({ behavior: "smooth" });
+  }
+
+  function wirePipelineDetail() {
+    if (pipelineDetail.wired) return;
+    pipelineDetail.wired = true;
+    summary.addEventListener("click", (event) => {
+      if (!event.target.closest("[data-summary-pipeline]")) return;
+      pipelineDetailDialog.showModal();
+    });
+    summary.addEventListener("keydown", (event) => {
+      if (!event.target.closest("[data-summary-pipeline]") || !["Enter", " "].includes(event.key)) return;
+      event.preventDefault();
+      pipelineDetailDialog.showModal();
+    });
+    pipelineDetailDialog.addEventListener("click", (event) => {
+      if (event.target === pipelineDetailDialog || event.target.closest("[data-pipeline-close]")) {
+        pipelineDetailDialog.close();
+        return;
+      }
+      const point = event.target.closest("[data-pipeline-build]");
+      if (point) selectPipelineBuild(point.dataset.pipelineBuild);
+      const compare = event.target.closest("[data-pipeline-compare]");
+      if (compare) openPipelineComparison(compare.dataset.pipelineCompare);
+    });
+    pipelineDetailDialog.addEventListener("keydown", (event) => {
+      const point = event.target.closest("[data-pipeline-build]");
+      if (point && ["Enter", " "].includes(event.key)) {
+        event.preventDefault();
+        selectPipelineBuild(point.dataset.pipelineBuild);
+      }
+    });
+    pipelineDetailChart.addEventListener("pointermove", (event) => {
+      const point = event.target.closest("[data-pipeline-build]");
+      const tooltip = pipelineDetailChart.querySelector(".pipeline-tooltip");
+      if (!tooltip) return;
+      if (!point) {
+        tooltip.hidden = true;
+        return;
+      }
+      const details = pipelineBuildDetails(point.dataset.pipelineBuild);
+      if (!details) return;
+      tooltip.innerHTML = `<strong>${escapeHtml(details.build.buildNumber)} · ${formatDate(details.build.finishTime)}</strong>
+        <span>${escapeHtml(buildReason(details.build))} · ${details.wall == null ? "n/a" : minutes(details.wall)}</span>
+        <span>${details.build.passedJobs}/${details.build.totalJobs} jobs passed${details.signalCount ? ` · ${details.signalCount} signal${details.signalCount === 1 ? "" : "s"}` : ""}</span>
+        <span>Click for details</span>`;
+      tooltip.hidden = false;
+      placeTooltip(tooltip, event, 0);
+    });
+    pipelineDetailChart.addEventListener("pointerleave", () => {
+      pipelineDetailChart.querySelector(".pipeline-tooltip")?.setAttribute("hidden", "");
+    });
   }
 
   function summarySparkline(points, reference) {
@@ -690,8 +870,19 @@
       : `${band.p10.toFixed(1)}-${band.p90.toFixed(1)} <span class="muted">(${band.median.toFixed(1)})</span>`;
   }
 
+  const resourceContenderMetrics = [
+    { key: "cpu", label: "Total CPU", value: (contender) => contender.cpuMinutes, format: minutes },
+    { key: "average", label: "Average CPU / job run", value: (contender) => contender.cpuMinutes / contender.jobRuns, format: minutes },
+    { key: "runs", label: "Job-run appearances", value: (contender) => contender.jobRuns, format: (value) => formatInteger(value) },
+    { key: "builds", label: "Build appearances", value: (contender) => contender.builds.size, format: (value) => formatInteger(value) },
+    { key: "peak", label: "Peak cores", value: (contender) => contender.peakCores, format: (value) => value.toFixed(2) },
+  ];
+  const resourceContenders = { metric: "cpu", runs: [], selectedBuild: null, wired: false };
+
   function renderResourceContenders(runs, selectedBuild) {
     const container = document.querySelector("#resource-contenders");
+    resourceContenders.runs = runs;
+    resourceContenders.selectedBuild = selectedBuild;
     const contenders = new Map();
     for (const { build, job } of runs) {
       for (const process of job.resourceUsage?.externalProcesses ?? []) {
@@ -715,17 +906,21 @@
 
     const recurring = [...contenders.values()]
       .filter((contender) => contender.cpuMinutes >= 5
-        && (selectedBuild ? contender.jobRuns >= 3 : contender.builds.size >= 3))
-      .sort((left, right) => right.cpuMinutes - left.cpuMinutes)
-      .slice(0, 10);
+        && (selectedBuild ? contender.jobRuns >= 3 : contender.builds.size >= 3));
     if (recurring.length === 0) {
       container.innerHTML = '<p class="muted small">No external process met the recurrence threshold in this selection.</p>';
       return;
     }
 
-    container.innerHTML = table(
+    const metric = resourceContenderMetrics.find((candidate) => candidate.key === resourceContenders.metric) ?? resourceContenderMetrics[0];
+    const visible = recurring
+      .sort((left, right) => metric.value(right) - metric.value(left))
+      .slice(0, 12);
+    const max = Math.max(...visible.map(metric.value), 1);
+    const totalBuilds = new Set(runs.map(({ build }) => build.buildId)).size;
+    const tableHtml = table(
       ["Process", "Total CPU", "Job runs", "Builds", "Average / run", "Peak cores"],
-      recurring.map((contender) => [
+      recurring.sort((left, right) => right.cpuMinutes - left.cpuMinutes).map((contender) => [
         escapeHtml(contender.name),
         minutes(contender.cpuMinutes),
         contender.jobRuns,
@@ -733,7 +928,35 @@
         minutes(contender.cpuMinutes / contender.jobRuns),
         contender.peakCores.toFixed(2),
       ]),
-    ) + `<p class="muted small">Showing the top ${recurring.length} processes with at least 5 CPU minutes and appearances in ${selectedBuild ? "3 jobs" : "3 builds"}.</p>`;
+    );
+    container.innerHTML = `<div class="resource-contender-controls">
+        <label>Rank by <select data-contender-metric>${resourceContenderMetrics.map((candidate) =>
+          `<option value="${candidate.key}"${candidate.key === metric.key ? " selected" : ""}>${escapeHtml(candidate.label)}</option>`).join("")}</select></label>
+        <span class="muted small">${recurring.length} recurring processes · ${runs.length} monitored job runs</span>
+      </div>
+      <div class="resource-contender-chart">
+        ${visible.map((contender, index) => {
+          const value = metric.value(contender);
+          const coverage = totalBuilds === 0 ? 0 : contender.builds.size / totalBuilds;
+          const label = `${contender.name}: ${metric.label} ${metric.format(value)}; ${contender.jobRuns} job runs in ${contender.builds.size} builds; ${minutes(contender.cpuMinutes)} total CPU; ${contender.peakCores.toFixed(2)} peak cores`;
+          return `<div class="resource-contender-row" data-contender-row="${index}" tabindex="0" aria-label="${escapeHtml(label)}">
+              <span class="resource-contender-name" title="${escapeHtml(contender.name)}">${escapeHtml(contender.name)}</span>
+              <span class="resource-contender-track"><i style="width: ${(100 * value / max).toFixed(2)}%; --contender-opacity: ${(0.45 + 0.55 * coverage).toFixed(2)}"></i></span>
+              <span class="resource-contender-value"><strong>${metric.format(value)}</strong><small>${contender.jobRuns} runs · ${contender.builds.size}/${totalBuilds} builds</small></span>
+            </div>`;
+        }).join("")}
+        <div class="resource-contender-axis"><span></span><span>0</span><span>${escapeHtml(metric.label)} · ${metric.format(max)}</span></div>
+      </div>
+      <details class="resource-contender-table"><summary>Table</summary><div class="table-wrap">${tableHtml}</div></details>
+      <p class="muted small">Showing the top ${visible.length} processes with at least 5 CPU minutes and appearances in ${selectedBuild ? "3 jobs" : "3 builds"}. Bar opacity increases with build recurrence.</p>`;
+    if (resourceContenders.wired) return;
+    resourceContenders.wired = true;
+    container.addEventListener("change", (event) => {
+      const select = event.target.closest("[data-contender-metric]");
+      if (!select) return;
+      resourceContenders.metric = select.value;
+      renderResourceContenders(resourceContenders.runs, resourceContenders.selectedBuild);
+    });
   }
 
   function renderResources() {
@@ -2644,8 +2867,12 @@
     chartTooltip.hidden = true;
   }
 
-  function summaryCard(value, label, note = "", visual = "") {
-    return `<div class="summary-card"><div class="summary-head"><strong>${value}</strong>${visual}</div><span>${label}</span>${note}</div>`;
+  function summaryCard(value, label, note = "", visual = "", options = {}) {
+    const className = `summary-card${options.interactive ? " summary-card-interactive" : ""}`;
+    const attributes = options.interactive
+      ? ` data-summary-pipeline role="button" tabindex="0" aria-label="${escapeHtml(options.label ?? label)}"`
+      : "";
+    return `<div class="${className}"${attributes}><div class="summary-head"><strong>${value}</strong>${visual}</div><span>${label}</span>${note}${options.action ? `<b class="summary-action">${escapeHtml(options.action)} →</b>` : ""}</div>`;
   }
 
   function table(headers, rows) {

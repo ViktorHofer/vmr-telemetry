@@ -169,6 +169,26 @@ h2 {
   padding: 20px;
 }
 
+.summary-card-interactive {
+  cursor: pointer;
+  transition: border-color 120ms ease, background 120ms ease, transform 120ms ease;
+}
+
+.summary-card-interactive:hover,
+.summary-card-interactive:focus-visible {
+  border-color: var(--accent);
+  background: color-mix(in srgb, var(--accent) 5%, rgba(17, 23, 34, 0.94));
+  outline: none;
+  transform: translateY(-1px);
+}
+
+.summary-action {
+  display: block;
+  margin-top: 8px;
+  color: var(--accent);
+  font-size: 0.78rem;
+}
+
 .summary-card strong {
   display: block;
   margin-bottom: 4px;
@@ -335,6 +355,7 @@ h2 {
   .trend-kpis {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
+
 }
 
 .summary-head strong small {
@@ -433,6 +454,157 @@ h2 {
 
 .summary-strip i.empty {
   background: rgba(152, 166, 186, 0.25);
+}
+
+.pipeline-detail-dialog {
+  width: min(1100px, calc(100vw - 32px));
+  max-height: min(820px, calc(100vh - 32px));
+  border: 1px solid var(--border);
+  border-radius: 18px;
+  padding: 0;
+  overflow: auto;
+  background: var(--panel);
+  color: var(--text);
+  box-shadow: 0 30px 100px rgba(0, 0, 0, 0.65);
+}
+
+.pipeline-detail-dialog::backdrop {
+  background: rgba(4, 7, 12, 0.78);
+  backdrop-filter: blur(6px);
+}
+
+.pipeline-detail-shell {
+  padding: 24px;
+}
+
+.pipeline-detail-chart {
+  position: relative;
+  min-width: 0;
+  margin-top: 18px;
+  overflow-x: auto;
+}
+
+.pipeline-detail-chart svg {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.pipeline-line {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 3;
+  vector-effect: non-scaling-stroke;
+}
+
+.pipeline-median {
+  stroke: var(--warning);
+  stroke-dasharray: 6 5;
+  vector-effect: non-scaling-stroke;
+}
+
+.pipeline-median-label,
+.pipeline-axis-label {
+  fill: var(--muted);
+  font-size: 12px;
+}
+
+.pipeline-point {
+  fill: var(--accent);
+  stroke: var(--panel);
+  stroke-width: 2;
+  cursor: pointer;
+  vector-effect: non-scaling-stroke;
+}
+
+.pipeline-point.failed {
+  fill: var(--panel);
+  stroke: var(--signal);
+  stroke-width: 3;
+}
+
+.pipeline-point.selected {
+  fill: var(--text);
+  stroke: var(--accent);
+  stroke-width: 3;
+}
+
+.pipeline-point:focus-visible {
+  outline: none;
+  stroke: var(--warning);
+  stroke-width: 4;
+}
+
+.pipeline-legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px 18px;
+  margin: 8px 0 16px;
+  color: var(--muted);
+  font-size: 0.78rem;
+}
+
+.pipeline-dot {
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 5px;
+  border-radius: 50%;
+  background: var(--accent);
+}
+
+.pipeline-dot.failed {
+  border: 2px solid var(--signal);
+  background: transparent;
+}
+
+.pipeline-selection-summary {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(215px, 100%), 1fr));
+  gap: 12px;
+}
+
+.pipeline-selection-summary > div {
+  display: flex;
+  flex-direction: column;
+  gap: 3px;
+  min-width: 0;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 12px 14px;
+  background: var(--panel-strong);
+}
+
+.pipeline-selection-summary span,
+.pipeline-selection-summary small {
+  color: var(--muted);
+}
+
+.pipeline-selection-summary span {
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.pipeline-selection-summary strong {
+  font-size: 1.15rem;
+  overflow-wrap: anywhere;
+}
+
+.pipeline-selection-summary strong.up {
+  color: var(--signal);
+}
+
+.pipeline-selection-summary strong.down {
+  color: var(--success);
+}
+
+.pipeline-selection-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 12px;
 }
 
 .dashboard-tabs {
@@ -2440,6 +2612,105 @@ code.command {
 
 .resource-map {
   min-width: 0;
+}
+
+.resource-contender-controls {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 10px;
+  margin: 12px 0 18px;
+}
+
+.resource-contenders {
+  overflow-x: auto;
+}
+
+.resource-contender-chart {
+  display: grid;
+  gap: 8px;
+}
+
+.resource-contender-row,
+.resource-contender-axis {
+  display: grid;
+  grid-template-columns: minmax(110px, 0.8fr) minmax(100px, 2fr) minmax(110px, 0.9fr);
+  align-items: center;
+  gap: 12px;
+}
+
+.resource-contender-row {
+  border-radius: 8px;
+  padding: 5px 8px;
+}
+
+.resource-contender-row:hover,
+.resource-contender-row:focus-visible {
+  background: rgba(103, 183, 255, 0.07);
+  outline: none;
+}
+
+.resource-contender-name {
+  overflow: hidden;
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resource-contender-track {
+  height: 14px;
+  border-radius: 999px;
+  overflow: hidden;
+  background: rgba(152, 166, 186, 0.1);
+}
+
+.resource-contender-track i {
+  display: block;
+  height: 100%;
+  min-width: 2px;
+  border-radius: inherit;
+  background: color-mix(in srgb, var(--accent) calc(var(--contender-opacity) * 100%), var(--panel-strong));
+}
+
+.resource-contender-value {
+  display: flex;
+  min-width: 0;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 8px;
+  font-variant-numeric: tabular-nums;
+}
+
+.resource-contender-value strong {
+  white-space: nowrap;
+}
+
+.resource-contender-value small {
+  overflow: hidden;
+  color: var(--muted);
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.resource-contender-axis {
+  color: var(--muted);
+  font-size: 0.72rem;
+}
+
+.resource-contender-axis span:last-child {
+  text-align: right;
+}
+
+.resource-contender-table {
+  margin-top: 14px;
+}
+
+.resource-contender-table summary {
+  color: var(--muted);
+  cursor: pointer;
+  font-size: 0.82rem;
 }
 
 .rp-toolbar {

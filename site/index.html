@@ -41,6 +41,20 @@
     </header>
 
     <section id="summary" class="summary-grid" aria-label="Dataset summary"></section>
+    <dialog id="pipeline-detail-dialog" class="pipeline-detail-dialog" aria-labelledby="pipeline-detail-title">
+      <div class="pipeline-detail-shell">
+        <div class="panel-header">
+          <div>
+            <p id="pipeline-detail-eyebrow" class="eyebrow">Selected range</p>
+            <h2 id="pipeline-detail-title">Pipeline wall timeline</h2>
+          </div>
+          <button type="button" class="action-button" data-pipeline-close>Close</button>
+        </div>
+        <p class="muted small">Inspect pipeline completion over the selected range. Select a build for its result and job pass rate, or compare it with the preceding passing build.</p>
+        <div id="pipeline-detail-chart" class="pipeline-detail-chart"></div>
+        <div id="pipeline-detail-selection" class="pipeline-detail-selection"></div>
+      </div>
+    </dialog>
 
     <nav class="dashboard-tabs" role="tablist" aria-label="Dashboard sections">
       <button id="tab-selected" type="button" role="tab" aria-controls="panel-selected" aria-selected="true" data-tab="selected">
@@ -158,7 +172,7 @@
         <div class="resource-section-divider"></div>
         <h3>Repeated external contenders</h3>
         <p class="muted small">Processes observed outside the monitored build process trees. Recurrence identifies shared-agent work worth correlating with slow runs; it does not prove causality.</p>
-        <div id="resource-contenders" class="table-wrap"></div>
+        <div id="resource-contenders" class="resource-contenders"></div>
 
         <div class="resource-section-divider"></div>
         <h3>All monitored jobs</h3>
