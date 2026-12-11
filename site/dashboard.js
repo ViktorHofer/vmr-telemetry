@@ -690,6 +690,52 @@
       : `${band.p10.toFixed(1)}-${band.p90.toFixed(1)} <span class="muted">(${band.median.toFixed(1)})</span>`;
   }
 
+  function renderResourceContenders(runs, selectedBuild) {
+    const container = document.querySelector("#resource-contenders");
+    const contenders = new Map();
+    for (const { build, job } of runs) {
+      for (const process of job.resourceUsage?.externalProcesses ?? []) {
+        const cpuMinutes = Number(process.cpuMinutes);
+        const peakCores = Number(process.peakCores);
+        if (!process.name || !Number.isFinite(cpuMinutes) || cpuMinutes <= 0) continue;
+        const contender = contenders.get(process.name) ?? {
+          name: process.name,
+          cpuMinutes: 0,
+          jobRuns: 0,
+          builds: new Set(),
+          peakCores: 0,
+        };
+        contender.cpuMinutes += cpuMinutes;
+        contender.jobRuns += 1;
+        contender.builds.add(build.buildId);
+        if (Number.isFinite(peakCores)) contender.peakCores = Math.max(contender.peakCores, peakCores);
+        contenders.set(process.name, contender);
+      }
+    }
+
+    const recurring = [...contenders.values()]
+      .filter((contender) => contender.cpuMinutes >= 5
+        && (selectedBuild ? contender.jobRuns >= 3 : contender.builds.size >= 3))
+      .sort((left, right) => right.cpuMinutes - left.cpuMinutes)
+      .slice(0, 10);
+    if (recurring.length === 0) {
+      container.innerHTML = '<p class="muted small">No external process met the recurrence threshold in this selection.</p>';
+      return;
+    }
+
+    container.innerHTML = table(
+      ["Process", "Total CPU", "Job runs", "Builds", "Average / run", "Peak cores"],
+      recurring.map((contender) => [
+        escapeHtml(contender.name),
+        minutes(contender.cpuMinutes),
+        contender.jobRuns,
+        contender.builds.size,
+        minutes(contender.cpuMinutes / contender.jobRuns),
+        contender.peakCores.toFixed(2),
+      ]),
+    ) + `<p class="muted small">Showing the top ${recurring.length} processes with at least 5 CPU minutes and appearances in ${selectedBuild ? "3 jobs" : "3 builds"}.</p>`;
+  }
+
   function renderResources() {
     const passingJobs = view.builds.flatMap((build) =>
       build.jobs.filter(isPassing).map((job) => ({ build, job })),
@@ -717,6 +763,7 @@
       jobs: passingJobNames.size,
       runsLabel,
     });
+    renderResourceContenders(scopeMonitored, resourceBuild);
     document.querySelector("#resource-jobs-description").textContent =
       `${resourceBuild ? `Every monitored passing job of build ${resourceBuild.buildId}.` : "Latest monitored passing run of each job; pick a build to see one run."} Compare repeated runs of a job before assigning causality.`;
 
