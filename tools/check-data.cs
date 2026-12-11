@@ -7,10 +7,11 @@
 //
 //   dotnet tools/check-data.cs [--pipelines <pipelines.json>] [--pipeline <id>]
 //
-// Checks every pipeline in the registry whose data directory exists (or only --pipeline): index and
-// build files agree, no build file is orphaned, task and environment tables resolve, and environments
-// match the stored resourceUsage. A registry inside this public repository may only list public
-// pipelines, and no public data may mention the internal dnceng organization.
+// Checks every branch of every pipeline in the registry whose data directory exists (or only
+// --pipeline): index and build files agree, no build file is orphaned, every build records its reason,
+// task and environment tables resolve, and environments match the stored resourceUsage. A registry
+// inside this public repository may only list public pipelines, and no public data may mention the
+// internal dnceng organization.
 
 using System.Globalization;
 using System.Text.RegularExpressions;
@@ -77,7 +78,6 @@ catch (Exception exception) when (exception is IOException or UnauthorizedAccess
 
 sealed class DataChecker(string repoRoot)
 {
-    static readonly string[] RequiredPipelineFields = ["id", "organization", "project", "definitionId", "definitionName", "branch", "reason", "visibility", "dataPath"];
     static readonly string[] DetailJobFields = ["tasks", "repoTimeline", "resourceUsage", "criticalPathInsights"];
     static readonly Regex InternalPattern = new(@"dev\.azure\.com/dnceng/|dnceng\.visualstudio\.com", RegexOptions.IgnoreCase);
     static readonly StringComparer PathComparer = OperatingSystem.IsWindows() ? StringComparer.OrdinalIgnoreCase : StringComparer.Ordinal;
@@ -88,43 +88,58 @@ sealed class DataChecker(string repoRoot)
     {
         var registry = Json.ReadFile(registryPath) as JsonMap
             ?? throw new InvalidDataException($"{registryPath} does not hold a JSON object.");
-        var pipelines = (registry.Get("pipelines") as List<object?> ?? []).OfType<JsonMap>().ToList();
-        if (!pipelines.Any(pipeline => StrictEquals(pipeline.Get("id"), registry.Get("defaultPipeline"))))
+        var entries = (registry.Get("pipelines") as List<object?> ?? []).OfType<JsonMap>().ToList();
+        if (!entries.Any(entry => StrictEquals(entry.Get("id"), registry.Get("defaultPipeline"))))
         {
             errors.Add($"defaultPipeline {Text(registry, "defaultPipeline")} is not defined");
         }
-        foreach (var pipeline in pipelines)
+        var pipelines = new List<TelemetryPipeline>();
+        foreach (var entry in entries)
         {
-            var id = pipeline.Get("id") is null ? "?" : Text(pipeline, "id");
-            foreach (var field in RequiredPipelineFields)
+            var id = entry.Get("id") is null ? "?" : Text(entry, "id");
+            if (entry.Get("id") is not string { Length: > 0 } pipelineId)
             {
-                if (pipeline.Get(field) is null or "")
+                errors.Add($"pipeline {id} has no id");
+                continue;
+            }
+            if (TelemetryStore.IsPathUnder(registryPath, repoRoot) && entry.Get("visibility") is not "public")
+            {
+                errors.Add($"{Path.GetRelativePath(repoRoot, registryPath)} is in the public repository but defines {Text(entry, "visibility")} pipeline {id}");
+            }
+
+            TelemetryPipeline pipeline;
+            try
+            {
+                pipeline = TelemetryStore.GetPipeline(registryPath, pipelineId);
+            }
+            catch (InvalidOperationException exception)
+            {
+                errors.Add(exception.Message);
+                continue;
+            }
+            if (pipeline.Visibility != "public")
+            {
+                foreach (var branch in pipeline.Branches.Where(branch => TelemetryStore.IsPathUnder(branch.DataDirectory, repoRoot)))
                 {
-                    errors.Add($"pipeline {id} has no {field}");
+                    errors.Add($"{pipeline.Visibility} pipeline {id} stores branch {branch.Name} inside the public repository");
                 }
             }
-            var isPublic = pipeline.Get("visibility") is "public";
-            if (TelemetryStore.IsPathUnder(registryPath, repoRoot) && !isPublic)
-            {
-                errors.Add($"{Path.GetRelativePath(repoRoot, registryPath)} is in the public repository but defines {Text(pipeline, "visibility")} pipeline {Text(pipeline, "id")}");
-            }
-            if (!isPublic && pipeline.Get("dataPath") is string dataPath &&
-                TelemetryStore.IsPathUnder(Path.GetFullPath(Path.Combine(Path.GetDirectoryName(registryPath)!, dataPath)), repoRoot))
-            {
-                errors.Add($"{Text(pipeline, "visibility")} pipeline {Text(pipeline, "id")} stores data inside the public repository");
-            }
+            pipelines.Add(pipeline);
         }
 
         var selected = pipelineFilter is null
             ? pipelines
-            : pipelines.Where(pipeline => pipeline.Get("id") is string id && id == pipelineFilter).ToList();
-        if (pipelineFilter is not null && selected.Count == 0)
+            : pipelines.Where(pipeline => pipeline.Id == pipelineFilter).ToList();
+        if (pipelineFilter is not null && !entries.Any(entry => entry.Get("id") is string id && id == pipelineFilter))
         {
             errors.Add($"pipeline {pipelineFilter} is not defined");
         }
         foreach (var pipeline in selected)
         {
-            CheckPipeline(pipeline, Path.GetDirectoryName(registryPath)!);
+            foreach (var branch in pipeline.Branches)
+            {
+                CheckBranch(pipeline, branch);
+            }
         }
 
         if (errors.Count > 0)
@@ -144,20 +159,16 @@ sealed class DataChecker(string repoRoot)
         return 0;
     }
 
-    void CheckPipeline(JsonMap pipeline, string registryDirectory)
+    void CheckBranch(TelemetryPipeline pipeline, TelemetryBranch branch)
     {
-        var pipelineId = Text(pipeline, "id");
-        void Fail(string message) => errors.Add($"[{pipelineId}] {message}");
-        if (pipeline.Get("dataPath") is not string dataPath)
-        {
-            return;
-        }
+        var label = $"{pipeline.Id}/{branch.Name}";
+        void Fail(string message) => errors.Add($"[{label}] {message}");
 
-        var dataDirectory = Path.GetFullPath(Path.Combine(registryDirectory, dataPath));
+        var dataDirectory = branch.DataDirectory;
         var indexPath = Path.Combine(dataDirectory, "index.json");
         if (!File.Exists(indexPath))
         {
-            Console.WriteLine($"[{pipelineId}] no data at {dataDirectory}; skipped.");
+            Console.WriteLine($"[{label}] no data at {dataDirectory}; skipped.");
             return;
         }
 
@@ -170,6 +181,15 @@ sealed class DataChecker(string repoRoot)
         {
             Fail($"loading failed: {exception.Message}");
             return;
+        }
+        var indexPipeline = rawIndex.Get("pipeline") as JsonMap;
+        if (indexPipeline?.Get("branch") is not string indexBranch || indexBranch != branch.Ref)
+        {
+            Fail($"index.json pipeline.branch is {(indexPipeline is null ? "missing" : Text(indexPipeline, "branch"))}, expected {branch.Ref}");
+        }
+        if (indexPipeline is not null && !StrictEquals(indexPipeline.Get("definitionId"), (long)pipeline.DefinitionId))
+        {
+            Fail($"index.json pipeline.definitionId is {Text(indexPipeline, "definitionId")}, expected {pipeline.DefinitionId}");
         }
         var environmentCount = (rawIndex.Get("environments") as List<object?>)?.Count ?? 0;
         string? schemaError = CheckSchema(rawIndex, "index.json");
@@ -189,6 +209,10 @@ sealed class DataChecker(string repoRoot)
                 Fail($"build {id} is out of finishTime order");
             }
             previousFinish = finish;
+            if (build.Get("reason") is not string { Length: > 0 })
+            {
+                Fail($"build {id} has no reason");
+            }
             var expectedDetail = DateTimeOffset.TryParse(build.Get("queueTime") as string, CultureInfo.InvariantCulture, DateTimeStyles.AssumeLocal, out var queue)
                 ? string.Format(CultureInfo.InvariantCulture, "builds/{0:yyyy}/{0:MM}/{1}.json", queue.ToUniversalTime(), id)
                 : $"builds/NaN/NaN/{id}.json";
@@ -305,7 +329,7 @@ sealed class DataChecker(string repoRoot)
             }
         }
 
-        if (pipeline.Get("visibility") is "public")
+        if (pipeline.Visibility == "public")
         {
             foreach (var file in ListFiles(dataDirectory))
             {
@@ -316,7 +340,7 @@ sealed class DataChecker(string repoRoot)
             }
         }
 
-        Console.WriteLine($"[{pipelineId}] {data.Builds.Count} builds, {environmentCount} environments, {(arrays["signals"] as List<object?>)?.Count ?? 0} signals, {(arrays["investigations"] as List<object?>)?.Count ?? 0} investigations");
+        Console.WriteLine($"[{label}] {data.Builds.Count} builds, {environmentCount} environments, {(arrays["signals"] as List<object?>)?.Count ?? 0} signals, {(arrays["investigations"] as List<object?>)?.Count ?? 0} investigations");
     }
 
     static string? CheckSchema(JsonMap document, string name) =>

@@ -8,10 +8,12 @@
       "project": "public",
       "definitionId": 278,
       "definitionName": "dotnet-unified-build",
-      "branch": "refs/heads/main",
-      "reason": "schedule",
       "visibility": "public",
-      "dataPath": "data/public"
+      "reasons": ["schedule", "individualCI", "batchedCI"],
+      "defaultBranch": "main",
+      "branches": [
+        { "name": "main", "dataPath": "data/public/main" }
+      ]
     }
   ]
 }

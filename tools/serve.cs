@@ -3,7 +3,7 @@
 #:property PublishAot=false
 
 // Serves the dashboard locally with the layout of the published site: the files in site/ at the root,
-// next to the pipeline registry (pipelines.json) and the data directory of each registered pipeline.
+// next to the pipeline registry (pipelines.json) and the data directory of each registered branch.
 //
 // Usage: dotnet tools/serve.cs [--registry <pipelines.json>] [--port <port>]
 // A private repository that includes this one as a submodule passes its own registry.
@@ -44,22 +44,32 @@ using (var registry = JsonDocument.Parse(File.ReadAllText(registryPath)))
 {
     foreach (var pipeline in registry.RootElement.GetProperty("pipelines").EnumerateArray())
     {
-        var dataPath = pipeline.GetProperty("dataPath").GetString()!.Replace('\\', '/').Trim('/');
-        // The dashboard resolves dataPath relative to pipelines.json, so it must stay below the registry.
-        if (Path.IsPathRooted(dataPath) || dataPath.Split('/').Contains(".."))
+        var pipelineId = pipeline.TryGetProperty("id", out var id) ? id.GetString() : "?";
+        if (!pipeline.TryGetProperty("branches", out var branches) || branches.ValueKind != JsonValueKind.Array)
         {
-            Console.Error.WriteLine($"Pipeline {pipeline.GetProperty("id").GetString()} has dataPath '{dataPath}' outside the registry directory.");
+            Console.Error.WriteLine($"Pipeline {pipelineId} has no branches.");
             return 1;
         }
 
-        var directory = Path.Combine(registryDirectory, dataPath);
-        if (Directory.Exists(directory))
+        foreach (var branch in branches.EnumerateArray())
         {
-            dataDirectories.Add(("/" + dataPath, directory));
-        }
-        else
-        {
-            Console.Error.WriteLine($"Warning: data directory {directory} does not exist.");
+            var dataPath = branch.GetProperty("dataPath").GetString()!.Replace('\\', '/').Trim('/');
+            // The dashboard resolves dataPath relative to pipelines.json, so it must stay below the registry.
+            if (Path.IsPathRooted(dataPath) || dataPath.Split('/').Contains(".."))
+            {
+                Console.Error.WriteLine($"Pipeline {pipelineId} branch {branch.GetProperty("name").GetString()} has dataPath '{dataPath}' outside the registry directory.");
+                return 1;
+            }
+
+            var directory = Path.Combine(registryDirectory, dataPath);
+            if (Directory.Exists(directory))
+            {
+                dataDirectories.Add(("/" + dataPath, directory));
+            }
+            else
+            {
+                Console.Error.WriteLine($"Warning: data directory {directory} does not exist.");
+            }
         }
     }
 }

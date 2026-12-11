@@ -1,6 +1,6 @@
 // Loads the split VMR telemetry store for the dashboard (globalThis.vmrTelemetry) and Node tools.
 //
-// pipelines.json                      registry of pipelines and their data directories
+// pipelines.json                      registry of pipelines, their branches and data directories
 // <data>/index.json                   build and job summaries plus a machine/image environment table
 // <data>/signals.json                 variance signals
 // <data>/investigations.json          retained regression investigations
@@ -94,7 +94,7 @@
 
   // Tracks which builds have details and loads missing ones with bounded concurrency. `fetchDetail`
   // returns (a promise of) the parsed detail document for a build.
-  function createStore({ index, signals, investigations, registry = null, pipeline = null, fetchDetail }) {
+  function createStore({ index, signals, investigations, registry = null, pipeline = null, branch = null, fetchDetail }) {
     decodeIndex(index);
     const data = {
       generatedAt: index.generatedAt,
@@ -158,6 +158,7 @@
       data,
       registry,
       pipeline,
+      branch,
       urls: pipelineUrls(pipeline ?? data.pipeline),
       ensureDetails,
       ensureDetailsSync,
@@ -172,33 +173,60 @@
     } catch (error) {
       throw new Error(`Could not load ${url}: ${error.message}`);
     }
-    if (!response.ok) throw new Error(`Could not load ${url}: HTTP ${response.status}.`);
+    if (!response.ok) {
+      throw Object.assign(new Error(`Could not load ${url}: HTTP ${response.status}.`), { status: response.status });
+    }
     return response.json();
   }
 
-  // Browser entry point. `pipeline` selects a registry entry; it defaults to the registry's default.
-  async function load({ pipeline: requested = null, registryUrl = "pipelines.json" } = {}) {
+  // Browser entry point, step 1: reads the registry and picks the pipeline and branch. `pipeline`
+  // defaults to the registry's defaultPipeline and `branch` (a name or ref) to the pipeline's
+  // defaultBranch. An unknown branch resolves to null so that the caller can still offer the others.
+  async function resolve({ pipeline: requestedPipeline = null, branch: requestedBranch = null, registryUrl = "pipelines.json" } = {}) {
     if (globalThis.location?.protocol === "file:") {
       throw new Error("Browsers do not let file:// pages load the telemetry data. Serve the dashboard over HTTP with `dotnet tools/serve.cs` and open it from http://localhost.");
     }
     const registryLocation = new URL(registryUrl, globalThis.location.href);
     const registry = await fetchJson(registryLocation);
-    const id = requested || registry.defaultPipeline;
+    const id = requestedPipeline || registry.defaultPipeline;
     const pipeline = registry.pipelines.find((entry) => entry.id === id);
     if (!pipeline) {
       throw new Error(`Unknown pipeline "${id}". Available pipelines: ${registry.pipelines.map((entry) => entry.id).join(", ")}.`);
     }
-    const base = new URL(`${pipeline.dataPath.replace(/\/+$/, "")}/`, registryLocation);
-    const [index, signals, investigations] = await Promise.all(
-      ["index.json", "signals.json", "investigations.json"].map((name) => fetchJson(new URL(name, base))));
+    const branches = pipeline.branches ?? [];
+    const branchName = requestedBranch || pipeline.defaultBranch;
+    const branch = branches.find((entry) => entry.name === branchName || `refs/heads/${entry.name}` === branchName) ?? null;
+    return { registry, registryLocation, pipeline, branches, branch, branchName };
+  }
+
+  // Browser entry point, step 2: loads the selected branch's store.
+  async function loadSelection({ registry, registryLocation, pipeline, branches, branch, branchName }) {
+    if (!branch) {
+      throw new Error(`Unknown branch "${branchName}". Available branches: ${branches.map((entry) => entry.name).join(", ")}.`);
+    }
+    const base = new URL(`${branch.dataPath.replace(/\/+$/, "")}/`, registryLocation);
+    let index;
+    try {
+      index = await fetchJson(new URL("index.json", base));
+    } catch (error) {
+      if (error.status === 404) throw new Error(`No telemetry has been collected for ${branch.name} yet.`);
+      throw error;
+    }
+    const [signals, investigations] = await Promise.all(
+      ["signals.json", "investigations.json"].map((name) => fetchJson(new URL(name, base))));
     return createStore({
       index,
       signals,
       investigations,
       registry,
       pipeline,
+      branch,
       fetchDetail: (build) => fetchJson(new URL(build.detail, base)),
     });
+  }
+
+  async function load(options = {}) {
+    return loadSelection(await resolve(options));
   }
 
   // Node entry point: reads a data directory synchronously, for comparison.js.
@@ -220,6 +248,8 @@
     applyBuildDetail,
     createStore,
     pipelineUrls,
+    resolve,
+    loadSelection,
     load,
     loadDirectorySync,
   };

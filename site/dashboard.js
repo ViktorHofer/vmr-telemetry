@@ -2,17 +2,49 @@
   const comparisonApi = globalThis.vmrComparison;
   const generated = document.querySelector("#generated");
   const loadStatus = document.querySelector("#load-status");
+  const branchSelect = document.querySelector("#branch-select");
+  const reasonLabel = comparisonApi?.reasonLabel ?? ((reason) => reason ?? "");
+  const startParameters = new URLSearchParams(globalThis.location.search);
   let store;
   try {
-    store = await globalThis.vmrTelemetry.load({
-      pipeline: new URLSearchParams(globalThis.location.search).get("pipeline"),
+    const selection = await globalThis.vmrTelemetry.resolve({
+      pipeline: startParameters.get("pipeline"),
+      branch: startParameters.get("branch"),
     });
+    renderBranchPicker(selection);
+    store = await globalThis.vmrTelemetry.loadSelection(selection);
   } catch (error) {
     generated.textContent = `Could not load the telemetry data. ${error.message}`;
     generated.classList.add("load-error");
     return;
   }
+
+  // Switching branches reloads the page: build selections belong to one branch's series, so only the
+  // job, metric, range, tab and pipeline carry over.
+  function renderBranchPicker({ pipeline, branches, branch, branchName }) {
+    document.querySelector("#pipeline-eyebrow").textContent = [pipeline.definitionName ?? pipeline.displayName, branchName]
+      .filter(Boolean)
+      .join(" / ");
+    branchSelect.replaceChildren(...branches.map((entry) => new Option(entry.name, entry.name)));
+    if (!branch) branchSelect.prepend(new Option(`${branchName} (unknown)`, ""));
+    branchSelect.value = branch?.name ?? "";
+    branchSelect.disabled = branches.length < 2 && branch != null;
+    branchSelect.title = branchSelect.disabled ? `Only ${branch.name} is configured for this pipeline.` : "";
+    branchSelect.addEventListener("change", () => {
+      if (!branchSelect.value) return;
+      const url = new URL(globalThis.location.href);
+      for (const name of ["build", "resourceBuild", "compare", "base"]) url.searchParams.delete(name);
+      if (branchSelect.value === pipeline.defaultBranch) url.searchParams.delete("branch");
+      else url.searchParams.set("branch", branchSelect.value);
+      globalThis.location.assign(url);
+    });
+  }
   const data = store.data;
+  const buildReason = (build) => reasonLabel(build.reason ?? data.pipeline.reason) || "Unknown reason";
+  if (data.builds.length === 0) {
+    generated.textContent = `No builds have been collected for ${store.branch?.name ?? "this branch"} yet.`;
+    return;
+  }
   const jobSelect = document.querySelector("#job-select");
   const metricSelect = document.querySelector("#metric-select");
   const rangeSelect = document.querySelector("#range-select");
@@ -188,11 +220,11 @@
 
   const pipelineEntry = store.pipeline ?? {};
   const pipelineInfo = { ...data.pipeline, ...pipelineEntry };
-  const pipelineReason = pipelineInfo.reason === "schedule" ? "scheduled" : pipelineInfo.reason;
+  const collectedReasons = [...new Set((data.pipeline.reasons ?? [data.pipeline.reason]).map(reasonLabel).filter(Boolean))];
   document.querySelector("#pipeline-eyebrow").textContent = [
     pipelineInfo.definitionName,
-    pipelineInfo.branch?.replace(/^refs\/heads\//, ""),
-    pipelineReason,
+    store.branch?.name ?? data.pipeline.branch?.replace(/^refs\/heads\//, ""),
+    collectedReasons.join(" + "),
   ].filter(Boolean).join(" / ");
   document.querySelector("#pipeline-link").href = store.urls.summary;
   generated.textContent =
@@ -270,7 +302,7 @@
     }
     const latest = builds.at(-1);
     const buildLabel = (build) =>
-      `${formatDate(build.finishTime)} · ${build.buildNumber}${build.reason && build.reason !== "schedule" ? ` · ${build.reason}` : ""}`;
+      `${formatDate(build.finishTime)} · ${build.buildNumber} · ${buildReason(build)}`;
     document.querySelector("#summary").innerHTML = [
       summaryCard(
         latestWall == null ? "n/a" : `${formatNumber(latestWall)}<small> min</small>`,
@@ -373,6 +405,7 @@
         return {
           buildId: build.buildId,
           buildNumber: build.buildNumber,
+          reason: buildReason(build),
           finishTime: build.finishTime,
           value,
           agentName: job.agentName,
@@ -470,6 +503,7 @@
       return `<circle class="${classes.join(" ")}" cx="${x(index)}" cy="${y(point.value)}" r="${point.signal ? 6 : 4}"
         data-build-id="${point.buildId}"
         data-build-number="${escapeHtml(point.buildNumber)}"
+        data-reason="${escapeHtml(point.reason)}"
         data-finish-time="${escapeHtml(point.finishTime)}"
         data-value="${point.value.toFixed(3)}"
         data-agent="${escapeHtml(point.agentName ?? "")}"
@@ -652,7 +686,7 @@
       .map((build) => {
         const option = document.createElement("option");
         option.value = String(build.buildId);
-        option.textContent = `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId}${build.reason && build.reason !== "schedule" ? ` · ${build.reason}` : ""} (${counts.get(build)} jobs)`;
+        option.textContent = `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId} · ${buildReason(build)} (${counts.get(build)} jobs)`;
         return option;
       }));
     const selected = builds.find((build) => String(build.buildId) === String(preferredResourceBuildId)) ?? null;
@@ -681,7 +715,7 @@
       .map(({ build }) => {
         const option = document.createElement("option");
         option.value = String(build.buildId);
-        option.textContent = `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId}${build.reason && build.reason !== "schedule" ? ` · ${build.reason}` : ""}`;
+        option.textContent = `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId} · ${buildReason(build)}`;
         return option;
       }));
     resourceBuildSelect.disabled = selectable.length === 0;
@@ -1563,7 +1597,7 @@
     const options = data.builds
       .slice()
       .reverse()
-      .map((build) => [String(build.buildId), `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId}${build.reason && build.reason !== "schedule" ? ` · ${build.reason}` : ""}${build.result === "failed" ? " (failed)" : ""}`]);
+      .map((build) => [String(build.buildId), `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId} · ${buildReason(build)}${build.result === "failed" ? " (failed)" : ""}`]);
     for (const select of [compareSelected, compareBaseline]) {
       select.replaceChildren(...options.map(([value, label]) => {
         const option = document.createElement("option");
@@ -1638,7 +1672,7 @@
     const selected = data.builds.find((build) => String(build.buildId) === compareSelected.value);
     const baseline = data.builds.find((build) => String(build.buildId) === compareBaseline.value);
     if (!selected || !baseline) return;
-    const comparison = comparisonApi.compareBuilds(selected, baseline, data.builds, { resultsUrl: store.urls.results });
+    const comparison = comparisonApi.compareBuilds(selected, baseline, data.builds, { resultsUrl: store.urls.results, branch: data.pipeline.branch });
     const sections = ["#compare-strip", "#compare-chart", "#compare-segments", "#compare-resources"];
     compareCopy.disabled = comparison.sameBuild;
     document.querySelector("#compare-results").hidden = comparison.sameBuild;
@@ -2426,7 +2460,7 @@
     chartTooltip.innerHTML = [
       `<strong>${escapeHtml(point.dataset.buildNumber)} - ${escapeHtml(point.dataset.metric)}</strong>`,
       `<span>${Number(point.dataset.value).toFixed(3)} minutes</span>`,
-      `<span>${formatFullDate(point.dataset.finishTime)} / build ${escapeHtml(point.dataset.buildId)}</span>`,
+      `<span>${formatFullDate(point.dataset.finishTime)} / build ${escapeHtml(point.dataset.buildId)} / ${escapeHtml(point.dataset.reason)}</span>`,
       point.dataset.agent ? `<span>Agent ${escapeHtml(point.dataset.agent)}</span>` : "",
       point.dataset.environment ? `<span>Machine/image ${escapeHtml(point.dataset.environment)}</span>` : "",
       point.dataset.environmentChange ? `<span class="tooltip-environment">Changed: ${escapeHtml(point.dataset.environmentChange)}</span>` : "",

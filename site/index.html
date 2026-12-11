@@ -10,12 +10,18 @@
   <main class="shell">
     <header class="hero">
       <div>
-        <p id="pipeline-eyebrow" class="eyebrow">dotnet-unified-build / main / scheduled</p>
+        <p id="pipeline-eyebrow" class="eyebrow">dotnet-unified-build / main</p>
         <h1>VMR build-time dashboard</h1>
         <p id="generated" class="muted">Loading telemetry data…</p>
         <p id="load-status" class="muted small load-status" role="status" aria-live="polite" hidden></p>
       </div>
       <div class="controls hero-actions">
+        <label>
+          Branch
+          <select id="branch-select" disabled>
+            <option>main</option>
+          </select>
+        </label>
         <label>
           Time range
           <select id="range-select">

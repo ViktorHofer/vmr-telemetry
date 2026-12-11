@@ -3,7 +3,7 @@
 // The dashboard uses this as globalThis.vmrComparison. From the command line it compares two builds
 // and writes a markdown report suitable for a PR comment plus the same comparison as JSON:
 //
-//   node site/comparison.js --data data/public --selected <build.json|buildId> --baseline <build.json|buildId>
+//   node site/comparison.js --data data/public/main --selected <build.json|buildId> --baseline <build.json|buildId>
 //     [--markdown comparison.md] [--json comparison.json]
 //
 // --data is a telemetry data directory (see data-loader.js). A build is either the ID of a build in
@@ -19,7 +19,7 @@
     }
   }
 })(globalThis, () => {
-  // Each job's noise band covers its last NOISE_RUNS passing scheduled runs.
+  // Each job's noise band covers its last NOISE_RUNS passing collected runs of the branch.
   const NOISE_RUNS = 14;
   const MIN_NOISE_RUNS = 5;
   // A value outside the p10-p90 band only counts as a change when it also differs from the band's
@@ -27,6 +27,12 @@
   const MIN_JOB_CHANGE_MINUTES = 1;
   const MIN_SEGMENT_CHANGE_MINUTES = 0.5;
   const RESULTS_URL = "https://dev.azure.com/dnceng-public/public/_build/results?buildId=";
+  const REASON_LABELS = { schedule: "Scheduled", individualCI: "Rolling", batchedCI: "Rolling", manual: "Manual", pullRequest: "PR" };
+
+  // Azure DevOps build reasons as the dashboard shows them; unknown reasons stay as they are.
+  function reasonLabel(reason) {
+    return reason ? REASON_LABELS[reason] ?? reason : "";
+  }
 
   function isPassing(job) {
     return job != null && ["succeeded", "succeededWithIssues"].includes(job.result);
@@ -101,7 +107,7 @@
   }
 
   // The normal run-to-run variation of a job's wall time, Build task time and repository segment
-  // durations: median and p10-p90 of its recent passing scheduled runs.
+  // durations: median and p10-p90 of its recent passing collected runs.
   function noiseBands(builds, jobName, options = {}) {
     const runs = jobRuns(builds, jobName, options);
     const segmentValues = new Map();
@@ -274,13 +280,13 @@
     return entry;
   }
 
-  function buildInfo(build, resultsUrl = RESULTS_URL) {
+  function buildInfo(build, resultsUrl = RESULTS_URL, branch = "refs/heads/main") {
     return {
       buildId: build.buildId,
       buildNumber: build.buildNumber,
       result: build.result,
       reason: build.reason ?? "schedule",
-      sourceBranch: build.sourceBranch ?? "refs/heads/main",
+      sourceBranch: build.sourceBranch ?? branch ?? "refs/heads/main",
       targetBranch: build.targetBranch ?? null,
       hasResourceData: build.jobs.some((job) => job.resourceUsage),
       sourceVersion: build.sourceVersion,
@@ -290,7 +296,7 @@
   }
 
   // Compares two builds job by job. The noise bands come from `history` (collected builds): each job's
-  // last passing scheduled runs that finished by the baseline, never including the selected build.
+  // last passing collected runs that finished by the baseline, never including the selected build.
   // With lazily loaded data, load the details of comparisonBuildIds() first.
   function compareBuilds(selected, baseline, history, options = {}) {
     const before = options.before ?? baseline.finishTime;
@@ -307,10 +313,11 @@
       // Positions compare the selected build with its normal range, not with the baseline, so comparing a
       // build with itself would still report it as slower or faster.
       sameBuild: String(selected.buildId) === String(baseline.buildId),
-      selected: buildInfo(selected, options.resultsUrl),
-      baseline: buildInfo(baseline, options.resultsUrl),
+      selected: buildInfo(selected, options.resultsUrl, options.branch),
+      baseline: buildInfo(baseline, options.resultsUrl, options.branch),
       noise: {
         runs: options.count ?? NOISE_RUNS,
+        branch: options.branch ?? null,
         minimumRuns: MIN_NOISE_RUNS,
         minimumJobChangeMinutes: MIN_JOB_CHANGE_MINUTES,
         minimumSegmentChangeMinutes: MIN_SEGMENT_CHANGE_MINUTES,
@@ -420,7 +427,7 @@
   function buildLabel(info) {
     const branch = info.sourceBranch.replace(/^refs\/heads\//, "").replace(/^refs\/pull\/(\d+)\/merge$/, "PR #$1");
     const target = info.targetBranch ? ` → ${info.targetBranch.replace(/^refs\/heads\//, "")}` : "";
-    return `[${info.buildNumber}](${info.url}) (${info.buildId}) · ${info.reason} · ${branch}${target} · ${String(info.sourceVersion ?? "").slice(0, 9)} · ${info.result}`;
+    return `[${info.buildNumber}](${info.url}) (${info.buildId}) · ${reasonLabel(info.reason)} · ${branch}${target} · ${String(info.sourceVersion ?? "").slice(0, 9)} · ${info.result}`;
   }
 
   function effectiveBranch(info) {
@@ -449,7 +456,7 @@
       `- **Selected:** ${buildLabel(comparison.selected)}`,
       `- **Baseline:** ${buildLabel(comparison.baseline)}`,
       "",
-      `Times are minutes. Each value is compared with its normal range: the p10–p90 of the job's last ${comparison.noise.runs} passing scheduled \`main\` runs through the baseline (median in parentheses). 🔴/🟢 mean outside that range and at least ${comparison.noise.minimumJobChangeMinutes} min (${comparison.noise.minimumSegmentChangeMinutes} min for repository segments) from the median; ⚪ means normal variation. Δ vs baseline compares only the two builds and can be noise.`,
+      `Times are minutes. Each value is compared with its normal range: the p10–p90 of the job's last ${comparison.noise.runs} passing collected ${comparison.noise.branch ? `\`${comparison.noise.branch.replace(/^refs\/heads\//, "")}\` ` : ""}runs through the baseline (median in parentheses). 🔴/🟢 mean outside that range and at least ${comparison.noise.minimumJobChangeMinutes} min (${comparison.noise.minimumSegmentChangeMinutes} min for repository segments) from the median; ⚪ means normal variation. Δ vs baseline compares only the two builds and can be noise.`,
       "",
     ];
 
@@ -595,13 +602,19 @@
         builds: store.data.builds,
         ensureDetails: (ids) => store.ensureDetailsSync(ids),
         resultsUrl: store.urls.results,
+        branch: store.data.pipeline?.branch,
       };
     }
     const vm = require("vm");
     const context = {};
     vm.createContext(context);
     vm.runInContext(fs.readFileSync(dataPath, "utf8"), context);
-    return { builds: context.vmrBuildTimeData.builds, ensureDetails: () => {}, resultsUrl: RESULTS_URL };
+    return {
+      builds: context.vmrBuildTimeData.builds,
+      ensureDetails: () => {},
+      resultsUrl: RESULTS_URL,
+      branch: context.vmrBuildTimeData.pipeline?.branch,
+    };
   }
 
   function main(argv) {
@@ -615,7 +628,7 @@
       options[argv[index].slice(2)] = argv[index + 1];
     }
     if (!options.data || !options.selected || !options.baseline) {
-      console.error("Usage: node site/comparison.js --data data/public --selected <build.json|buildId> --baseline <build.json|buildId> [--markdown out.md] [--json out.json]");
+      console.error("Usage: node site/comparison.js --data data/public/main --selected <build.json|buildId> --baseline <build.json|buildId> [--markdown out.md] [--json out.json]");
       return 2;
     }
 
@@ -632,7 +645,7 @@
       const selected = load(options.selected);
       const baseline = load(options.baseline);
       data.ensureDetails(comparisonBuildIds(selected, baseline, data.builds));
-      const comparison = compareBuilds(selected, baseline, data.builds, { resultsUrl: data.resultsUrl });
+      const comparison = compareBuilds(selected, baseline, data.builds, { resultsUrl: data.resultsUrl, branch: data.branch });
       if (comparison.sameBuild) {
         console.error(`Build ${comparison.selected.buildId} is both the selected build and the baseline.`);
         return 2;
@@ -661,6 +674,7 @@
     compareBuilds,
     compareEnvironment,
     environment,
+    reasonLabel,
     toMarkdown,
     positionMarks,
     bandText,

@@ -2,11 +2,11 @@
 
 # VMR build-time dashboard
 
-**Build-duration trends and variance investigations for scheduled and explicitly included equivalent `dotnet/dotnet` VMR builds.**
+**Build-duration trends and variance investigations for scheduled, rolling and explicitly included equivalent `dotnet/dotnet` VMR builds.**
 
 [![Open the live dashboard](https://img.shields.io/badge/Open_live_dashboard-0969DA?style=for-the-badge&logo=githubpages&logoColor=white)](https://viktorhofer.github.io/vmr-telemetry/)
 
-[![Data refresh](https://img.shields.io/badge/data_refresh-daily-2EA44F?style=flat-square)](https://viktorhofer.github.io/vmr-telemetry/data/public/index.json)
+[![Data refresh](https://img.shields.io/badge/data_refresh-daily-2EA44F?style=flat-square)](https://viktorhofer.github.io/vmr-telemetry/data/public/main/index.json)
 [![Pipeline source](https://img.shields.io/badge/source-Azure_DevOps-0078D4?style=flat-square&logo=azuredevops&logoColor=white)](https://dev.azure.com/dnceng-public/public/_build?definitionId=278&_a=summary)
 
 </div>
@@ -21,9 +21,10 @@ To open a specific view, pass a job and metric in the query string:
 - Build-task duration: `?job=<job-name>&metric=buildMinutes`
 - Dashboard section: `?tab=resources`, `?tab=optimization`, `?tab=variance`, or `?tab=compare` (`selected` is the default)
 - Build comparison: `?tab=compare&compare=<buildId>&base=<buildId>`
+- Branch: `?branch=<name>`, one of the pipeline's branches in `pipelines.json` (for example `?branch=release/10.0.1xx`). Without it, the dashboard shows the pipeline's `defaultBranch`. The **Branch** picker at the top switches branches; it keeps the job, metric, time range and tab, and drops build selections, which belong to one branch's series.
 - Pipeline: `?pipeline=<id>` from `pipelines.json`, when a registry lists more than one. Each site normally registers one pipeline, so the dashboard has no pipeline picker.
 
-For local use, run `dotnet tools/serve.cs` and open http://localhost:8080/ (`--port <port>` changes the port). It serves `site/` together with `pipelines.json` and each pipeline's data directory, the same layout as the published site. The dashboard fetches its data files, so opening `site/index.html` from `file://` does not work.
+For local use, run `dotnet tools/serve.cs` and open http://localhost:8080/ (`--port <port>` changes the port). It serves `site/` together with `pipelines.json` and each branch's data directory, the same layout as the published site. The dashboard fetches its data files, so opening `site/index.html` from `file://` does not work.
 
 ## Repository layout
 
@@ -46,17 +47,20 @@ For local use, run `dotnet tools/serve.cs` and open http://localhost:8080/ (`--p
 - Retained investigations for explained regressions, as cards with wall/Build/critical-path deltas, a per-repository waterfall and the full analysis under **Details**
 - Per-point build and agent details on hover
 - Compact **?** help beside technical headings and resource metrics, available on hover, keyboard focus or tap (Escape dismisses). Help explains critical paths, CPU utilization versus contention, memory pressure, noise bands and heuristic thresholds without expanding the dashboard. Favor shorter comparable build times, not a universal CPU or memory percentage; high utilization alone is not a fault.
-- URL-selectable jobs, builds, metrics, and tabs for shareable views
+- Each build's reason (Scheduled, Rolling, Manual or PR) in the build pickers and trend tooltips, because rolling and scheduled runs of a branch share one series
+- URL-selectable branches, jobs, builds, metrics, and tabs for shareable views
 
 ## Data source
 
-The canonical accumulated dataset is the [`data/public`](data/public) directory. Its data comes from scheduled `refs/heads/main` builds in the public Azure DevOps [`dotnet-unified-build` pipeline (definition 278)](https://dev.azure.com/dnceng-public/public/_build?definitionId=278&_a=summary), plus explicitly requested completed `main` builds that use the equivalent job matrix.
+The canonical accumulated dataset is the [`data/public/main`](data/public/main) directory. Its data comes from scheduled and rolling (`individualCI` and `batchedCI`) `refs/heads/main` builds in the public Azure DevOps [`dotnet-unified-build` pipeline (definition 278)](https://dev.azure.com/dnceng-public/public/_build?definitionId=278&_a=summary), plus explicitly requested completed `main` builds that use the equivalent job matrix. The public pipeline runs only scheduled and manual builds of `main`; release branches build in the internal pipeline (see [Private pipelines](#private-pipelines)).
 
 ### Data layout
 
-[`pipelines.json`](pipelines.json) registers each collected pipeline: its id, `displayName`, Azure DevOps `organization`, `project`, `definitionId`, `definitionName`, `branch`, build `reason`, `visibility`, and `dataPath` (relative to the registry). `defaultPipeline` names the one the dashboard and collector use without `?pipeline=` or `--pipeline`. Each pipeline's data directory holds:
+[`pipelines.json`](pipelines.json) registers each collected pipeline: its id, `displayName`, Azure DevOps `organization`, `project`, `definitionId`, `definitionName`, `visibility`, the collected build `reasons` (Azure DevOps reason names such as `schedule`, `individualCI` and `batchedCI`), `branches`, and `defaultBranch`. Each branch has a `name` (such as `main` or `release/10.0.1xx`, without `refs/heads/`), a `dataPath` relative to the registry, and optionally its own `reasons`. `defaultPipeline` names the pipeline the dashboard and collector use without `?pipeline=` or `--pipeline`, and `defaultBranch` the branch the dashboard shows without `?branch=`.
 
-- `index.json`: the pipeline, a table of distinct machine/image fingerprints (`environments`), and every build with its jobs' whole-job and Build-task times, result, agent, and fingerprint id. Each build names its `detail` file. This is all the dashboard needs for trends, signals, and the build lists, so it loads first.
+Each branch is a separate series with its own data directory, baselines, signals, investigations and job pruning; its scheduled and rolling builds share that series. Every build records its Azure DevOps `reason`. Each branch's data directory holds:
+
+- `index.json`: the pipeline with the branch ref and collected reasons, a table of distinct machine/image fingerprints (`environments`), and every build with its jobs' whole-job and Build-task times, result, agent, and fingerprint id. Each build names its `detail` file. This is all the dashboard needs for trends, signals, and the build lists, so it loads first.
 - `signals.json` and `investigations.json`: the variance signals and retained investigations.
 - `builds/<yyyy>/<mm>/<buildId>.json`: one file per build with each job's pipeline-task times (`tasks`, keyed by the build's `taskNames`), `repoTimeline`, `resourceUsage`, and `criticalPathInsights`.
 
@@ -93,7 +97,7 @@ The windows need only the root binlog and samples, so they are filled for every 
 
 ### Noise bands
 
-[`site/comparison.js`](site/comparison.js) computes a job's noise band from its last 14 passing scheduled runs (at least 5 are needed): median, p10 and p90 of the whole-job time, the Build task, the repository wall time and every repository segment. A value is slower or faster than normal only when it is outside p10-p90 and also at least 1 minute (0.5 minutes for a repository segment) from the median. The dashboard and the comparison command share this module.
+[`site/comparison.js`](site/comparison.js) computes a job's noise band from its last 14 passing collected runs of the branch (at least 5 are needed): median, p10 and p90 of the whole-job time, the Build task, the repository wall time and every repository segment. A value is slower or faster than normal only when it is outside p10-p90 and also at least 1 minute (0.5 minutes for a repository segment) from the median. The dashboard and the comparison command share this module.
 
 Build comparisons also compare the recorded machine/image fingerprint for each job. A warning, per-job badge, filter, and details table identify jobs whose hardware or VM image differs between the baseline and selected builds. Those time and resource deltas remain visible, but should not be attributed to code without additional evidence. Older runs without resource-monitor v2 identity fields are reported as unavailable rather than assumed equivalent.
 
@@ -105,18 +109,18 @@ To compare any build of the pipeline definition with a baseline, for example a P
 dotnet tools/collect.cs --build-id <buildId> [--baseline-build-id <buildId>] [--output-directory <path>]
 ```
 
-The build may be collected or not, and it may be a PR, manual or failed build. Without `--baseline-build-id`, the baseline is the latest collected build that did not fail and finished before the selected build (the latest such build for a build that is not collected). The command extracts repository timelines, resource usage and underused windows for builds that are not collected (root binlogs only). It writes `comparison-<id>-vs-<baselineId>.md` and `.json` to `comparisons/` (ignored by git) and prints the markdown, which is sized for a PR comment: a summary with 🔴 slower / 🟢 faster / ⚪ normal counts, a Mermaid bar chart and table of the jobs outside their noise band, and collapsible sections for all jobs, critical-path segments and resources. Noise bands come from the collected runs through the baseline. Comparison mode does not modify the data files.
+The build may be collected or not, and it may be a PR, manual or failed build. Without `--baseline-build-id`, the baseline is the latest collected build that did not fail and finished before the selected build (the latest such build for a build that is not collected). The comparison uses the data of the configured branch that the build targets (a PR build's target branch), or the default branch; `--branch <name>` overrides it. The command extracts repository timelines, resource usage and underused windows for builds that are not collected (root binlogs only). It writes `comparison-<id>-vs-<baselineId>.md` and `.json` to `comparisons/` (ignored by git) and prints the markdown, which is sized for a PR comment: a summary with 🔴 slower / 🟢 faster / ⚪ normal counts, a Mermaid bar chart and table of the jobs outside their noise band, and collapsible sections for all jobs, critical-path segments and resources. Noise bands come from the collected runs through the baseline. Comparison mode does not modify the data files.
 
 Collected builds can also be compared without the collector:
 
 ```powershell
-node site/comparison.js --data data/public --selected <buildId|build.json> --baseline <buildId|build.json> [--markdown out.md] [--json out.json]
+node site/comparison.js --data data/public/main --selected <buildId|build.json> --baseline <buildId|build.json> [--markdown out.md] [--json out.json]
 ```
 
 ## Updating the data
 
 1. Start from the latest repository worktree so the existing data files are present.
-2. Run `dotnet tools/collect.cs` incrementally, without `--refresh-all`. To retain a completed equivalent `main` run outside the scheduled query, pass `--include-build-id <buildId>` (repeatable); the normal successful-build or 95%-passing failed-build rule still applies. Timelines are attached for new builds and builds from the last 7 days. Use `--backfill-repo-timelines` once to fill every retained build. Use `--skip-repo-timelines` to skip binlog and resource-usage downloads. Inner repository binlogs are analyzed for the 3 newest builds; use `--skip-inner-binlogs` to skip them, or `--backfill-inner-binlogs` to analyze every retained build (about 12 GB of downloads per build). `--pipeline <id>` selects a pipeline other than the registry's default, and `--pipelines-file <path>` selects another registry.
+2. Run `dotnet tools/collect.cs` incrementally, without `--refresh-all`. It collects every configured branch; `--branch <name>` collects only one. To retain a completed equivalent run outside the configured reasons, such as a manual build, pass `--include-build-id <buildId>` (repeatable); it is stored with the branch it ran on, which must be configured, and the normal successful-build or 95%-passing failed-build rule still applies. Timelines are attached for new builds and builds from the last 7 days. Use `--backfill-repo-timelines` once to fill every retained build. Use `--skip-repo-timelines` to skip binlog and resource-usage downloads. Inner repository binlogs are analyzed for the 3 newest builds; use `--skip-inner-binlogs` to skip them, or `--backfill-inner-binlogs` to analyze every retained build (about 12 GB of downloads per build). `--pipeline <id>` selects a pipeline other than the registry's default, and `--pipelines-file <path>` selects another registry.
 3. Run `dotnet tools/check-data.cs`, and confirm that prior retained build history and investigations remain. To add or edit an investigation, edit `investigations.json`; the collector preserves it.
 4. Review the dashboard, then commit and push the data update to this repository.
 
@@ -132,10 +136,24 @@ Data from internal pipelines must never be committed to this public repository. 
 private-repo/
   public/              # this repository as a submodule
   pipelines.json       # registry with the internal pipelines, and optionally the public one
-  data/internal/       # data for each internal pipeline
+  data/internal/       # data for each internal pipeline branch, for example data/internal/main
 ```
 
-- In the private registry, set `visibility` to `internal` and `dataPath` to a directory in the private repository. The private site is separate from the public one; it shows its registry's `defaultPipeline`.
+- In the private registry, set `visibility` to `internal` and list the branches with a `dataPath` in the private repository each, for example:
+
+  ```json
+  "reasons": ["schedule", "individualCI", "batchedCI"],
+  "defaultBranch": "main",
+  "branches": [
+    { "name": "main", "dataPath": "data/internal/main" },
+    { "name": "release/11.0.2xx-preview", "dataPath": "data/internal/release-11.0.2xx-preview" },
+    { "name": "release/11.0.1xx", "dataPath": "data/internal/release-11.0.1xx" },
+    { "name": "release/10.0.4xx", "dataPath": "data/internal/release-10.0.4xx" },
+    { "name": "release/10.0.1xx", "dataPath": "data/internal/release-10.0.1xx" }
+  ]
+  ```
+
+  The private site is separate from the public one; it shows its registry's `defaultPipeline`, with a branch picker for the pipeline's branches. A branch without collected data shows a notice instead of the dashboard.
 - Collect with `dotnet public/tools/collect.cs --pipelines-file pipelines.json --pipeline <id>`.
 - Preview with `dotnet public/tools/serve.cs --registry pipelines.json`. To publish, copy the submodule's `site/` directory next to the private `pipelines.json` and the data directories, then serve that directory privately (the public repository's [Pages workflow](.github/workflows/pages.yml) shows the layout). The dashboard reads `pipelines.json` from its own directory and resolves each `dataPath` relative to it.
 - Check with `dotnet public/tools/check-data.cs --pipelines pipelines.json`.

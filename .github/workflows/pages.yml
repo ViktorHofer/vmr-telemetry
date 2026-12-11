@@ -24,7 +24,7 @@ jobs:
       - uses: actions/checkout@v7
 
       # Publish the website with the pipeline registry and data next to it, so that the dashboard URLs
-      # (index.html, pipelines.json, data/<pipeline>/...) stay the same as when serving the repository root.
+      # (index.html, pipelines.json, data/<pipeline>/<branch>/...) stay the same as when serving the repository root.
       - name: Assemble site
         run: |
           mkdir _site

@@ -64,8 +64,8 @@ sealed class CollectOptions
     public const string Usage = """
         Usage: dotnet tools/collect.cs [options]
 
-        Collects VMR build telemetry from Azure DevOps into the pipeline's data directory, or with
-        --build-id compares one build with a baseline.
+        Collects VMR build telemetry from Azure DevOps into each configured branch's data directory, or
+        with --build-id compares one build with a baseline.
 
         Options:
           --refresh-all              Query every retained build, not only builds that finished after the
@@ -78,13 +78,16 @@ sealed class CollectOptions
                                      expensive tasks.
           --backfill-inner-binlogs   Analyze critical-path repository binlogs for every build that gets
                                      repository timelines in this run, not just the most recent builds.
-          --include-build-id <id>    Also collect this completed build of the configured branch outside the
-                                     query for the configured reason, such as a manually queued run that
-                                     used the same job matrix. The normal success or 95%-passing
-                                     eligibility rule applies. Repeatable; accepts comma-separated ids.
+          --include-build-id <id>    Also collect this completed build outside the configured build
+                                     reasons, such as a manually queued run that used the same job matrix.
+                                     It is stored with the configured branch it ran on. The normal success
+                                     or 95%-passing eligibility rule applies. Repeatable; accepts
+                                     comma-separated ids.
           --build-id <id>            Comparison mode: extract this build (any build of the pipeline
                                      definition, including PR validation and manual runs) and compare it
-                                     with a baseline instead of updating the data store.
+                                     with a baseline instead of updating the data store. The history of
+                                     the build's branch (a PR's target branch) is used, or --branch, or
+                                     the pipeline's defaultBranch.
           --baseline-build-id <id>   The comparison baseline. Defaults to the latest collected build that
                                      did not fail.
           --output-directory <dir>   Where comparison mode writes its markdown and JSON reports. Defaults to
@@ -94,6 +97,8 @@ sealed class CollectOptions
                                      passes its own.
           --pipeline <id>            The pipeline id in the registry. Defaults to the registry's
                                      defaultPipeline.
+          --branch <name>            Collect only this configured branch (for example main or
+                                     release/10.0.1xx). Defaults to every branch of the pipeline.
           -h, --help                 Show this help. dotnet run handles --help itself, so pass it after
                                      "--": dotnet tools/collect.cs -- --help
         """;
@@ -109,6 +114,7 @@ sealed class CollectOptions
     public string? OutputDirectory { get; private set; }
     public required string PipelinesFile { get; set; }
     public string? Pipeline { get; private set; }
+    public string? Branch { get; private set; }
     public bool ShowHelp { get; private set; }
 
     public static CollectOptions Parse(string[] args, string repoRoot)
@@ -187,6 +193,9 @@ sealed class CollectOptions
                 case "--pipeline":
                     options.Pipeline = Value();
                     break;
+                case "--branch":
+                    options.Branch = Value();
+                    break;
                 case "-h" or "--help" or "-?":
                     options.ShowHelp = Flag();
                     break;
@@ -198,6 +207,11 @@ sealed class CollectOptions
         if (options.BaselineBuildId != 0 && options.BuildId == 0)
         {
             throw new UsageException("--baseline-build-id only applies to comparison mode (--build-id).");
+        }
+
+        if (options.BuildId != 0 && options.IncludeBuildIds.Count > 0)
+        {
+            throw new UsageException("--include-build-id does not apply to comparison mode (--build-id).");
         }
 
         return options;
@@ -237,7 +251,7 @@ sealed class Collector : IDisposable
     readonly string toolsDirectory;
     readonly string repoRoot;
     readonly TelemetryPipeline pipeline;
-    readonly string dataDirectory;
+    readonly TelemetryBranch? selectedBranch;
     readonly string outputDirectory;
     readonly string apiRoot;
     readonly HttpClient apiClient;
@@ -249,9 +263,12 @@ sealed class Collector : IDisposable
         this.toolsDirectory = toolsDirectory;
         this.repoRoot = repoRoot;
         pipeline = TelemetryStore.GetPipeline(options.PipelinesFile, options.Pipeline);
+        selectedBranch = options.Branch is null
+            ? null
+            : pipeline.FindBranch(options.Branch)
+                ?? throw new InvalidOperationException($"Branch '{options.Branch}' is not configured for pipeline '{pipeline.Id}' ({string.Join(", ", pipeline.Branches.Select(branch => branch.Name))}).");
         outputDirectory = options.OutputDirectory ?? Path.Combine(pipeline.BaseDirectory, "comparisons");
         TelemetryStore.AssertPipelineLocation(pipeline, repoRoot, [outputDirectory]);
-        dataDirectory = pipeline.DataDirectory;
         apiRoot = $"https://dev.azure.com/{Uri.EscapeDataString(pipeline.Organization)}/{Uri.EscapeDataString(pipeline.Project)}/_apis";
         apiClient = CreateClient(TimeSpan.FromMinutes(5));
         apiClient.DefaultRequestHeaders.Accept.ParseAdd("application/json");
@@ -281,20 +298,51 @@ sealed class Collector : IDisposable
 
     public async Task RunAsync()
     {
-        var data = ReadExistingData();
+        if (options.BuildId != 0)
+        {
+            await CompareBuildsAsync();
+            return;
+        }
+
+        var branches = selectedBranch is null ? pipeline.Branches : [selectedBranch];
+
+        // Builds collected outside the configured reasons are stored with the branch they ran on.
+        var includedBuilds = new Dictionary<TelemetryBranch, List<JsonMap>>();
+        foreach (var id in options.IncludeBuildIds)
+        {
+            var build = await GetDefinitionBuildAsync(id);
+            var sourceBranch = Ps.Str(build.Get("sourceBranch"));
+            var branch = pipeline.FindBranch(sourceBranch)
+                ?? throw new InvalidOperationException($"Build {id} ran on {sourceBranch}, which is not a configured branch of pipeline '{pipeline.Id}'.");
+            if (!branches.Contains(branch))
+            {
+                throw new InvalidOperationException($"Build {id} ran on {branch.Name}, but only {selectedBranch!.Name} is collected (--branch).");
+            }
+            if (!includedBuilds.TryGetValue(branch, out var list))
+            {
+                includedBuilds[branch] = list = [];
+            }
+            list.Add(build);
+        }
+
+        foreach (var branch in branches)
+        {
+            await CollectBranchAsync(branch, includedBuilds.GetValueOrDefault(branch) ?? []);
+        }
+    }
+
+    async Task CollectBranchAsync(TelemetryBranch branch, List<JsonMap> includedBuilds)
+    {
+        var dataDirectory = branch.DataDirectory;
+        Console.WriteLine($"Collecting branch {branch.Name} ({string.Join(", ", branch.Reasons)}) into {dataDirectory}");
+        var data = ReadExistingData(dataDirectory);
         var existingById = new Dictionary<string, JsonMap>(StringComparer.OrdinalIgnoreCase);
         foreach (var build in data.Builds)
         {
             existingById[Ps.Str(build.Get("buildId"))] = build;
         }
 
-        if (options.BuildId != 0)
-        {
-            await CompareBuildsAsync(data, existingById);
-            return;
-        }
-
-        var buildsUrl = $"{apiRoot}/build/builds?definitions={pipeline.DefinitionId}&branchName={Uri.EscapeDataString(pipeline.Branch)}&statusFilter=completed&reasonFilter={Uri.EscapeDataString(pipeline.Reason)}&queryOrder=finishTimeDescending&%24top=500&api-version=7.1";
+        var buildsUrl = $"{apiRoot}/build/builds?definitions={pipeline.DefinitionId}&branchName={Uri.EscapeDataString(branch.Ref)}&statusFilter=completed&reasonFilter={Uri.EscapeDataString(string.Join(',', branch.Reasons))}&queryOrder=finishTimeDescending&%24top=500&api-version=7.1";
         if (!options.RefreshAll && data.Builds.Count > 0)
         {
             var latest = SortByFinishTime(data.Builds, descending: true)[0];
@@ -304,23 +352,13 @@ sealed class Collector : IDisposable
         var response = await GetJsonAsync(buildsUrl);
         var queriedBuilds = Ps.Maps(response.Get("value"))
             .Where(build =>
-                Ps.Eq(build.Get("reason"), pipeline.Reason) &&
-                Ps.Eq(build.Get("sourceBranch"), pipeline.Branch) &&
+                branch.Reasons.Contains(Ps.Str(build.Get("reason")), StringComparer.OrdinalIgnoreCase) &&
+                Ps.Eq(build.Get("sourceBranch"), branch.Ref) &&
                 Ps.Eq(build.Get("status"), "completed"))
             .ToList();
-        var includedBuildIds = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
-        foreach (var id in options.IncludeBuildIds)
+        foreach (var build in includedBuilds)
         {
-            var build = await GetJsonAsync($"{apiRoot}/build/builds/{id}?api-version=7.1");
-            AssertDefinition(build, id);
-            if (!Ps.Eq(build.Get("sourceBranch"), pipeline.Branch))
-            {
-                throw new InvalidOperationException($"Build {id} ran on {Ps.Str(build.Get("sourceBranch"))}, not {pipeline.Branch}.");
-            }
-            AssertCompleted(build, id);
-
-            includedBuildIds.Add(id.ToString(CultureInfo.InvariantCulture));
-            if (!queriedBuilds.Any(queried => Ps.Long(queried.Get("id")) == id))
+            if (!queriedBuilds.Any(queried => Ps.Long(queried.Get("id")) == Ps.Long(build.Get("id"))))
             {
                 queriedBuilds.Add(build);
             }
@@ -336,11 +374,6 @@ sealed class Collector : IDisposable
             if (record is not null)
             {
                 var recordId = Ps.Str(record["buildId"]);
-                if (includedBuildIds.Contains(recordId))
-                {
-                    record["reason"] = Ps.Str(build.Get("reason"));
-                    record["sourceBranch"] = Ps.Str(build.Get("sourceBranch"));
-                }
                 if (existingById.TryGetValue(recordId, out var previous))
                 {
                     KeepPreviousDetails(record, previous);
@@ -355,6 +388,12 @@ sealed class Collector : IDisposable
         }
 
         var mergedBuilds = SortByFinishTime(existingById.Values, descending: false);
+        if (mergedBuilds.Count == 0)
+        {
+            Console.WriteLine($"No eligible builds for branch {branch.Name}; nothing stored.");
+            return;
+        }
+
         foreach (var build in mergedBuilds)
         {
             foreach (var job in Ps.Maps(build.Get("jobs")))
@@ -421,8 +460,8 @@ sealed class Collector : IDisposable
             ["project"] = pipeline.Project,
             ["definitionId"] = (long)pipeline.DefinitionId,
             ["definitionName"] = pipeline.DefinitionName,
-            ["branch"] = pipeline.Branch,
-            ["reason"] = pipeline.Reason,
+            ["branch"] = branch.Ref,
+            ["reasons"] = branch.Reasons.Cast<object?>().ToList(),
         };
         var result = TelemetryStore.Write(dataDirectory, pipelineInfo, mergedBuilds, signals, investigations);
 
@@ -464,7 +503,7 @@ sealed class Collector : IDisposable
         }
     }
 
-    TelemetryData ReadExistingData()
+    static TelemetryData ReadExistingData(string dataDirectory)
     {
         var data = TelemetryStore.Read(dataDirectory);
         if (data is null)
@@ -472,8 +511,14 @@ sealed class Collector : IDisposable
             return new TelemetryData { Builds = [], Signals = [], Investigations = [] };
         }
 
+        // Stores written before builds recorded their reason held builds of the single reason in the index.
+        var legacyReason = (data.Pipeline as JsonMap)?.Get("reason");
         foreach (var build in data.Builds)
         {
+            if (build.Get("reason") is null && legacyReason is not null)
+            {
+                build["reason"] = legacyReason;
+            }
             build["queueTime"] = Ps.IsoTime(build.Get("queueTime"));
             build["startTime"] = Ps.IsoTime(build.Get("startTime"));
             build["finishTime"] = Ps.IsoTime(build.Get("finishTime"));
@@ -653,6 +698,7 @@ sealed class Collector : IDisposable
             ["passedJobs"] = (long)passedJobs,
             ["totalJobs"] = (long)jobRecords.Count,
             ["jobPassRate"] = Ps.Round(passRate, 4),
+            ["reason"] = Ps.Str(build.Get("reason")),
             ["jobs"] = Ps.Sort(jobs, (left, right) => Ps.CompareStrings(Ps.Str(left["jobName"]), Ps.Str(right["jobName"])))
                 .Cast<object?>()
                 .ToList(),
@@ -1495,45 +1541,67 @@ sealed class Collector : IDisposable
         }
     }
 
-    async Task<JsonMap> GetComparisonBuildAsync(int id, Dictionary<string, JsonMap> existingById)
+    async Task<JsonMap> GetComparisonBuildAsync(int id, Dictionary<string, JsonMap> existingById, JsonMap? build = null)
     {
         if (existingById.TryGetValue(id.ToString(CultureInfo.InvariantCulture), out var existing))
         {
             return existing;
         }
 
-        var build = await GetJsonAsync($"{apiRoot}/build/builds/{id}?api-version=7.1");
-        AssertDefinition(build, id);
-        AssertCompleted(build, id);
-
+        build ??= await GetDefinitionBuildAsync(id);
         Console.WriteLine($"Collecting build {id} ({Ps.Str(build.Get("buildNumber"))}, {Ps.Str(build.Get("reason"))} on {Ps.Str(build.Get("sourceBranch"))})");
         var record = (await GetBuildRecordAsync(build, anyResult: true))!;
-        record["reason"] = Ps.Str(build.Get("reason"));
         record["sourceBranch"] = Ps.Str(build.Get("sourceBranch"));
-        // A PR build's queue parameters name its target branch.
-        object? targetBranch = null;
-        try
+        if (GetTargetBranch(build) is { } targetBranch)
         {
-            targetBranch = (Json.Parse(Ps.Str(build.Get("parameters"))) as JsonMap)?.Get("system.pullRequest.targetBranch");
-        }
-        catch (System.Text.Json.JsonException)
-        {
-        }
-        if (Ps.Truthy(targetBranch))
-        {
-            record["targetBranch"] = Ps.Str(targetBranch);
+            record["targetBranch"] = targetBranch;
         }
         // Comparisons only need the root binlogs; the inner binlogs would add about 250 MB per job.
         await AddRepoTimelinesAsync([record], [id.ToString(CultureInfo.InvariantCulture)], []);
         return record;
     }
 
-    async Task CompareBuildsAsync(TelemetryData data, Dictionary<string, JsonMap> existingById)
+    async Task<JsonMap> GetDefinitionBuildAsync(int id)
+    {
+        var build = await GetJsonAsync($"{apiRoot}/build/builds/{id}?api-version=7.1");
+        AssertDefinition(build, id);
+        AssertCompleted(build, id);
+        return build;
+    }
+
+    // A PR build's queue parameters name its target branch.
+    static string? GetTargetBranch(JsonMap build)
+    {
+        try
+        {
+            var targetBranch = (Json.Parse(Ps.Str(build.Get("parameters"))) as JsonMap)?.Get("system.pullRequest.targetBranch");
+            return Ps.Truthy(targetBranch) ? Ps.Str(targetBranch) : null;
+        }
+        catch (System.Text.Json.JsonException)
+        {
+            return null;
+        }
+    }
+
+    async Task CompareBuildsAsync()
     {
         var node = FindOnPath("node") ?? throw new InvalidOperationException("Comparison mode needs Node.js (node) on PATH to run comparison.js.");
 
         var buildId = options.BuildId;
-        var selected = await GetComparisonBuildAsync(buildId, existingById);
+        var selectedBuild = await GetDefinitionBuildAsync(buildId);
+        // The selected build is compared with the history of the branch it ran on or targets.
+        var branchRef = GetTargetBranch(selectedBuild) ?? Ps.Str(selectedBuild.Get("sourceBranch"));
+        var branch = selectedBranch ?? pipeline.FindBranch(branchRef) ?? pipeline.DefaultBranch;
+        var dataDirectory = branch.DataDirectory;
+        Console.WriteLine($"Comparing with the {branch.Name} history in {dataDirectory}");
+        var data = ReadExistingData(dataDirectory);
+        var existingById = new Dictionary<string, JsonMap>(StringComparer.OrdinalIgnoreCase);
+        foreach (var build in data.Builds)
+        {
+            existingById[Ps.Str(build.Get("buildId"))] = build;
+        }
+
+        var selected = await GetComparisonBuildAsync(buildId, existingById, selectedBuild);
         var baselineId = options.BaselineBuildId;
         if (baselineId == 0)
         {

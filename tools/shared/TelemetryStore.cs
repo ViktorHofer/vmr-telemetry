@@ -21,13 +21,29 @@ sealed class TelemetryPipeline
     public required string Project { get; init; }
     public required int DefinitionId { get; init; }
     public required string DefinitionName { get; init; }
-    public required string Branch { get; init; }
-    public required string Reason { get; init; }
     public required string Visibility { get; init; }
     public required string PipelinesFile { get; init; }
     public required string BaseDirectory { get; init; }
-    public required string DataDirectory { get; init; }
+    public required List<TelemetryBranch> Branches { get; init; }
+    public required TelemetryBranch DefaultBranch { get; init; }
     public required List<object?> AllPipelines { get; init; }
+
+    // Accepts a branch name ("release/10.0.1xx") or its ref ("refs/heads/release/10.0.1xx").
+    public TelemetryBranch? FindBranch(string? nameOrRef) =>
+        string.IsNullOrEmpty(nameOrRef)
+            ? null
+            : Branches.FirstOrDefault(branch => branch.Name == nameOrRef || branch.Ref == nameOrRef);
+}
+
+// One collected branch of a pipeline. Each branch has its own store (index, signals, investigations and
+// build files) so baselines, signals and pruning never mix branches with different job matrices.
+sealed class TelemetryBranch
+{
+    public required string Name { get; init; }
+    public required string Ref { get; init; }
+    public required List<string> Reasons { get; init; }
+    public required string DataPath { get; init; }
+    public required string DataDirectory { get; init; }
 }
 
 sealed class TelemetryData
@@ -79,7 +95,7 @@ static class TelemetryStore
         }
 
         var pipeline = entries[0];
-        foreach (var field in new[] { "organization", "project", "definitionId", "definitionName", "branch", "reason", "visibility", "dataPath" })
+        foreach (var field in new[] { "organization", "project", "definitionId", "definitionName", "visibility", "defaultBranch" })
         {
             if (!pipeline.ContainsKey(field) || string.IsNullOrWhiteSpace(Ps.Str(pipeline[field])))
             {
@@ -88,6 +104,64 @@ static class TelemetryStore
         }
 
         var baseDirectory = Path.GetDirectoryName(resolvedFile)!;
+        var pipelineReasons = pipeline.ContainsKey("reasons") ? ReadReasons(pipeline["reasons"], $"Pipeline '{pipelineId}'") : null;
+        var branches = new List<TelemetryBranch>();
+        foreach (var entry in pipeline.Get("branches") as List<object?> ?? [])
+        {
+            if (entry is not JsonMap branch || string.IsNullOrWhiteSpace(Ps.Str(branch.Get("name"))) || string.IsNullOrWhiteSpace(Ps.Str(branch.Get("dataPath"))))
+            {
+                throw new InvalidOperationException($"Pipeline '{pipelineId}' in {resolvedFile} has a branch without a name or dataPath.");
+            }
+
+            var name = Ps.Str(branch["name"]);
+            if (name.StartsWith("refs/", StringComparison.Ordinal))
+            {
+                throw new InvalidOperationException($"Pipeline '{pipelineId}' branch '{name}' must be a branch name without the refs/heads/ prefix.");
+            }
+
+            // The dashboard resolves dataPath relative to pipelines.json, so it must stay below the registry.
+            var dataPath = Ps.Str(branch["dataPath"]).Replace('\\', '/').Trim('/');
+            if (Path.IsPathRooted(dataPath) || dataPath.Split('/').Contains(".."))
+            {
+                throw new InvalidOperationException($"Pipeline '{pipelineId}' branch '{name}' has dataPath '{dataPath}' outside the registry directory.");
+            }
+
+            var reasons = branch.ContainsKey("reasons") ? ReadReasons(branch["reasons"], $"Pipeline '{pipelineId}' branch '{name}'") : pipelineReasons;
+            if (reasons is null)
+            {
+                throw new InvalidOperationException($"Pipeline '{pipelineId}' branch '{name}' has no 'reasons' and the pipeline defines none.");
+            }
+
+            var dataDirectory = Path.GetFullPath(Path.Combine(baseDirectory, dataPath));
+            foreach (var existing in branches)
+            {
+                if (existing.Name == name)
+                {
+                    throw new InvalidOperationException($"Pipeline '{pipelineId}' lists branch '{name}' twice.");
+                }
+                if (IsPathUnder(existing.DataDirectory, dataDirectory) || IsPathUnder(dataDirectory, existing.DataDirectory))
+                {
+                    throw new InvalidOperationException($"Pipeline '{pipelineId}' branches '{existing.Name}' and '{name}' have overlapping data paths.");
+                }
+            }
+
+            branches.Add(new TelemetryBranch
+            {
+                Name = name,
+                Ref = $"refs/heads/{name}",
+                Reasons = reasons,
+                DataPath = dataPath,
+                DataDirectory = dataDirectory,
+            });
+        }
+
+        if (branches.Count == 0)
+        {
+            throw new InvalidOperationException($"Pipeline '{pipelineId}' in {resolvedFile} has no 'branches'.");
+        }
+
+        var defaultBranch = branches.FirstOrDefault(branch => branch.Name == Ps.Str(pipeline["defaultBranch"]))
+            ?? throw new InvalidOperationException($"Pipeline '{pipelineId}' defaultBranch '{Ps.Str(pipeline["defaultBranch"])}' is not one of its branches.");
         return new TelemetryPipeline
         {
             Id = Ps.Str(pipeline.Get("id")),
@@ -95,14 +169,23 @@ static class TelemetryStore
             Project = Ps.Str(pipeline["project"]),
             DefinitionId = Ps.Int(pipeline["definitionId"]),
             DefinitionName = Ps.Str(pipeline["definitionName"]),
-            Branch = Ps.Str(pipeline["branch"]),
-            Reason = Ps.Str(pipeline["reason"]),
             Visibility = Ps.Str(pipeline["visibility"]),
             PipelinesFile = resolvedFile,
             BaseDirectory = baseDirectory,
-            DataDirectory = Path.GetFullPath(Path.Combine(baseDirectory, Ps.Str(pipeline["dataPath"]))),
+            Branches = branches,
+            DefaultBranch = defaultBranch,
             AllPipelines = allPipelines,
         };
+    }
+
+    static List<string> ReadReasons(object? value, string owner)
+    {
+        var reasons = Ps.Items(value).Select(Ps.Str).ToList();
+        if (value is not List<object?> || reasons.Count == 0 || reasons.Any(string.IsNullOrWhiteSpace))
+        {
+            throw new InvalidOperationException($"{owner} 'reasons' must be a non-empty array of Azure DevOps build reasons.");
+        }
+        return reasons.Distinct(StringComparer.Ordinal).ToList();
     }
 
     public static bool IsPathUnder(string path, string root)
@@ -131,7 +214,7 @@ static class TelemetryStore
 
         if (!Ps.Eq(pipeline.Visibility, "public"))
         {
-            foreach (var path in outputPaths.Prepend(pipeline.DataDirectory))
+            foreach (var path in outputPaths.Concat(pipeline.Branches.Select(branch => branch.DataDirectory)))
             {
                 if (!string.IsNullOrEmpty(path) && IsPathUnder(path, publicRoot))
                 {
