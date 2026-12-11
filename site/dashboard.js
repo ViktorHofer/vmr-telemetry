@@ -3743,9 +3743,16 @@
       highlight(null);
     });
     if (globalThis.ResizeObserver) {
+      // Re-render in the next frame: rendering inside the observer callback can resize the container
+      // again in the same frame, which makes the browser report a ResizeObserver loop.
+      let frame = 0;
       new ResizeObserver(() => {
-        const width = Math.round(container.clientWidth);
-        if (width > 0 && Math.abs(width - resourceViz.width) > 30) renderResourceMap();
+        if (frame) return;
+        frame = requestAnimationFrame(() => {
+          frame = 0;
+          const width = Math.round(container.clientWidth);
+          if (width > 0 && Math.abs(width - resourceViz.width) > 30) renderResourceMap();
+        });
       }).observe(container);
     }
   }

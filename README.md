@@ -28,7 +28,7 @@ For local use, run `dotnet tools/serve.cs` and open http://localhost:8080/ (`--p
 
 ## Repository layout
 
-- [`site/`](site): the static dashboard (`index.html`, `styles.css`, `dashboard.js`, `data-loader.js`, and `comparison.js`).
+- [`site/`](site): the static dashboard (`index.html`, `styles.css`, `favicon.svg`, `dashboard.js`, `data-loader.js`, and `comparison.js`).
 - [`pipelines.json`](pipelines.json) and [`data/`](data): the pipeline registry and the telemetry data.
 - [`tools/`](tools): C# [file-based apps](https://learn.microsoft.com/dotnet/core/sdk/file-based-apps) that run with `dotnet tools/<name>.cs` and need no project file. `collect.cs` collects the data, `check-data.cs` validates it, `RepoTimeline.cs` extracts binlogs and resource usage for the collector, and `serve.cs` serves the dashboard locally. They share code from `tools/shared/` through `#:include`, which needs the .NET SDK 10.0.300 or later. `RepoTimeline.cs` targets `net10.0`, so it also needs the .NET 10 runtime: .NET 11 changed `Math.Round(double, digits)` midpoint results, and pinning keeps extracted values comparable across SDKs. The collector also runs `site/comparison.js` with Node.js.
 - [`.github/workflows/pages.yml`](.github/workflows/pages.yml): on every push to `main`, publishes `site/` with `pipelines.json` and `data/` next to it to GitHub Pages, so the dashboard URLs match the local server's.
