@@ -1,0 +1,115 @@
+[
+  {
+    "buildId": 1705738,
+    "buildNumber": "20261202.57",
+    "finishTime": "2026-12-03T08:14:57.9406002+00:00",
+    "jobName": "tvOS_Shortstack_arm64",
+    "agentName": "Azure Pipelines 23",
+    "selectedMinutes": 178.768,
+    "baselineMinutes": 70.026,
+    "impactMinutes": 108.742,
+    "thresholdMinutes": 50.932,
+    "robustSigmaMinutes": 16.977,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 161.207,
+    "buildBaselineMinutes": 60.812,
+    "buildImpactMinutes": 100.395,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      0.698,
+      7.121,
+      -22.746
+    ],
+    "repoComparison": {
+      "pattern": "mixed",
+      "baselineTimelineCount": 25,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 4.293,
+          "baselineMinutes": 2.111,
+          "impactMinutes": 2.182
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 0.899,
+          "baselineMinutes": 0.628,
+          "impactMinutes": 0.271
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 149.955,
+          "baselineMinutes": 53.551,
+          "impactMinutes": 96.404
+        }
+      ],
+      "criticalPathImpactMinutes": 98.857,
+      "dominantRepository": "runtime",
+      "dominantRatio": 2.8,
+      "otherRepoCount": 3,
+      "otherMedianRatio": 1.47,
+      "resourceEvidence": {
+        "verdict": "no-resource-data"
+      }
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1707896,
+    "buildNumber": "20261203.49",
+    "finishTime": "2026-12-04T08:23:24.2148801+00:00",
+    "jobName": "iOS_Shortstack_arm64",
+    "agentName": "Azure Pipelines 75",
+    "selectedMinutes": 123.516,
+    "baselineMinutes": 72.456,
+    "impactMinutes": 51.06,
+    "thresholdMinutes": 48.216,
+    "robustSigmaMinutes": 16.072,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 117.517,
+    "buildBaselineMinutes": 63.823,
+    "buildImpactMinutes": 53.694,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      26.324,
+      -25.732,
+      -15.825
+    ],
+    "repoComparison": {
+      "pattern": "localized",
+      "baselineTimelineCount": 26,
+      "criticalPath": [
+        {
+          "repository": "arcade",
+          "selectedMinutes": 1.624,
+          "baselineMinutes": 2.153,
+          "impactMinutes": -0.529
+        },
+        {
+          "repository": "command-line-api",
+          "selectedMinutes": 0.665,
+          "baselineMinutes": 0.629,
+          "impactMinutes": 0.036
+        },
+        {
+          "repository": "runtime",
+          "selectedMinutes": 113.02,
+          "baselineMinutes": 57.358,
+          "impactMinutes": 55.662
+        }
+      ],
+      "criticalPathImpactMinutes": 55.169,
+      "dominantRepository": "runtime",
+      "dominantRatio": 1.97,
+      "otherRepoCount": 3,
+      "otherMedianRatio": 0.959,
+      "resourceEvidence": {
+        "verdict": "insufficient-resource-baseline",
+        "baselineCount": 0
+      }
+    },
+    "analysisRecommendation": "transient-skip"
+  }
+]

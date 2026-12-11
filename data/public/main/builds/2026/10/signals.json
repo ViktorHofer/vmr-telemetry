@@ -1,0 +1,299 @@
+[
+  {
+    "buildId": 1624484,
+    "buildNumber": "20261005.56",
+    "finishTime": "2026-10-06T08:23:42.2203197+00:00",
+    "jobName": "Windows_Workloads_x64_BuildPass2",
+    "agentName": null,
+    "selectedMinutes": 45.161,
+    "baselineMinutes": 35.153,
+    "impactMinutes": 10.008,
+    "thresholdMinutes": 8.019,
+    "robustSigmaMinutes": 2.673,
+    "baselineRunCount": 22,
+    "buildSelectedMinutes": 37.678,
+    "buildBaselineMinutes": 27.249,
+    "buildImpactMinutes": 10.429,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      -2.2,
+      2.314,
+      4.325
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1639049,
+    "buildNumber": "20261016.12",
+    "finishTime": "2026-10-17T08:02:10.2727326+00:00",
+    "jobName": "SB_Ubuntu2404_Offline_MsftSdk_x64",
+    "agentName": null,
+    "selectedMinutes": 55.931,
+    "baselineMinutes": 50.618,
+    "impactMinutes": 5.313,
+    "thresholdMinutes": 5.062,
+    "robustSigmaMinutes": 1.52,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 49.756,
+    "buildBaselineMinutes": 44.606,
+    "buildImpactMinutes": 5.15,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      1.492,
+      -2.312,
+      -3.649
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1643157,
+    "buildNumber": "20261020.37",
+    "finishTime": "2026-10-21T09:02:38.3880958+00:00",
+    "jobName": "iOS_Shortstack_arm64",
+    "agentName": null,
+    "selectedMinutes": 146.747,
+    "baselineMinutes": 81.104,
+    "impactMinutes": 65.643,
+    "thresholdMinutes": 36.063,
+    "robustSigmaMinutes": 12.021,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 138.473,
+    "buildBaselineMinutes": 75.07,
+    "buildImpactMinutes": 63.403,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      6.048,
+      -16.222,
+      1.123
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1644936,
+    "buildNumber": "20261021.61",
+    "finishTime": "2026-10-22T08:31:46.4416236+00:00",
+    "jobName": "Ubuntu2404_Ubuntu_BuildTests_x64",
+    "agentName": null,
+    "selectedMinutes": 97.539,
+    "baselineMinutes": 85.718,
+    "impactMinutes": 11.82,
+    "thresholdMinutes": 10.406,
+    "robustSigmaMinutes": 3.469,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 84.889,
+    "buildBaselineMinutes": 76.26,
+    "buildImpactMinutes": 8.629,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      0.806,
+      -3.947,
+      -4.615
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1646415,
+    "buildNumber": "20261022.27",
+    "finishTime": "2026-10-23T08:11:56.2140906+00:00",
+    "jobName": "Windows_Pgo_x64",
+    "agentName": null,
+    "selectedMinutes": 107.23,
+    "baselineMinutes": 87.83,
+    "impactMinutes": 19.401,
+    "thresholdMinutes": 13.877,
+    "robustSigmaMinutes": 4.626,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 103.257,
+    "buildBaselineMinutes": 83.691,
+    "buildImpactMinutes": 19.566,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      1.974,
+      -4.076,
+      -4.638
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1650331,
+    "buildNumber": "20261026.39",
+    "finishTime": "2026-10-27T07:40:44.4305640+00:00",
+    "jobName": "Windows_arm64",
+    "agentName": null,
+    "selectedMinutes": 130.566,
+    "baselineMinutes": 115.089,
+    "impactMinutes": 15.477,
+    "thresholdMinutes": 14.702,
+    "robustSigmaMinutes": 4.901,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 125.898,
+    "buildBaselineMinutes": 110.835,
+    "buildImpactMinutes": 15.063,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      -10.904,
+      -10.951,
+      -3.897
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1652132,
+    "buildNumber": "20261027.52",
+    "finishTime": "2026-10-28T08:42:18.3369949+00:00",
+    "jobName": "Linux_Alpine_arm",
+    "agentName": null,
+    "selectedMinutes": 77.505,
+    "baselineMinutes": 68.012,
+    "impactMinutes": 9.493,
+    "thresholdMinutes": 6.801,
+    "robustSigmaMinutes": 1.572,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 72.119,
+    "buildBaselineMinutes": 62.528,
+    "buildImpactMinutes": 9.591,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      4.687,
+      -0.936,
+      2.716
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1652132,
+    "buildNumber": "20261027.52",
+    "finishTime": "2026-10-28T08:42:18.3369949+00:00",
+    "jobName": "Windows_Workloads_x64_BuildPass2",
+    "agentName": null,
+    "selectedMinutes": 52.196,
+    "baselineMinutes": 36.643,
+    "impactMinutes": 15.553,
+    "thresholdMinutes": 11.22,
+    "robustSigmaMinutes": 3.74,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 43.318,
+    "buildBaselineMinutes": 28.656,
+    "buildImpactMinutes": 14.662,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      2.0,
+      -1.998,
+      2.032
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1653814,
+    "buildNumber": "20261028.51",
+    "finishTime": "2026-10-29T08:22:44.1351717+00:00",
+    "jobName": "Android_Shortstack_arm64",
+    "agentName": null,
+    "selectedMinutes": 43.485,
+    "baselineMinutes": 36.585,
+    "impactMinutes": 6.9,
+    "thresholdMinutes": 5.0,
+    "robustSigmaMinutes": 1.019,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 37.087,
+    "buildBaselineMinutes": 30.745,
+    "buildImpactMinutes": 6.343,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      1.778,
+      0.672,
+      -0.305
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1655528,
+    "buildNumber": "20261029.35",
+    "finishTime": "2026-10-30T08:35:23.9022616+00:00",
+    "jobName": "SB_CentOSStream10_Online_MsftSdk_x64",
+    "agentName": null,
+    "selectedMinutes": 55.683,
+    "baselineMinutes": 46.443,
+    "impactMinutes": 9.24,
+    "thresholdMinutes": 5.377,
+    "robustSigmaMinutes": 1.792,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 47.75,
+    "buildBaselineMinutes": 40.427,
+    "buildImpactMinutes": 7.323,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      1.486,
+      -1.754,
+      -2.805
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1655528,
+    "buildNumber": "20261029.35",
+    "finishTime": "2026-10-30T08:35:23.9022616+00:00",
+    "jobName": "Windows_Pgo_arm64",
+    "agentName": null,
+    "selectedMinutes": 106.261,
+    "baselineMinutes": 91.92,
+    "impactMinutes": 14.341,
+    "thresholdMinutes": 10.452,
+    "robustSigmaMinutes": 3.484,
+    "baselineRunCount": 28,
+    "buildSelectedMinutes": 102.309,
+    "buildBaselineMinutes": 88.243,
+    "buildImpactMinutes": 14.066,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      -2.77,
+      -1.597,
+      5.192
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  }
+]

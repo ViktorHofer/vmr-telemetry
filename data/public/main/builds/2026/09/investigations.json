@@ -1,0 +1,122 @@
+[
+  {
+    "buildId": 1610222,
+    "jobName": "Windows_Pgo_x64",
+    "baselineBuildId": 1602024,
+    "summary": "Job wall time increased 13.916 minutes versus the preceding-run median; the Build task increased 14.004 minutes. The root orchestration critical path from arcade through runtime, efcore, aspnetcore, and sdk accounts for 13.901 minutes of added RepoBuild wall time.",
+    "causeSummary": "Unresolved: the root binlogs locate the completion delay on the critical path, led by runtime (+6.421 minutes), aspnetcore (+4.059), and sdk (+2.184), but do not distinguish intrinsic repository work from machine or cross-repository resource contention.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 105.14,
+      "baselineBuildMinutes": 91.136,
+      "impactMinutes": 14.004,
+      "otherTaskImpactMinutes": -0.088
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 1.034,
+        "baselineMinutes": 0.833,
+        "impactMinutes": 0.201
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 1.637,
+        "baselineMinutes": 1.633,
+        "impactMinutes": 0.004
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 71.203,
+        "baselineMinutes": 64.782,
+        "impactMinutes": 6.421
+      },
+      {
+        "repository": "efcore",
+        "selectedMinutes": 3.778,
+        "baselineMinutes": 2.345,
+        "impactMinutes": 1.433
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 17.461,
+        "baselineMinutes": 13.402,
+        "impactMinutes": 4.059
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 8.661,
+        "baselineMinutes": 6.477,
+        "impactMinutes": 2.184
+      }
+    ]
+  },
+  {
+    "buildId": 1611787,
+    "jobName": "SB_Ubuntu2404Arm64_Offline_MsftSdk_arm64",
+    "baselineBuildId": 1592130,
+    "summary": "Job wall time increased 13.004 minutes and the Build task increased 12.347 minutes. The dependency-constrained path from source-build-assets through runtime, the compiler/tooling repositories, aspnetcore, and sdk accounts for 11.876 minutes of added RepoBuild wall time.",
+    "causeSummary": "Unresolved: runtime (+6.084 minutes) and sdk (+3.011) are the main critical-path delay locations, but the root binlogs alone cannot prove repo-local causality on this shared, parallel build agent.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 122.615,
+      "baselineBuildMinutes": 110.268,
+      "impactMinutes": 12.347,
+      "otherTaskImpactMinutes": 0.657
+    },
+    "criticalPath": [
+      {
+        "repository": "source-build-assets",
+        "selectedMinutes": 7.837,
+        "baselineMinutes": 6.923,
+        "impactMinutes": 0.914
+      },
+      {
+        "repository": "arcade",
+        "selectedMinutes": 0.614,
+        "baselineMinutes": 0.558,
+        "impactMinutes": 0.056
+      },
+      {
+        "repository": "cecil",
+        "selectedMinutes": 0.641,
+        "baselineMinutes": 0.684,
+        "impactMinutes": -0.043
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 73.599,
+        "baselineMinutes": 67.515,
+        "impactMinutes": 6.084
+      },
+      {
+        "repository": "roslyn",
+        "selectedMinutes": 6.486,
+        "baselineMinutes": 5.852,
+        "impactMinutes": 0.634
+      },
+      {
+        "repository": "msbuild",
+        "selectedMinutes": 1.792,
+        "baselineMinutes": 1.575,
+        "impactMinutes": 0.217
+      },
+      {
+        "repository": "nuget-client",
+        "selectedMinutes": 1.557,
+        "baselineMinutes": 1.398,
+        "impactMinutes": 0.159
+      },
+      {
+        "repository": "aspnetcore",
+        "selectedMinutes": 8.026,
+        "baselineMinutes": 7.182,
+        "impactMinutes": 0.844
+      },
+      {
+        "repository": "sdk",
+        "selectedMinutes": 18.178,
+        "baselineMinutes": 15.167,
+        "impactMinutes": 3.011
+      }
+    ]
+  }
+]

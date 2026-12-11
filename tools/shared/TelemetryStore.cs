@@ -4,15 +4,20 @@ using System.Text;
 
 // Reads and writes the split telemetry store used by collect.cs, check-data.cs and the dashboard.
 //
-// <dataDirectory>/index.json           build and job summaries plus a machine/image environment table
-// <dataDirectory>/signals.json         variance signals
-// <dataDirectory>/investigations.json  retained regression investigations
+// <dataDirectory>/index.json           manifest: pipeline, the jobs of all builds, and one entry per month
+// <dataDirectory>/builds/YYYY/MM/index.json
+//                                      the month's build and job summaries plus its machine/image
+//                                      environment table
+// <dataDirectory>/builds/YYYY/MM/signals.json, investigations.json
+//                                      variance signals and retained investigations of the month's builds
 // <dataDirectory>/builds/YYYY/MM/<buildId>.json
 //                                      per-build job details: compact tasks, repoTimeline,
 //                                      resourceUsage and criticalPathInsights
 //
-// In memory, builds keep the shape the collector has always used: full build records whose jobs hold
-// their tasks and details. Only the on-disk layout is split.
+// A build belongs to the UTC month of its queue time. In memory, builds keep the shape the collector has
+// always used: full build records whose jobs hold their tasks and details. Only the on-disk layout is
+// split. Read also accepts the earlier layout (schema version 1: one index.json with every build, and
+// top-level signals.json and investigations.json); Write always writes the monthly layout.
 
 sealed class TelemetryPipeline
 {
@@ -65,7 +70,11 @@ sealed class TelemetryWriteResult
 
 static class TelemetryStore
 {
-    public const int SchemaVersion = 1;
+    // The manifest and month indexes. Version 1 was a single index.json holding every build.
+    public const int IndexSchemaVersion = 2;
+
+    // The per-build detail files, unchanged since version 1.
+    public const int DetailSchemaVersion = 1;
 
     // Job fields that always live in the per-build file, even when null (null records that extraction
     // was attempted). Any other non-scalar job field is also stored there; scalar fields go to the index.
@@ -244,11 +253,15 @@ static class TelemetryStore
         return any ? fields : null;
     }
 
-    public static string GetBuildDetailPath(JsonMap build)
-    {
-        var time = Ps.ParseTime(build.Get("queueTime")).ToUniversalTime();
-        return string.Format(CultureInfo.InvariantCulture, "builds/{0:yyyy}/{0:MM}/{1}.json", time, Ps.Str(build.Get("buildId")));
-    }
+    // The UTC month of the build's queue time ("2026-09").
+    public static string GetBuildMonth(JsonMap build) =>
+        Ps.ParseTime(build.Get("queueTime")).ToUniversalTime().ToString("yyyy-MM", CultureInfo.InvariantCulture);
+
+    // The data-directory-relative directory of a month ("builds/2026/09").
+    public static string GetMonthPath(string month) => $"builds/{month[..4]}/{month[5..]}";
+
+    public static string GetBuildDetailPath(JsonMap build) =>
+        $"{GetMonthPath(GetBuildMonth(build))}/{Ps.Str(build.Get("buildId"))}.json";
 
     static long ToUtcTicks(object? value) => Ps.ParseTime(value).UtcTicks;
 
@@ -345,7 +358,7 @@ static class TelemetryStore
 
         return new JsonMap
         {
-            ["schemaVersion"] = (long)SchemaVersion,
+            ["schemaVersion"] = (long)DetailSchemaVersion,
             ["buildId"] = build.Get("buildId"),
             ["taskNames"] = taskNames,
             ["jobs"] = jobs,
@@ -408,6 +421,55 @@ static class TelemetryStore
 
         var index = ReadJsonFile(indexPath) as JsonMap
             ?? throw new InvalidDataException($"{indexPath} does not hold a JSON object.");
+        var builds = new List<JsonMap>();
+        var signals = new List<object?>();
+        var investigations = new List<object?>();
+        if (IsIntegral(index.Get("schemaVersion"), out var version) && version == 1)
+        {
+            builds.AddRange(ReadBuilds(dataDirectory, index, resolveEnvironments));
+            signals.AddRange(ReadArray(Path.Combine(dataDirectory, "signals.json")));
+            investigations.AddRange(ReadArray(Path.Combine(dataDirectory, "investigations.json")));
+        }
+        else if (version == IndexSchemaVersion)
+        {
+            foreach (var month in Ps.Maps(index.Get("months")))
+            {
+                var monthDirectory = Path.Combine(dataDirectory, Ps.Str(month.Get("path")));
+                var monthIndexPath = Path.Combine(monthDirectory, "index.json");
+                var monthIndex = ReadJsonFile(monthIndexPath) as JsonMap
+                    ?? throw new InvalidDataException($"{monthIndexPath} does not hold a JSON object.");
+                builds.AddRange(ReadBuilds(dataDirectory, monthIndex, resolveEnvironments));
+                signals.AddRange(ReadArray(Path.Combine(monthDirectory, "signals.json")));
+                investigations.AddRange(ReadArray(Path.Combine(monthDirectory, "investigations.json")));
+            }
+        }
+        else
+        {
+            throw new InvalidDataException($"{indexPath} has schema version {Json.Serialize(index.Get("schemaVersion"))}; this tool reads versions 1 and {IndexSchemaVersion}.");
+        }
+
+        // Months are keyed by queue time, so a build queued at the end of a month can finish after
+        // builds of the next month; restore the store-wide finish order.
+        return new TelemetryData
+        {
+            GeneratedAt = Ps.Str(index.Get("generatedAt")),
+            Pipeline = index.Get("pipeline"),
+            Builds = Ps.Sort(builds, CompareBuilds),
+            Signals = signals,
+            Investigations = investigations,
+        };
+    }
+
+    // The store-wide build order: by finish time, then build ID.
+    static int CompareBuilds(JsonMap left, JsonMap right)
+    {
+        var byFinish = Ps.CompareStrings(Ps.Str(left.Get("finishTime")), Ps.Str(right.Get("finishTime")));
+        return byFinish != 0 ? byFinish : Ps.Long(left.Get("buildId")).CompareTo(Ps.Long(right.Get("buildId")));
+    }
+
+    // Reads the builds of an index (a month index, or a version 1 index) with their detail files.
+    static List<JsonMap> ReadBuilds(string dataDirectory, JsonMap index, bool resolveEnvironments)
+    {
         var environments = Ps.Items(index.Get("environments"));
         var builds = new List<JsonMap>();
         foreach (var build in Ps.Maps(index.Get("builds")))
@@ -481,19 +543,10 @@ static class TelemetryStore
             builds.Add(build);
         }
 
-        var signalsPath = Path.Combine(dataDirectory, "signals.json");
-        var investigationsPath = Path.Combine(dataDirectory, "investigations.json");
-        return new TelemetryData
-        {
-            GeneratedAt = Ps.Str(index.Get("generatedAt")),
-            Pipeline = index.Get("pipeline"),
-            Builds = builds,
-            Signals = File.Exists(signalsPath) ? ReadArray(signalsPath) : [],
-            Investigations = File.Exists(investigationsPath) ? ReadArray(investigationsPath) : [],
-        };
+        return builds;
     }
 
-    static List<object?> ReadArray(string path) => ReadJsonFile(path) switch
+    static List<object?> ReadArray(string path) => (File.Exists(path) ? ReadJsonFile(path) : null) switch
     {
         List<object?> list => list,
         null => [],
@@ -516,8 +569,10 @@ static class TelemetryStore
         }
     }
 
-    // Writes only files whose content changed and removes build files that no build refers to. generatedAt
-    // records when the data last changed, so a run that collects nothing new leaves every file untouched.
+    // Writes only files whose content changed and removes store files that nothing refers to (including the
+    // version 1 top-level signals.json and investigations.json). generatedAt records when the data last
+    // changed, so a run that collects nothing new leaves every file untouched. Every signal and
+    // investigation must refer to one of the builds.
     public static TelemetryWriteResult Write(
         string dataDirectory,
         JsonMap pipeline,
@@ -527,38 +582,98 @@ static class TelemetryStore
         string? generatedAt = null)
     {
         var files = new OrderedDictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-        var environments = new List<object?>();
-        var environmentIndex = new Dictionary<string, int>(StringComparer.Ordinal);
-        var indexBuilds = new List<object?>();
-        var sortedBuilds = Ps.Sort(builds, (left, right) =>
-        {
-            var byFinish = Ps.CompareStrings(Ps.Str(left.Get("finishTime")), Ps.Str(right.Get("finishTime")));
-            return byFinish != 0 ? byFinish : Ps.Long(left.Get("buildId")).CompareTo(Ps.Long(right.Get("buildId")));
-        });
+        var sortedBuilds = Ps.Sort(builds, CompareBuilds);
+        var monthOfBuild = new Dictionary<string, string>(StringComparer.OrdinalIgnoreCase);
+        var months = new SortedDictionary<string, List<JsonMap>>(StringComparer.Ordinal);
         foreach (var build in sortedBuilds)
         {
-            var detailPath = GetBuildDetailPath(build);
-            if (files.ContainsKey(detailPath))
+            var buildId = Ps.Str(build.Get("buildId"));
+            var month = GetBuildMonth(build);
+            if (!monthOfBuild.TryAdd(buildId, month))
             {
-                throw new InvalidOperationException($"Build {Ps.Str(build.Get("buildId"))} appears more than once.");
+                throw new InvalidOperationException($"Build {buildId} appears more than once.");
             }
-            files[detailPath] = FormatStoreDocument(ToBuildDetailDocument(build), "jobs");
-            indexBuilds.Add(ToIndexBuild(build, detailPath, environments, environmentIndex));
+            if (!months.TryGetValue(month, out var monthBuilds))
+            {
+                months[month] = monthBuilds = [];
+            }
+            monthBuilds.Add(build);
         }
-        files["signals.json"] = FormatPrettyArray(signals);
-        files["investigations.json"] = FormatPrettyArray(investigations);
+
+        Dictionary<string, List<object?>> GroupByMonth(IEnumerable<object?> items, string kind)
+        {
+            var groups = months.Keys.ToDictionary(month => month, _ => new List<object?>(), StringComparer.Ordinal);
+            foreach (var item in items)
+            {
+                var map = item as JsonMap;
+                var buildId = Ps.Str(map?.Get("buildId"));
+                if (!monthOfBuild.TryGetValue(buildId, out var month))
+                {
+                    throw new InvalidOperationException($"The {kind} for build {buildId} job {Ps.Str(map?.Get("jobName"))} refers to a build that is not stored.");
+                }
+                groups[month].Add(item);
+            }
+            return groups;
+        }
+        var monthSignals = GroupByMonth(signals, "signal");
+        var monthInvestigations = GroupByMonth(investigations, "investigation");
+
+        var jobs = new SortedSet<string>(StringComparer.Ordinal);
+        var manifestMonths = new List<object?>();
+        var distinctEnvironments = new HashSet<string>(StringComparer.Ordinal);
+        foreach (var (month, monthBuilds) in months)
+        {
+            var monthPath = GetMonthPath(month);
+            var environments = new List<object?>();
+            var environmentIndex = new Dictionary<string, int>(StringComparer.Ordinal);
+            var indexBuilds = new List<object?>();
+            foreach (var build in monthBuilds)
+            {
+                var detailPath = GetBuildDetailPath(build);
+                files[detailPath] = FormatStoreDocument(ToBuildDetailDocument(build), "jobs");
+                indexBuilds.Add(ToIndexBuild(build, detailPath, environments, environmentIndex));
+                foreach (var job in Ps.Maps(build.Get("jobs")))
+                {
+                    jobs.Add(Ps.Str(job.Get("jobName")));
+                }
+            }
+            distinctEnvironments.UnionWith(environmentIndex.Keys);
+            files[$"{monthPath}/index.json"] = FormatStoreDocument(
+                new JsonMap
+                {
+                    ["schemaVersion"] = (long)IndexSchemaVersion,
+                    ["month"] = month,
+                    ["environments"] = environments,
+                    ["builds"] = indexBuilds,
+                },
+                "environments",
+                "builds");
+            files[$"{monthPath}/signals.json"] = FormatPrettyArray(monthSignals[month]);
+            files[$"{monthPath}/investigations.json"] = FormatPrettyArray(monthInvestigations[month]);
+
+            var buildIds = monthBuilds.Select(build => build.Get("buildId")).ToList();
+            manifestMonths.Add(new JsonMap
+            {
+                ["month"] = month,
+                ["path"] = monthPath,
+                ["builds"] = (long)monthBuilds.Count,
+                ["minBuildId"] = buildIds.MinBy(Ps.Long),
+                ["maxBuildId"] = buildIds.MaxBy(Ps.Long),
+                ["firstFinish"] = monthBuilds[0].Get("finishTime"),
+                ["lastFinish"] = monthBuilds[^1].Get("finishTime"),
+            });
+        }
 
         string FormatIndex(string timestamp) => FormatStoreDocument(
             new JsonMap
             {
-                ["schemaVersion"] = (long)SchemaVersion,
+                ["schemaVersion"] = (long)IndexSchemaVersion,
                 ["generatedAt"] = timestamp,
                 ["pipeline"] = pipeline,
-                ["environments"] = environments,
-                ["builds"] = indexBuilds,
+                ["jobs"] = jobs.Cast<object?>().ToList(),
+                ["months"] = manifestMonths,
             },
-            "environments",
-            "builds");
+            "months");
 
         var existingContent = new Dictionary<string, string?>(StringComparer.OrdinalIgnoreCase);
         foreach (var relativePath in files.Keys.Append("index.json"))
@@ -578,6 +693,14 @@ static class TelemetryStore
             orphans = Directory.EnumerateFiles(buildsRoot, "*.json", SearchOption.AllDirectories)
                 .Where(file => !files.ContainsKey(RelativePath(dataDirectory, file)))
                 .ToList();
+        }
+        foreach (var legacyFile in new[] { "signals.json", "investigations.json" })
+        {
+            var path = Path.Combine(dataDirectory, legacyFile);
+            if (File.Exists(path))
+            {
+                orphans.Add(path);
+            }
         }
 
         string? previousGeneratedAt = null;
@@ -625,7 +748,7 @@ static class TelemetryStore
             GeneratedAt = resultGeneratedAt,
             ChangedFiles = changed,
             RemovedFiles = orphans.Select(orphan => RelativePath(dataDirectory, orphan)).ToList(),
-            Environments = environments.Count,
+            Environments = distinctEnvironments.Count,
         };
     }
 

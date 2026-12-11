@@ -420,6 +420,16 @@ sealed class Collector : IDisposable
                 .ToList();
         }
 
+        // A recollected build that no longer qualifies is dropped, and its investigations with it.
+        var storedBuildIds = new HashSet<string>(mergedBuilds.Select(build => Ps.Str(build.Get("buildId"))), StringComparer.OrdinalIgnoreCase);
+        foreach (var investigation in investigations.OfType<JsonMap>().Where(investigation => !storedBuildIds.Contains(Ps.Str(investigation.Get("buildId")))))
+        {
+            Console.WriteLine($"Removing the investigation of build {Ps.Str(investigation.Get("buildId"))} job {Ps.Str(investigation.Get("jobName"))}: the build is no longer stored.");
+        }
+        investigations = investigations
+            .Where(investigation => storedBuildIds.Contains(Ps.Str((investigation as JsonMap)?.Get("buildId"))))
+            .ToList();
+
         await AddAgentNamesAsync(mergedBuilds);
 
         if (!options.SkipRepoTimelines)

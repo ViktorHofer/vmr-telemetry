@@ -1,0 +1,86 @@
+[
+  {
+    "buildId": 1705738,
+    "jobName": "tvOS_Shortstack_arm64",
+    "baselineBuildId": 1679081,
+    "summary": "A one-off spike on Azure Pipelines 23 increased job wall time by 108.742 minutes and the Build task by 100.395 minutes versus the preceding 28-run medians. The next scheduled run was only 0.698 minutes above the frozen baseline, so the regression did not persist.",
+    "causeSummary": "Unresolved one-off noise: the following run returned to baseline, so no binlog analysis was performed and repository causality is not attributable.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 161.207,
+      "baselineBuildMinutes": 60.812,
+      "impactMinutes": 100.395,
+      "otherTaskImpactMinutes": 8.347
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 4.293,
+        "baselineMinutes": 2.111,
+        "impactMinutes": 2.182
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.899,
+        "baselineMinutes": 0.628,
+        "impactMinutes": 0.271
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 149.955,
+        "baselineMinutes": 53.551,
+        "impactMinutes": 96.404
+      }
+    ]
+  },
+  {
+    "buildId": 1707896,
+    "jobName": "iOS_Shortstack_arm64",
+    "baselineBuildId": 1676942,
+    "summary": "A one-off spike on Azure Pipelines 75 increased job wall time by 51.060 minutes and the Build task by 53.694 minutes versus the preceding 28-run medians; checkout and setup were 0.778 minutes faster in aggregate, while tests, publishing, and other tasks added 0.472 minutes. The next retained run was 26.324 minutes above the frozen baseline, below the 48.216-minute signal threshold, so the regression did not persist.",
+    "causeSummary": "Unresolved one-off noise: no binlog analysis was performed. The selected run had 85.2% CPU saturation, 8.76 GB peak memory, and 0.89 GB peak swap; macOS disk and PSI metrics were unavailable, runtime's main concurrent groups were _other at 1.41 cores and _unattributed at 0.48 cores, and mds_stores peaked at 1.33 external cores. The resource verdict is insufficient-resource-baseline, so repository causality is not attributable. No code change is recommended unless the slowdown repeats.",
+    "taskAttribution": {
+      "selectedBuildMinutes": 117.517,
+      "baselineBuildMinutes": 63.823,
+      "impactMinutes": 53.694,
+      "otherTaskImpactMinutes": -2.634,
+      "checkoutImpactMinutes": -0.224,
+      "setupImpactMinutes": -0.554,
+      "testImpactMinutes": 0.281,
+      "publishingImpactMinutes": 0.16,
+      "remainingTaskImpactMinutes": 0.031
+    },
+    "resourceEvidence": {
+      "verdict": "insufficient-resource-baseline",
+      "agentName": "Azure Pipelines 75",
+      "cpuSaturatedPct": 85.2,
+      "peakMemoryGB": 8.76,
+      "peakSwapGB": 0.89,
+      "diskPsiEvidence": "macOS disk and PSI metrics unavailable",
+      "contenders": [
+        "_other 1.41 cores during runtime",
+        "_unattributed 0.48 cores during runtime",
+        "mds_stores 1.33 peak external cores"
+      ]
+    },
+    "criticalPath": [
+      {
+        "repository": "arcade",
+        "selectedMinutes": 1.624,
+        "baselineMinutes": 2.153,
+        "impactMinutes": -0.529
+      },
+      {
+        "repository": "command-line-api",
+        "selectedMinutes": 0.665,
+        "baselineMinutes": 0.629,
+        "impactMinutes": 0.036
+      },
+      {
+        "repository": "runtime",
+        "selectedMinutes": 113.02,
+        "baselineMinutes": 57.358,
+        "impactMinutes": 55.662
+      }
+    ]
+  }
+]

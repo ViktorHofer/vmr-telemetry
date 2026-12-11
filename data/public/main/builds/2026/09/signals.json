@@ -1,0 +1,56 @@
+[
+  {
+    "buildId": 1610222,
+    "buildNumber": "20260923.59",
+    "finishTime": "2026-09-24T08:25:04.5012549+00:00",
+    "jobName": "Windows_Pgo_x64",
+    "agentName": null,
+    "selectedMinutes": 109.227,
+    "baselineMinutes": 95.312,
+    "impactMinutes": 13.916,
+    "thresholdMinutes": 12.534,
+    "robustSigmaMinutes": 4.178,
+    "baselineRunCount": 16,
+    "buildSelectedMinutes": 105.14,
+    "buildBaselineMinutes": 91.136,
+    "buildImpactMinutes": 14.004,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      -8.801,
+      -8.6,
+      -7.718
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  },
+  {
+    "buildId": 1611787,
+    "buildNumber": "20260924.44",
+    "finishTime": "2026-09-25T08:08:30.2945071+00:00",
+    "jobName": "SB_Ubuntu2404Arm64_Offline_MsftSdk_arm64",
+    "agentName": null,
+    "selectedMinutes": 131.025,
+    "baselineMinutes": 118.021,
+    "impactMinutes": 13.004,
+    "thresholdMinutes": 11.802,
+    "robustSigmaMinutes": 3.151,
+    "baselineRunCount": 17,
+    "buildSelectedMinutes": 122.615,
+    "buildBaselineMinutes": 110.268,
+    "buildImpactMinutes": 12.347,
+    "iosSimulatorNoiseAdjusted": false,
+    "persistence": "transient",
+    "followUpImpactMinutes": [
+      1.131,
+      0.306,
+      0.062
+    ],
+    "repoComparison": {
+      "pattern": "no-timeline"
+    },
+    "analysisRecommendation": "transient-skip"
+  }
+]

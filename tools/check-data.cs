@@ -8,10 +8,11 @@
 //   dotnet tools/check-data.cs [--pipelines <pipelines.json>] [--pipeline <id>]
 //
 // Checks every branch of every pipeline in the registry whose data directory exists (or only
-// --pipeline): index and build files agree, no build file is orphaned, every build records its reason,
-// task and environment tables resolve, and environments match the stored resourceUsage. A registry
-// inside this public repository may only list public pipelines, and no public data may mention the
-// internal dnceng organization.
+// --pipeline): the manifest, month indexes and build files agree, every build is in the month of its
+// queue time, signals and investigations sit in their build's month, no file is orphaned, every build
+// records its reason, task and environment tables resolve, and environments match the stored
+// resourceUsage. A registry inside this public repository may only list public pipelines, and no public
+// data may mention the internal dnceng organization.
 
 using System.Globalization;
 using System.Text.RegularExpressions;
@@ -172,17 +173,26 @@ sealed class DataChecker(string repoRoot)
             return;
         }
 
-        JsonMap rawIndex;
-        try
+        JsonMap? ReadMap(string relativePath)
         {
-            rawIndex = Json.ReadFile(indexPath) as JsonMap ?? throw new InvalidDataException("index.json does not hold a JSON object.");
+            try
+            {
+                return Json.ReadFile(Path.Combine(dataDirectory, relativePath)) as JsonMap
+                    ?? throw new InvalidDataException($"{relativePath} does not hold a JSON object.");
+            }
+            catch (Exception exception) when (exception is IOException or InvalidDataException or System.Text.Json.JsonException)
+            {
+                Fail($"{relativePath} cannot be read: {exception.Message}");
+                return null;
+            }
         }
-        catch (Exception exception) when (exception is IOException or InvalidDataException or System.Text.Json.JsonException)
+
+        var manifest = ReadMap("index.json");
+        if (manifest is null)
         {
-            Fail($"loading failed: {exception.Message}");
             return;
         }
-        var indexPipeline = rawIndex.Get("pipeline") as JsonMap;
+        var indexPipeline = manifest.Get("pipeline") as JsonMap;
         if (indexPipeline?.Get("branch") is not string indexBranch || indexBranch != branch.Ref)
         {
             Fail($"index.json pipeline.branch is {(indexPipeline is null ? "missing" : Text(indexPipeline, "branch"))}, expected {branch.Ref}");
@@ -191,132 +201,255 @@ sealed class DataChecker(string repoRoot)
         {
             Fail($"index.json pipeline.definitionId is {Text(indexPipeline, "definitionId")}, expected {pipeline.DefinitionId}");
         }
-        var environmentCount = (rawIndex.Get("environments") as List<object?>)?.Count ?? 0;
-        string? schemaError = CheckSchema(rawIndex, "index.json");
-        var ids = new HashSet<string>(StringComparer.Ordinal);
-        string? previousFinish = null;
-        var expectedFiles = new HashSet<string>(PathComparer);
-        foreach (var build in (rawIndex.Get("builds") as List<object?> ?? []).OfType<JsonMap>())
+        if (CheckSchema(manifest, "index.json", TelemetryStore.IndexSchemaVersion) is { } manifestSchemaError)
         {
-            var id = Text(build, "buildId");
-            if (!ids.Add(id))
+            Fail(manifestSchemaError);
+            return;
+        }
+
+        var ids = new HashSet<string>(StringComparer.Ordinal);
+        var jobNames = new SortedSet<string>(StringComparer.Ordinal);
+        var environmentKeys = new HashSet<string>(StringComparer.Ordinal);
+        var expectedFiles = new HashSet<string>(PathComparer);
+        var signalCount = 0;
+        var investigationCount = 0;
+        var detailSchemaFailed = false;
+        string? previousMonth = null;
+        foreach (var entry in (manifest.Get("months") as List<object?> ?? []).OfType<JsonMap>())
+        {
+            if (entry.Get("month") is not string month || !Regex.IsMatch(month, @"^\d{4}-(0[1-9]|1[0-2])$"))
             {
-                Fail($"build {id} appears more than once");
+                Fail($"index.json has an invalid month {Text(entry, "month")}");
+                continue;
             }
-            var finish = build.Get("finishTime") as string;
-            if (finish is not null && previousFinish is not null && string.CompareOrdinal(finish, previousFinish) < 0)
+            if (previousMonth is not null && string.CompareOrdinal(month, previousMonth) <= 0)
             {
-                Fail($"build {id} is out of finishTime order");
+                Fail($"index.json month {month} is out of order or repeated");
             }
-            previousFinish = finish;
-            if (build.Get("reason") is not string { Length: > 0 })
+            previousMonth = month;
+            var monthPath = TelemetryStore.GetMonthPath(month);
+            if (entry.Get("path") as string != monthPath)
             {
-                Fail($"build {id} has no reason");
+                Fail($"index.json month {month} path is {Text(entry, "path")}, expected {monthPath}");
             }
-            var expectedDetail = DateTimeOffset.TryParse(build.Get("queueTime") as string, CultureInfo.InvariantCulture, DateTimeStyles.AssumeLocal, out var queue)
-                ? string.Format(CultureInfo.InvariantCulture, "builds/{0:yyyy}/{0:MM}/{1}.json", queue.ToUniversalTime(), id)
-                : $"builds/NaN/NaN/{id}.json";
-            var detailName = build.Get("detail") as string;
-            if (detailName != expectedDetail)
+            foreach (var name in new[] { "index.json", "signals.json", "investigations.json" })
             {
-                Fail($"build {id} detail is {Text(build, "detail")}, expected {expectedDetail}");
-            }
-            var detailPath = detailName is null ? null : Path.GetFullPath(Path.Combine(dataDirectory, detailName));
-            if (detailPath is not null)
-            {
-                expectedFiles.Add(detailPath);
+                expectedFiles.Add(Path.GetFullPath(Path.Combine(dataDirectory, monthPath, name)));
             }
 
-            var names = new HashSet<string>(StringComparer.Ordinal);
-            foreach (var job in (build.Get("jobs") as List<object?> ?? []).OfType<JsonMap>())
+            var monthIndex = ReadMap($"{monthPath}/index.json");
+            if (monthIndex is null)
             {
-                var jobName = Text(job, "jobName");
-                if (!names.Add(jobName))
+                continue;
+            }
+            if (CheckSchema(monthIndex, $"{monthPath}/index.json", TelemetryStore.IndexSchemaVersion) is { } monthSchemaError)
+            {
+                Fail(monthSchemaError);
+                continue;
+            }
+            if (monthIndex.Get("month") as string != month)
+            {
+                Fail($"{monthPath}/index.json month is {Text(monthIndex, "month")}, expected {month}");
+            }
+            var environments = monthIndex.Get("environments") as List<object?> ?? [];
+            foreach (var environment in environments)
+            {
+                environmentKeys.Add(Json.Serialize(environment));
+            }
+
+            var monthBuilds = (monthIndex.Get("builds") as List<object?> ?? []).OfType<JsonMap>().ToList();
+            var monthIds = new HashSet<string>(StringComparer.Ordinal);
+            string? previousFinish = null;
+            foreach (var build in monthBuilds)
+            {
+                var id = Text(build, "buildId");
+                monthIds.Add(id);
+                if (!ids.Add(id))
                 {
-                    Fail($"build {id} lists job {jobName} twice");
+                    Fail($"build {id} appears more than once");
                 }
-                var environment = job.Get("environment");
-                if (environment is not null && !(IsInteger(environment, out var position) && position >= 0 && position < environmentCount))
+                var finish = build.Get("finishTime") as string;
+                if (finish is not null && previousFinish is not null && string.CompareOrdinal(finish, previousFinish) < 0)
                 {
-                    Fail($"build {id} job {jobName} has invalid environment {Text(job, "environment")}");
+                    Fail($"build {id} is out of finishTime order");
                 }
-                foreach (var key in DetailJobFields)
+                previousFinish = finish;
+                if (build.Get("reason") is not string { Length: > 0 })
                 {
-                    if (job.ContainsKey(key))
+                    Fail($"build {id} has no reason");
+                }
+                var queueMonth = DateTimeOffset.TryParse(build.Get("queueTime") as string, CultureInfo.InvariantCulture, DateTimeStyles.AssumeLocal, out var queue)
+                    ? queue.ToUniversalTime().ToString("yyyy-MM", CultureInfo.InvariantCulture)
+                    : null;
+                if (queueMonth != month)
+                {
+                    Fail($"build {id} is stored in month {month} but was queued in {queueMonth ?? "an unknown month"}");
+                }
+                var expectedDetail = $"{monthPath}/{id}.json";
+                var detailName = build.Get("detail") as string;
+                if (detailName != expectedDetail)
+                {
+                    Fail($"build {id} detail is {Text(build, "detail")}, expected {expectedDetail}");
+                }
+                var detailPath = detailName is null ? null : Path.GetFullPath(Path.Combine(dataDirectory, detailName));
+                if (detailPath is not null)
+                {
+                    expectedFiles.Add(detailPath);
+                }
+
+                var names = new HashSet<string>(StringComparer.Ordinal);
+                foreach (var job in (build.Get("jobs") as List<object?> ?? []).OfType<JsonMap>())
+                {
+                    var jobName = Text(job, "jobName");
+                    jobNames.Add(jobName);
+                    if (!names.Add(jobName))
                     {
-                        Fail($"build {id} job {jobName} has detail field {key} in the index");
+                        Fail($"build {id} lists job {jobName} twice");
+                    }
+                    var environment = job.Get("environment");
+                    if (environment is not null && !(IsInteger(environment, out var position) && position >= 0 && position < environments.Count))
+                    {
+                        Fail($"build {id} job {jobName} has invalid environment {Text(job, "environment")}");
+                    }
+                    foreach (var key in DetailJobFields)
+                    {
+                        if (job.ContainsKey(key))
+                        {
+                            Fail($"build {id} job {jobName} has detail field {key} in the index");
+                        }
+                    }
+                }
+
+                if (detailPath is null || !File.Exists(detailPath))
+                {
+                    Fail($"build {id} detail file {detailName} is missing");
+                    continue;
+                }
+                var detail = ReadMap(detailName!);
+                if (detail is null)
+                {
+                    continue;
+                }
+                if (CheckSchema(detail, $"Build {id} details", TelemetryStore.DetailSchemaVersion) is { } detailSchemaError)
+                {
+                    Fail(detailSchemaError);
+                    detailSchemaFailed = true;
+                    continue;
+                }
+                var detailJobs = (detail.Get("jobs") as List<object?> ?? []).OfType<JsonMap>().ToList();
+                if (detailJobs.Count != names.Count || detailJobs.Any(job => !names.Contains(Text(job, "jobName"))))
+                {
+                    Fail($"build {id} detail jobs do not match the index jobs");
+                }
+                var taskNameCount = (detail.Get("taskNames") as List<object?>)?.Count ?? 0;
+                foreach (var job in detailJobs)
+                {
+                    foreach (var task in job.Get("tasks") as List<object?> ?? [])
+                    {
+                        if (task is not List<object?> { Count: 5 } fields || !IsInteger(fields[0], out var nameIndex) || nameIndex < 0 || nameIndex >= taskNameCount)
+                        {
+                            Fail($"build {id} job {Text(job, "jobName")} has an invalid task {Json.Serialize(task)}");
+                            break;
+                        }
                     }
                 }
             }
 
-            if (detailPath is null || !File.Exists(detailPath))
+            if (monthBuilds.Count == 0)
             {
-                Fail($"build {id} detail file {detailName} is missing");
-                continue;
+                Fail($"{monthPath}/index.json has no builds");
             }
-            JsonMap detail;
-            try
+            else
             {
-                detail = Json.ReadFile(detailPath) as JsonMap ?? throw new InvalidDataException($"{detailName} does not hold a JSON object.");
-            }
-            catch (Exception exception) when (exception is IOException or InvalidDataException or System.Text.Json.JsonException)
-            {
-                Fail($"build {id} detail file {detailName} cannot be read: {exception.Message}");
-                continue;
-            }
-            schemaError ??= CheckSchema(detail, $"Build {id} details");
-            var detailJobs = (detail.Get("jobs") as List<object?> ?? []).OfType<JsonMap>().ToList();
-            if (detailJobs.Count != names.Count || detailJobs.Any(job => !names.Contains(Text(job, "jobName"))))
-            {
-                Fail($"build {id} detail jobs do not match the index jobs");
-            }
-            var taskNameCount = (detail.Get("taskNames") as List<object?>)?.Count ?? 0;
-            foreach (var job in detailJobs)
-            {
-                foreach (var task in job.Get("tasks") as List<object?> ?? [])
+                var buildIds = monthBuilds.Select(build => build.Get("buildId")).ToList();
+                var expected = new (string Key, object? Value)[]
                 {
-                    if (task is not List<object?> { Count: 5 } fields || !IsInteger(fields[0], out var nameIndex) || nameIndex < 0 || nameIndex >= taskNameCount)
+                    ("builds", (long)monthBuilds.Count),
+                    ("minBuildId", buildIds.MinBy(Ps.Long)),
+                    ("maxBuildId", buildIds.MaxBy(Ps.Long)),
+                    ("firstFinish", monthBuilds[0].Get("finishTime")),
+                    ("lastFinish", monthBuilds[^1].Get("finishTime")),
+                };
+                foreach (var (key, value) in expected)
+                {
+                    if (!StrictEquals(entry.Get(key), value))
                     {
-                        Fail($"build {id} job {Text(job, "jobName")} has an invalid task {Json.Serialize(task)}");
-                        break;
+                        Fail($"index.json month {month} {key} is {Text(entry, key)}, expected {Text(value)}");
                     }
                 }
             }
+
+            foreach (var name in new[] { "signals", "investigations" })
+            {
+                var relativePath = $"{monthPath}/{name}.json";
+                object? items;
+                try
+                {
+                    items = Json.ReadFile(Path.Combine(dataDirectory, relativePath));
+                }
+                catch (Exception exception) when (exception is IOException or System.Text.Json.JsonException)
+                {
+                    Fail($"{relativePath} cannot be read: {exception.Message}");
+                    continue;
+                }
+                if (items is not List<object?> list)
+                {
+                    Fail($"{relativePath} is not an array");
+                    continue;
+                }
+                if (name == "signals")
+                {
+                    signalCount += list.Count;
+                }
+                else
+                {
+                    investigationCount += list.Count;
+                }
+                foreach (var item in list)
+                {
+                    var buildId = item is JsonMap map ? Text(map, "buildId") : Json.Serialize(item);
+                    if (!monthIds.Contains(buildId))
+                    {
+                        Fail($"{relativePath} has an entry for build {buildId}, which is not a build of {month}");
+                    }
+                }
+            }
+        }
+
+        var manifestJobs = (manifest.Get("jobs") as List<object?> ?? []).Select(job => job as string).ToList();
+        if (!manifestJobs.SequenceEqual(jobNames))
+        {
+            Fail($"index.json jobs [{string.Join(", ", manifestJobs)}] do not match the sorted jobs of its builds [{string.Join(", ", jobNames)}]");
         }
 
         foreach (var file in ListFiles(Path.Combine(dataDirectory, "builds")))
         {
             if (!expectedFiles.Contains(Path.GetFullPath(file)))
             {
-                Fail($"orphaned build file {Path.GetRelativePath(dataDirectory, file)}");
+                Fail($"orphaned file {Path.GetRelativePath(dataDirectory, file)}");
+            }
+        }
+        foreach (var legacyFile in new[] { "signals.json", "investigations.json" })
+        {
+            if (File.Exists(Path.Combine(dataDirectory, legacyFile)))
+            {
+                Fail($"{legacyFile} is from the version 1 layout; signals and investigations belong in their build's month directory");
             }
         }
 
+        if (detailSchemaFailed)
+        {
+            return;
+        }
         TelemetryData data;
-        var arrays = new Dictionary<string, object?>();
         try
         {
-            if (schemaError is not null)
-            {
-                throw new InvalidDataException(schemaError);
-            }
-            foreach (var name in new[] { "signals", "investigations" })
-            {
-                arrays[name] = Json.ReadFile(Path.Combine(dataDirectory, $"{name}.json"));
-            }
             data = TelemetryStore.Read(dataDirectory, resolveEnvironments: true)!;
         }
         catch (Exception exception)
         {
             Fail($"loading failed: {exception.Message}");
             return;
-        }
-        foreach (var (name, value) in arrays)
-        {
-            if (value is not List<object?>)
-            {
-                Fail($"{name}.json is not an array");
-            }
         }
         foreach (var build in data.Builds)
         {
@@ -340,13 +473,13 @@ sealed class DataChecker(string repoRoot)
             }
         }
 
-        Console.WriteLine($"[{label}] {data.Builds.Count} builds, {environmentCount} environments, {(arrays["signals"] as List<object?>)?.Count ?? 0} signals, {(arrays["investigations"] as List<object?>)?.Count ?? 0} investigations");
+        Console.WriteLine($"[{label}] {data.Builds.Count} builds in {(manifest.Get("months") as List<object?>)?.Count ?? 0} months, {environmentKeys.Count} environments, {signalCount} signals, {investigationCount} investigations");
     }
 
-    static string? CheckSchema(JsonMap document, string name) =>
-        document.Get("schemaVersion") is long version && version == TelemetryStore.SchemaVersion
+    static string? CheckSchema(JsonMap document, string name, int expectedVersion) =>
+        document.Get("schemaVersion") is long version && version == expectedVersion
             ? null
-            : $"{name} has schema version {(document.Get("schemaVersion") is { } value ? Json.Serialize(value) : "none")}; this checker reads version {TelemetryStore.SchemaVersion}.";
+            : $"{name} has schema version {(document.Get("schemaVersion") is { } value ? Json.Serialize(value) : "none")}; this checker reads version {expectedVersion}.";
 
     static IEnumerable<string> ListFiles(string directory)
     {

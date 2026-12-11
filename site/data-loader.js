@@ -1,13 +1,16 @@
-// Loads the split VMR telemetry store for the dashboard (globalThis.vmrTelemetry) and Node tools.
+// Loads the sharded VMR telemetry store for the dashboard (globalThis.vmrTelemetry) and Node tools.
 //
-// pipelines.json                      registry of pipelines, their branches and data directories
-// <data>/index.json                   build and job summaries plus a machine/image environment table
-// <data>/signals.json                 variance signals
-// <data>/investigations.json          retained regression investigations
-// <data>/builds/YYYY/MM/<id>.json     per-build job details (tasks, repoTimeline, resourceUsage, ...)
+// pipelines.json                             registry of pipelines, their branches and data directories
+// <data>/index.json                          manifest: pipeline, job names and one entry per month
+// <data>/builds/YYYY/MM/index.json           the month's build and job summaries plus its machine/image
+//                                            environment table
+// <data>/builds/YYYY/MM/signals.json         variance signals of the month's builds
+// <data>/builds/YYYY/MM/investigations.json  retained regression investigations of the month's builds
+// <data>/builds/YYYY/MM/<id>.json            per-build job details (tasks, repoTimeline, resourceUsage, ...)
 //
-// The index is always loaded. Build details are fetched on demand and merged into the index's build
-// objects, so once loaded a build has the same shape as a collector build record.
+// A build belongs to the month (UTC) it was queued in. Only the manifest is loaded up front: months
+// and build details are fetched on demand and merged into store.data, whose arrays are updated in
+// place. Once its details are loaded, a build has the same shape as a collector build record.
 (function (root, factory) {
   const api = factory();
   root.vmrTelemetry = api;
@@ -15,14 +18,50 @@
     module.exports = api;
   }
 })(globalThis, () => {
-  const SCHEMA_VERSION = 1;
+  const INDEX_SCHEMA_VERSION = 2;
+  const DETAIL_SCHEMA_VERSION = 1;
   const TICKS_PER_SECOND = 10_000_000;
   const DETAIL_CONCURRENCY = 6;
+  const MONTH_CONCURRENCY = 3;
 
-  function checkSchema(document, name) {
-    if (document?.schemaVersion !== SCHEMA_VERSION) {
-      throw new Error(`${name} has schema version ${document?.schemaVersion ?? "none"}; this dashboard reads version ${SCHEMA_VERSION}.`);
+  function checkSchema(document, name, version) {
+    if (document?.schemaVersion !== version) {
+      throw new Error(`${name} has schema version ${document?.schemaVersion ?? "none"}; this dashboard reads version ${version}.`);
     }
+  }
+
+  // Accepts ISO strings, Dates and epoch milliseconds.
+  function time(value) {
+    return value == null ? null : new Date(value).getTime();
+  }
+
+  // The store-wide build order, as written by the collector: by finish time, then build ID.
+  function compareBuilds(left, right) {
+    return time(left.finishTime) - time(right.finishTime) ||
+      (left.finishTime < right.finishTime ? -1 : left.finishTime > right.finishTime ? 1 : 0) ||
+      Number(left.buildId) - Number(right.buildId);
+  }
+
+  function replaceItems(target, items) {
+    target.length = 0;
+    for (const item of items) target.push(item);
+  }
+
+  // Runs `load` for each item with bounded concurrency, reporting progress.
+  async function runQueue(items, concurrency, load, onProgress) {
+    const queue = [...items];
+    const total = queue.length;
+    if (total === 0) return;
+    let done = 0;
+    onProgress?.(done, total);
+    const worker = async () => {
+      while (queue.length > 0) {
+        await load(queue.shift());
+        done += 1;
+        onProgress?.(done, total);
+      }
+    };
+    await Promise.all(Array.from({ length: Math.min(concurrency, total) }, worker));
   }
 
   // Ticks since the epoch exceed Number.MAX_SAFE_INTEGER, so times are kept as whole seconds plus
@@ -41,10 +80,10 @@
     return `${new Date((seconds + carry) * 1000).toISOString().slice(0, 19)}.${String(fraction).padStart(7, "0")}+00:00`;
   }
 
-  // Resolves each job's environment index to the shared fingerprint object (cpuModel, processArch,
-  // cpuLimitCores, image, container), which comparison.js reads until resourceUsage is loaded.
-  function decodeIndex(index) {
-    checkSchema(index, "index.json");
+  // Resolves each job's environment index in a month index to the shared fingerprint object (cpuModel,
+  // processArch, cpuLimitCores, image, container), which comparison.js reads until resourceUsage is loaded.
+  function decodeIndex(index, name = "index.json") {
+    checkSchema(index, name, INDEX_SCHEMA_VERSION);
     const environments = index.environments ?? [];
     for (const build of index.builds) {
       for (const job of build.jobs) {
@@ -58,7 +97,7 @@
 
   // Merges one build's detail document into its index build object.
   function applyBuildDetail(build, detail) {
-    checkSchema(detail, `Build ${build.buildId} details`);
+    checkSchema(detail, `Build ${build.buildId} details`, DETAIL_SCHEMA_VERSION);
     if (String(detail.buildId) !== String(build.buildId)) {
       throw new Error(`Detail file ${build.detail} holds build ${detail.buildId}, not ${build.buildId}.`);
     }
@@ -92,20 +131,112 @@
     };
   }
 
-  // Tracks which builds have details and loads missing ones with bounded concurrency. `fetchDetail`
-  // returns (a promise of) the parsed detail document for a build.
-  function createStore({ index, signals, investigations, registry = null, pipeline = null, branch = null, fetchDetail }) {
-    decodeIndex(index);
+  // Tracks the loaded months and build details and loads missing ones with bounded concurrency.
+  // `fetchMonth(entry)` returns (a promise of) { index, signals, investigations } for a manifest month
+  // entry; `fetchDetail(build)` returns (a promise of) the parsed detail document for a build.
+  function createStore({ manifest, registry = null, pipeline = null, branch = null, fetchMonth, fetchDetail }) {
+    checkSchema(manifest, "index.json", INDEX_SCHEMA_VERSION);
+    const months = manifest.months ?? [];
     const data = {
-      generatedAt: index.generatedAt,
-      pipeline: index.pipeline,
-      builds: index.builds,
-      signals,
-      investigations,
+      generatedAt: manifest.generatedAt,
+      pipeline: manifest.pipeline,
+      jobs: manifest.jobs ?? [],
+      months,
+      builds: [],
+      signals: [],
+      investigations: [],
     };
-    const buildsById = new Map(data.builds.map((build) => [String(build.buildId), build]));
+    const monthsByKey = new Map(months.map((entry) => [entry.month, entry]));
+    const monthContents = new Map();
+    const pendingMonths = new Map();
+    const buildsById = new Map();
     const loaded = new Set();
     const pending = new Map();
+    let revision = 0;
+
+    function addMonth(entry, { index, signals, investigations }) {
+      const name = `${entry.path}/index.json`;
+      decodeIndex(index, name);
+      if (index.month !== entry.month) throw new Error(`${name} holds month ${index.month}, not ${entry.month}.`);
+      if (!Array.isArray(signals) || !Array.isArray(investigations)) {
+        throw new Error(`The signals or investigations of ${entry.month} are not arrays.`);
+      }
+      monthContents.set(entry.month, { builds: index.builds, signals, investigations });
+      for (const build of index.builds) buildsById.set(String(build.buildId), build);
+      const contents = months.filter((month) => monthContents.has(month.month)).map((month) => monthContents.get(month.month));
+      replaceItems(data.builds, contents.flatMap((content) => content.builds).sort(compareBuilds));
+      replaceItems(data.signals, contents.flatMap((content) => content.signals));
+      replaceItems(data.investigations, contents.flatMap((content) => content.investigations));
+      revision += 1;
+    }
+
+    function monthEntries(keys) {
+      return [...new Set([...keys].map((key) => typeof key === "string" ? key : key?.month))]
+        .map((key) => monthsByKey.get(key))
+        .filter((entry) => entry && !monthContents.has(entry.month));
+    }
+
+    function loadMonth(entry) {
+      if (monthContents.has(entry.month)) return Promise.resolve();
+      if (!pendingMonths.has(entry.month)) {
+        pendingMonths.set(entry.month, Promise.resolve()
+          .then(() => fetchMonth(entry))
+          .then((content) => addMonth(entry, content))
+          .finally(() => pendingMonths.delete(entry.month)));
+      }
+      return pendingMonths.get(entry.month);
+    }
+
+    // Loads the given months (keys such as "2026-09" or manifest entries).
+    async function ensureMonths(keys, onProgress = null) {
+      await runQueue(monthEntries(keys), MONTH_CONCURRENCY, loadMonth, onProgress);
+    }
+
+    // For synchronous `fetchMonth` implementations (Node tools).
+    function ensureMonthsSync(keys) {
+      for (const entry of monthEntries(keys)) {
+        const content = fetchMonth(entry);
+        if (typeof content?.then === "function") throw new Error("ensureMonthsSync needs a synchronous fetchMonth.");
+        addMonth(entry, content);
+      }
+    }
+
+    // Months with builds that finished at or after `since` (all months when null).
+    function monthsSince(since) {
+      const limit = time(since);
+      return months.filter((entry) => limit == null || time(entry.lastFinish) >= limit);
+    }
+
+    // Months whose build ID range holds any of the given IDs.
+    function monthsForBuildIds(ids) {
+      const numbers = [...ids].map(Number).filter(Number.isFinite);
+      return months.filter((entry) => numbers.some((id) => id >= entry.minBuildId && id <= entry.maxBuildId));
+    }
+
+    // The latest month not loaded yet with a build that finished at or before `before` (any when null),
+    // for extending run history backwards.
+    function previousMonth(before = null) {
+      const limit = time(before);
+      return months.filter((entry) => !monthContents.has(entry.month) && (limit == null || time(entry.firstFinish) <= limit)).at(-1) ?? null;
+    }
+
+    // The latest finish time, capped at `before`, that a build of an unloaded month could have (null
+    // when no unloaded month holds a build that finished by `before`). Loaded builds that finished after
+    // it and by `before` are complete, whatever other months load concurrently.
+    function unloadedThrough(before = null) {
+      const limit = time(before);
+      let latest = null;
+      for (const entry of months) {
+        if (monthContents.has(entry.month) || (limit != null && time(entry.firstFinish) > limit)) continue;
+        const bound = limit == null ? time(entry.lastFinish) : Math.min(time(entry.lastFinish), limit);
+        if (latest == null || bound > latest) latest = bound;
+      }
+      return latest;
+    }
+
+    function latestFinish() {
+      return months.reduce((latest, entry) => !latest || time(entry.lastFinish) > time(latest) ? entry.lastFinish : latest, null);
+    }
 
     function loadDetail(build) {
       const key = String(build.buildId);
@@ -122,6 +253,7 @@
       return pending.get(key);
     }
 
+    // Builds of loaded months only: load the months that hold the IDs first.
     function missing(ids) {
       return [...new Set([...ids].map(String))]
         .map((id) => buildsById.get(id))
@@ -129,19 +261,7 @@
     }
 
     async function ensureDetails(ids, onProgress = null) {
-      const queue = missing(ids);
-      const total = queue.length;
-      if (total === 0) return;
-      let done = 0;
-      onProgress?.(done, total);
-      const worker = async () => {
-        while (queue.length > 0) {
-          await loadDetail(queue.shift());
-          done += 1;
-          onProgress?.(done, total);
-        }
-      };
-      await Promise.all(Array.from({ length: Math.min(DETAIL_CONCURRENCY, total) }, worker));
+      await runQueue(missing(ids), DETAIL_CONCURRENCY, loadDetail, onProgress);
     }
 
     // For synchronous `fetchDetail` implementations (Node tools).
@@ -160,6 +280,19 @@
       pipeline,
       branch,
       urls: pipelineUrls(pipeline ?? data.pipeline),
+      ensureMonths,
+      ensureMonthsSync,
+      monthsSince,
+      monthsForBuildIds,
+      previousMonth,
+      unloadedThrough,
+      latestFinish,
+      isMonthLoaded: (key) => monthContents.has(key),
+      monthBuilds: (key) => monthContents.get(key)?.builds ?? [],
+      // Increments whenever a month is added to data, so views can rebuild derived lookups.
+      get revision() {
+        return revision;
+      },
       ensureDetails,
       ensureDetailsSync,
       hasDetails: (buildId) => loaded.has(String(buildId)),
@@ -199,28 +332,29 @@
     return { registry, registryLocation, pipeline, branches, branch, branchName };
   }
 
-  // Browser entry point, step 2: loads the selected branch's store.
+  // Browser entry point, step 2: loads the selected branch's manifest. Months load on demand.
   async function loadSelection({ registry, registryLocation, pipeline, branches, branch, branchName }) {
     if (!branch) {
       throw new Error(`Unknown branch "${branchName}". Available branches: ${branches.map((entry) => entry.name).join(", ")}.`);
     }
     const base = new URL(`${branch.dataPath.replace(/\/+$/, "")}/`, registryLocation);
-    let index;
+    let manifest;
     try {
-      index = await fetchJson(new URL("index.json", base));
+      manifest = await fetchJson(new URL("index.json", base));
     } catch (error) {
       if (error.status === 404) throw new Error(`No telemetry has been collected for ${branch.name} yet.`);
       throw error;
     }
-    const [signals, investigations] = await Promise.all(
-      ["signals.json", "investigations.json"].map((name) => fetchJson(new URL(name, base))));
     return createStore({
-      index,
-      signals,
-      investigations,
+      manifest,
       registry,
       pipeline,
       branch,
+      fetchMonth: async (entry) => {
+        const [index, signals, investigations] = await Promise.all(["index.json", "signals.json", "investigations.json"]
+          .map((name) => fetchJson(new URL(`${entry.path}/${name}`, base))));
+        return { index, signals, investigations };
+      },
       fetchDetail: (build) => fetchJson(new URL(build.detail, base)),
     });
   }
@@ -229,21 +363,27 @@
     return loadSelection(await resolve(options));
   }
 
-  // Node entry point: reads a data directory synchronously, for comparison.js.
+  // Node entry point: reads a data directory synchronously with all of its months, for comparison.js.
   function loadDirectorySync(directory) {
     const fs = require("fs");
     const path = require("path");
     const read = (name) => JSON.parse(fs.readFileSync(path.join(directory, name), "utf8").replace(/^\uFEFF/, ""));
-    return createStore({
-      index: read("index.json"),
-      signals: read("signals.json"),
-      investigations: read("investigations.json"),
+    const store = createStore({
+      manifest: read("index.json"),
+      fetchMonth: (entry) => ({
+        index: read(`${entry.path}/index.json`),
+        signals: read(`${entry.path}/signals.json`),
+        investigations: read(`${entry.path}/investigations.json`),
+      }),
       fetchDetail: (build) => read(build.detail),
     });
+    store.ensureMonthsSync(store.data.months);
+    return store;
   }
 
   return {
-    SCHEMA_VERSION,
+    INDEX_SCHEMA_VERSION,
+    DETAIL_SCHEMA_VERSION,
     decodeIndex,
     applyBuildDetail,
     createStore,

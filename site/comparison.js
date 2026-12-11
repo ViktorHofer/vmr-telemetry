@@ -70,12 +70,15 @@
     return value == null ? null : new Date(value).getTime();
   }
 
-  // The job's last passing runs that finished at or before `before`, oldest first, with their builds.
-  function jobRunEntries(builds, jobName, { before = null, excludeBuildId = null, count = NOISE_RUNS } = {}) {
+  // The job's last passing runs that finished at or before `before` (and after `after`), oldest first,
+  // with their builds.
+  function jobRunEntries(builds, jobName, { before = null, after = null, excludeBuildId = null, count = NOISE_RUNS } = {}) {
     const limit = time(before);
+    const floor = time(after);
     return builds
       .filter((build) =>
         (limit == null || time(build.finishTime) <= limit) &&
+        (floor == null || time(build.finishTime) > floor) &&
         (excludeBuildId == null || String(build.buildId) !== String(excludeBuildId)))
       .sort((left, right) => time(left.finishTime) - time(right.finishTime))
       .map((build) => ({ build, job: build.jobs.find((job) => job.jobName === jobName) }))
@@ -669,6 +672,7 @@
     noiseBand: band,
     noiseBands,
     noiseBuildIds,
+    jobRuns,
     comparisonBuildIds,
     classify,
     compareBuilds,

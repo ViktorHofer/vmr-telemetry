@@ -41,7 +41,7 @@
   }
   const data = store.data;
   const buildReason = (build) => reasonLabel(build.reason ?? data.pipeline.reason) || "Unknown reason";
-  if (data.builds.length === 0) {
+  if (data.months.length === 0) {
     generated.textContent = `No builds have been collected for ${store.branch?.name ?? "this branch"} yet.`;
     return;
   }
@@ -58,9 +58,10 @@
   const tabPanels = new Map(
     tabButtons.map((button) => [button.dataset.tab, document.querySelector(`#${button.getAttribute("aria-controls")}`)]),
   );
-  const signalByKey = new Map(
-    data.signals.map((signal) => [`${signal.buildId}|${signal.jobName}`, signal]),
-  );
+  // Rebuilt by syncLoadedData whenever a month loads.
+  const signalByKey = new Map();
+  // Runs behind the trend chart's median line.
+  const MEDIAN_RUNS = 28;
   const recommendationLabels = {
     "pipeline-tasks": "Check non-Build tasks",
     "transient-skip": "Transient, skip",
@@ -193,9 +194,7 @@
     window.addEventListener("resize", hide);
   }
 
-  const jobs = [...new Set(
-    data.builds.flatMap((build) => build.jobs.map((job) => job.jobName)),
-  )].sort();
+  const jobs = [...data.jobs].sort();
 
   const parameters = new URLSearchParams(globalThis.location.search);
   const requestedJob = parameters.get("job");
@@ -230,41 +229,96 @@
   generated.textContent =
     `Generated ${new Date(data.generatedAt).toLocaleString()} from pipeline definition ${data.pipeline.definitionId}.`;
 
-  // Build details (tasks, repository timelines, resource usage) load on demand. Each refresh
-  // renders only after the builds it reads are loaded, and only if no newer refresh started.
+  // Month summaries and build details (tasks, repository timelines, resource usage) load on demand.
+  // Each refresh renders only after the months and builds it reads are loaded, and only if no newer
+  // refresh started.
   const loading = new Map();
-  function showLoadProgress(key, done, total) {
+  function showLoadProgress(key, label, done, total) {
     if (done >= total) loading.delete(key);
-    else loading.set(key, { done, total });
+    else loading.set(key, { label, done, total });
     const pending = [...loading.values()];
     loadStatus.hidden = pending.length === 0;
     loadStatus.classList.remove("load-error");
     if (pending.length > 0) {
-      const loaded = pending.reduce((sum, entry) => sum + entry.done, 0);
-      const requested = pending.reduce((sum, entry) => sum + entry.total, 0);
-      loadStatus.textContent = `Loading build details ${loaded}/${requested}…`;
+      const byLabel = new Map();
+      for (const entry of pending) {
+        const sum = byLabel.get(entry.label) ?? { done: 0, total: 0 };
+        byLabel.set(entry.label, { done: sum.done + entry.done, total: sum.total + entry.total });
+      }
+      loadStatus.textContent = `Loading ${[...byLabel].map(([name, sum]) => `${name} ${sum.done}/${sum.total}`).join(", ")}…`;
     }
   }
 
-  async function ensureDetails(ids, key) {
+  async function trackLoad(key, label, load) {
     try {
-      await store.ensureDetails(ids, (done, total) => showLoadProgress(key, done, total));
+      await load((done, total) => showLoadProgress(key, label, done, total));
       return true;
     } catch (error) {
       loading.delete(key);
       loadStatus.hidden = false;
       loadStatus.classList.add("load-error");
-      loadStatus.textContent = `Could not load build details. ${error.message}`;
+      loadStatus.textContent = `Could not load ${label}. ${error.message}`;
       return false;
     }
   }
 
+  function ensureDetails(ids, key) {
+    return trackLoad(`${key}:details`, "build details", (onProgress) => store.ensureDetails(ids, onProgress));
+  }
+
+  async function ensureMonths(months, key) {
+    const loaded = await trackLoad(`${key}:months`, "month summaries", (onProgress) => store.ensureMonths(months, onProgress));
+    syncLoadedData();
+    return loaded;
+  }
+
+  // Lookups derived from the loaded months, rebuilt when a month loads.
+  let syncedRevision = -1;
+  function syncLoadedData() {
+    if (store.revision === syncedRevision) return;
+    syncedRevision = store.revision;
+    signalByKey.clear();
+    for (const signal of data.signals) signalByKey.set(`${signal.buildId}|${signal.jobName}`, signal);
+    if (compareSelected.options.length > 0) populateCompareSelectors();
+  }
+
+  // Loads earlier months, newest first, until each job has `count` passing runs by `before` for every
+  // requirement, or no month that finished by the latest `before` remains. Only runs newer than every
+  // unloaded month count, so months loaded concurrently by other views cannot leave a gap inside the
+  // counted window. A job whose passing runs did not grow with a loaded month has no older history
+  // (for example a new job) and no longer extends the lookback.
+  async function ensureHistory(jobNames, requirements, key) {
+    if (!comparisonApi) return true;
+    const passingRuns = (jobName) => comparisonApi.jobRuns(data.builds, jobName, { count: Infinity }).length;
+    const satisfied = (jobName) => requirements.every(({ before, count, excludeBuildId = null }) =>
+      comparisonApi.jobRuns(data.builds, jobName, {
+        before,
+        after: store.unloadedThrough(before),
+        excludeBuildId,
+        count: Infinity,
+      }).length >= count);
+    const before = Math.max(...requirements.map((requirement) => new Date(requirement.before).getTime()));
+    let waiting = [...jobNames].filter((jobName) => !satisfied(jobName));
+    while (waiting.length > 0) {
+      const month = store.previousMonth(before);
+      if (!month) return true;
+      const counts = new Map(waiting.map((jobName) => [jobName, passingRuns(jobName)]));
+      if (!await ensureMonths([month], key)) return false;
+      waiting = waiting.filter((jobName) => passingRuns(jobName) > counts.get(jobName) && !satisfied(jobName));
+    }
+    return true;
+  }
+
   // The range is anchored to the newest build so it stays meaningful when the data is stale.
   const view = { builds: [], signals: [], investigations: [], start: null, end: null, label: "" };
-  function computeRange() {
-    const end = new Date(data.builds.at(-1).finishTime).getTime();
+  function rangeBounds() {
+    const end = new Date(store.latestFinish()).getTime();
     const days = rangeSelect.value === "all" ? null : Number(rangeSelect.value);
-    const start = days == null ? null : end - days * 24 * 60 * 60 * 1000;
+    return { end, days, start: days == null ? null : end - days * 24 * 60 * 60 * 1000 };
+  }
+
+  function computeRange() {
+    const { end, days, start } = rangeBounds();
     const builds = data.builds.filter((build) => start == null || new Date(build.finishTime).getTime() >= start);
     const buildIds = new Set(builds.map((build) => String(build.buildId)));
     return {
@@ -277,6 +331,18 @@
       dateRange: `${formatDate(builds[0].finishTime)} - ${formatDate(builds.at(-1).finishTime)}`,
       inRange: (finishTime) => start == null || new Date(finishTime).getTime() >= start,
     };
+  }
+
+  // Loads the months of the range plus the history its views read: each job's trailing noise band
+  // before the first build in range and the runs behind the trend chart's median.
+  async function ensureRangeMonths(key) {
+    const { start } = rangeBounds();
+    if (!await ensureMonths(store.monthsSince(start), key)) return false;
+    if (start == null || !comparisonApi) return true;
+    return ensureHistory(jobs, [
+      { before: start - 1, count: comparisonApi.NOISE_RUNS },
+      { before: store.latestFinish(), count: MEDIAN_RUNS },
+    ], key);
   }
 
   // Every build the range views read: the range itself plus the runs behind each job's noise band.
@@ -442,7 +508,7 @@
 
     const values = series.map((point) => point.value);
     // The median always uses the latest 28 passing runs, even when the visible range is shorter.
-    const medianValue = median(allSeries.slice(-28).map((point) => point.value));
+    const medianValue = median(allSeries.slice(-MEDIAN_RUNS).map((point) => point.value));
     // Each point's noise band is the p10-p90 of the 14 passing runs before it. The visible series is
     // a suffix of the full series, so earlier runs outside the range still contribute.
     const offset = allSeries.length - series.length;
@@ -1591,29 +1657,82 @@
   const compareSelected = document.querySelector("#compare-selected");
   const compareBaseline = document.querySelector("#compare-baseline");
   const compareCopy = document.querySelector("#compare-copy");
+  const MONTH_OPTION = "month:";
   let currentComparison = null;
 
-  function initializeCompareSelectors() {
-    const options = data.builds
-      .slice()
-      .reverse()
-      .map((build) => [String(build.buildId), `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId} · ${buildReason(build)}${build.result === "failed" ? " (failed)" : ""}`]);
+  function monthLabel(month) {
+    return new Date(`${month}-01T00:00:00Z`).toLocaleDateString(undefined, { month: "short", year: "numeric", timeZone: "UTC" });
+  }
+
+  // Lists the loaded builds, newest first, with an option to load each month that is not loaded yet
+  // where its builds would appear.
+  function populateCompareSelectors() {
+    const items = [
+      ...data.builds.slice().reverse().map((build) => ({
+        time: build.finishTime,
+        value: String(build.buildId),
+        label: `${formatDate(build.finishTime)} · ${build.buildNumber} · ${build.buildId} · ${buildReason(build)}${build.result === "failed" ? " (failed)" : ""}`,
+      })),
+      ...data.months.filter((entry) => !store.isMonthLoaded(entry.month)).map((entry) => ({
+        time: entry.lastFinish,
+        value: `${MONTH_OPTION}${entry.month}`,
+        label: `Load ${monthLabel(entry.month)} (${entry.builds} build${entry.builds === 1 ? "" : "s"})…`,
+      })),
+    ].sort((left, right) => new Date(right.time) - new Date(left.time));
     for (const select of [compareSelected, compareBaseline]) {
-      select.replaceChildren(...options.map(([value, label]) => {
-        const option = document.createElement("option");
-        option.value = value;
-        option.textContent = label;
-        return option;
-      }));
+      const value = select.value;
+      select.replaceChildren(...items.map((item) => new Option(item.label, item.value)));
+      if (items.some((item) => item.value === value)) select.value = value;
     }
-    const ids = options.map(([value]) => value);
-    const selectedId = ids.includes(parameters.get("compare")) ? parameters.get("compare") : ids[0];
+  }
+
+  // Loads the months of the builds requested in the URL (or the newest builds) before choosing them.
+  async function initializeCompareSelectors() {
+    const requestedSelected = parameters.get("compare");
+    const requestedBaseline = parameters.get("base");
+    const latestMonth = data.months.at(-1);
+    const months = [...store.monthsForBuildIds([requestedSelected, requestedBaseline].filter(Boolean)), latestMonth];
+    if (!await ensureMonths(months, "comparison")) return false;
+    const loadedIds = () => data.builds.map((build) => String(build.buildId)).reverse();
+    const buildById = (id) => data.builds.find((build) => String(build.buildId) === id);
+    let ids = loadedIds();
+    const selectedId = ids.includes(requestedSelected) ? requestedSelected : ids[0];
+    // Without a requested baseline, the default is the build before the selected one: load any month
+    // that could hold a build between the two.
+    while (!ids.includes(requestedBaseline)) {
+      const selected = buildById(selectedId);
+      const older = buildById(ids[ids.indexOf(selectedId) + 1]);
+      const gap = data.months.filter((entry) => !store.isMonthLoaded(entry.month) &&
+        new Date(entry.firstFinish) <= new Date(selected.finishTime) &&
+        (!older || new Date(entry.lastFinish) >= new Date(older.finishTime))).at(-1);
+      if (!gap) break;
+      if (!await ensureMonths([gap], "comparison")) return false;
+      ids = loadedIds();
+    }
     const selectedIndex = ids.indexOf(selectedId);
-    const baselineId = ids.includes(parameters.get("base"))
-      ? parameters.get("base")
+    const baselineId = ids.includes(requestedBaseline)
+      ? requestedBaseline
       : ids[Math.min(selectedIndex + 1, ids.length - 1)];
+    populateCompareSelectors();
     compareSelected.value = selectedId;
     compareBaseline.value = baselineId;
+    for (const select of [compareSelected, compareBaseline]) select.dataset.current = select.value;
+    return true;
+  }
+
+  // Choosing a "Load month" option loads that month and selects its newest build.
+  async function changeCompareBuild(select) {
+    if (select.value.startsWith(MONTH_OPTION)) {
+      const month = select.value.slice(MONTH_OPTION.length);
+      select.value = select.dataset.current;
+      if (!await ensureMonths([month], "comparison")) return;
+      const newest = store.monthBuilds(month).at(-1);
+      if (!newest) return;
+      select.value = String(newest.buildId);
+    }
+    select.dataset.current = select.value;
+    updateCompareUrl();
+    refreshComparison();
   }
 
   function comparisonRow(job, metric, extra = []) {
@@ -5054,6 +5173,7 @@
   let rangeRefresh = 0;
   async function refreshAll() {
     const token = ++rangeRefresh;
+    if (!await ensureRangeMonths("range") || token !== rangeRefresh) return false;
     const range = computeRange();
     if (!await ensureDetails(rangeBuildIds(range), "range") || token !== rangeRefresh) return false;
     renderAll(range);
@@ -5062,11 +5182,15 @@
 
   let comparisonRefresh = 0;
   async function refreshComparison() {
-    if (!comparisonApi || data.builds.length === 0) return false;
+    if (!comparisonApi || data.months.length === 0) return false;
     const token = ++comparisonRefresh;
     const selected = data.builds.find((build) => String(build.buildId) === compareSelected.value);
     const baseline = data.builds.find((build) => String(build.buildId) === compareBaseline.value);
     if (!selected || !baseline) return false;
+    // Each job's noise band covers its passing runs up to the baseline, excluding the selected build.
+    const jobNames = new Set([...selected.jobs, ...baseline.jobs].map((job) => job.jobName));
+    const history = [{ before: baseline.finishTime, excludeBuildId: selected.buildId, count: comparisonApi.NOISE_RUNS }];
+    if (!await ensureHistory(jobNames, history, "comparison") || token !== comparisonRefresh) return false;
     const ids = comparisonApi.comparisonBuildIds(selected, baseline, data.builds);
     if (!await ensureDetails(ids, "comparison") || token !== comparisonRefresh) return false;
     renderComparison();
@@ -5118,20 +5242,13 @@
       updateResourceRangeUrl();
     }
   });
-  compareSelected.addEventListener("change", () => {
-    updateCompareUrl();
-    refreshComparison();
-  });
-  compareBaseline.addEventListener("change", () => {
-    updateCompareUrl();
-    refreshComparison();
-  });
+  compareSelected.addEventListener("change", () => changeCompareBuild(compareSelected));
+  compareBaseline.addEventListener("change", () => changeCompareBuild(compareBaseline));
   compareCopy.addEventListener("click", copyComparisonMarkdown);
   if (!comparisonApi) compareCopy.disabled = true;
   initializeMetricHelp();
-  initializeCompareSelectors();
   activateTab(defaultTab, false);
   const initialRender = refreshAll();
-  refreshComparison();
+  initializeCompareSelectors().then((initialized) => initialized && refreshComparison());
   if (requestedBuild && await initialRender) updateSelectionUrl();
 })();
