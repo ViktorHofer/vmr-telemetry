@@ -2251,15 +2251,18 @@
       };
     });
     const topGatingRuns = runsByJob.get(topGating) ?? [];
-    const topGatingMonitored = topGatingRuns.filter((job) => job.resourceUsage).length;
+    const topGatingBuildRuns = topGatingRuns.filter((job) => job.buildMinutes != null);
+    const topGatingCoverage = topGatingRuns.length === 0
+      ? ""
+      : topGatingBuildRuns.length === 0
+        ? ` · no Build task in ${topGatingRuns.length}/${topGatingRuns.length} runs`
+        : ` · resource data ${topGatingBuildRuns.filter((job) => job.resourceUsage).length}/${topGatingBuildRuns.length} Build runs`;
     const topOverhead = [...jobRows].sort((left, right) => right.overheadMedian - left.overheadMedian)[0];
     const [topOverheadTaskName, topOverheadTaskMinutes] = topOverhead?.topTasks[0] ?? [];
     document.querySelector("#opportunity-summary").innerHTML = [
       stat("Median pipeline wall", `${pipelineWall.toFixed(1)} min`),
       stat("Most frequent last job",
-        `${escapeHtml(topGating)} (${topGatingCount}/${recent.length})${topGatingRuns.length
-          ? ` · resource data ${topGatingMonitored}/${topGatingRuns.length}`
-          : ""}`),
+        `${escapeHtml(topGating)} (${topGatingCount}/${recent.length})${topGatingCoverage}`),
       stat("Largest non-Build overhead", topOverhead
         ? `${escapeHtml(topOverhead.jobName)} · ${minutes(topOverhead.overheadMedian)}${topOverheadTaskName
           ? `; ${escapeHtml(topOverheadTaskName)} ${minutes(topOverheadTaskMinutes)}`
